@@ -1,5 +1,6 @@
 extends Node
 ## Scene director and input. Campaign progress is deliberately kept separate from drills.
+const Dragon=preload("res://scripts/dragon.gd")
 const Strike=preload("res://scripts/strike_track.gd")
 const Rules=preload("res://scripts/combat.gd")
 const Story=preload("res://scripts/story.gd")
@@ -261,7 +262,10 @@ func say(text):
 	toast_time=2.15
 
 func page(page_name):
+	stage.cinema=""
+	stage.cinema_time=.0
 	if photo:_viewfinder(false)
+	if page_name!="fight":sound.cancel_dragon()
 	mode=page_name
 	overlay=""
 	popup_stack.clear()
@@ -344,12 +348,51 @@ func enter_battle(n,advanced=false,practice=true):
 	for enemy_id in battle.living(false):
 		if battle.units[enemy_id].kind=="dragon":ui.prepare_breath()
 	stage.slots.clear()
+	stage.shake=.0;stage.blink=.0
+	sound.cancel_dragon()
 	sound.music("boss" if n==2 else "battle","river_bank" if trail_owner else "")
 	ev={}
 	play_time=0.
 	open_turn()
 	decision_wait=.7
 	intro=.4
+	if battle.units[4].get("duel",false):
+		sound.prepare_dragon()
+		start_cue("entry")
+
+# A cue suspends the resolution clock and all command input. It never adds a
+# fake action or changes status/initiative. Opening is skippable on the first run.
+func start_cue(which):
+	stage.cinema=which;stage.cinema_time=.0
+	picking=false
+	ui.reset_focus()
+	if which=="entry":
+		intro=.18;decision_wait=.42
+	sound.dragon(which,speed)
+
+func end_cue():
+	var old=stage.cinema
+	stage.cinema="";stage.cinema_time=.0
+	if old=="defeat":
+		_settle()
+		return
+	open_turn()
+
+func skip_entry():
+	if stage.cinema!="entry" or overlay!="":return
+	sound.cancel_dragon()
+	stage.shake=.0;stage.blink=.0;stage.zoom=1.;stage.look=Vector2.ZERO;stage.dark=1.
+	end_cue()
+
+func _cue_step(dt):
+	var before=stage.cinema_time
+	stage.cinema_time+=dt*speed
+	var now=stage.cinema_time
+	if stage.cinema=="entry":
+		if before<2.05 and now>=2.05:stage.shake=.85
+		if before<2.64 and now>=2.64:stage.shake=.51
+	if stage.cinema=="shift" and before<.56 and now>=.56:stage.shake=.51
+	if now>=Dragon.CUES[stage.cinema]:end_cue()
 
 func open_turn():
 	forecast_key=""
@@ -367,7 +410,7 @@ func open_turn():
 	ui.reset_focus()
 
 func selection():
-	if mode!="fight" or battle.actor<0 or battle.actor>=4 or not ev.is_empty() or auto_play:return []
+	if mode!="fight" or stage.cinema!="" or battle.actor<0 or battle.actor>=4 or not ev.is_empty() or auto_play:return []
 	var m=battle.skills()[active_skill]
 	if m.scope in ["allies","enemies"]:return battle.targets(active_skill)
 	return [selected_id] if selected_id in battle.targets(active_skill) else []
@@ -405,7 +448,7 @@ func choose_skill(n):
 		sound.play("confirm")
 
 func _can_order():
-	return mode=="fight" and overlay=="" and ev.is_empty() and battle.actor>=0 and battle.actor<4 and not auto_play
+	return mode=="fight" and stage.cinema=="" and overlay=="" and ev.is_empty() and battle.actor>=0 and battle.actor<4 and not auto_play
 
 func _boost(d):
 	if not _can_order():return
@@ -427,6 +470,7 @@ func cycle_target(step):
 	sound.play("move")
 
 func execute(si=0,target_id=-1,amount=0):
+	if stage.cinema!="" or not ev.is_empty():return
 	var out=battle.act(si,target_id,amount)
 	if out.is_empty():return
 	ev=out
@@ -436,7 +480,8 @@ func execute(si=0,target_id=-1,amount=0):
 	progress=0.
 	cut=1.12 if ev.burst else 0.
 	ev_span=Strike.build(ev)
-	if ev.burst:sound.play("burst")
+	if ev.has("dragon_move"):sound.dragon(ev.dragon_move,speed)
+	elif ev.burst:sound.play("burst")
 	else:_cast_audio()
 
 func _cast_audio():
@@ -446,6 +491,7 @@ func _cast_audio():
 	elif ev.element in ["星光","电弧"]:sound.play("cast",.46)
 
 func _launch(beat):
+	if ev.has("dragon_move"):return
 	if ev.element in ["治疗","防御","破防"]:return
 	var pitch=1.+beat.idx*.036
 	if ev.actor>=4:
@@ -458,6 +504,12 @@ func _impact(beat):
 	var finish=beat.idx==ev.track.size()-1
 	stage.shake=1.08 if beat.crack else (.65 if ev.burst and finish else (.42 if finish else .30))
 	stage.blink=.68 if beat.crack else (.31 if ev.burst else .12)
+	if ev.has("dragon_move"):
+		var heavy=Dragon.heavy(ev.dragon_move)
+		stage.shake=(.84 if heavy else .54) if finish else .35
+		stage.blink=.095 if heavy else .04
+		sound.play("hit",.59 if finish else .45,.79 if finish else .94)
+		return
 	if beat.crack:
 		# The sub and glass share a single stereo recording, even on group breaks.
 		sound.fracture()
@@ -488,6 +540,9 @@ func _advance_frame(dt):
 	if mode=="dialogue":dialogue_time+=dt
 	if mode!="fight":return
 	play_time+=dt
+	if stage.cinema!="":
+		_cue_step(dt)
+		return
 	if ev.is_empty():
 		decision_wait-=dt*speed
 		if decision_wait<=0.:
@@ -501,9 +556,13 @@ func _advance_frame(dt):
 		if prev<cut and ev_time>=cut:_cast_audio()
 		progress=clampf((ev_time-cut)/ev_span,0.,1.)
 		Strike.advance(ev,ev_time-cut,_launch,_impact)
+		if ev.has("audio_end"):sound.finish_combo(ev.time,ev.audio_end)
 		if progress>=1.:
+			var shift=ev.has("phase_shift")
 			ev={}
-			open_turn()
+			if battle.units[4].get("duel",false) and battle.result=="win":start_cue("defeat")
+			elif shift and battle.result=="":start_cue("shift")
+			else:open_turn()
 
 func _process(delta):
 	var dt=minf(delta,.08)
@@ -526,11 +585,13 @@ func _process(delta):
 	if not ev.is_empty():
 		view_units=ev.shown
 		who=ev.actor
+	if stage.cinema!="":who=-1
 	var focus="archive" if mode in ["chapters","archive"] else mode
 	stage.frame(0. if anim_paused or overlay!="" else dt,view_units,who,selection(),ev,progress,focus,reduce_motion)
 	ui.queue_redraw()
 
 func push_overlay(name):
+	if mode=="fight":sound.pause_dragon(true)
 	if overlay!="":popup_stack.append([overlay,menu])
 	else:popup_stack.clear()
 	overlay=name
@@ -545,7 +606,9 @@ func pop_overlay():
 		var last=popup_stack.pop_back()
 		overlay=last[0]
 		menu=last[1]
-	else:overlay=""
+	else:
+		overlay=""
+		sound.pause_dragon(false)
 	last_hover=""
 	ui.reset_focus()
 	sound.play("cancel",.66)
@@ -591,7 +654,7 @@ func _adjust(d):
 	if menu in [0,1]:
 		sound_levels[menu]=clampi(sound_levels[menu]+d,0,10)
 		_apply_settings()
-	elif menu==2:speed=3-speed
+	elif menu==2:speed=3-speed;sound.dragon_rate(speed)
 	elif menu==3:reduce_motion=not reduce_motion;_apply_settings()
 	elif menu==4:_toggle_fullscreen()
 	elif menu==5:still_idle=not still_idle;_apply_settings()
@@ -600,6 +663,7 @@ func _adjust(d):
 
 func confirm():
 	if overlay!="":_menu_confirm();return
+	if mode=="fight" and stage.cinema!="":skip_entry();return
 	if mode=="field":field.confirm();return
 	if mode!="fight":sound.play("confirm",.71)
 	match mode:
@@ -683,6 +747,7 @@ func _auto():
 
 func _speed():
 	speed=3-speed
+	sound.dragon_rate(speed)
 	save()
 	sound.play("move")
 
@@ -728,6 +793,7 @@ func handle_area(op:String,n:int,pressed:bool):
 		"confirm":confirm()
 		"cancel":cancel()
 		"skip":step_story(true)
+		"entry_skip":skip_entry()
 		"prev":
 			if dialogue_no>0:dialogue_no-=1;_set_line()
 		"switch":_switch_tab()
@@ -1004,7 +1070,7 @@ func _refresh_model():
 	if not left_tab:collection_units[choice].burst=2 if transformed else 0
 	var name=Rules.BESTIARY[ui.KINDS[choice]][0] if left_tab else Rules.NAMES[choice]
 	var version="" if left_tab else ("　·　同步爆发" if transformed else "　·　常态")
-	var poses=stage.Beasts.TITLES if left_tab else ["待机","蓄势","出招","回身","防御"]
+	var poses=stage.Beasts.titles_for(ui.KINDS[choice]) if left_tab else ["待机","蓄势","出招","回身","防御"]
 	collection_caption=name+version+"　/　"+poses[stage.archive_pose]
 	photo_help=4.5
 	photo_feedback_time=0.
@@ -1013,7 +1079,7 @@ func _cycle_model(dir):
 	_show_model()
 	sound.play("move",.47)
 func _cycle_pose():
-	stage.archive_pose=posmod(stage.archive_pose+1,stage.Beasts.POSES.size() if left_tab else 5)
+	stage.archive_pose=posmod(stage.archive_pose+1,stage.Beasts.poses_for(ui.KINDS[choice]).size() if left_tab else 5)
 	_refresh_model()
 	sound.play("turn",.4)
 func _cycle_form():

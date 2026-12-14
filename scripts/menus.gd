@@ -119,13 +119,14 @@ func _archive():
 		for j in 3:
 			var y=531.+j*69.
 			glyph(["target","guard","pin"][j],x+16.,y-8.,27.,point)
-			txt(["弱点","护盾","栖息地"][j],x+49.,y,20,CHALK,-1,0,strong)
+			txt((["初始弱点","初始护盾","栖息地"] if KINDS[i]=="dragon" else ["弱点","护盾","栖息地"])[j],x+49.,y,20,CHALK,-1,0,strong)
 		for j in spec[4].size():
 			var ele=spec[4][j]
 			var px=x+194.+j*129.
 			symbol(ele,Vector2(px,522.),15.,E[ele])
 			txt(ele,px+25.,530.,21,E[ele],98.,0,strong)
 		for j in spec[3]:kite(Vector2(x+194.+j*29.,591.),8.,point)
+		if KINDS[i]=="dragon":num(str(spec[3]),x+196.+spec[3]*29.,599.,24.,point)
 		txt(["旧环线 07 站","旧环线 07 站 · 雾松林道","沉降街口","潮痕渠桥 · 雾松林道","沉降街口 · 雾松林道","回声井","潮痕渠桥 · 雾松林道","沉降街口 · 雾松林道","零度档案库 · 雾松林道"][i],x+172.,670.,22,RICE,542.,0,strong)
 	else:
 		var info=Story.BIOS[i]

@@ -64,10 +64,10 @@ func _initialize():
 	for kind in KINDS:
 		var r=Rules.BESTIARY[kind]
 		var images=[]
-		for suffix in Motion.POSES:images.append(media("enemy/"+kind+suffix,true))
+		for suffix in Motion.poses_for(kind):images.append(media("enemy/"+kind+suffix,true))
 		if kind in Motion.LOOPS:
 			for k in 6:images.append(media("enemy/"+kind+"_walk"+str(k),true))
-		output.enemies.append({"id":kind,"name":r[0],"rank":r[1],"guard":r[3],"weak":r[4],"description":r[6],"cels":images})
+		output.enemies.append({"id":kind,"name":r[0],"rank":r[1],"guard":r[3],"weak":r[4],"description":r[6],"cels":images,"poses":Motion.titles_for(kind),"walk":kind in Motion.LOOPS})
 	for i in Files.SIDE.size():
 		output.cases.append({"name":Files.SIDE[i],"from":Files.GIVERS[i],"steps":Files.TASKS[i],"reward":loot_note(Files.PRIZES[i])})
 	var file=FileAccess.open(args[0],FileAccess.WRITE)

@@ -88,6 +88,7 @@ func safe_composition():
 		for actor in [0,1,2]:
 			for shield in [1,2,3]:
 				app.enter_battle(arena,false,true)
+				app.skip_entry()
 				app.intro=0.;app.speed=1
 				app.battle.actor=actor
 				app.battle.order.erase(actor)
@@ -145,7 +146,8 @@ func run():
 	verify(app.ev.track.size()==1,"stop on kill")
 	app._advance_frame(5.)
 	app.enter_battle(2,false,true)
-	app.battle.actor=1;app.battle.order=[1,2,3,4,5,6,0]
+	app.skip_entry()
+	app.battle.actor=1;app.battle.order=[1,2,3,4,0]
 	app.battle.units[1].sync=100
 	app.battle.units[4].shield=2
 	app.execute(4,4,0)

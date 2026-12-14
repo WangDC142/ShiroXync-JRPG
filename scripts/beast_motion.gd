@@ -1,6 +1,7 @@
 extends RefCounted
 ## A cel is cropped tightly. Its texel size, not the height of its rectangle,
 ## stays the same throughout an animation. All distances refer to the foot pivot.
+const Wyrm=preload("res://scripts/dragon_motion.gd")
 const POSES=["","_alt","_wind","_step","_stride","_hurt"]
 const TITLES=["待机","出招","蓄势","迈步","疾行","失衡"]
 const HEIGHTS={"vendor":257.,"jelly":152.,"spider":237.,"mantis":172.,"gargoyle":211.,"dragon":353.,"tortoise":183.,"wolf":175.,"bear":331.}
@@ -11,8 +12,14 @@ const SHORT_TRAVEL={"jelly":74.,"vendor":83.,"dragon":91.,"tortoise":62.,"spider
 const LEAP={"wolf":67.,"mantis":30.,"gargoyle":43.,"tortoise":8.,"bear":16.,"spider":24.,"vendor":13.,"dragon":18.,"jelly":9.}
 const REACH={"wolf":101.,"mantis":103.,"gargoyle":99.,"tortoise":105.,"bear":205.,"spider":157.,"vendor":144.,"dragon":180.,"jelly":68.}
 
+static func poses_for(kind):
+	return POSES+Wyrm.Flight if kind=="dragon" else POSES
+
+static func titles_for(kind):
+	return TITLES+["展翼","振翅","落地","扬爪","挥爪","受击"] if kind=="dragon" else TITLES
+
 static func load_cels(textures,kind):
-	for suffix in POSES:
+	for suffix in poses_for(kind):
 		var key=kind+suffix
 		textures[key]=load("res://art/enemy/"+key+".png")
 	if kind in LOOPS:
@@ -43,6 +50,7 @@ static func close_hit(e):
 	return original.mode=="direct" and original.kind not in ["jelly","vendor","spider"]
 
 static func strike(kind,e,home,dest,slow):
+	if e.has("dragon_move"):return Wyrm.strike(e,home,dest,slow)
 	var beat=e.track[e.strike_index]
 	var t=e.time
 	var lag=t-beat.at-beat.hold

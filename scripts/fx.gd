@@ -1,4 +1,4 @@
-extends "res://scripts/hostile_fx.gd"
+extends "res://scripts/dragon_fx.gd"
 
 func _bolt(a:Vector2,b:Vector2,col,amount,seed_id):
 	var vec=b-a
@@ -70,36 +70,54 @@ func _slash(p,angle,t,r,col):
 	var edge=poly.slice(0,15)
 	polyline(edge,alpha(WHITE,amp),2.4)
 
+# The opening and closing shutter crop the picture at a fixed scale. A one-
+# texel guard band at each edge keeps adjacent portraits out of the frame.
+const SIGNAL=preload("res://art/signal_cutins.png")
 func _cut_in(i,t):
-	var d=smoothstep(0.,.16,t)*(1.-smoothstep(.80,1.,t))
-	if d<=.01:return
-	var accent=[Color("6fcfff"),Color("ff7bbc"),Color("bf91ff"),Color("80ffee")][i]
-	var slide=(1.-smoothstep(0.,.21,t))*320.-smoothstep(.80,1.,t)*210.
-	if app.reduce_motion:slide*=.09
-	box(0,0,1600,900,alpha(Color("020712"),.73*d))
-	var h=383.*d
-	var yy=430.-h*.5
-	var sh=equipped.get_height()/4.
-	var r=Rect2(-10+slide,yy,1620.,h)
-	var src=Rect2(0,sh*(i+.5)-(sh*.5-2.)*d,equipped.get_width(),(sh-4.)*d)
-	crop_tex(equipped,r,src)
-	gradient(Rect2(-1,yy,745,h),Color("060c1bed"),Color("050c1b00"),true)
-	for j in range(2):
-		var line_y=yy+j*h
-		ln(0,line_y,1600,line_y,accent,3.)
-		ln(0,line_y+(1-2*j)*6.,1600,line_y+(1-2*j)*6.,alpha(WHITE,.54),1.)
-	if d>.82:
-		var xx=95.-slide*.35
-		var tag=Rules.EN[i]
-		num("S Y N C     /     1 0 0",xx,369,24,accent)
-		txt(Rules.UT[i],xx-3,462,72,WHITE,616,0,strong,true)
-		ln(xx,493,xx+385,493,accent,2.)
-		star(xx+385,493,11.,WHITE)
-		spaced(tag+"   OVERDRIVE",xx,540,26,accent,3.,display)
-	for j in 16:
-		var fx=fposmod(1900.+246.*j-t*(552.+j*15.),2090.)-220.
-		var fy=yy+4+fposmod(91.*j,h-4. if h>10. else 8.)
-		ln(fx,fy,fx+55.+j*4.,fy,alpha(accent,.23*d),1.2)
+	var d=smoothstep(.0,.163,t)*(1.-smoothstep(.794,1.,t))
+	if d<=.012:return
+	var accent=[Color("88d7ff"),Color("ffa7d5"),Color("d0b2fa"),Color("8df3e8")][i]
+	var slide=(1.-smoothstep(.0,.22,t))*101.-smoothstep(.785,1.,t)*112.
+	if app.reduce_motion:slide=.0
+	var mid=443.
+	var half=roundf(49.*d)*4.
+	if half<1.:return
+	var y=mid-half
+	var height=half*2.
+	var sheet=SIGNAL.get_size()
+	var strip=sheet.y*.25
+	var sw=sheet.x*.91
+	var sh=(strip-5.)*half/196.
+	var sx=(sheet.x-sw)*.5-slide*.47
+	var src=Rect2(maxf(1.,sx),strip*(i+.5)-sh*.5,sw,sh)
+	box(0.,0.,1600.,900.,alpha(Color("020712"),.718*d))
+	crop_tex(SIGNAL,Rect2(0.,y,1600.,height),src,Color("f1eef4"))
+	gradient(Rect2(-1.,y,701.,height),Color("060919f7"),Color("070d1c00"),true)
+	for j in 2:
+		var line_y=y+j*height
+		var side=1.-2.*j
+		box(0.,line_y-2.,1600.,4.,Color("10172c"))
+		box(0.,line_y,1600.,2.,accent)
+		for n in 12:
+			var base_x=posmod(int(157.*n+side*t*341.),1680)-56.
+			box(base_x,line_y+side*5.,9.+(n%4)*7.,3.,alpha(accent,.71))
+	if d>.78:
+		var xx=99.-roundf(slide*.38)
+		var yy=mid+15.
+		var hue=Color("080f22")
+		_fade_strip(xx-57.,mid-101.,419.,36.,alpha(hue,.45),.22)
+		symbol(["斩击","脉冲","星光","治疗"][i],Vector2(xx+12.,mid-84.),11.,accent)
+		txt(Rules.NAMES[i],xx+40.,mid-75.,26.,accent,112.,0,strong,true)
+		var width=dimension(Rules.UT[i],heavy,68.)
+		txt(Rules.UT[i],xx-3.,yy+7.,68.,Color("080611"),-1,0,heavy)
+		txt(Rules.UT[i],xx-5.,yy+3.,68.,FROST,-1,0,heavy,true)
+		box(xx,yy+34.,width+24.,3.,accent)
+		_pip(Vector2(xx+width+27.,yy+35.),6.,FROST)
+		for n in 3:box(xx+width+37.+n*10.,yy+34.,6.-n,3.,alpha(accent,.9-.19*n))
+		for n in 8:
+			var p=Vector2(xx+13.+n*34.,yy+63.)
+			_pip(p,3. if n%3 else 5.,alpha(accent,.57+d*.37))
+			if n<7:box(p.x+7.,p.y-1.,20.,2.,alpha(accent,.28))
 
 # Segmented projected shield. The vertices on either side of a crack are shared
 # until the contact hold ends. Each facet then has its own spin and parabola.
@@ -313,6 +331,16 @@ func _effects(e,t):
 	if app.ev_time<app.cut:
 		_cut_in(actor,app.ev_time/app.cut)
 		return
+	if e.has("dragon_move"):
+		_dragon_attack(e)
+		for beat in e.track:
+			for impact in beat.hits:
+				var age=e.time-beat.at
+				var target=world.at(impact.id,.56)
+				_impact_number(impact,age,target,beat.idx,e.track.size(),false)
+				if impact.text=="抵御" and age>=.0 and age<.48:
+					center("抵御",target.x-64.,target.y+26.,128.,18.,alpha(WATER,1.-smoothstep(.23,.48,age)),strong,true)
+		return
 	var el=e.element
 	var col=E.get(el,CYAN)
 	var contact=preload("res://scripts/beast_motion.gd").close_hit(e)
@@ -400,9 +428,16 @@ func _effects(e,t):
 					var p=ground+Vector2(57.*sin(m*2.77),-147.*fposmod(life+.12*m,1.))
 					star(p.x,p.y,amp*(5.+m%4*2.),alpha(col,amp*.89))
 				if el=="防御":symbol("guard",dest,38.*amp+.05,alpha(col,amp))
+			if id==4 and hit.damage>0 and e.before[id].get("duel",false) and not hit.broken:
+				_dragon_scales(dest,age,j,e.shown[id].broken)
 			if hit.broken:
 				_fracture(dest,age,clampf(world.height_at(id)/197.,.74,1.17),id)
 			_impact_number(hit,age,dest,j,e.track.size(),heal)
+	if e.has("interrupted") and e.break_time>=0.:
+		var stop=e.time-e.break_time
+		if stop<.92:
+			var at=world.pts[4]+Vector2(.0,88.)
+			center("已打断　"+e.interrupted,at.x-178.,at.y,356.,21.,BRASS,strong,true)
 	if e.track.size()>1 and e.landed>=0:
 		var at=e.track[e.landed].at
 		var recent=1.-smoothstep(.007,.142,e.time-at)

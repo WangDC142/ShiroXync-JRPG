@@ -28,10 +28,12 @@ func _ready():
 		if "--practice-qa" in args and "--trailqa" in args:path="practice"
 		if "--break-qa" in args and "--trailqa" in args:path="break_play"
 		if "--wild-ui" in args:path="wild_ui"
+		if "--dragon-qa" in args and "--trailqa" in args:path="dragon_play"
 		if "--walktest" in args or "--verify" in args:path="walktest"
 		if recording:path="snowreel" if "--trail-film" in args else "reel"
 		if recording and "--motion-showcase" in args:path="motion_showcase"
 		if recording and "--winter-details" in args:path="winter_details"
+		if recording and "--dragon-film" in args:path="dragon_reel"
 		if "--idle" in args:path="idle"
 		if "--bench" in args:path="bench"
 		if "--controls" in args:path="controls"
@@ -455,7 +457,7 @@ func take_photo(path="user://photos"):
 	var target=path.path_join(Time.get_datetime_string_from_system().replace(":","-")+"-"+str(Time.get_ticks_msec()%1000)+".png")
 	var err=img.save_png(target)
 	interface.show();gallery=false
-	if err==OK:screenshot_flash=.155;notify("已拍摄  ·  Rime61 / photos",2.1)
+	if err==OK:screenshot_flash=.155;notify("已拍摄  ·  Rime62 / photos",2.1)
 	else:notify("照片未保存，请检查文件夹权限。")
 
 func _process(dt):

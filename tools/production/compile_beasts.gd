@@ -4,6 +4,7 @@ extends SceneTree
 ## never fills more of the screen just because the actor crouched.
 const SRC="res://tools/production/bestiary/"
 const OUT="res://art/enemy/"
+const FLIGHT=["_soar","_flap","_land","_raise","_claw","_flinch"]
 const STANCES=["","_step","_wind","_alt","_stride","_hurt"]
 # [source scale, canvas size, landmark x and y, six per-cel offsets].
 # A shoulder, the centre of the vent, a pendant or a lamp loop stays fixed
@@ -17,6 +18,7 @@ const GAITS={
 }
 const HEIGHT={"wolf":60,"bear":119,"tortoise":65,"jelly":56,"gargoyle":75,"dragon":125,"vendor":88,"spider":83,"mantis":62}
 const BUFFERS={
+	"dragon_flight":[[0,512,1024,1536],[0,479,1056,1536]],
 	"mantis":[[0,512,1024,1536],[0,575,1024,1536]],
 	"spider":[[0,512,1024,1536],[0,532,1024,1536]],
 	"jelly":[[0,512,1024,1536],[0,520,1054,1536]],
@@ -39,12 +41,14 @@ var errors=0
 func _initialize():
 	var selected=OS.get_cmdline_user_args()
 	for kind in HEIGHT:
-		if not selected.is_empty() and kind not in selected:continue
+		if not selected.is_empty() and kind not in selected and not (kind=="dragon" and "flight" in selected):continue
 		if not FileAccess.file_exists(SRC+kind+".png"):continue
 		palette.clear()
 		for h in (INK+" "+GRAINS.get(kind,"")).split(" ",false):
 			var tint=Color(h)
 			palette.append(Vector3(tint.r,tint.g,tint.b))
+		if kind=="dragon":compile(kind,false,true)
+		if "flight" in selected:continue
 		compile(kind)
 		if kind in GAITS:compile(kind,true)
 	quit(0 if errors==0 else 1)
@@ -95,8 +99,8 @@ func match_ink(source:Vector3)->Color:
 		if score<loss:best=col;loss=score
 	return Color(best.x,best.y,best.z,1.)
 
-func compile(kind,gait=false):
-	var base=kind+"_walk" if gait else kind
+func compile(kind,gait=false,flight=false):
+	var base=kind+"_flight" if flight else (kind+"_walk" if gait else kind)
 	var page=Image.load_from_file(SRC+base+".png")
 	var scale=1.
 	var logline=base
@@ -104,6 +108,7 @@ func compile(kind,gait=false):
 		var img=crop(base,i,page)
 		if i==0:scale=float(HEIGHT[kind])/img.get_height()
 		if gait:scale=GAITS[kind][0]
+		if flight:scale=.307
 		var native=Vector2i((Vector2(img.get_size())*scale).round())
 		var dst=Image.create(native.x+2,native.y+2,false,Image.FORMAT_RGBA8)
 		var cell=Vector2(img.get_size())/Vector2(native)
@@ -141,7 +146,7 @@ func compile(kind,gait=false):
 				if raw.get_pixel(x-1,y).a*raw.get_pixel(x+1,y).a*raw.get_pixel(x,y-1).a*raw.get_pixel(x,y+1).a<.5:
 					if c.get_luminance()>.225:
 						dst.set_pixel(x,y,match_ink(Vector3(.094,.104,.16)+Vector3(c.r,c.g,c.b)*.193))
-		var file=OUT+kind+STANCES[i]+".png"
+		var file=OUT+kind+(FLIGHT[i] if flight else STANCES[i])+".png"
 		if gait:
 			var spec=GAITS[kind]
 			var walk=Image.create(spec[1],spec[2],false,Image.FORMAT_RGBA8)

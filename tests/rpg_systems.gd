@@ -79,7 +79,7 @@ func _initialize():
 		for j in [0,2]:
 			rec.d.panel[i]=j
 			var c=Rules.new()
-			c.start(2,false,rec.combat_config())
+			c.start(0,false,rec.combat_config()) # The vendor has no starlight weakness and two allies.
 			c.actor=i
 			c.order.erase(i);c.order.push_front(i)
 			if i==3:c.units[0].hp=0;c.units[0].sp=0;c.units[2].hp=0

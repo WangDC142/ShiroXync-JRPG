@@ -463,25 +463,87 @@ func stone_bridge(z,y,half=6.08,depth=3.38):
 		for j in 7:dust(Vector3(rng.randf_range(-5.49,5.41),y+.012,front_z-side*.271),.51,11)
 	flush("IcewaterViaduct")
 
+# The spokes, rims and mill buckets all share the beams' local wood swatch.
+# Each curved course is a closed annulus built from sawn, mitred segments.
+# The end grain and the inside of both rims remain visible on an oblique view.
+func _felloe(radius,width,depth,z0,segments,tile,tint,seam=.0,start=.0):
+	var half=depth*.5
+	var step=TAU/segments
+	for j in segments:
+		var a=start+j*step+seam*.5
+		var b=start+(j+1)*step-seam*.5
+		var outer=radius+width*.5;var inner=radius-width*.5
+		var v=Vector3(cos(a),sin(a),.0);var w=Vector3(cos(b),sin(b),.0)
+		var normal=(v+w).normalized()
+		var back=Z*(z0-half);var face=Z*(z0+half)
+		var grain=Vector2(radius*(b-a),width)/1.04
+		var phase=Vector2(j*.491,.173*(j%5))
+		var col=tint.darkened(.034*(j%3)) if tile==WOOD else tint
+		quad(face+v*outer,face+w*outer,face+w*inner,face+v*inner,tile,col,.0,grain,Z,phase)
+		quad(back+w*outer,back+v*outer,back+v*inner,back+w*inner,tile,col,.0,grain,-Z,phase)
+		var edge=Vector2(grain.x,depth/1.04)
+		quad(face+w*outer,face+v*outer,back+v*outer,back+w*outer,tile,col,.0,edge,normal,phase)
+		quad(face+v*inner,face+w*inner,back+w*inner,back+v*inner,tile,col.darkened(.19),.0,edge,-normal,phase)
+		if seam>.0:
+			quad(face+v*inner,face+v*outer,back+v*outer,back+v*inner,tile,col.darkened(.33),.0,Vector2(width,depth),v.cross(Z))
+			quad(face+w*outer,face+w*inner,back+w*inner,back+w*outer,tile,col.darkened(.33),.0,Vector2(width,depth),Z.cross(w))
+
 func millwheel(q,r=2.111):
 	flush("MillSupport")
-	# One heavy pierced wheel with twelve deep, iron-bound buckets. Leave
-	# its centre open: the mill lights can be seen between passing spokes.
-	var oak=Color("f1e2cd")
-	fixture(-Y*r+Z*.32,P.WHEEL,r*2.,r*2.,.162,Basis.IDENTITY,oak,.179)
-	for j in 12:
-		var b=Basis(Z,j*TAU/12.)
-		var at=b.x*r*.911
-		box(at,Vector3(.312,.456,.604),7,Color("c69573"),.0,b,.93)
-		box(at+b.x*.164,Vector3(.063,.561,.647),7,Color("ae947f"),.0,b,.875)
+	var oak=Color("d1ced0")
+	var old=Color("969aa6")
+	var steel=Color("445263")
+	var edge=Color("778499")
+	var axis=Basis(X,PI*.5)
+	# Two hollow timber rims and two rings of mortised spokes.
+	for side in [-1.,1.]:
+		var z=side*.293
+		var tone=oak if side>0. else old
+		_felloe(r*.848,.238,.164,z,32,WOOD,tone,.0028)
+		_felloe(r*.854,.054,.028,z+side*.092,32,-1,steel)
+		_felloe(r*.786,.035,.126,z,32,WOOD,old)
+		for j in 8:
+			var b=Basis(Z,TAU*j/8.)
+			var p=Z*z+b.x*r*.473
+			box(p,Vector3(r*.757,.159,.124),WOOD,tone,.0,b,1.04)
+			# Fitted shoulders and iron shoes at the mortises.
+			box(p+b.x*r*.257,Vector3(.276,.214,.143),WOOD,tone,.0,b,1.04)
+			box(p+b.x*r*.283,Vector3(.057,.223,.151),-1,steel,.0,b)
+			var plate=Z*(z+side*.108)+b.x*r*.842
+			box(plate,Vector3(.213,.134,.031),-1,steel,.0,b)
+			for d in [-1.,1.]:
+				var pin=plate+b.x*.064*d+Z*.019*side
+				box(pin,Vector3(.036,.036,.027),-1,edge,.0,b)
+	# Broad sloping paddle boards span the gap. The slots expose the windows
+	# and running water. Nothing painted on the wheel turns into a dark halo.
+	for j in 16:
+		var b=Basis(Z,TAU*j/16.+PI/16.)
+		var plane=b*Basis(Z,-.153)
+		var at=b.x*r*.879
+		box(at,Vector3(.485,.092,.804),WOOD,oak,.0,plane,1.04)
+		box(at+plane.x*.225,Vector3(.049,.119,.854),WOOD,Color("c1c1c9"),.0,plane,1.04)
+		box(at-plane.x*.195+plane.y*.128,Vector3(.072,.216,.591),WOOD,old,.0,plane,.96)
 		for s in [-1.,1.]:
-			box(at+b.x*.153+Z*.237*s,Vector3(.081,.593,.037),-1,IRON,.02,b)
-	column(-Z*.842,.203,.196,1.431,12,7,Color("d9ccc7"),.0,Basis(X,PI*.5))
-	fixture(-Y*.274+Z*.605,P.WHEEL,.546,.548,.091,Basis.IDENTITY,Color("d0c0b8"),.168,.031,.0,false,Rect2i(61,61,29,29))
+			box(at+plane.x*.114+Z*.376*s,Vector3(.189,.101,.038),-1,steel,.0,plane)
+	column(-Z*1.134,.172,.172,1.952,12,WOOD,oak,.0,axis)
+	column(-Z*.438,.411,.411,.876,12,WOOD,oak,.0,axis)
+	for s in [-1.,1.]:
+		_felloe(.365,.084,.066,s*.432,16,-1,steel)
+	_felloe(.237,.105,.086,.467,12,WOOD,oak)
+	_felloe(.166,.069,.239,.607,12,-1,steel)
+	column(Z*.691,.133,.108,.073,8,-1,edge,.0,axis)
+	column(Z*.762,.064,.064,.023,8,-1,IRON,.0,axis)
 	var wheel=flush("TurningWheel")
 	wheel.position=q
 	wheel.set_meta("wheel",true)
+	# Only the bearing frame catches snow. It stays fixed to the stone sill.
 	for k in [-1,1]:
-		strut(q+Z*.547,q+Vector3(.915*k,-r*1.33,.843),.146,7,Color("978779"))
-		box(q+Vector3(.916*k,-r*1.234,.869),Vector3(.461,.81,.511),0)
+		var foot=q+Vector3(1.039*k,-r*1.155,.732)
+		strut(q+Vector3(.084*k,-.126,.627),foot,.161,WOOD,old)
+		box(foot,Vector3(.462,.831,.521),0)
+		box(foot+Y*.429,Vector3(.512,.071,.543),SNOW,Color("c1ccd8"))
+	box(q+Vector3(.0,-.202,.633),Vector3(.891,.135,.214),WOOD,oak)
+	for s in [-1.,1.]:
+		box(q+Vector3(.333*s,-.203,.633),Vector3(.063,.148,.229),-1,steel)
+		box(q+Vector3(.334*s,-.119,.638),Vector3(.212,.029,.224),SNOW,Color("adbdd2"))
 	mist(q-Y*(r-.11)+Z*.274,4.15,2.56,.562)

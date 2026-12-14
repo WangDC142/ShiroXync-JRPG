@@ -481,7 +481,7 @@ func gallery():
 					press(KEY_TAB)
 			else:
 				var kind=app.ui.KINDS[id]
-				for suffix in s.Beasts.POSES:
+				for suffix in s.Beasts.poses_for(kind):
 					app._process(.03)
 					var key=kind+suffix
 					check(s.poses[slot]==key,"collection pose "+key)

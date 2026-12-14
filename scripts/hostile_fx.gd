@@ -174,6 +174,7 @@ func _heat_front(muzzle,targets,age):
 	mat.set_shader_parameter("vent",muzzle-cinder_layer.position)
 	mat.set_shader_parameter("aim",to-cinder_layer.position)
 	mat.set_shader_parameter("age",age)
+	mat.set_shader_parameter("flow_time",-1.)
 	mat.set_shader_parameter("spread",spread)
 	mat.set_shader_parameter("intensity",bright)
 	cinder_layer.visible=bright>.0

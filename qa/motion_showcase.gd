@@ -21,9 +21,12 @@ func take(b,row,index):
 	var pack={"id":kind,"title":b.Rules.BESTIARY[kind][0],"boss":row[2]==2,"practice":true,"preempt":false,"life":1.,"power":1.,"wave":[kind]}
 	b.field.encounter=pack;b.trail_pack=pack
 	b.enter_battle(row[2],false,false)
+	b.skip_entry()
 	var fight_rules=b.battle
 	var unit=fight_rules.units[4]
-	unit.age=row[1];fight_rules._plan(unit)
+	unit.age=row[1]
+	if unit.get("duel",false):unit.cycle=row[1]
+	fight_rules._plan(unit)
 	b.intro=.0;b.speed=1;b.selected_id=4
 	b.stage.shake=.0;b.stage.blink=.0;b.stage.zoom=1.;b.stage.look=Vector2.ZERO
 	b.stage.lead=-2;b.stage.slots.clear()
@@ -37,7 +40,7 @@ func take(b,row,index):
 	b.open_turn()
 	var attack={}
 	var poses={}
-	for t in rate*3:
+	for t in rate*5:
 		await tick()
 		if b.ev.is_empty():
 			if not attack.is_empty():break

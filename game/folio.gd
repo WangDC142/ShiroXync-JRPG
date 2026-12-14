@@ -234,7 +234,8 @@ func practice_page():
 		if list!="":list+="    /    "
 		list+=Rules.BESTIARY[species][0]
 		if counts[species]>1:list+=" × "+str(counts[species])
-	if party.size()>0:center("同行   "+list,cx-371.,651.,742.,19.,CHALK,strong,true)
+	if kind=="dragon":center("独战   ·   破盾可打断雷阵与坠星",cx-371.,651.,742.,19.,CHALK,strong,true)
+	elif party.size()>0:center("同行   "+list,cx-371.,651.,742.,19.,CHALK,strong,true)
 	var enter=clickable(Rect2(cx-127.,696.,254.,64.),"accept")
 	gradient(Rect2(cx-128.,700.,256.,49.),Color("345771db") if enter else Color("1d3b51cd"),Color("091726cc"),true)
 	glyph("go",cx-68.,725.,19.,gold)

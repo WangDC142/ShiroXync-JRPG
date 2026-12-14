@@ -9,6 +9,7 @@ uniform vec2 aim;
 uniform float spread;
 uniform float age;
 uniform float intensity;
+uniform float flow_time=-1.;
 
 float hash21(vec2 p) {
 	vec3 q=fract(p.xyx * vec3(.1031,.1030,.0973));
@@ -30,7 +31,7 @@ void fragment(){
 	vec2 q=floor(UV*extent/3.0)*3.0-vent;
 	float x=dot(q,dir)/len;
 	float y=dot(q,side);
-	float tick=floor((age+.21)*30.0)/30.0;
+	float tick=flow_time<0.?floor((age+.21)*30.0)/30.0:floor(flow_time*24.)/42.;
 	float front=smoothstep(-.203,.008,age)*1.11;
 	float tail=smoothstep(.033,.268,age)*1.2;
 	float f=clamp(x,0.,1.);

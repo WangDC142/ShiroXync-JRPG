@@ -374,6 +374,19 @@ func _action_ribbon(view,actor,event):
 	var c=BRASS if actor<4 else Color("efac94")
 	var a=smoothstep(0.,.083,t)*(1.-smoothstep(event.duration-.16,event.duration,t))
 	var label=event.name
+	if event.has("dragon_move"):
+		# The sky is occupied by the dial, flight paths and lightning. Keep
+		# all six incantations at a fixed baseline in the clear foreground.
+		var y0=763.+(1.-a)*(0. if app.reduce_motion else 8.)
+		var tint=Color("ffcb83") if event.dragon_move in ["midnight","thunder"] else Color("aadfd5")
+		_fade_strip(611.,y0-42.,378.,73.,alpha(JET,.82*a),.36)
+		for side in [-1.,1.]:
+			var x=800.+side*93.
+			_pip(Vector2(x,y0-11.),4.,alpha(tint,a))
+			ln(x+side*10.,y0-11.,x+side*48.,y0-11.,alpha(tint,.84*a),2.)
+		center(label,630.,y0+2.,340.,30.,alpha(JET,a),strong)
+		center(label,630.,y0,340.,30.,alpha(FROST,a),strong)
+		return
 	var w=clampf(dimension(label,strong,24.)+97.,169.,434.)
 	var y=130.-(1.-a)*(0. if app.reduce_motion else 5.)
 	_fade_strip(800.-w*.5,y-29.,w,42.,alpha(JET,.87*a),.29)
@@ -391,13 +404,17 @@ func _fight():
 		# Suspend the battle labels while reading the pause pages. Only the
 		# actual frozen scene remains visible behind the menu.
 		return
+	if app.stage.cinema!="":
+		call("_dragon_cue",view[4])
+		return
 	var selected=app.selection()
 	var can=app._can_order()
 	var valid=b.targets(app.active_skill) if can else []
 	if not act:call("_beast_idle",view)
+	if view[4].get("duel",false):call("_dragon_status",view[4],act,selected,valid)
 	_draw_order(view,queue,rnd,app.ev.was_next if act else b.next_order)
 	for i in range(4,7):
-		if view[i].hp>0:_enemy_label(view[i],i in selected,i in valid,act,view[6].hp>0)
+		if view[i].hp>0 and not view[i].get("duel",false):_enemy_label(view[i],i in selected,i in valid,act,view[6].hp>0)
 	for i in 4:
 		_party_label(view[i],i in selected,i in valid)
 		_party_card(view[i],actor==i,i in valid,i in selected)

@@ -1,10 +1,23 @@
-# ShiroSync 6.1 · 霜痕
+# ShiroSync 6.2 · 霜痕
 
 使用 Godot 4.7 标准版打开 `project.godot`，完成导入后按 F5。目标平台为 Windows x86-64，使用 Compatibility 渲染器。工程自带 15 个已烘焙场景以及字体、美术、音乐、音效和导出模板。玩游戏时无需 Blender、Python 或网络。为提高 Windows 上首次打开工程的稳定性，本项目在编辑器中依次导入资源。此项设置只影响导入过程，游戏内仍会后台构建寻路图。
 
+## 快速挑战代码巨龙
+
+在雪钟镇或雾松林道按 **F6**，选最后一项「代码巨龙」，回车进入。手柄停步后按左摇杆，按 A 确认。按 Tab 切到 1× 可以看完整演出。登场时按回车、手柄 A 或点「跳过」直接开始第一回合。演练使用当前队伍，不改变背包、巡逻或剧情进度。要用固定的初始队伍挑战标准或高压难度，可从「失响站台」标题页进入「战术演练」，选「深渊回声」。
+
+## 6.2 的变化
+
+- 林道吊桥后方的水车使用磨坊同款木材、铁件和积雪。分段轮圈、双面轮辐和水斗绕同一轮轴转动。水车也会出现在雪林战场。
+- 三个入口的代码巨龙均为独战。登场、换阶段、退场与六种招式各有独立音轨。双爪连续攻击同一目标，镜翼飞刃轮流追击两人，吐息与逆时震分两次命中，雷阵与坠星会提前预警。
+- 伏钟、折光、终刻三阶段的切换点为 69% 与 34% 生命。转阶段更换弱点，保留当前盾数和失衡时间。叠满增幅的弱点普攻能连削四盾。破盾能直接取消预告中的雷阵和坠星。来不及时可用律的掩护阵列或让队员防御。
+- 巨龙有独立的站立受击帧。普通命中只后仰，护盾归零后才会伏地。后续追击、换阶段都不会让它提前站起。四人同步爆发使用新的像素特写。
+- 标准初始队伍以约 11 回合、原速手动选招约三分钟为调校目标。战斗没有倒计时。练度、技能和选择会影响耗时。林道演练和巡逻剧情按全队永久攻击增益小幅上调首领耐久，最多增加 58%。不会按战斗中的增幅、爆发、治疗或实战耗时补血。
+- 在战斗中按 F1，末页可读本战提示。巡逻篇的行动档案里选中巨龙，按 F2 取景、R 切换 12 个姿势。手册也可逐帧查看。
+
 ## 第一次进入
 
-新队伍从钟楼下街东段出发，向右穿过石桥就能到达雾松林道。若从 6.0、5.0 或 4.0 接续，在雪镇按 M 再按 1 可直接到东口。林道与雪镇共用存档和队伍。按 Esc 选择「失响站台」可前往原有十区巡逻篇，该篇单独记录进度。
+新队伍从钟楼下街东段出发，向右穿过石桥就能到达雾松林道。若从 6.1、6.0、5.0 或 4.0 接续，在雪镇按 M 再按 1 可直接到东口。林道与雪镇共用存档和队伍。按 Esc 选择「失响站台」可前往原有十区巡逻篇，该篇单独记录进度。
 
 - WASD 或方向键移动，Shift 跑步，E 或 F 交互。可以点地面、居民、宝箱或怪物，右键取消。点怪物会持续追赶，领队碰到怪物时进入回合战斗。停在安全处、打开地图和查看菜单均无随机遇敌。
 - M 地图，J 行程，G 罗盘，C 队伍，K 技能，U 装备，I 背包。鼠标移到地点上或按 Tab 切换目标即可预览路线，回车前往。路线会经过巡逻范围。地图上金边红标表示首领，选中怪物后，按钮下方会显示领头怪的护盾、弱点以及这组敌人的总数。
@@ -22,7 +35,7 @@
 
 ## 画面与音效
 
-- 九种故障兽共用主角的像素采样规则。每种都有待机、迈步、蓄势、出招、疾行、失衡六张战斗原帧。狼、守库熊、盾龟、水母和石像鬼各有六张额外的林道巡逻帧。共 84 张透明精灵，图鉴、战斗、地图与离线手册共用同一套成品。
+- 九种故障兽共用主角的像素采样规则。每种都有待机、迈步、蓄势、出招、疾行、失衡六张战斗原帧。狼、守库熊、盾龟、水母和石像鬼各有六张额外的林道巡逻帧。巨龙增加展翼、振翅、落地、扬爪、挥爪和站立受击六种姿势。共 90 张透明精灵，图鉴、战斗、地图与离线手册共用同一套成品。
 - 行走按实际路程换帧，浮游和振翅使用独立节拍。战斗以脚底为基准，蓄力、扑击和回身共用同一物理比例。出手、破盾、数值和声音由同一条命中时间轴驱动。
 - 水母放电、光纤罗网、罐装风暴、汲取和龙息按各自的发射位置与命中拍点绘制。九种出招提示和一条汲取声由 `tools/production/creature_audio.py` 离线合成，使用 Python 3、NumPy 与 SciPy。它们与破盾提示分开混音。
 - 左上只保留行动顺序，右上为全队状态。当前角色身旁显示指令，选敌时折叠，出手时隐藏。敌方脚下显示剩余护盾与弱点，选中目标时才展开预估与意图。
@@ -44,7 +57,10 @@
 | `scripts/ui_base.gd`、`scripts/battle_ui.gd`、`scripts/menus.gd`、`scripts/field_ui.gd` | 图标、战斗界面、结算、图鉴及十区巡逻界面 |
 | `scripts/combat.gd`、`scripts/rpg/records.gd`、`scripts/main.gd`、`scripts/stage.gd` | 战斗规则、成长、动作、破盾和战场呈现 |
 | `scripts/beast_motion.gd`、`scripts/strike_track.gd`、`scripts/fx.gd`、`scripts/hostile_fx.gd` | 巡逻步态、战斗姿势、特效与逐击结算 |
-| `art/enemy/`、`tools/production/bestiary/` | 84 张游戏精灵与原始图集、制作记录 |
+| `scripts/dragon.gd`、`scripts/dragon_motion.gd`、`scripts/dragon_fx.gd` | 巨龙的招式、阶段、演出时序、位移与特效 |
+| `art/signal_cutins.png`、`tools/production/signal_cutins.txt` | 四人爆发像素报幕及生成记录 |
+| `tools/production/dragon_audio.py`、`audio/wyrm_*.wav` | 九组双声道音效，分别按原速和二倍速输出。重制需 NumPy、SciPy 和 FFmpeg |
+| `art/enemy/`、`tools/production/bestiary/` | 90 张游戏精灵与原始图集、制作记录 |
 | `sets/`、`shader/`、`shaders/` | 烘焙场景、像素采样、雪地、流水、景深和切换效果 |
 | `game/sound.gd`、`audio/`、`tools/production/` | 音频、图集制作记录和 Blender 模型库 |
 | `qa/`、`tests/` | 雪镇及野外验证、十区巡逻回归测试 |
@@ -56,13 +72,13 @@
 
 ## 存档与兼容
 
-Windows 数据目录为 `%APPDATA%\ShiroSync\Rime61`。雪镇和林道写入 `winter.cfg`，巡逻篇写入 `districts.cfg`，前一份进度保存在同名的 `.bak`。一个篇章在新目录主档和备份均不存在时，依次尝试只读加载相邻的 `Rime` 6.0、`Snowtrail` 5.0 和 `Frostbell` 4.0 进度。游戏只在新目录中继续保存。4.0 雪镇档没有林道队伍时会创建初始队伍。取景照片分别保存在 `photos` 和 `captures`。
+Windows 数据目录为 `%APPDATA%\ShiroSync\Rime62`。雪镇和林道写入 `winter.cfg`，巡逻篇写入 `districts.cfg`，前一份进度保存在同名的 `.bak`。一个篇章在新目录主档和备份均不存在时，依次尝试只读加载相邻的 `Rime61` 6.1、`Rime` 6.0、`Snowtrail` 5.0 和 `Frostbell` 4.0 进度。游戏只在新目录中继续保存。4.0 雪镇档没有林道队伍时会创建初始队伍。取景照片分别保存在 `photos` 和 `captures`。
 
 ## 修改怪物原帧
 
 直接替换 `art/enemy/` 下的 PNG 后，重新导入即可。保留文件名、透明通道和当前贴图导入选项。战斗帧以足底中心为锚点，裁切范围可变，参考高度在 `scripts/beast_motion.gd` 的 `HEIGHTS` 中。巡逻帧使用固定画布，脚底和关节要对齐。
 
-原始 3 × 2 图集和描述保存在 `tools/production/bestiary`。四张白底图集的透明裁片保存在 `slot/`。已有裁片可以直接使用。需要从白底原图重新提取时，运行 `tools/production/import_slots.ps1 -SkillPath <extract_slot.py 的路径>`，使用 sprite-style-transfer 的提取脚本。其他图集自带透明通道。在工程根目录用以下命令重新生成全部 84 帧。生成器会覆盖对应成品，请先保留手工修改。
+原始 3 × 2 图集和描述保存在 `tools/production/bestiary`。四张白底图集的透明裁片保存在 `slot/`。已有裁片可以直接使用。需要从白底原图重新提取时，运行 `tools/production/import_slots.ps1 -SkillPath <extract_slot.py 的路径>`，使用 sprite-style-transfer 的提取脚本。其他图集自带透明通道。在工程根目录用以下命令重新生成全部 90 帧。仅编译飞行页时，在第一条命令后添加 `-- flight`。生成器会覆盖对应成品，请先保留手工修改。
 
 ```powershell
 godot --headless --path . --script res://tools/production/compile_beasts.gd
@@ -91,18 +107,22 @@ godot --headless --path . --script res://qa/network.gd
 godot --headless --path . --script res://qa/routes.gd
 ```
 
-`--live` 直接组装雪镇和林道网格。`--pine` 只更新 `sets/snowtrail.scn`。改用 `--new` 会烘焙下街、林道和雪林战场。无额外参数则生成本篇五个场景。十区巡逻篇使用独立的 `tests/bake_sets.gd`。雪镇音轨可由 `tools/production/winter_audio.py` 重新合成，河流底噪复用工程内已有的 `audio/river_bank.ogg`。
+`--live` 直接组装雪镇和林道网格。`--pine` 只更新 `sets/snowtrail.scn`。`--mill` 更新林道和雪林战场的水车。改用 `--new` 会烘焙下街、林道和雪林战场。无额外参数则生成本篇五个场景。十区巡逻篇使用独立的 `tests/bake_sets.gd`。雪镇音轨可由 `tools/production/winter_audio.py` 重新合成，河流底噪复用工程内已有的 `audio/river_bank.ogg`。
 
 ## 验收与复现
 
 ```powershell
 godot --headless --path . --script res://tests/break_window.gd
+godot --headless --path . --script res://tests/dragon_rules.gd
+godot --headless --path . -- --reel --dragon-film --dry --rate=60
 godot --headless --path . -- --walktest --background --rate=60
 godot --headless --path . -- --trailqa --full-trip
 godot --headless --path . -- --fieldqa --logic
-New-Item -ItemType Directory -Force ../Rime61_QA
-$shots = (Resolve-Path -LiteralPath '../Rime61_QA').Path
+New-Item -ItemType Directory -Force ../Rime62_QA
+$shots = (Resolve-Path -LiteralPath '../Rime62_QA').Path
 godot --path . --resolution 1920x1080 -- --proof --fixtures "--out=$shots"
+godot --path . --resolution 1920x1080 -- --trailqa --dragon-qa --dense "--out=$shots"
+godot --path . --resolution 1366x768 -- --trailqa --dragon-qa --fast --gentle "--out=$shots"
 godot --path . --resolution 1920x1080 -- --trailqa --break-qa "--out=$shots"
 godot --path . --resolution 1920x1080 -- --trailqa "--out=$shots"
 godot --path . --resolution 1920x1080 -- --trailqa --full-trip "--out=$shots"
@@ -118,14 +138,16 @@ godot --path . --resolution 1920x1080 -- --optics "--out=$shots"
 godot --path . --resolution 1920x1080 -- --proof --only=rope,rise,tower "--out=$shots"
 ```
 
-自动测试使用进程专属的临时档。`--proof --fixtures` 检查居民对白、场景出入口、铃、箱和水轮。`--trailqa --break-qa` 在演练中用交叉刃与弧光连射破盾，检查第 1、2 回合停手、第 3 回合恢复及其他怪物的行动。`--trailqa` 检查接战、结算、重试和篝火状态。`--full-trip` 从下街用真实移动、交互、战斗和装备流程完成六组遭遇及双铃委托。`--practice-qa` 检验演练胜败与存档隔离。`--beasts` 检验九种怪物的动作、落点、受击与破盾。`--gallery --all-poses` 检查并导出全部怪物战斗姿势。`--migration` 在临时目录构造三代旧版数据，检查升级与备份优先级。像素比较需要 GPU，覆盖行走、奔跑、居民及六组野怪双朝向。本版短片用 `--reel --winter-details --rate=60` 重放。前半段剪接下街、林道、祭坛等机位，后半段使用演练的真实回合顺序。连续探索路线位于 `qa/snowreel.gd`，用 `--reel --trail-film --rate=60` 配合 Godot Movie Maker 即可重放。在此命令后加 `--motion-showcase` 会改为九场单独布置的出招演示，固定攻击方和招式轮次便于比较。这个开关只影响录制模式。
+`tests/dragon_rules.gd` 覆盖重招中断、同一轮的多次阈值变化、失衡恢复、队员提前倒下、伤害预览、单次回调与高压策略。`--dragon-qa` 通过实际演练入口测试登场、选招、暂停、重试和退出。`--dense` 按每秒 60 个状态检查普通受击、失衡姿势和画面边界。`--reel --dragon-film --rate=60` 配合 Godot Movie Maker 录制吊桥水车和一场完整的 1× 对决。录制脚本通过按键输入内置推荐策略，不直接改动生命、护盾、行动顺序或进度。`--dry` 只演算流程。
+
+自动测试使用进程专属的临时档。`--proof --fixtures` 检查居民对白、场景出入口、铃、箱和水轮。`--trailqa --break-qa` 在演练中用交叉刃与弧光连射破盾，检查第 1、2 回合停手、第 3 回合恢复及其他怪物的行动。`--trailqa` 检查接战、结算、重试和篝火状态。`--full-trip` 从下街用真实移动、交互、战斗和装备流程完成六组遭遇及双铃委托。`--practice-qa` 检验演练胜败与存档隔离。`--beasts` 检验九种怪物的动作、落点、受击与破盾。`--gallery --all-poses` 检查并导出全部怪物战斗姿势。`--migration` 在临时目录构造四代旧版数据，检查升级与备份优先级。像素比较需要 GPU，覆盖行走、奔跑、居民及六组野怪双朝向。6.1 的短片用 `--reel --winter-details --rate=60` 重放。前半段剪接下街、林道、祭坛等机位，后半段使用演练的真实回合顺序。连续探索路线位于 `qa/snowreel.gd`，用 `--reel --trail-film --rate=60` 配合 Godot Movie Maker 即可重放。在此命令后加 `--motion-showcase` 会改为九场单独布置的出招演示，固定攻击方和招式轮次便于比较。这个开关只影响录制模式。
 
 ## 导出
 
 ```powershell
-New-Item -ItemType Directory -Force ../霜痕6.1_试玩
-godot --headless --path . --export-release "Windows Desktop" "../霜痕6.1_试玩/雪钟镇.exe"
-python tools/guide/build_guide.py --godot godot --out "../霜痕6.1_试玩/霜痕手册.html"
+New-Item -ItemType Directory -Force ../霜痕6.2_试玩
+godot --headless --path . --export-release "Windows Desktop" "../霜痕6.2_试玩/雪钟镇.exe"
+python tools/guide/build_guide.py --godot godot --out "../霜痕6.2_试玩/霜痕手册.html"
 ```
 
 发行版在可执行文件中内嵌资源。引擎及第三方许可见 `tools/windows_template`，字体许可见 `fonts`。重新发布时附带许可文本。若修改了林道地点，用 `--wild-ui --print-guide` 配合上方的截图命令，将生成的 `paper.png` 和 `pine_routes.json` 更新到 `tools/guide` 并核对地点名称，再编译离线手册。

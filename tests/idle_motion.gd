@@ -110,6 +110,7 @@ func run():
 	print("LIVE VIEW ",get_viewport().get_texture().get_image().get_size())
 	for j in 4:await _stage_clip(s,j,"title_"+str(j),false,true)
 	app.enter_battle(2)
+	app.skip_entry()
 	for j in 8:
 		var i=j%4
 		app.battle.units[i].burst=0 if j<4 else 2

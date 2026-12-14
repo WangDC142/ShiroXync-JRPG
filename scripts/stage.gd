@@ -17,6 +17,10 @@ const ARENAS=["station","ruins","abyss","base"]
 const Beasts=preload("res://scripts/beast_motion.gd")
 const HEIGHTS=Beasts.HEIGHTS
 
+const Wyrm=preload("res://scripts/dragon_motion.gd")
+var duel=false
+var cinema=""
+var cinema_time=.0
 var plate_name=""
 var wild_model=null
 var wild_lens=null
@@ -196,7 +200,7 @@ func anchor(i):
 	if i<4 and slots.size()==4:return slots[i]
 	var p=SPOTS[i]
 	if area==1 and i==5:p.y+=9.
-	if area==2 and i==4:p=Vector2(289,553)
+	if area==2 and i==4:p=Wyrm.HOME if duel else Vector2(289,553)
 	if area==2 and i==5:p=Vector2(652,455)
 	if i==5 and plate_name=="canal":p.y=468.
 	return p
@@ -254,6 +258,9 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 	shake=maxf(0.,shake-dt*4.0)
 	blink=maxf(0.,blink-4.1*dt)
 	var home=area<0
+	duel=focus=="fight" and units.size()>4 and units[4].get("duel",false) and archive_actor<0
+	var cue=cinema if duel else ""
+	var tc=cinema_time
 	var action=not ev.is_empty()
 	var gesture=Strike.move(ev) if action else {}
 	var center=Vector2.ZERO
@@ -279,6 +286,18 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 			zoom_to+=.069*shock
 			dim-=.23*shock
 			if not slow:center.x-=33.*shock
+		if ev.has("dragon_move"):
+			dim-=punch*(.28 if ev.dragon_move in ["midnight","thunder"] else .09)
+	if cue=="entry":
+		var emphasis=smoothstep(.35,2.36,tc)*(1.-smoothstep(3.57,4.45,tc))
+		dim=.48+.52*smoothstep(1.8,4.46,tc)
+		zoom_to=1.+.083*emphasis
+		center=Vector2(-247.,-63.)*emphasis
+	elif cue in ["shift","defeat"]:
+		var scale=sin(clampf(tc/(1.64 if cue=="shift" else 2.14),.0,1.)*PI)
+		zoom_to=1.+.045*scale
+		dim-=.29*scale
+		center=Vector2(-138.,-38.)*scale
 	zoom=lerpf(zoom,zoom_to,1.-exp(-dt*12.))
 	look=look.lerp(center,1.-exp(-dt*11.))
 	dark=lerpf(dark,dim,1.-exp(-dt*9.))
@@ -291,7 +310,7 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 	if focus=="fight" and not inspecting and units.size()>=5:
 		# Constrain the camera, never the individual sprites. At a strong break
 		# the near shoulder and a recoiling wing sit at different depths.
-		var leftmost=47. if units[4].kind=="dragon" else 109.
+		var leftmost=95. if duel else (47. if units[4].kind=="dragon" else 109.)
 		var friendly_turn=who>=0 and who<4
 		var rightmost=1502. if friendly_turn else 1487.
 		var left_plane=24./_depth(_ground(anchor(4)))
@@ -342,6 +361,7 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 		if marked:accent=Color("fcdc8b") if not hero else Color("9df6c6")
 		var p=anchor(i)
 		var h=([149.,139.,148.,137.][i] if home else [141.,132.,146.,135.][i]) if hero else float(HEIGHTS[u.kind])
+		if duel and i==4:h=411.
 		if not hero and i==5 and area==2 and u.kind=="gargoyle":h=176.
 		if not hero and i>=5 and u.kind in ["wolf","tortoise","mantis"]:h*=.941
 		var ph=i*1.39+clock*(2.55 if hero else 2.14)
@@ -410,10 +430,22 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 			var kind=u.kind
 			sprite=kind
 			if archive_actor==i:
-				sprite=kind+Beasts.POSES[archive_pose]
+				sprite=kind+Beasts.poses_for(kind)[archive_pose]
+			elif cue=="entry" and i==4:
+				var landing=Wyrm.arrival(tc,slow)
+				sprite=landing[0];p+=landing[1];air=landing[2];fade=landing[3]
+				cast=.37*smoothstep(2.56,2.76,tc)*(1.-smoothstep(3.13,3.57,tc))
+			elif cue=="defeat" and i==4:
+				sprite=kind+"_hurt" if br else kind+"_flinch"
+				fade=1.-smoothstep(.28,1.42,tc)
+				flash=.78*smoothstep(.0,.51,tc)
+				air=.0
 			elif br:
 				sprite=kind+("_wind" if kind=="wolf" else "_hurt")
 				air=0.
+			elif cue=="shift" and i==4:
+				if tc>.24 and tc<1.12:sprite=kind+"_wind"
+				cast=sin(tc*PI/1.64)*.63
 			elif act and ev.element!="破防":
 				var dest=anchor(ev.hits[0].id) if not ev.hits.is_empty() else p
 				var track=Beasts.strike(kind,ev,p,dest,slow)
@@ -422,10 +454,21 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 				air+=track[2]
 			elif action and ev.last_hit.has(i) and ev.last_hit[i][1].damage>0:
 				var since=ev.time-ev.last_hit[i][0]
-				if since<.162 or is_ko:sprite=kind+"_hurt"
+				if kind=="dragon":
+					# Keep the planted hind feet. _hurt is a collapsed, broken
+					# dragon, never a generic damage or knockout animation.
+					if since<.184 or is_ko:sprite="dragon_flinch"
+					flash*=.51
+					p.x-=8.*(1.-smoothstep(.042,.213,since))*move_amount
+					if is_ko and duel:fade=1.
+				elif since<.162 or is_ko:sprite=kind+"_hurt"
 				elif since<.258:sprite=kind+"_step"
 			elif turn and not slow and not still_idle:
 				sprite=kind+"_step"
+			if br and kind=="dragon" and action and ev.last_hit.has(i):
+				# A broken body stays down when hit instead of hopping up.
+				flash*=.47
+				if is_ko and duel:fade=1.
 			if archive_actor!=i and not br and not act and not is_ko and not still_idle and not slow and sprite==kind:
 				if kind in Beasts.FLOATERS:
 					sprite=Beasts.patrol(kind,clock+i*.43,0.,false,false,false)
@@ -435,6 +478,8 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 			if kind in Beasts.FLOATERS and not br:air+=(initial_h-h)*.55
 			# Set the weight of the crushing paw onto the snow, not above it.
 			if act and kind=="bear" and sprite=="bear_alt":air=0.
+			if duel and i==4 and sprite=="dragon_flinch":p.x-=5.
+			if duel and i==4 and action and is_ko:fade=1.
 
 		if is_ko:air=0.
 		if archive_actor==i:

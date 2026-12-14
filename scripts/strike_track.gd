@@ -13,6 +13,7 @@ static func build(e):
 	e.last_hit={}
 	e.break_time=-9.
 	e.strike_index=0
+	if e.has("dragon_move"):return preload("res://scripts/dragon.gd").timeline(e)
 	var support=e.element in ["治疗","防御","破防"]
 	var t=.422 if e.actor<4 else .405
 	if e.actor>=4 and e.element=="侵蚀":

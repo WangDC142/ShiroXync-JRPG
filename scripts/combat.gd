@@ -1,6 +1,7 @@
 extends RefCounted
 ## Deterministic, presentation-independent turn resolver. IDs 0–3 are the squad.
 ## start() opens a fresh encounter. act() is the only mutator during play.
+const Dragon=preload("res://scripts/dragon.gd")
 const NAMES = ["律","悠","露娜","绘茉"]
 const EN = ["RITSU","HARUKA","ASTRA","EMA"]
 const ROLES = ["前卫队长","高速突击","星术解析","医疗支援"]
@@ -15,9 +16,9 @@ const BESTIARY = {
 	"tortoise":["散热盾龟","B",1490,4,["电弧","星光"],29,"它原本替抽水机分流废热。背甲上的风扇一齐停下时，下一口冷气会覆盖整队。"],
 	"wolf":["银鬃机械狼","A",1080,3,["斩击","脉冲"],75,"搜救队留下的伴随终端。听见别人的脚步，它就沿着一条早已拆除的路线往回跑。"],
 	"bear":["极昼守库熊","S",7800,7,["电弧","星光","脉冲"],50,"在入库清单里，最后一只保存舱存着饲养员的声音。它停在门口，守着一声晚安。"],
-	"dragon":["代码巨龙","S",5450,6,["脉冲","电弧","斩击"],57,"档案里只剩一帧绿色的残影。每当它振翅，附近的时钟就会停跳一秒。"]
+	"dragon":["代码巨龙","S",Dragon.HP,Dragon.ARMOR,Dragon.WEAK[0],88,"档案里只剩一帧绿色的残影。每当它振翅，附近的时钟就会停跳一秒。"]
 }
-const WAVES = [["vendor","jelly","jelly"],["spider","mantis","mantis"],["dragon","gargoyle","jelly"]]
+const WAVES = [["vendor","jelly","jelly"],["spider","mantis","mantis"],["dragon"]]
 const TEAM = [
 	[552,45,86,85], [422,51,79,65], [398,58,62,60], [450,62,58,70]
 ]
@@ -106,6 +107,15 @@ func start(which: int, advanced = false, party = {}, encounter = {}):
 		u.shield = a[3] + int(hard) + int(hard and j==0)
 		u.max_shield = u.shield
 		u.weak = a[4].duplicate()
+		if stage==2 and key=="dragon" and line.size()==1:
+			Dragon.setup(u)
+			# A practice roster spans Lv.1 through postgame. Compensate only for
+			# part of the squad's permanent power; better equipment still pays off.
+			if not party.is_empty():
+				var power=.0 if encounter.get("practice",false) else -.92
+				for h in units:power+=h.get("factor",1.)-1.
+				u.max_hp=roundi(u.max_hp*(1.+clampf(power*.17,.0,.58)))
+				u.hp=u.max_hp
 		units.append(u)
 	for i in range(4,7):
 		if units[i].hp>0:_plan(units[i])
@@ -125,7 +135,8 @@ func _queue(r):
 		if not available_on(u,r):continue
 		q.append(u.id)
 		initiative[u.id] = u.speed + (100 if u.priority else 0) + ((r*11+u.id*7)%13-6)
-		if u.kind == "dragon" and u.phase == 2: initiative[u.id] += 14
+		if u.kind == "dragon" and not u.get("duel",false) and u.phase == 2: initiative[u.id] += 14
+		if u.get("duel",false) and u.broken and r==u.recover_round:initiative[u.id]+=29
 	q.sort_custom(func(a,b):return initiative[a]>initiative[b])
 	return q
 
@@ -156,6 +167,7 @@ func _advance():
 			elif u.broken and round_no>=u.recover_round:
 				u.broken=false
 				u.recover_round=0
+				if u.get("duel",false):u.max_shield=[Dragon.ARMOR,9,10][u.phase-1]+2*int(hard)
 				u.shield=u.max_shield
 				_plan(u)
 	actor = order[0]
@@ -165,7 +177,7 @@ func _advance():
 		a.cover = false
 	for j in living(false):
 		var f=units[j]
-		if f.mark>=0 and units[f.mark].hp<=0 and not f.broken: _plan(f)
+		if not f.broken and ((f.mark>=0 and units[f.mark].hp<=0) or (f.get("second",-1)>=0 and units[f.second].hp<=0)): _plan(f)
 	next_order = _queue(round_no+1)
 
 func skills():
@@ -208,6 +220,9 @@ func _plan(f):
 	var count=f.age
 	var team=living(true)
 	if team.is_empty():return
+	if f.get("duel",false):
+		Dragon.plan(f,team,units)
+		return
 	var pt=team[(count*3+f.id+stage)%team.size()]
 	f.mark=pt
 	f.mode="direct"
@@ -250,6 +265,7 @@ func _plan(f):
 
 func intent_text(u):
 	if u.broken:return "破防  ·  第 %d 回合恢复"%u.recover_round
+	if u.get("duel",false) and u.second>=0:return u.intent+"  ›  "+NAMES[u.mark]+"、"+NAMES[u.second]
 	if u.enraged:return "激怒  ·  将反扑全队"
 	if u.feeding:return "进食  ·  汲取生命"
 	if u.mark<0:return u.intent+"  ·  全体"
@@ -272,7 +288,7 @@ func _hit(e,u,dmg,w=false,b=false,msg=""):
 			u.priority=false
 	else:
 		stats.damage+=maxi(0,net)
-		if u.kind=="dragon" and u.phase==1 and u.hp>0 and u.hp<=u.max_hp*0.5:
+		if u.kind=="dragon" and not u.get("duel",false) and u.phase==1 and u.hp>0 and u.hp<=u.max_hp*0.5:
 			u.phase=2
 			e.notes.append("代码巨龙展开双翼，进入高速阶段")
 	e.hits.append({"id":u.id,"damage":net,"weak":w,"broken":b,"dead":down,"revived":revive,"text":msg,
@@ -328,6 +344,7 @@ func _resolve_ally(e,a,m,si,t,boost):
 					u.shield=maxi(0,u.shield-1)
 					weakness=true
 					if u.shield==0:
+						if u.get("duel",false):Dragon.on_break(u,e)
 						u.broken=true
 						u.recover_round=round_no+2
 						u.enraged=false
@@ -357,11 +374,15 @@ func _resolve_ally(e,a,m,si,t,boost):
 			if a.id!=j:units[j].sync=mini(100,units[j].sync+10)
 		e.notes.append("破防，承伤 175%% · 第 %d 回合恢复"%(round_no+2))
 	a.sp=mini(a.max_sp,a.sp+a.get("regen",0))
+	if units[4].get("duel",false):Dragon.check_phase(units[4],e,living(true),units)
 	stats.actions+=1
 
 func _resolve_enemy(e,f):
 	# Disabled units never become actors, even for an empty animation.
 	assert(not f.broken)
+	if f.get("duel",false):
+		Dragon.resolve(self,e,f)
+		return
 	e.name=f.intent
 	e.element="侵蚀"
 	var scale_factor=(1.35 if hard else 1.0)*(1.22 if f.phase==2 else 1.0)*f.get("zone_power",1.)
@@ -423,7 +444,9 @@ func act(skill_index=0,target_id=-1,boost=0):
 	var entry="%02d    %s   ›   %s"%[round_no,a.name,e.name]
 	if total:
 		entry+="   "+("+" if e.element=="治疗" else "")+str(total)
-	if not e.notes.is_empty():entry+="    "+str(e.notes[-1])
+	if e.has("interrupted"):
+		entry+="    打断"+e.interrupted+"  ·  第 %d 回合恢复"%(e.round+2)
+	elif not e.notes.is_empty():entry+="    "+str(e.notes[-1])
 	history.push_front(entry)
 	if history.size()>60:history.pop_back()
 	order.pop_front()
@@ -485,6 +508,9 @@ func recommend():
 
 func rank_letter():
 	if result!="win":return "—"
+	if units[4].get("duel",false):
+		if stats.downs==0 and round_no<=11:return "S"
+		return "A" if stats.downs<=2 and round_no<=15 else "B"
 	if stats.downs==0 and round_no<=[4,5,7][stage]:return "S"
 	if stats.downs<=1 and round_no<=[7,8,10][stage]:return "A"
 	return "B"

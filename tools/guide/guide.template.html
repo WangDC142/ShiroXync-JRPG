@@ -16,6 +16,8 @@ a{color:inherit;text-decoration:none}button,select,input{color:inherit;font:inhe
 @media(max-width:660px){header{position:static}.headwrap{display:block;height:auto;padding-top:17px}.navlinks{overflow:auto;gap:20px;padding:15px 0}.hero{min-height:417px}.hero h1{font-size:53px}.hero p{font-size:16px}.hero .subtitle{font-size:11px;letter-spacing:.2em}.actions{gap:23px}.section,.section#atlas{padding-top:48px}.section-head{display:block}.section-head .sub{max-width:100%;text-align:left;margin-top:10px}.divider{display:none}.steps article{padding:22px}.people{grid-template-columns:1fr}.roster{grid-template-columns:1fr}.drawer{padding:15px}.drawer summary small{margin-left:5px}.drawer[open]{padding-bottom:16px}.storage{padding:18px}.maptop{align-items:flex-start;flex-direction:column;gap:4px;padding:16px}.mapui{padding:14px;gap:14px 9px}.mapui label select{font-size:13px}.legend{gap:7px 12px}.legend .hint{margin-left:0}.tabs{gap:5px}.tabs button{padding:.53em .6em}.tabs button span{display:none}.note{display:block}.note b{margin-right:6px}.footnote{font-size:13px}.person .art{height:168px}.person{padding:19px 24px}footer .row{align-items:start}.surface{min-width:540px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{header,.actions,.routeBtns,footer{display:none}.section{padding:18pt 0}.hero{min-height:260px}.wrap{width:100%}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.person,.keygroup,.drawer,.mapbox,.steps article{break-inside:avoid}}
+.hero .actions{flex-wrap:wrap;row-gap:12px}.duelGuide{border-top:1px solid var(--rule);padding-top:26px;margin-top:36px}.duelGuide>p{margin:14px 0 22px;color:#c6d4de}.duelGuide .steps p+p{margin-top:9px}.duelGuide>p.footnote{font-size:14px;color:var(--muted)}.dexFrames button[hidden]{display:none}#beastFrames{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:426px;gap:5px 4px}#beastFrames button{padding-inline:2px;white-space:nowrap;min-width:0}@media(max-width:370px){#beastFrames{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:660px){.hero .actions{column-gap:16px;font-size:14px}.hero .actions a.primary{padding:.7em .95em;gap:13px}.hero .actions a.primary span{display:none}.hero{min-height:508px}}
 .rimeDex{padding:26px 0 0;margin-top:36px;border-top:1px solid var(--rule)}
 .dexTitle{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .dexTitle h3{font-size:24px}.dexTitle small{color:var(--muted)}
@@ -65,12 +67,12 @@ body{--cyan:#8bdded;--gold:#f7cf8c;--ink:#0c111b;--panel:#111c29;--light:#1e3040
 <a class="wordmark" href="#top"><i class="seal" aria-hidden="true"></i><b>SHIRO<span>SYNC</span></b><small>霜痕 · 试玩手册</small></a>
 <nav class="navlinks" aria-label="章节"><a href="#trail">林道</a><a href="#winter">雪钟镇</a><a href="#guide">出勤</a><a href="#atlas">区域地图</a><a href="#team">小队</a><a href="#combat">战斗</a><a href="#cases">委托</a><a href="#keys">操作与存档</a></nav></div></header>
 <main><div class="hero"><img class="hero-photo" id="heroBg" alt=""><div class="wrap">
-<div class="over">SHIROSYNC　/　RIME　06.1</div><h1>霜痕</h1><div class="subtitle">雪钟镇　/　雾松林道</div>
+<div class="over">SHIROSYNC　/　RIME　06.2</div><h1>霜痕</h1><div class="subtitle">雪钟镇　/　雾松林道</div>
 <p>钟楼的声音传不到山那边了。穿过下街东口的石桥，去两岸的林子里找找那对旧铃。</p>
-<div class="actions"><a href="#trail" class="primary">查看林道地图 <span>↓</span></a><a href="#bestiary">看怪物动作 ↓</a></div></div></div>
+<div class="actions"><a href="#trail" class="primary">查看林道地图 <span>↓</span></a><a href="#wyrm">挑战代码巨龙 ↓</a><a href="#bestiary">看怪物动作 ↓</a></div></div></div>
 <div class="wrap">
 <section class="section" id="trail" aria-labelledby="trail-heading">
-<div class="section-head"><div><div class="eyebrow">06.1　/　WHISPERING PINES</div><h2 id="trail-heading">雪线上的回音</h2></div><div class="divider"></div><span class="sub">点选地图上的图标，查看从林道入口出发的路线。红色标记表示巡逻起点。</span></div>
+<div class="section-head"><div><div class="eyebrow">06.2　/　WHISPERING PINES</div><h2 id="trail-heading">雪线上的回音</h2></div><div class="divider"></div><span class="sub">点选地图上的图标，查看从林道入口出发的路线。红色标记表示巡逻起点。</span></div>
 <div class="pineGuide">
 <div class="pineChart" id="pineChart"><img id="pineImage" alt="雾松林道的两岸、双桥、三段石阶和中继塔"><svg viewBox="0 0 1000 734" aria-hidden="true"><polyline id="pineShade" fill="none" stroke="#121c29" stroke-width="7" stroke-linejoin="round"/><polyline id="pinePath" fill="none" stroke="#ffe4a0" stroke-width="3" stroke-linejoin="round"/><polyline id="pinePulse" fill="none" stroke="#fff9e8" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 24"/></svg></div>
 <div class="pineKey"><span class="eyebrow" id="pineCounter">01</span>
@@ -95,7 +97,7 @@ body{--cyan:#8bdded;--gold:#f7cf8c;--ink:#0c111b;--panel:#111c29;--light:#1e3040
 <article><span class="number">03　/　祈光大教堂</span><h3>听风和管风琴</h3><p>从广场向上走，大门会自动打开。顺着地毯能到蓝焰祭坛，长椅后面通往西侧小堂。这里处于旧版全感接入网络，桌上的名册记下了它最后一次维护的日子。</p></article></div>
 <details class="drawer"><summary>需要带路时，展开查看铜铃、蜡烛和蓝焰的位置</summary><ol class="compact"><li>从大教堂往下走，和两段石阶之间的守阶人交谈。穿过南边路口前往钟楼下街。</li><li>到下街后向左，登上西边的两段楼梯，在房屋右侧调查铜铃。</li><li>从北口返回雪阶广场，沿正中的台阶一路向上走进教堂。进门后绕到第一排长椅后面，向左到西侧小堂点灯。</li><li>回到中央地毯，一路向北绕过红桌，走上祭台，按 E 靠近蓝焰。也可以先点灯，再敲铃。</li></ol></details>
 <p class="note"><b>雪镇取景</b><span><kbd>F2</kbd> 进入或退出取景。用 <kbd>Q</kbd>、<kbd>E</kbd> 环绕，<kbd>R</kbd>、<kbd>T</kbd> 调俯仰，鼠标拖动平移，滚轮缩放。<kbd>P</kbd> 定格，<kbd>V</kbd> 调景深，<kbd>N</kbd> 切换飘雪，<kbd>F12</kbd> 拍照。按 <kbd>Home</kbd> 复位。</span></p>
-<p class="sub">雪镇会自动保存。领队可用 Tab 或 1 至 4 切换。F1 显示帮助，G 切换追踪指引，B 静音。存档为 <code>winter.cfg</code>，无界面照片在 <code>photos</code> 文件夹中。两个篇章分别保存进度。6.1 首次找不到本篇章存档和备份时，会依次尝试读取 6.0 的 Rime、5.0 的 Snowtrail 和 4.0 的 Frostbell 进度。此后只写入 Rime61 文件夹。</p>
+<p class="sub">雪镇会自动保存。领队可用 Tab 或 1 至 4 切换。F1 显示帮助，G 切换追踪指引，B 静音。存档为 <code>winter.cfg</code>，无界面照片在 <code>photos</code> 文件夹中。两个篇章分别保存进度。6.2 首次找不到本篇章存档和备份时，会依次尝试读取 6.1 的 Rime61、6.0 的 Rime、5.0 的 Snowtrail 和 4.0 的 Frostbell 进度。此后只写入 Rime62 文件夹。</p>
 </section>
 <section class="section" id="guide">
 <div class="section-head"><div><div class="eyebrow">01　/　FIRST SHIFT</div><h2>失响站台</h2></div><div class="divider"></div><span class="sub">在雪镇按 Esc，选择「失响站台」。从标题页可以开始探索、继续巡逻，或返回雪钟镇。</span></div>
@@ -123,12 +125,20 @@ body{--cyan:#8bdded;--gold:#f7cf8c;--ink:#0c111b;--panel:#111c29;--light:#1e3040
 <p class="note"><b>装备和补给</b><span>每人可装一个核心、一件防具和一件饰品。在装备页选背包中的新装备进行替换，选已穿戴的栏位可卸下。商店价格下方会显示替换后的属性变化。结晶残片可以卖给商人。</span></p>
 </section>
 <section class="section" id="combat"><div class="section-head"><div><div class="eyebrow">04　/　BATTLE</div><h2>轮到谁，谁上前</h2></div><div class="divider"></div><span class="sub">只有领队实际碰到地图上可见的故障兽，才会进入野外战斗。</span></div>
-<div class="fight"><img id="battleImg" loading="lazy" alt="林道实机战场。律前移，其他三人退回后排，敌人脚下显示剩余护盾和弱点。">
+<div class="fight"><img id="battleImg" loading="lazy" alt="代码巨龙演练。律来到前排，巨龙脚下显示剩余护盾、弱点与下一招。">
 <div class="battle-tip">
 <p><b>看行动顺序</b>左上角从左至右依次行动，右上角是小队状态。轮到谁，谁就走到前排。用上下键选招，左右键换目标。单体招式按一次确认可看伤害与削盾预估，再按一次出招。</p>
 <p><b>找弱点，打破防</b>每次命中弱点削 1 层护盾。破盾的那一击会震碎盾形光幕，并响起碎裂声。敌人破防后，本回合剩余时间和下回合都无法行动，期间承受 175% 伤害。下下回合开始时护盾回满，敌人重新行动。选中它就能看到恢复回合。</p>
 <p><b>分配增幅点</b>每次最多用 3 BP。每点让普通攻击多打一次，或让可增幅技能的伤害和治疗提高 50%。一轮不消耗 BP，下一轮获得 1 点，最多持有 5 点。</p>
 <p><b>同步爆发</b>同步达到 100 时选第五条指令。换装并施放绝技后，接下来两次行动的输出和治疗提高 35%。绘茉的爆发还能救起全队。</p></div></div>
+<div id="wyrm" class="duelGuide">
+<div class="dexTitle"><h3>回声井之主　·　代码巨龙</h3><small>单体首领　／　标准演练约三分钟</small></div>
+<p>在雪镇或林道按 <kbd>F6</kbd>，选最后一项「代码巨龙」，按回车开战。按 <kbd>Tab</kbd> 切换倍速。登场时按回车或手柄 A 可跳过。</p>
+<div class="steps">
+<article><span class="number">Ⅰ　/　伏钟</span><h3>留意双爪的目标</h3><p><em>脉冲、电弧、斩击</em></p><p>标准演练开场有 12 层护盾。断空双爪会连续攻击同一人，赤噪吐息则会扫过全队两次。打中弱点的普攻每加一点增幅，就能多削一盾。</p></article>
+<article><span class="number">Ⅱ　/　折光</span><h3>留一次多段攻击</h3><p><em>星光、脉冲</em></p><p>生命降到 69% 时换弱点。镜翼飞刃会追击两人，第一位目标会受击两次。若看到天极雷阵，趁它出手前破盾，整招就会被取消。</p></article>
+<article><span class="number">Ⅲ　/　终刻</span><h3>守住最后三击</h3><p><em>斩击、星光、电弧</em></p><p>生命降到 34% 时进入终刻。逆时震之后要小心零时坠星。来不及破盾时，用律的掩护阵列保护全队，或让濒危队员先防御。</p></article>
+</div><p class="footnote">巨龙只在破防时伏地。换阶段不会提前回盾，也不会缩短失衡时间。想用固定队伍挑战高压难度，可在「失响站台」标题页进「战术演练」，选择「深渊回声」并按 Tab 调整难度。</p></div>
 <p class="note"><b>试一次连击</b><span>按 F6 选「拟态售货机」。用初始技能让律先用交叉刃，将 4 层盾削到 2 层。悠再用弧光连射，第二段破盾，第三段立刻增伤。如果第 1 回合破盾，售货机要到第 3 回合才会恢复。两只水母仍会照常出招。</span></p>
 <div id="bestiary" class="rimeDex" aria-labelledby="dexHead">
 <div class="dexTitle"><h3 id="dexHead">故障兽图鉴</h3><small>选择故障兽，播放动作或点选单帧</small></div>
@@ -140,7 +150,7 @@ body{--cyan:#8bdded;--gold:#f7cf8c;--ink:#0c111b;--panel:#111c29;--light:#1e3040
 <div class="dexKeys"><button id="beastPlay" type="button">▶　出招</button><button id="beastWalk" type="button">▶　巡逻</button><button id="beastReset" type="button">复位</button></div>
 <div class="dexFrames" role="group" aria-label="战斗姿势" id="beastFrames"></div>
 </div></div>
-<p class="footnote">图鉴用游戏原帧拆解动作。林道五种巡游兽有独立巡逻帧。图中护盾为标准难度，巡逻篇高压演练会提高护盾。</p>
+<p class="footnote">图鉴使用游戏的原始精灵。代码巨龙有 12 个姿势，可分别查看普通受击和破防失衡。林道五种巡游兽有独立巡逻帧。图中护盾为标准难度，巡逻篇高压演练会提高护盾。</p>
 </div>
 
 </section>
@@ -181,9 +191,9 @@ body{--cyan:#8bdded;--gold:#f7cf8c;--ink:#0c111b;--panel:#111c29;--light:#1e3040
 <div><dt>系统设置</dt><dd>默认保留正常待机。想关闭角色和怪物的轻微浮动，可开「静止待机」。另有「减弱镜头运动」。</dd></div>
 </dl></article></div>
 <div class="storage"><strong>回到上次行动的位置</strong><p>探索时按 <kbd>F5</kbd> 保存手动档，<kbd>F9</kbd> 确认读取。任务推进、出入区域和战斗胜利会自动保存。重新开始会覆盖自动档，手动档保留。战斗中退出，下次从探索进度继续。</p>
-<p>按 Win + R 粘贴 <code>%APPDATA%\ShiroSync\Rime61</code> 打开数据目录。<code>districts.cfg</code> 保存自动档、手动档和偏好，<code>districts.cfg.bak</code> 是上一次备份，截图在 <code>captures</code> 子目录中。迁移到另一台电脑前，请先关闭游戏，再复制整个目录。</p>
+<p>按 Win + R 粘贴 <code>%APPDATA%\ShiroSync\Rime62</code> 打开数据目录。<code>districts.cfg</code> 保存自动档、手动档和偏好，<code>districts.cfg.bak</code> 是上一次备份，截图在 <code>captures</code> 子目录中。迁移到另一台电脑前，请先关闭游戏，再复制整个目录。</p>
 <p class="sub">这份手册完全离线，地点图和技能表来自本版工程。手册不会读取或改变游戏进度。</p></div>
-</section></div></main><footer><div class="wrap row"><span>SHIROSYNC　/　失响站台　·　第七治安局　/　Windows 6.1</span><a href="#top">返回顶部 ↑</a></div></footer>
+</section></div></main><footer><div class="wrap row"><span>SHIROSYNC　/　失响站台　·　第七治安局　/　Windows 6.2</span><a href="#top">返回顶部 ↑</a></div></footer>
 <noscript>互动地图需要浏览器允许本地 JavaScript。常用操作也可在「开始游戏.txt」中查阅。</noscript>
 <script id="data" type="application/json">__FIELD_DATA__</script>
 <script>
@@ -326,7 +336,6 @@ d.people.forEach((hero,i)=>{
 });
 (function bestiary(){
  const sprites=$('beastSprite'),view=$('beastView'),buttons=[],frames=[];
- const titles=['待机','出招','蓄势','迈步','疾行','失衡'];
  let entry=null,images=[],job=0,frame=0;
  function scaleSprite(){
    if(!images.length||!images.every(im=>im.naturalHeight>0))return;
@@ -338,7 +347,7 @@ d.people.forEach((hero,i)=>{
  function display(index){
    frame=index;
    sprites.src=entry.cels[index];
-   sprites.alt=entry.name+'　'+(titles[index]||'巡逻 '+(index-5));
+   sprites.alt=entry.name+'　'+(entry.poses[index]||'巡逻 '+(index-5));
    frames.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
    scaleSprite();
  }
@@ -348,10 +357,11 @@ d.people.forEach((hero,i)=>{
    $('beastWalk').setAttribute('aria-pressed','false');
  }
  function play(walk){
-   if(walk&&entry.cels.length<12)return;
+   if(walk&&!entry.walk&&entry.id!=='dragon')return;
    stop();
-   const list=walk?[6,7,8,9,10,11,6,7,8,9,10,11,6,7,8,9,10,11]:[0,3,2,4,1,4,3];
-   const delay=walk?Array(list.length).fill(entry.id==='jelly'?170:135):[180,165,360,95,240,120,165];
+   const dragon=entry.id==='dragon';
+   const list=dragon?(walk?[0,3,6,4,7,4,6,4,7,4,6,8,3,0,2,11]:[0,3,9,4,9,10,8,9,10,8,3]):(walk?[6,7,8,9,10,11,6,7,8,9,10,11,6,7,8,9,10,11]:[0,3,2,4,1,4,3]);
+   const delay=dragon?(walk?[220,170,170,140,175,110,170,110,186,110,172,286,170,230,640,170]:[220,170,292,282,147,288,160,259,301,251,173]):(walk?Array(list.length).fill(entry.id==='jelly'?170:135):[180,165,360,95,240,120,165]);
    const target=walk?$('beastWalk'):$('beastPlay');
    target.setAttribute('aria-pressed','true');
    let n=0;
@@ -365,9 +375,17 @@ d.people.forEach((hero,i)=>{
    stop();entry=d.enemies[i];
    buttons.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
    $('beastName').textContent=entry.name;
-   $('beastWeak').textContent=entry.rank+' 级　·　护盾 '+entry.guard+'　·　'+entry.weak.join(' / ');
+   $('beastWeak').textContent=entry.rank+' 级　·　'+(entry.id==='dragon'?'初始护盾 ':'护盾 ')+entry.guard+'　·　'+entry.weak.join(' / ');
    $('beastLore').textContent=entry.description;
-   $('beastWalk').hidden=entry.cels.length===6;
+   $('beastWalk').hidden=!entry.walk&&entry.id!=='dragon';
+   $('beastWalk').textContent=entry.id==='dragon'?'▶　展翼落地':'▶　巡逻';
+   $('beastPlay').textContent=entry.id==='dragon'?'▶　断空双爪':'▶　出招';
+   $('beastFrames').replaceChildren();frames.length=0;
+   const order=entry.id==='dragon'?[0,3,2,4,1,6,7,8,9,10,11,5]:[0,3,2,4,1,5];
+   for(const n of order){
+     const b=add($('beastFrames'),'button','',entry.poses[n]);b.type='button';
+     b.onclick=()=>{stop();display(n)};frames[n]=b;
+   }
    images=entry.cels.map(src=>{const im=new Image();im.onload=scaleSprite;im.src=src;return im});
    display(0);
  }
@@ -376,16 +394,12 @@ d.people.forEach((hero,i)=>{
    const img=add(item,'img');img.src=e.cels[0];img.alt='';
    add(item,'span','',e.name);item.onclick=()=>select(i);buttons.push(item)
  });
- for (const i of [0,3,2,4,1,5]){
-   const b=add($('beastFrames'),'button','',titles[i]);b.type='button';
-   b.onclick=()=>{stop();display(i)};frames[i]=b;
- }
  $('beastPlay').onclick=()=>play(false);
  $('beastWalk').onclick=()=>play(true);
  $('beastReset').onclick=()=>{stop();display(0)};
  window.addEventListener('resize',scaleSprite);
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&job){stop();display(0)}});
- select(0);
+ select(d.enemies.findIndex(e=>e.id==='dragon'));
 })();
 d.cases.forEach((q,i)=>{
  const item=add($('optional'),'details','drawer');const summary=add(item,'summary','',q.name);add(summary,'small','',q.from);

@@ -14,6 +14,7 @@ func key(k):
 func set_fight(wave,actor):
 	b.field.encounter.wave=wave
 	b.enter_battle(2 if wave[0] in ["dragon","bear"] else 0,false,false)
+	b.skip_entry()
 	b.battle.order.erase(actor)
 	b.battle.order.push_front(actor);b.battle.actor=actor
 	b.open_turn()
@@ -31,20 +32,22 @@ func inspect_specials():
 		var kind=data[0]
 		set_fight([kind],4)
 		var actor=b.battle.units[4]
-		actor.age=data[1];b.battle._plan(actor)
+		actor.age=data[1]
+		if actor.get("duel",false):actor.cycle=data[1]
+		b.battle._plan(actor)
 		var tag=kind+"_"+actor.mode
 		b.execute()
 		var event=b.ev
 		var frames=[-.106,-.046,.006,.098,.192,.301]
 		var n=0
-		for j in 120:
+		for j in 290:
 			if b.ev.is_empty():break
 			var age=b.ev.time-b.ev.track[0].at
 			if n<frames.size() and age>=frames[n]:
 				if kind in ["jelly","vendor","dragon","spider"] and n<3:check(b.stage.poses[4]==kind+"_alt","same emitting cel "+tag+" "+str(n))
 				await snap(tag+str(n));n+=1
 			tick()
-		check(n==6 and event.landed==0 and event.launches==1 and b.ev.is_empty(),"special playback "+tag)
+		check(n==6 and event.landed==event.track.size()-1 and event.launches==event.track.size() and b.ev.is_empty(),"special playback "+tag)
 func run():
 	for arg in args:
 		if arg.begins_with("--only="):limit=Array(arg.substr(7).split(","))

@@ -2,6 +2,7 @@ extends "res://scripts/field_ui.gd"
 
 func _draw():
 	if cinder_layer:cinder_layer.hide()
+	if dial_layer:dial_layer.hide()
 	if app==null:return
 	time=app.global_time
 	buttons.clear()
@@ -129,10 +130,15 @@ func _overlay():
 			txt(tips[idx],x+11.,717.,20.,MILK,575.,0,strong,true)
 			_legend(x,820.,across,"调整");_legend(x+171.,820.,esc,"返回")
 		"guide":
-			var topic=Story.HELP[idx]
+			var duel=app.mode=="fight" and app.battle.units[4].get("duel",false)
+			var pages=Story.HELP
+			if duel:
+				pages=pages.duplicate()
+				pages[4]=["代码巨龙","血条上的两个刻度代表换阶段。看脚下的弱点和下一招，破防时换阶段也不会提前起身。","看到雷阵或坠星，优先用多段弱点攻击破盾。来不及时，让律展开掩护阵列，或让目标防御。"]
+			var topic=pages[idx]
 			var ids=["sword","guard","level","learn","mask"]
 			for j in 5:
-				_menu_row(x+10.,270.+j*67.,257.,Story.HELP[j][0],ids[j],idx==j,j,"set_menu")
+				_menu_row(x+10.,270.+j*67.,257.,pages[j][0],ids[j],idx==j,j,"set_menu")
 			var tx=458.
 			var col=alpha(FROST,.98)
 			_fade_strip(tx-85.,213.,814.,443.,Color("0817299a"),.12)
@@ -158,7 +164,7 @@ func _overlay():
 					for j in 4:sprite("h"+str(j+4),Rect2(tx+7.+j*118.,527.,87.,95.))
 				4:
 					glyph("mask",tx+19.,ty-6.,27.,RUST)
-					txt("反扑前可用多段攻击破盾",tx+49.,ty,19.,BRASS,-1,0,strong,true)
+					txt("破盾可打断雷阵与坠星" if duel else "反扑前可用多段攻击破盾",tx+49.,ty,19.,BRASS,-1,0,strong,true)
 			var next=clickable(Rect2(895.,666.,199.,54.),"confirm")
 			var ink=FROST if next else BRASS
 			txt("下一页" if idx<4 else "关闭",940.,702.,21.,ink,105.,0,strong,true)
