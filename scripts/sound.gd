@@ -14,51 +14,108 @@ var current_air=""
 var silent=false
 var logic_only=false
 var duck=0.
-var dragon_voice
-var dragon_clips={}
-var dragon_key=""
-var dragon_speed=1
+var scene_voice
+var scene_clips={}
+var scene_key=""
+var scene_speed=1
+var scene_gain=.77
+var note_players=[]
+var note_index=0
+const ARIAS=["aegis","hunt","luna","dawn"]
+const LAUNCH={
+	"瞬斩":"cut","交叉刃":"thrust","掩护阵列":"brace","回风刃":"whirl","破晓三式":"cut","苍蓝守界":"thrust",
+	"脉冲弹":"bullet","弧光连射":"zap","霓虹散射":"spray","磁暴连锁":"tether","穿云五连":"bullet","霓虹乱流":"zap",
+	"星屑":"light","月相回旋":"orbit","雷云坠落":"cloud","坠星":"stone","银海潮汐":"wave","月陨天幕":"stone",
+	"电流针":"needle","生命回路":"link","群体修复":"scan","双向接驳":"screen","返航信标":"beacon","晨星复苏":"link"
+}
+
 func prepare_dragon():
-	if logic_only or not dragon_clips.is_empty():return
+	if logic_only or scene_clips.has("entry"):return
 	for key in ["entry","shift","defeat","talon","breath","prism","thunder","quake","midnight"]:
 		var path="res://audio/wyrm_"+key
-		dragon_clips[key]=[load(path+".wav"),load(path+"_fast.wav")]
+		scene_clips[key]=[load(path+".wav"),load(path+"_fast.wav")]
 
-func dragon(which,speed):
+func _play_scene(which,speed,volume):
 	if logic_only or silent or levels[1]<=.001:return
-	prepare_dragon()
-	dragon_key=which;dragon_speed=speed
-	dragon_voice.stream_paused=false
-	dragon_voice.stream=dragon_clips[which][speed-1]
-	dragon_voice.volume_db=linear_to_db(levels[1]*.77)
-	dragon_voice.play()
+	scene_gain=volume
+	scene_key=which;scene_speed=speed
+	scene_voice.stream_paused=false
+	scene_voice.stream=scene_clips[which][speed-1]
+	scene_voice.volume_db=linear_to_db(levels[1]*scene_gain)
+	scene_voice.play()
 	duck=.36
 
+func dragon(which,speed):
+	prepare_dragon()
+	_play_scene(which,speed,.77)
+
+func ultimate(who,speed):
+	_play_scene(ARIAS[who],speed,[.78,.84,.81,.575][who])
+
+func note(key,gain,pitch=1.):
+	if logic_only or silent or levels[1]<=.001:return
+	var voice=note_players[note_index%note_players.size()]
+	note_index+=1
+	voice.stream_paused=false
+	voice.stream=fx[key]
+	voice.volume_db=linear_to_db(maxf(.00001,gain*levels[1]*.63))
+	voice.pitch_scale=pitch
+	voice.play()
+
+func release(e,b,speed):
+	if e.burst and b.idx==e.track.size()-1:return
+	if e.name not in LAUNCH:return
+	var key=LAUNCH[e.name]
+	if e.name=="交叉刃" and b.idx==1:key="cut"
+	if e.name=="破晓三式":key=["thrust","whirl","cut"][b.idx]
+	if e.name=="苍蓝守界" and b.idx==0:key="brace"
+	var pitch=.96+.046*b.idx+.041*(speed-1)
+	if e.before[e.actor].burst>0:pitch-=.071
+	note("note_"+key,.72 if not e.burst else .69,pitch)
+
+func contact(e,beat):
+	if e.burst and beat.idx==e.track.size()-1:
+		duck=.40
+		return
+	var sample=["steel","shell","dust","static"][e.actor]
+	if e.name in ["弧光连射","磁暴连锁","霓虹乱流"]:sample="static"
+	if e.name=="雷云坠落":sample="toll"
+	if e.name=="破晓三式" and beat.idx==2:sample="toll"
+	var pitch=.975+.031*beat.idx
+	note("note_"+sample,.84 if beat.idx==e.track.size()-1 else .674,pitch)
+
 func finish_combo(time,stop):
-	if dragon_key=="" or not dragon_voice:return
+	if scene_key=="" or not scene_voice:return
 	var tail=1.-smoothstep(stop-.135,stop,time)
-	if tail<=.001:cancel_dragon()
-	else:dragon_voice.volume_db=linear_to_db(maxf(.00001,levels[1]*.77*tail))
+	if tail<=.001:cancel_scene()
+	else:scene_voice.volume_db=linear_to_db(maxf(.00001,levels[1]*scene_gain*tail))
 
-func pause_dragon(pause):
-	if dragon_voice and dragon_voice.stream:dragon_voice.stream_paused=pause
+func pause_scene(pause):
+	for player in note_players:
+		if player.playing or player.stream_paused:player.stream_paused=pause
+	if fracture_voice and (fracture_voice.playing or fracture_voice.stream_paused):fracture_voice.stream_paused=pause
+	if scene_voice and scene_voice.stream:scene_voice.stream_paused=pause
 
-func dragon_rate(speed):
-	if not dragon_voice or dragon_key=="" or speed==dragon_speed:return
-	if not dragon_voice.playing and not dragon_voice.stream_paused:return
-	var position=dragon_voice.get_playback_position()*dragon_speed/float(speed)
-	var locked=dragon_voice.stream_paused
-	dragon_speed=speed
-	dragon_voice.stream=dragon_clips[dragon_key][speed-1]
-	if position<dragon_voice.stream.get_length():dragon_voice.play(position)
-	dragon_voice.stream_paused=locked
+func scene_rate(speed):
+	if not scene_voice or scene_key=="" or speed==scene_speed:return
+	if not scene_voice.playing and not scene_voice.stream_paused:return
+	var position=scene_voice.get_playback_position()*scene_speed/float(speed)
+	var locked=scene_voice.stream_paused
+	scene_speed=speed
+	scene_voice.stream=scene_clips[scene_key][speed-1]
+	if position<scene_voice.stream.get_length():scene_voice.play(position)
+	scene_voice.stream_paused=locked
 
-func cancel_dragon():
-	dragon_key=""
-	if dragon_voice:
-		dragon_voice.stop()
-		dragon_voice.stream=null
-		dragon_voice.stream_paused=false
+func cancel_scene():
+	for v in note_players:
+		v.stop();v.stream=null;v.stream_paused=false
+	if fracture_voice:
+		fracture_voice.stop();fracture_voice.stream=null;fracture_voice.stream_paused=false
+	scene_key=""
+	if scene_voice:
+		scene_voice.stop()
+		scene_voice.stream=null
+		scene_voice.stream_paused=false
 
 var fracture_voice
 const CREATURE_GAIN={"wolf":.664,"bear":.724,"mantis":.65,"gargoyle":.65,
@@ -76,7 +133,13 @@ func _ready():
 		ambience.append({"p":_voice(),"gain":0.,"goal":0.})
 	for i in 16:pool.append(_voice())
 	fracture_voice=_voice()
-	dragon_voice=_voice()
+	scene_voice=_voice()
+	for i in 9:note_players.append(_voice())
+	for key in ARIAS:
+		var path="res://audio/aria_"+key
+		scene_clips[key]=[load(path+".wav"),load(path+"_fast.wav")]
+	for key in LAUNCH.values()+["steel","shell","static","dust","toll"]:
+		if not fx.has("note_"+key):fx["note_"+key]=load("res://audio/note_"+key+".wav")
 	for key in ["move","confirm","cancel","boost","attack","hit","guard","break","shatter","strike0","strike1","swing0","swing1","cast","heal","burst","victory","defeat","foot0","foot1","find","chime","turn","rank","open"]:
 		fx[key]=load("res://audio/"+key+".wav")
 	for kind in CREATURE_GAIN:
@@ -89,12 +152,12 @@ func _ready():
 		else:tracks[key]=m
 func set_levels(bg,fx_level):
 	levels=[bg,fx_level]
-	if dragon_voice:dragon_voice.volume_db=linear_to_db(maxf(.00001,fx_level*.77))
+	if scene_voice:scene_voice.volume_db=linear_to_db(maxf(.00001,fx_level*scene_gain))
 	_mix(0.)
 	if silent or fx_level<.001:
 		for p in pool:p.stop()
 		if fracture_voice:fracture_voice.stop()
-		cancel_dragon()
+		cancel_scene()
 func creature(kind,feeding,fast):
 	var id="drain" if feeding else kind
 	var clip="foe_"+id
@@ -159,7 +222,7 @@ func mute():
 
 
 func stop_all():
-	cancel_dragon()
+	cancel_scene()
 	current=""
 	current_air=""
 	duck=0.

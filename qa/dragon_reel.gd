@@ -40,6 +40,7 @@ func choose(b):
 	if b.ev.is_empty():
 		check(false,"executed choice")
 		return false
+	if not b.ev.burst:note("skill "+b.ev.name)
 	if b.ev.burst:
 		bursts[b.ev.actor]=true
 		note("burst "+b.ev.name)
@@ -72,6 +73,7 @@ func run():
 	entered.append("dragon")
 	var cue=""
 	var previous={}
+	check(b.stage.plate_name=="snowtrail" and b.stage.wild_model!=null,"snowtrail stage only")
 	note("arrival")
 	while frames-start<rate*240 and b.mode=="fight":
 		await tick()

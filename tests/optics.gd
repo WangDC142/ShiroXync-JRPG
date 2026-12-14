@@ -103,7 +103,11 @@ func run():
 	for key in keys:
 		var hh=139.
 		var kind=key.get_slice("_",0)
-		if s.HEIGHTS.has(kind):
+		if kind.begins_with("dragon"):
+			hh=411.*beast_frames.ratio(s.textures,"dragon",key)
+		elif kind.begins_with("p"):
+			hh=[141.,132.,146.,135.][int(kind.substr(1))%4]*s.textures[key].get_height()/60.
+		elif s.HEIGHTS.has(kind):
 			hh=s.HEIGHTS[kind]*beast_frames.ratio(s.textures,kind,key)
 		else:
 			var idx=int(key.substr(1))
@@ -111,18 +115,22 @@ func run():
 			if key[0]=="g":hh*=.92
 			elif key[0]=="a":hh*=[.94,.94,.99,.93,.94,.94,.98,.93][idx]
 			elif key[0]=="d" and idx>=4:hh*=.77
+		var slot=4 if (kind.begins_with("dragon") or s.HEIGHTS.has(kind)) else 0
 		for t in OFFSETS.size():
-			s._place(0,Vector2(815,585)+OFFSETS[t],hh,key,.4,Color("85e2e1"),0.,1.,false,false,0.,sin(t*.823)*3.2)
-			s.actors[0][1].hide();s.actors[0][2].hide()
+			s._place(slot,Vector2(815,585)+OFFSETS[t],hh,key,.4,Color("85e2e1"),0.,1.,false,false,0.,sin(t*.823)*3.2)
+			s.actors[slot][1].hide();s.actors[slot][2].hide()
 			if not await compare(key,t):break
+		s.actors[slot][0].hide()
 		print("BATTLE  ",key,"  h=",hh)
 	print("BATTLE PASS poses=",poses,"  compared=",samples,"  size=",size_changes,"  non_identical=",non_identical)
-	for k in s.HEIGHTS:
+	for k in s.HEIGHTS.keys()+["dragon2","dragon3"]:
+		var down=k+("_wind" if k=="wolf" else "_hurt")
+		var h=411.*beast_frames.ratio(s.textures,"dragon",down) if k.begins_with("dragon") else s.HEIGHTS[k]*beast_frames.ratio(s.textures,k,down)
 		for t in OFFSETS.size():
-			s._place(0,Vector2(820,550)+OFFSETS[t],s.HEIGHTS[k],k,.29,Color("eab083"),0.,1.,false,true,0.,0.)
-			s.actors[0][1].hide();s.actors[0][2].hide()
+			s._place(4,Vector2(820,550)+OFFSETS[t],h,down,.29,Color("eab083"),0.,1.,false,true,0.,0.)
+			s.actors[4][1].hide();s.actors[4][2].hide()
 			if not await compare("stun_"+k,t):break
-	print("BREAK PASS additional=",s.HEIGHTS.size(),"  non_identical=",non_identical)
+	print("BREAK PASS additional=",s.HEIGHTS.size()+2,"  non_identical=",non_identical)
 	s.hide()
 	var f=app.field
 	f.start(true)

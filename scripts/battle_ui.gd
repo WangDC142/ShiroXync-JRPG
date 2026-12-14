@@ -141,7 +141,7 @@ func _party_label(u,marked,can_select):
 	var top=at.y-app.stage.height_at(u.id)
 	if marked and can_select:
 		_hand(Vector2(at.x-55.,top+50.),HERB)
-	if u.guard or u.cover or u.burst>0:
+	if (u.guard or u.cover or u.burst>0) and (app.ev.is_empty() or u.id!=app.ev.actor):
 		var p=at+Vector2(-.0,7.)
 		draw_circle(p,12.,MUTED_INK,true,-1.,true)
 		glyph("guard" if u.burst==0 else "learn",p.x,p.y,17.,WATER if u.burst==0 else BRASS)
@@ -374,6 +374,18 @@ func _action_ribbon(view,actor,event):
 	var c=BRASS if actor<4 else Color("efac94")
 	var a=smoothstep(0.,.083,t)*(1.-smoothstep(event.duration-.16,event.duration,t))
 	var label=event.name
+	if event.burst:
+		a*=1.-smoothstep(1.047,1.341,t)
+		if a<.013:return
+		var tone=call("_hero_ink",event)
+		var y0=81.-6.*(1.-a)
+		_fade_strip(627.,y0-33.,346.,56.,alpha(JET,.762*a),.32)
+		center(label,630.,y0,340.,27.,alpha(FROST,a),strong,true)
+		for side in [-1.,1.]:
+			var point=Vector2(800.+side*79.,y0-11.)
+			_pip(point,4.8,alpha(tone,a))
+			ln(point.x+side*9.,point.y,point.x+side*53.,point.y,alpha(tone,a*.74),2.)
+		return
 	if event.has("dragon_move"):
 		# The sky is occupied by the dial, flight paths and lightning. Keep
 		# all six incantations at a fixed baseline in the clear foreground.
@@ -411,13 +423,15 @@ func _fight():
 	var can=app._can_order()
 	var valid=b.targets(app.active_skill) if can else []
 	if not act:call("_beast_idle",view)
+	elif actor<4 and app.ev_time>=app.cut:call("_hero_action",app.ev)
 	if view[4].get("duel",false):call("_dragon_status",view[4],act,selected,valid)
-	_draw_order(view,queue,rnd,app.ev.was_next if act else b.next_order)
+	var vignette=act and app.ev.burst and app.ev_time>=app.cut
+	if not vignette:_draw_order(view,queue,rnd,app.ev.was_next if act else b.next_order)
 	for i in range(4,7):
 		if view[i].hp>0 and not view[i].get("duel",false):_enemy_label(view[i],i in selected,i in valid,act,view[6].hp>0)
 	for i in 4:
 		_party_label(view[i],i in selected,i in valid)
-		_party_card(view[i],actor==i,i in valid,i in selected)
+		if not vignette:_party_card(view[i],actor==i,i in valid,i in selected)
 	if not act and actor>=0 and actor<4 and not app.auto_play:_command_row(actor)
 	else:_action_ribbon(view,actor,app.ev)
 	_combat_controls()

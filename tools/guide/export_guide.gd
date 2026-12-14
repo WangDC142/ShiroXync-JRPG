@@ -60,6 +60,12 @@ func _initialize():
 		areas.append(area)
 	for i in 4:
 		var info={"name":Rules.NAMES[i],"en":Rules.EN[i],"role":Rules.ROLES[i],"talent":Tour.TALENTS[i],"hint":Tour.TALENT_HINTS[i],"ultimate":Rules.UT[i],"skills":Book.LESSONS[i],"base":media("party/h"+str(i),true),"burst":media("party/h"+str(i+4),true)}
+		info.motion=[]
+		info.actions=preload("res://scripts/hero_motion.gd").TITLES[i]
+		for form in 2:
+			var set=[]
+			for cel in 6:set.append(media("encore/p%d_%d"%[i+4*form,cel],true))
+			info.motion.append(set)
 		output.people.append(info)
 	for kind in KINDS:
 		var r=Rules.BESTIARY[kind]
@@ -68,6 +74,15 @@ func _initialize():
 		if kind in Motion.LOOPS:
 			for k in 6:images.append(media("enemy/"+kind+"_walk"+str(k),true))
 		output.enemies.append({"id":kind,"name":r[0],"rank":r[1],"guard":r[3],"weak":r[4],"description":r[6],"cels":images,"poses":Motion.titles_for(kind),"walk":kind in Motion.LOOPS})
+		if kind=="dragon":
+			var boss=output.enemies[-1]
+			boss.forms=[images]
+			boss.phases=Rules.Dragon.PHASES
+			boss.weaknesses=Rules.Dragon.WEAK
+			for phase in [2,3]:
+				var cels=[]
+				for suffix in Motion.poses_for(kind):cels.append(media("enemy/dragon"+str(phase)+suffix,true))
+				boss.forms.append(cels)
 	for i in Files.SIDE.size():
 		output.cases.append({"name":Files.SIDE[i],"from":Files.GIVERS[i],"steps":Files.TASKS[i],"reward":loot_note(Files.PRIZES[i])})
 	var file=FileAccess.open(args[0],FileAccess.WRITE)

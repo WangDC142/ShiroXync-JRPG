@@ -1,6 +1,7 @@
 extends "res://scripts/field_ui.gd"
 
 func _draw():
+	_reset_spells()
 	if cinder_layer:cinder_layer.hide()
 	if dial_layer:dial_layer.hide()
 	if app==null:return
@@ -24,7 +25,7 @@ func _draw():
 			var hints=[["WASD","平移"],["SPACE","定格"],["F10","保存"],["H","隐藏"],["F2","返回"]]
 			if archive:
 				hints.push_front(["R","姿势"])
-				if not app.left_tab:hints.push_front(["TAB","形态"])
+				if not app.left_tab or KINDS[app.choice]=="dragon":hints.push_front(["TAB","形态"])
 				hints.push_front(["Q E","切换"])
 			var width=174.
 			for j in hints.size():tab_key(hints[j][0],817.-width*hints.size()*.5+width*j,843.,hints[j][1])

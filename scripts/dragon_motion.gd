@@ -6,6 +6,17 @@ const Flight=["_soar","_flap","_land","_raise","_claw","_flinch"]
 const HOME=Vector2(401.,577.)
 const TOUCHDOWN=2.05
 const ROAR=2.64
+const MOLT=.56
+const FORM=["dragon","dragon2","dragon3"]
+
+static func cel(phase,pose):
+	return FORM[clampi(phase-1,0,2)]+pose.trim_prefix("dragon")
+
+static func load_forms(textures):
+	for phase in [2,3]:
+		for suffix in ["","_step","_wind","_alt","_stride","_hurt"]+Flight:
+			var key=FORM[phase-1]+suffix
+			textures[key]=load("res://art/enemy/"+key+".png")
 
 static func motion(pose,shift,air,slow=false):
 	return ["dragon"+pose,shift*(.18 if slow else 1.),air*(.17 if slow else 1.)]

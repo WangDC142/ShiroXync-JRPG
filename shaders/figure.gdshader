@@ -10,6 +10,8 @@ uniform float ko=0.0;
 uniform float crack=0.0;
 uniform bool beast=false;
 uniform float cast=0.0;
+// Signed armour-growth front. Zero in every ordinary/idle frame.
+uniform float mantle=0.0;
 // Snap the projected pivot and relative vertex offsets separately in *physical*
 // framebuffer pixels. Rounding two absolute edges would make width/height swim.
 varying flat vec2 rect_min;
@@ -56,6 +58,19 @@ void fragment(){
 	col=mix(col,vec3(.58,.69,.83)*dot(col,vec3(.3,.56,.14)),crack*.58);
 	col=mix(col,tint,.032*light);
 	col=mix(col,vec3(1.),hit*.91);
+	if(abs(mantle)>.001){
+		// Build the facets in sprite coordinates, so neither the ice line
+		// nor the hot seams on the new plates can slide when the camera moves.
+		vec2 cell=floor(tc*texel_count);
+		float facet=abs(fract(cell.x/15.+floor(cell.y/10.)*.5)-.5);
+		float v=(1.-tc.y)*.79+.31*facet+.055*sin(cell.x*.163);
+		float k=abs(mantle)*1.18-v;
+		float shard=smoothstep(-.056,.056,k);
+		float line=1.-smoothstep(.015,.09,abs(k));
+		vec3 rune=mantle>0.?vec3(.12,.67,1.):vec3(1.,.18,.045);
+		col=mix(col,rune*(.51+facet*.56)+vec3(dot(col,vec3(.30,.55,.15))),.60*shard);
+		col+=line*(rune+vec3(.31,.32,.32))*.76;
+	}
 	float edge=outline*(1.-px.a);
 	// The new cels already carry a hand-weighted dark edge. Keep the ink
 	// through selection and use the same ground marker for both teams.

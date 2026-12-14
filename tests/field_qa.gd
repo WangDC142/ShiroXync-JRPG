@@ -472,9 +472,9 @@ func gallery():
 			if pass_id==0:
 				for variant in 2:
 					check(app.transformed==bool(variant),"model form")
-					for pose in 5:
+					for pose in 11:
 						app._process(.025)
-						var expected=["h","w","a","r","g"][pose]+str(id+4*variant)
+						var expected=(["h","w","a","r","g"][pose]+str(id+4*variant)) if pose<5 else "p%d_%d"%[id+4*variant,pose-5]
 						check(s.poses[slot]==expected,"hero preview "+expected)
 						if pose==0 or id==2 and variant==1:await snap("inspect_"+expected,1)
 						press(KEY_R)
@@ -494,6 +494,18 @@ func gallery():
 					press(KEY_R)
 				app._process(.03)
 				check(s.poses[slot]==kind,"collection pose wrap "+kind)
+				if kind=="dragon":
+					for phase in [2,3,1]:
+						press(KEY_TAB)
+						for suffix in s.Beasts.poses_for(kind):
+							app._process(.03)
+							var cel=["dragon","dragon2","dragon3"][phase-1]+suffix
+							check(s.poses[4]==cel,"dragon archive pose "+cel)
+							var foot=s.at(4)
+							var tex=s.textures[cel]
+							var radius=.5*s.height_at(4)*tex.get_width()/tex.get_height()
+							check(foot.x>=radius and foot.x+radius<1600. and foot.y<900. and foot.y-s.height_at(4)>.0,"dragon collection frame "+cel)
+							press(KEY_R)
 			press(KEY_E)
 		check(app.choice==0,"wrap collection")
 		press(KEY_Q);app._process(.03)

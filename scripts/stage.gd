@@ -1,7 +1,7 @@
 extends Node3D
 ## A calibrated perspective camera projects each plate over a vertical set and a
 ## wet horizontal platform. Feet, shadows, reflected quads and actors live in 3D.
-const Strike=preload("res://scripts/strike_track.gd")
+const Heroes=preload("res://scripts/hero_motion.gd")
 const SET_SHADER=preload("res://shaders/stage.gdshader")
 const FIG_SHADER=preload("res://shaders/figure.gdshader")
 const SHADOW_SHADER=preload("res://shaders/contact.gdshader")
@@ -19,6 +19,8 @@ const HEIGHTS=Beasts.HEIGHTS
 
 const Wyrm=preload("res://scripts/dragon_motion.gd")
 var duel=false
+var previous_form=1
+var dragon_form=1
 var cinema=""
 var cinema_time=.0
 var plate_name=""
@@ -147,12 +149,16 @@ func _ready():
 		locs.append(Vector2.ZERO)
 		pts.append(Vector2.ZERO)
 	for i in 8:
+		for pose in 6:
+			var key="p%d_%d"%[i,pose]
+			textures[key]=load("res://art/encore/"+key+".png")
 		for k in ["h","a","d","g","w","r"]:
 			var code=k+str(i)
 			textures[code]=load("res://art/party/"+code+".png")
 	for key in HEIGHTS:
 		Beasts.load_cels(textures,key)
 
+	Wyrm.load_forms(textures)
 	set_room(-1)
 
 func set_room(index,variant=""):
@@ -195,6 +201,23 @@ func height_at(i):
 func at(i,part=0.0):
 	return locs[i]-Vector2(0,heights[i]*part)
 
+# Release points are registered per hand-painted pose. Record the point
+# at the launch marker so a moving wrist cannot tow an airborne projectile.
+const SOCKETS=[
+	[Vector2(.16,.59),Vector2(.04,.05),Vector2(.213,.16),Vector2(.17,.54),Vector2(.038,.531),Vector2(.17,.83)],
+	[Vector2(.071,.71),Vector2(.047,.506),Vector2(.105,.668),Vector2(.048,.214),Vector2(.045,.449),Vector2(.064,.699)],
+	[Vector2(.148,.829),Vector2(.103,.166),Vector2(.139,.377),Vector2(.10,.478),Vector2(.16,.512),Vector2(.288,.089)],
+	[Vector2(.08,.476),Vector2(.176,.57),Vector2(.296,.119),Vector2(.402,.653),Vector2(.052,.451),Vector2(.099,.885)]]
+func emitter(i):
+	var sprite=poses[i]
+	var tex=textures[sprite]
+	var q=Vector2(.12,.51)
+	if sprite.begins_with("p"):q=SOCKETS[i][int(sprite.right(1))]
+	elif sprite.begins_with("r"):q=Vector2(.097,.844)
+	elif sprite.begins_with("a") and i==2:q=Vector2(.098,.123)
+	elif sprite.begins_with("w"):q=Vector2(.892,.273)
+	return at(i)+(q-Vector2(.5,1.))*tex.get_size()*height_at(i)/tex.get_height()
+
 func anchor(i):
 	if area<0:return HOME[i]
 	if i<4 and slots.size()==4:return slots[i]
@@ -234,7 +257,7 @@ func _place(i,p,h,tex,lit,accent,flash,opacity,ko,crack,cast,air):
 	mat.set_shader_parameter("ko",float(ko))
 	mat.set_shader_parameter("crack",float(crack))
 	mat.set_shader_parameter("cast",cast)
-	var radius=(h*1.07 if i<4 else width/px*1.02)
+	var radius=([141.,132.,146.,135.][i]*1.07 if i<4 else width/px*1.02)
 	shadow.mesh.size=Vector2(radius*px,radius*.78*px)
 	shadow.position=pos+Vector3.UP*.018
 	var sm=shadow.material_override
@@ -262,7 +285,14 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 	var cue=cinema if duel else ""
 	var tc=cinema_time
 	var action=not ev.is_empty()
-	var gesture=Strike.move(ev) if action else {}
+	dragon_form=1
+	if duel or (archive_actor==4 and units[4].kind=="dragon"):
+		dragon_form=units[4].phase
+		# An ally can cross a threshold mid-combo. Keep the same skin until
+		# the first bell blow in the transition, even during a shield break.
+		if action and ev.has("phase_shift"):dragon_form=ev.before[4].phase
+		elif cue=="shift" and tc<Wyrm.MOLT:dragon_form=previous_form
+	var gesture=Heroes.pose(ev) if action and ev.actor<4 else {}
 	var center=Vector2.ZERO
 	var zoom_to=1.0
 	var dim=1.0 if home else .99
@@ -279,6 +309,15 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 		center=(aim-Vector2(800,450))*.105*punch
 		zoom_to+=punch*(.105 if ev.burst else .054)
 		dim-=punch*(.4 if ev.burst else .11)
+		if ev.burst:
+			var final=ev.track[-1]
+			var gather=smoothstep(.0,.34,ev.time)*(1.-smoothstep(final.at-.58,final.at-.105,ev.time))
+			var drop=smoothstep(final.at-.21,final.at+.012,ev.time)*(1.-smoothstep(final.at+.12,ev.duration,ev.time))
+			zoom_to=1.+.114*gather+.092*drop
+			center.x+=([47.,78.,-122.,155.][ev.actor]*gather-81.*drop)*(.52 if slow else 1.)
+			center.y-=(41.+ev.actor*8.)*gather
+			dim=clampf(dim-.257*gather-.13*drop,.27,1.)
+			if slow:dim=lerpf(.97,dim,.54)
 		if ev.element=="破防":zoom_to=1.
 		# Short emphasis is locked to actual shield failure, including middle hits.
 		if ev.break_time>=0.:
@@ -378,24 +417,14 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 		if not home and not hero and is_ko:fade=0.
 		if act:
 			if ev.burst or ev.before[i].burst>0:ally_burst=true
-			if ev.element!="破防":
-				var stride=gesture.enter
-				var contact=gesture.stroke
-				var draw_back=gesture.wind*(1.-contact)
-				if ev.element=="斩击" and ev.hits.size()>0:
-					var id=ev.track[gesture.idx].hits[0].id
-					var dest=anchor(id)
-					var travel_x=clampf(p.x-dest.x-(168. if id==4 else 102.),70.,635.)
-					p.y+=clampf(dest.y-p.y,-85.,92.)*stride
-					p.x-=travel_x*stride+(contact*39.-draw_back*29.)*move_amount
-					air+=sin(stride*PI)*26.*move_amount
-					if gesture.idx%2==1 and gesture.stance=="r" and not ally_burst:air+=17.*move_amount
-				elif hero and ev.element not in ["治疗","防御"]:
-					var distance=47.
-					p.x+=(-1. if hero else 1.)*(distance*stride+(contact*27.-draw_back*12.)*move_amount)
-					air+=(gesture.lift*8.+sin(stride*PI)*10.)*move_amount
-				cast=maxf(cast,gesture.wind*(.29+contact*.39))
-				lit=maxf(lit,stride)
+			if hero:
+				var dest=anchor(ev.hits[0].id)
+				var offset=Heroes.travel(ev,gesture,p,dest,ev.before,slow)
+				p+=Vector2(offset.x,offset.y)
+				air=offset.z
+				cast=maxf(cast,gesture.pulse*.42)
+				lit=maxf(lit,.45+gesture.pulse*.55)
+				if i==1 and ally_burst:accent=Color("ff70ae")
 		if action and ev.last_hit.has(i):
 			var entry=ev.last_hit[i]
 			var hit=entry[1]
@@ -403,7 +432,7 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 			if hit.damage!=0:
 				var hold=.110 if hit.broken else .025
 				var power=1.-smoothstep(hold,hold+.172,age)
-				flash=power*(.94 if hit.broken else .79)
+				flash=power*(.206 if hit.damage<0 else (.94 if hit.broken else .79))
 				if hit.damage>0:
 					p.x+=power*(14. if hero else (-26. if hit.broken else -15.))*move_amount
 					if not hero and not is_ko and hit.broken:air=0.
@@ -412,14 +441,15 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 		if hero:
 			var idx=i+(4 if ally_burst else 0)
 			var stance="h"
-			if act and ev.element not in ["防御","破防"]:stance=gesture.stance
+			if act:stance=gesture.stance
 			elif not home and (u.guard or (act and ev.element=="防御")):
 				stance="g"
 			if not home and action and flash>.13 and ev.actor>=4:
 				stance="g" if ally_burst or u.guard or units[0].cover else "d"
-			if archive_actor==i:stance=["h","w","a","r","g"][archive_pose]
-			sprite=stance+str(idx)
-			if stance=="g":h*=.92
+			if archive_actor==i:stance=Heroes.GALLERY[archive_pose]
+			sprite=Heroes.pose_name(i,stance,ally_burst)
+			if stance is int:h*=textures[sprite].get_height()/60.
+			elif stance=="g":h*=.92
 			elif stance=="w":h*=[.88,.86,.92,.86,1.,.87,1.,.85][idx]
 			elif stance=="r":h*=[.86,.90,.91,.91,.93,.9,.94,.90][idx]
 			elif stance=="a":h*=[.94,.94,.99,.93,.94,.94,.98,.93][idx]
@@ -473,12 +503,19 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 				if kind in Beasts.FLOATERS:
 					sprite=Beasts.patrol(kind,clock+i*.43,0.,false,false,false)
 				elif kind=="mantis" and fposmod(clock+i,5.7)>.0 and fposmod(clock+i,5.7)<.67:sprite=kind+"_step"
+			if kind=="dragon" and i==4:
+				if duel and sprite=="dragon_flinch":p.x-=5.
+				sprite=Wyrm.cel(dragon_form,sprite)
+				# The newer wing tips extend higher. Leave room above the horns
+				# at the apex without changing the foot pivot or texel size.
+				if duel and air>0.:
+					var max_air=p.y-30.-h*Beasts.ratio(textures,kind,sprite)
+					air=minf(air,maxf(0.,max_air))
 			var initial_h=h
 			h*=Beasts.ratio(textures,kind,sprite)
 			if kind in Beasts.FLOATERS and not br:air+=(initial_h-h)*.55
 			# Set the weight of the crushing paw onto the snow, not above it.
 			if act and kind=="bear" and sprite=="bear_alt":air=0.
-			if duel and i==4 and sprite=="dragon_flinch":p.x-=5.
 			if duel and i==4 and action and is_ko:fade=1.
 
 		if is_ko:air=0.
@@ -494,6 +531,16 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 		if focus=="dialogue":fade=0.
 		if focus in ["archive","squad"]:fade=0.
 		_place(i,p,h,sprite,lit,accent,flash,fade,is_ko and hero,br,cast,air)
+		if act and hero:
+			for beat in ev.track:
+				if beat.sent and not beat.has("origin"):beat.origin=emitter(i)
+		if i==4:
+			var mantle=0.
+			if cue=="shift":
+				mantle=smoothstep(.055,Wyrm.MOLT,tc)*(1.-smoothstep(Wyrm.MOLT,1.13,tc))
+				if slow:mantle*=.56
+				if u.phase==3:mantle=-mantle
+			actors[4][0].material_override.set_shader_parameter("mantle",mantle)
 		if not hero and act:actors[i][0].material_override.render_priority=80
 
 func prepare_wild():

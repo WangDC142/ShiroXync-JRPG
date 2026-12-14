@@ -50,6 +50,7 @@ var ev={}
 var ev_time=0.0
 var ev_span=1.0
 var cut=0.0
+var portraits_seen={}
 var progress=0.0
 var decision_wait=0.0
 var start_clock=0.0
@@ -265,7 +266,7 @@ func page(page_name):
 	stage.cinema=""
 	stage.cinema_time=.0
 	if photo:_viewfinder(false)
-	if page_name!="fight":sound.cancel_dragon()
+	if page_name!="fight":sound.cancel_scene()
 	mode=page_name
 	overlay=""
 	popup_stack.clear()
@@ -349,10 +350,11 @@ func enter_battle(n,advanced=false,practice=true):
 		if battle.units[enemy_id].kind=="dragon":ui.prepare_breath()
 	stage.slots.clear()
 	stage.shake=.0;stage.blink=.0
-	sound.cancel_dragon()
+	sound.cancel_scene()
 	sound.music("boss" if n==2 else "battle","river_bank" if trail_owner else "")
 	ev={}
 	play_time=0.
+	portraits_seen.clear()
 	open_turn()
 	decision_wait=.7
 	intro=.4
@@ -380,7 +382,7 @@ func end_cue():
 
 func skip_entry():
 	if stage.cinema!="entry" or overlay!="":return
-	sound.cancel_dragon()
+	sound.cancel_scene()
 	stage.shake=.0;stage.blink=.0;stage.zoom=1.;stage.look=Vector2.ZERO;stage.dark=1.
 	end_cue()
 
@@ -478,32 +480,37 @@ func execute(si=0,target_id=-1,amount=0):
 	toast_time=0.
 	ev_time=0.
 	progress=0.
-	cut=1.12 if ev.burst else 0.
+	cut=.0
+	if ev.burst:
+		# First reveal gets the full hold. On repeat casts, compress only
+		# the announcing portrait, never a strike or the final spectacle.
+		cut=.744 if portraits_seen.has(ev.actor) else 1.12
+		portraits_seen[ev.actor]=true
 	ev_span=Strike.build(ev)
 	if ev.has("dragon_move"):sound.dragon(ev.dragon_move,speed)
-	elif ev.burst:sound.play("burst")
+	elif ev.burst:sound.note("burst",.93,1. if cut>1. else 1.217)
 	else:_cast_audio()
 
 func _cast_audio():
-	if ev.element=="破防":sound.play("cancel",.46)
-	elif ev.element=="治疗":sound.play("heal")
-	elif ev.element=="防御":sound.play("guard")
-	elif ev.element in ["星光","电弧"]:sound.play("cast",.46)
+	if ev.burst:sound.ultimate(ev.actor,speed)
+	elif ev.name=="防御":sound.note("guard",.93)
+	elif ev.name=="急救包":sound.note("heal",.81)
+	elif ev.element=="破防":sound.play("cancel",.46)
 
 func _launch(beat):
 	if ev.has("dragon_move"):return
+	if ev.actor<4:
+		sound.release(ev,beat,speed)
+		return
 	if ev.element in ["治疗","防御","破防"]:return
-	var pitch=1.+beat.idx*.036
-	if ev.actor>=4:
-		var enemy=ev.before[ev.actor]
-		sound.creature(enemy.kind,enemy.mode=="feed",speed>1)
-	else:sound.play("swing"+str((beat.idx+ev.actor)%2),.69,pitch)
+	var enemy=ev.before[ev.actor]
+	sound.creature(enemy.kind,enemy.mode=="feed",speed>1)
 
 func _impact(beat):
 	if ev.element in ["治疗","防御","破防"]:return
 	var finish=beat.idx==ev.track.size()-1
 	stage.shake=1.08 if beat.crack else (.65 if ev.burst and finish else (.42 if finish else .30))
-	stage.blink=.68 if beat.crack else (.31 if ev.burst else .12)
+	stage.blink=.61 if beat.crack else ((.27 if finish else .145) if ev.burst else .108)
 	if ev.has("dragon_move"):
 		var heavy=Dragon.heavy(ev.dragon_move)
 		stage.shake=(.84 if heavy else .54) if finish else .35
@@ -514,7 +521,7 @@ func _impact(beat):
 		# The sub and glass share a single stereo recording, even on group breaks.
 		sound.fracture()
 	elif ev.actor<4:
-		sound.play("strike"+str(beat.idx%2),.89 if finish else .76,1.+.024*beat.idx)
+		sound.contact(ev,beat)
 	else:sound.play("hit",.8)
 
 func _settle():
@@ -559,6 +566,7 @@ func _advance_frame(dt):
 		if ev.has("audio_end"):sound.finish_combo(ev.time,ev.audio_end)
 		if progress>=1.:
 			var shift=ev.has("phase_shift")
+			if shift:stage.previous_form=ev.before[4].phase
 			ev={}
 			if battle.units[4].get("duel",false) and battle.result=="win":start_cue("defeat")
 			elif shift and battle.result=="":start_cue("shift")
@@ -591,7 +599,7 @@ func _process(delta):
 	ui.queue_redraw()
 
 func push_overlay(name):
-	if mode=="fight":sound.pause_dragon(true)
+	if mode=="fight":sound.pause_scene(true)
 	if overlay!="":popup_stack.append([overlay,menu])
 	else:popup_stack.clear()
 	overlay=name
@@ -608,7 +616,7 @@ func pop_overlay():
 		menu=last[1]
 	else:
 		overlay=""
-		sound.pause_dragon(false)
+		sound.pause_scene(false)
 	last_hover=""
 	ui.reset_focus()
 	sound.play("cancel",.66)
@@ -654,7 +662,7 @@ func _adjust(d):
 	if menu in [0,1]:
 		sound_levels[menu]=clampi(sound_levels[menu]+d,0,10)
 		_apply_settings()
-	elif menu==2:speed=3-speed;sound.dragon_rate(speed)
+	elif menu==2:speed=3-speed;sound.scene_rate(speed)
 	elif menu==3:reduce_motion=not reduce_motion;_apply_settings()
 	elif menu==4:_toggle_fullscreen()
 	elif menu==5:still_idle=not still_idle;_apply_settings()
@@ -747,7 +755,7 @@ func _auto():
 
 func _speed():
 	speed=3-speed
-	sound.dragon_rate(speed)
+	sound.scene_rate(speed)
 	save()
 	sound.play("move")
 
@@ -1070,7 +1078,8 @@ func _refresh_model():
 	if not left_tab:collection_units[choice].burst=2 if transformed else 0
 	var name=Rules.BESTIARY[ui.KINDS[choice]][0] if left_tab else Rules.NAMES[choice]
 	var version="" if left_tab else ("　·　同步爆发" if transformed else "　·　常态")
-	var poses=stage.Beasts.titles_for(ui.KINDS[choice]) if left_tab else ["待机","蓄势","出招","回身","防御"]
+	if left_tab and ui.KINDS[choice]=="dragon":version="　·　"+Dragon.PHASES[collection_units[4].phase-1]
+	var poses=stage.Beasts.titles_for(ui.KINDS[choice]) if left_tab else stage.Heroes.titles(choice)
 	collection_caption=name+version+"　/　"+poses[stage.archive_pose]
 	photo_help=4.5
 	photo_feedback_time=0.
@@ -1079,11 +1088,16 @@ func _cycle_model(dir):
 	_show_model()
 	sound.play("move",.47)
 func _cycle_pose():
-	stage.archive_pose=posmod(stage.archive_pose+1,stage.Beasts.poses_for(ui.KINDS[choice]).size() if left_tab else 5)
+	stage.archive_pose=posmod(stage.archive_pose+1,stage.Beasts.poses_for(ui.KINDS[choice]).size() if left_tab else stage.Heroes.GALLERY.size())
 	_refresh_model()
 	sound.play("turn",.4)
 func _cycle_form():
-	if left_tab:_cycle_pose();return
+	if left_tab:
+		if ui.KINDS[choice]!="dragon":_cycle_pose();return
+		collection_units[4].phase=collection_units[4].phase%3+1
+		_refresh_model()
+		sound.play("chime",.42)
+		return
 	transformed=not transformed
 	_refresh_model()
 	sound.play("chime",.42)

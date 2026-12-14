@@ -214,6 +214,7 @@ func full_duel(hard):
 	var secs=Dragon.ENTRY+Dragon.DEFEAT
 	var turns=0
 	var seen={}
+	var portraits={}
 	var cancelled=0
 	var shifts=0
 	for step in 140:
@@ -229,7 +230,10 @@ func full_duel(hard):
 		if e.has("interrupted"):cancelled+=1
 		if e.has("phase_shift"):shifts+=1;secs+=Dragon.SHIFT
 		if e.has("dragon_move"):seen[e.dragon_move]=true
-		secs+=Track.build(e)+(1.12 if e.burst else .0)
+		secs+=Track.build(e)
+		if e.burst:
+			secs+=.744 if portraits.has(e.actor) else 1.12
+			portraits[e.actor]=true
 	check(c.result=="win" and shifts==2 and c.stats.breaks>=2,"winnable three-phase match")
 	if hard:check(cancelled>0 and c.stats.downs==0,"pressure rewards manual interrupt tactics")
 	else:check(seen.size()==6 and secs>=160. and secs<=200.,"standard pace and coverage")

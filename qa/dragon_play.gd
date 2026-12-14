@@ -14,7 +14,7 @@ const MARKS={
 	"thunder":[1.2,1.73,1.94,2.15,2.43],
 	"quake":[.87,1.18,1.48,1.86,2.32],
 	"midnight":[.91,1.66,2.03,2.43,3.16,3.48,3.98],
-	"shift_2":[.79],"shift_3":[.79],"defeat":[.36,.97,1.47]
+	"shift_2":[.79,.34,.52,1.15],"shift_3":[.79,.34,.52,1.15],"defeat":[.36,.97,1.47]
 }
 func tap(actor,key):
 	var press=InputEventKey.new();press.keycode=key;press.pressed=true;actor._input(press)
@@ -33,7 +33,10 @@ func inspect_body():
 	if unit.hp<=0 or not b.stage.actors[4][0].visible:return
 	observed+=1
 	var pose=b.stage.poses[4]
-	if unit.broken!=(pose=="dragon_hurt"):
+	var expected=unit.phase if b.ev.is_empty() or not b.ev.has("phase_shift") else b.ev.before[4].phase
+	if not pose.begins_with(b.stage.Wyrm.FORM[expected-1]) or (expected==1 and pose.length()>6 and pose[6]!="_"):
+		bad_frame="wrong form "+pose+" expected "+str(expected)
+	if unit.broken!=(pose==b.stage.Wyrm.cel(expected,"dragon_hurt")):
 		bad_frame="pose "+pose+" broken "+str(unit.broken)+" at "+str(b.play_time)
 	var at=b.stage.at(4);var h=b.stage.height_at(4)
 	var tex=b.stage.textures[pose];var r=tex.get_width()*.5*h/tex.get_height()
@@ -83,6 +86,9 @@ func run():
 		if b.stage.cinema!="":
 			var name=b.stage.cinema
 			if name=="shift":
+				var form=b.stage.previous_form if b.stage.cinema_time<b.stage.Wyrm.MOLT else b.battle.units[4].phase
+				if b.stage.dragon_form!=form:bad_frame="shift on wrong beat"
+				if b.battle.units[4].broken and b.stage.poses[4]!=b.stage.Wyrm.cel(form,"dragon_hurt"):bad_frame="shift broke collapse"
 				name+="_"+str(b.battle.units[4].phase)
 				if last_phase!=b.battle.units[4].phase:shifts+=1;last_phase=b.battle.units[4].phase
 			if name=="defeat":ko=true
@@ -134,7 +140,7 @@ func run():
 					if not e.shown[4].broken and age<.14:
 						hit_frames+=1
 						if age>.043:await photo_once("flinch")
-						if b.stage.poses[4]!="dragon_flinch":bad_frame="missing recoil"
+						if b.stage.poses[4]!=b.stage.Wyrm.cel(e.before[4].phase,"dragon_flinch"):bad_frame="missing recoil"
 					if e.last_hit[4][1].broken and age>.132 and age<.22:await photo_once("crack")
 	check(b.mode=="result" and b.battle.result=="win" and ko,"victory after collapse")
 	check(bad_frame=="" and observed>900 and hit_frames>5,"no false knockdowns and full sprite in frame "+str(observed)+" "+bad_frame)

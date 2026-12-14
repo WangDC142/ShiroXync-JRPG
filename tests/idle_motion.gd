@@ -120,6 +120,11 @@ func run():
 		app.battle.start(2,false,{},{"wave":[kind]})
 		await _stage_clip(s,4,"beast_"+kind)
 		await _stage_clip(s,4,"beast_"+kind,true)
+	for phase in [2,3]:
+		app.battle.start(2)
+		app.battle.units[4].phase=phase
+		await _stage_clip(s,4,"beast_dragon"+str(phase))
+		await _stage_clip(s,4,"beast_dragon"+str(phase),true)
 	app.page("archive")
 	s.still_idle=false
 	for j in 8:await _model_clip(s,j,false)
@@ -133,4 +138,4 @@ func run():
 	print("REAL IDLE DONE animated=",normal," locked=",frozen," multi_pose=",animated_switches," clean=",stable," comparisons=",samples," moved=",movement," size_changes=",size_changes," different_rgba=",non_identical," errors=",errors)
 	app.sound.stop_all()
 	for j in 16:await get_tree().process_frame
-	get_tree().quit(int(errors>0 or size_changes>0 or non_identical>0 or normal!=47 or frozen!=26))
+	get_tree().quit(int(errors>0 or size_changes>0 or non_identical>0 or normal!=49 or frozen!=28))

@@ -89,7 +89,7 @@ func _splinters(at,age,life,reach,ink,n,seed=1.,gravity=.7):
 func _dragon_scales(at,age,j,broken):
 	if age<.0 or age>.368:return
 	var point=at+Vector2(57.+24.*sin(1.7*j),-5.+19.*cos(j*4.1))
-	_splinters(point,age,.365,91.,BRASS if broken else JADE,13,j*3.3,1.12)
+	_splinters(point,age,.365,91.,BRASS if broken else Wyrm.HUES[app.stage.dragon_form-1],13,j*3.3,1.12)
 
 func _ground_wave(at,age,life,radius,color,shake=false):
 	if age<.0 or age>life:return
@@ -159,6 +159,7 @@ func _dragon_cue(u):
 	elif mode=="shift":
 		_dial(mid,235.+23.*smoothstep(.21,.81,t),color,fade*.94,t*2.,1.-smoothstep(.42,1.4,t))
 		_seals(mid,300.,t*2.,color,fade)
+		_molting(home,t,u.phase,fade,u.broken)
 		_ground_wave(home,t-.56,.76,319.,color)
 		_splinters(mid,t-.52,1.02,286.,color,46,2.,.16)
 		var heading=("Ⅱ    " if u.phase==2 else "Ⅲ    ")+Wyrm.PHASES[u.phase-1]
@@ -171,14 +172,14 @@ func _dragon_cue(u):
 	else:
 		var factor=smoothstep(.0,.24,t)*(1.-smoothstep(.6,1.97,t))
 		_dial(mid,260.*(1.-.61*smoothstep(.53,1.55,t)),color,factor*.81,t,1.)
-		_splinters(mid,t-.27,1.73,361.,JADE,103,1.73,-.26)
+		_splinters(mid,t-.27,1.73,361.,color,103,1.73,-.26)
 		_splinters(mid,t-.62,1.42,287.,SUN,58,1.1,-.56)
 		for j in 39:
 			var q=clampf((t-.21-.017*j)/1.19,.0,1.)
 			if q<=.0 or q>=1.:continue
 			var p=(mid+Vector2(192.*cos(j*3.45)*(1.+q*.41),136.*sin(j*7.19)-q*q*157.)).snapped(GRID)
-			box(p.x,p.y,3.*(j%5+1),3.,alpha(JADE,sin(q*PI)*.88))
-		_nova(mid,93.,JADE,sin(PI*clampf((t-.18)/1.42,.0,1.))*.67)
+			box(p.x,p.y,3.*(j%5+1),3.,alpha(color,sin(q*PI)*.88))
+		_nova(mid,93.,color,sin(PI*clampf((t-.18)/1.42,.0,1.))*.67)
 		_ground_wave(home,t-.62,1.,317.,color)
 
 func _dragon_caption(title,sub,y,ink,a,large):
@@ -203,6 +204,11 @@ func _dragon_status(u,acting,selected,valid):
 	var st=app.stage
 	var chosen=4 in selected
 	var boss_act=acting and app.ev.actor==4
+	if acting and app.ev.has("phase_shift") and u.phase!=st.dragon_form:
+		# HP and guard are live. The new weakness symbols arrive with the skin.
+		u=u.duplicate()
+		for key in ["weak","phase","intent","mark","second","mode"]:
+			u[key]=app.ev.before[4][key]
 	var tint=Wyrm.HUES[u.phase-1]
 	var x=397.
 	var y=650.
@@ -336,7 +342,7 @@ func _breath(e,t,targets):
 	var pos=stage.at(4,.72)+Vector2(92.,.0)
 	if t<1.02:
 		var k=smoothstep(.09,.82,t)*(1.-smoothstep(.84,1.04,t))
-		if stage.poses[4]=="dragon_wind":pos=call("_socket",4,.736,.147)
+		if stage.poses[4]==stage.Wyrm.cel(stage.dragon_form,"dragon_wind"):pos=call("_socket",4,.736,.147)
 		_seals(pos,127.,t*3.,SUN,k,32)
 		_nova(pos,56.,SUN,k)
 	for i in targets:_mark_ground(stage.pts[i],EMBER,t/1.43,i)
@@ -556,3 +562,43 @@ func _midnight(e,t,targets):
 				_nova(p,53. if end else 32.,tint,.95)
 			_ground_wave(home,age,.85,174. if end else 98.,tint,true)
 			if end:_splinters(dst,age,.93,201.,SUN,34,i,1.52)
+
+# Rime grows towards the spine, then old plates shear outwards. In the last
+# phase the falling plates are hot on one edge and split into drifting cinders.
+func _molting(feet,t,phase,opacity,down):
+	var hot=phase==3
+	var col=Color("ff9861") if hot else Color("9be8ff")
+	var lo=Color("ae303d") if hot else Color("3a79be")
+	var origin=feet-Vector2(0.,112. if down else 201.)
+	var burst=clampf((t-.56)/.941,.0,1.)
+	var rise=smoothstep(.012,.55,t)
+	var swell=1.-pow(1.-burst,2.64)
+	var faint=opacity*(1.-smoothstep(.54,.98,burst))
+	if app.reduce_motion:faint*=.57
+	for k in 23:
+		var a=k*2.39996+.39
+		var d=Vector2(cos(a),sin(a))
+		var orbit=Vector2(d.x,d.y*(.43 if down else .89))
+		var speed=93.+76.*sin(1.96*k)
+		var dist=343.-158.*rise+(51.+speed)*swell
+		var pos=origin+orbit*dist
+		pos.y+=burst*burst*(127. if not hot else -103.)
+		var dir=d.rotated((.19 if hot else -.08)+burst*(3.+(k%5)))
+		var width=dir.orthogonal()*(5.+k%6)*faint
+		var len0=(17.+21.*absf(cos(k*.91)))*faint
+		var tip=(pos+dir*len0).snapped(GRID)
+		var root=(pos-dir*len0*.688).snapped(GRID)
+		var mid=(pos+width).snapped(GRID)
+		var back=(pos-width).snapped(GRID)
+		if faint>.08:
+			tri(tip,mid,root,alpha(lo,.83*faint))
+			tri(tip,root,back,alpha(col,.91*faint))
+			draw_line(back,tip,alpha(FROST,faint),2.8,false)
+			if hot:_chip(tip,3.8,alpha(SUN,faint))
+	if hot:
+		_splinters(origin,t-.48,.85,324.,EMBER,37,4.2,-.78)
+	else:
+		for i in 3:
+			var z=clampf((t-.48-i*.035)/.72,.0,1.)
+			if z>.0 and z<1.:
+				_arc_px(origin,156.+i*19.+111.*z,.85,alpha(col,.75*sin(PI*z)),3.,i*2.06+z,i*2.06+z+1.43)

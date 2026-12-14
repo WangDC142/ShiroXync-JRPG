@@ -6,6 +6,13 @@ var out=""
 var errors=0
 var checks=0
 var fast=false
+const Motion=preload("res://scripts/hero_motion.gd")
+const CONTACTS={
+	"瞬斩":[4,1,"r",5],"交叉刃":[1,"r"],"回风刃":["r",4],"破晓三式":[1,"a",5],"苍蓝守界":[4,1,5],
+	"脉冲弹":[1,5,2,"a"],"弧光连射":[3,1,2],"穿云五连":[3,1,"a",2,5],"磁暴连锁":[3,"r"],"霓虹乱流":[1,5,3,2,1],
+	"星屑":[3,5,"a",0],"月相回旋":["r",3],"月陨天幕":[3,0],"坠星":[2,"a",0],"银海潮汐":[3,"r"],
+	"电流针":[0,"r","a",5]
+}
 func _ready():call_deferred("run")
 func verify(success,msg):
 	checks+=1
@@ -56,12 +63,14 @@ func battle(who,skill,speed,shield,name,targets=1,boost=0,lesson=-1):
 	for b in e.track:
 		step_until(app.cut+b.at-.144)
 		verify(e.shown[4].hp==hp,"following strike prematurely changed HP")
-		verify(app.stage.poses[who].begins_with("w"),"wind-up "+name+" "+str(b.idx)+" "+app.stage.poses[who])
+		var prep=Motion.key_at(Motion.KEYS[e.name],b.base-.144)[0]
+		verify(app.stage.poses[who]==Motion.pose_name(who,prep,e.burst),"wind-up "+name+" "+str(b.idx)+" "+app.stage.poses[who])
 		if n==0 and name in ["double","burst"]:await snap(name+"_wind")
 		step_until(app.cut+b.at+.009)
 		verify(e.landed==n and e.launches==n+1,"one launch per strike")
 		var cur=app.stage.poses[who]
-		verify(cur!=last and cur.begins_with("r" if n%2==1 else "a"),"contact pose "+cur)
+		var expected_pose=Motion.pose_name(who,CONTACTS[e.name][b.cue],e.burst)
+		verify(cur!=last and cur==expected_pose,"contact pose "+e.name+" "+cur+" expected "+expected_pose)
 		last=cur
 		verify(e.shown[4].shield==maxi(0,shield-n-1),"visible shield "+name)
 		verify(e.shown[4].hp<hp,"visible hp decreases")

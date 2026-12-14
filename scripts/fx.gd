@@ -1,35 +1,9 @@
-extends "res://scripts/dragon_fx.gd"
-
-func _bolt(a:Vector2,b:Vector2,col,amount,seed_id):
-	var vec=b-a
-	var perp=vec.normalized().orthogonal()
-	var path=PackedVector2Array()
-	for j in 19:
-		var k=j/18.
-		var offset=sin(j*75.133+seed_id*27.53)*sin(k*PI)*amount
-		path.append(a+vec*k+perp*offset)
-	draw_polyline(path,alpha(col,.21),12.,true)
-	draw_polyline(path,alpha(col,.85),4.,true)
-	draw_polyline(path,Color("f1fcff"),1.65,true)
+extends "res://scripts/finishers.gd"
 
 func _ellipse(p,rad,scale_y,col,w=2.1,start=0.,stop=TAU):
 	draw_set_transform(p,0.,Vector2(1.,scale_y))
 	draw_arc(Vector2.ZERO,rad,start,stop,56,col,w,true)
 	draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
-
-func _ring(p,r,col,t):
-	var q=clampf(t,0.,1.)
-	if q<.004 or q>.996:return
-	var a=sin(q*PI)
-	var rot=time*2.
-	var rad=r*(.76+q*.35)
-	for j in 2:
-		_ellipse(p,rad+j*9.,.39,alpha(col,a*(.85-j*.37)),2.4)
-	for k in 8:
-		var off=TAU*k/8.+rot
-		var v=p+Vector2(cos(off),sin(off)*.39)*(rad+3)
-		diamond(v.x,v.y,5.*a,alpha(WHITE,a))
-		_ellipse(p,rad-9.,.39,alpha(col,.62*a),4.,off,off+.37)
 
 func _sparkburst(p,col,t,scale_factor=1.,index=0):
 	if t<=.004 or t>=.996:return
@@ -197,6 +171,10 @@ func _impact_number(hit,age,dest,beat,group,heal):
 		head.x=dest.x+107.+(16. if beat%2 else .0)
 		head.y=dest.y+29.-t*35.
 	if hit.broken:head.y-=18.
+	if heal and hit.id<4:
+		head.y-=43. if hit.id!=app.ev.actor else 71.
+		head.x=minf(head.x,1511.)
+		if app.ev.burst and hit.id==3:head.x-=33.
 	var col=Color("b6ffe1") if heal or hit.damage<0 else (GOLD if hit.weak or hit.broken else WHITE)
 	var number=("+" if hit.damage<0 else "")+str(absi(hit.damage))
 	var status="复苏" if hit.revived else ("WEAK" if hit.weak and not hit.broken else "")
@@ -235,7 +213,8 @@ func _beast_idle(view):
 	if app.still_idle or app.reduce_motion or app.overlay!="" or app.photo:return
 	for i in range(4,7):
 		var unit=view[i]
-		if unit.hp<=0 or unit.broken or app.stage.poses[i]!=unit.kind:continue
+		var standing=app.stage.Wyrm.cel(unit.phase,"dragon") if unit.get("duel",false) else unit.kind
+		if unit.hp<=0 or unit.broken or app.stage.poses[i]!=standing:continue
 		var phase=time+(i-4)*1.896
 		var spot=Vector2.ZERO
 		var tone=BRASS
@@ -254,7 +233,10 @@ func _beast_idle(view):
 			"vendor":
 				spot=_socket(i,.683,.214);tone=Color("93dfe5")
 			"dragon":
-				_mist_puff(_socket(i,.792,.32),fposmod(phase+.671,3.641)/1.146,64.,19.,Color("ade6cb"))
+				var form=app.stage.dragon_form-1
+				tone=Wyrm.HUES[form]
+				_mist_puff(_socket(i,[.792,.801,.792][form],[.32,.309,.299][form]),fposmod(phase+.671,3.641)/1.146,64.,19.,tone)
+				if form>0:spot=_socket(i,.714 if form==1 else .707,.56 if form==1 else .53)
 		if spot!=Vector2.ZERO:
 			var pulse=pow(maxf(0.,sin(phase*2.77)),3.)*.664
 			if pulse>.016:
@@ -325,7 +307,7 @@ func _hostile_cast(e,id,dest,ground,age,col):
 				tri(at,tip,at+Vector2(7,0),alpha(FROST,.827*amplitude))
 			_snow_spray(ground,age,false)
 
-func _effects(e,t):
+func _effects(e,_progress):
 	var world=app.stage
 	var actor=e.actor
 	if app.ev_time<app.cut:
@@ -348,37 +330,24 @@ func _effects(e,t):
 		col={"wolf":Color("c4e6fa"),"bear":Color("f3c585"),"dragon":Color("89ddc0"),"gargoyle":Color("dfac88"),"jelly":Color("8de9e5"),"tortoise":Color("b6d1fc"),"spider":Color("ef8395"),"mantis":Color("b7d48b")}.get(e.before[actor].kind,col)
 		if e.before[actor].kind=="dragon" and e.before[actor].mode=="sweep":col=Color("ffc183")
 		if e.before[actor].mode=="feed":col=Color("a1e8cf")
-	var pos=world.at(actor,.54)
 	if contact and e.track.size()>0:
 		var start=e.time-e.track[0].start
 		_snow_spray(world.anchor(actor),start,e.before[actor].kind=="bear",true)
 	var heal=el=="治疗"
-	var support=heal or el=="防御"
-	var power=1.27 if e.burst else 1.+e.boost*.09
-	if el=="破防":
-		center("行动中断",pos.x-115,pos.y-44,230,27,GOLD,strong,true)
-		return
-	if e.burst:
-		col=[Color("80d7ff"),Color("ff78bb"),Color("c499ff"),Color("63ffde")][actor]
-		_ring(world.pts[actor],136.,col,clampf(t*1.28,0.,1.))
+	if actor<4:col=_hero_ink(e)
 	for b in e.track:
 		var age=e.time-b.at
 		if age<-.24 or age>.82:continue
 		var j=b.idx
 		var k=age/.295
-		var charge=sin(PI*clampf((age+.236)/.254,0.,1.))
-		if charge>.01 and not support:
-			star(pos.x+(-31 if actor<4 else 36),pos.y-16,25.*charge*power,alpha(col,charge))
-			if el in ["星光","电弧"]:_ring(world.pts[actor],76.,col,clampf((age+.229)/.26,0.,1.))
 		for hit in b.hits:
 			var id=hit.id
 			var dest=world.at(id,.53)
 			var ground=world.pts[id]
-			var spread=Vector2(14.*sin(j*2.3),17.*cos(j*3.5))*minf(1.,j)
 			if actor>=4 and actor==id:
 				_impact_number(hit,age,dest,j,e.track.size(),true)
 				continue
-			if not support:
+			if actor>=4:
 				if contact:
 					var kind=e.before[actor].kind
 					if kind in ["wolf","gargoyle","mantis","dragon","bear"]:
@@ -390,44 +359,13 @@ func _effects(e,t):
 					if kind in ["bear","tortoise"] and age>.0 and age<.367:
 						_ellipse(ground,39.+age*336.,.287,alpha(col,1.-age/.367),3.25)
 					_snow_spray(ground,age,kind in ["bear","tortoise","dragon"])
-				elif actor>=4:
-					_hostile_cast(e,id,dest,ground,age,col)
-				elif el=="斩击":
-					_slash(dest+spread,-.64+1.17*(j%2),k+.10,116.*power,col)
-				elif el=="星光":
-					var c=clampf((age+.174)/.174,0.,1.)
-					if c>0. and c<1.:
-						var tail=dest+spread+Vector2(143.-j%2*221.,-344.)*(1.-c)
-						var dir=Vector2(78.-j%2*112.,-164.)
-						tri(tail-Vector2(14,4),tail+Vector2(14,4),tail+dir,alpha(col,.63))
-						star(tail.x,tail.y,31.*power,WHITE)
-					if k>0. and k<1.:
-						_ring(ground,117.*power,col,k)
-						star(dest.x,dest.y,93.*power*(1.-k),alpha(col,1.-k))
-				elif el=="电弧":
-					if age>-.072 and age<.113:
-						_bolt(pos,dest+spread,col,23.*power,floor(time*21.)+j)
-						if hit.broken or e.burst:_bolt(dest+Vector2(80,-286),dest,col,43.,floor(time*17.)+3.)
-				else:
-					var c=clampf((age+.123)/.123,0.,1.)
-					if c>0. and c<1.:
-						var tip=pos.lerp(dest+spread,c)
-						var beam=(dest+spread-pos).normalized()
-						var tail=tip-beam*minf(pos.distance_to(tip),142.*power)
-						var flank=beam.orthogonal()*8.*power
-						tri(tail,tip-flank,tip+flank,alpha(col,.85))
-						draw_line(tail,tip,WHITE,3.*power,true)
-						draw_circle(tip,9.*power,alpha(col,.81))
-						star(tip.x,tip.y,18.,WHITE)
-				_sparkburst(dest+spread,col,k,power*(.77 if hit.broken else 1.),j+id)
-			else:
-				var life=clampf((t-.14)/.77,0.,1.)
-				var amp=sin(life*PI)
-				_ring(ground,72.,col,life)
-				for m in 11:
-					var p=ground+Vector2(57.*sin(m*2.77),-147.*fposmod(life+.12*m,1.))
-					star(p.x,p.y,amp*(5.+m%4*2.),alpha(col,amp*.89))
-				if el=="防御":symbol("guard",dest,38.*amp+.05,alpha(col,amp))
+				else:_hostile_cast(e,id,dest,ground,age,col)
+				_sparkburst(dest,col,k,.93,j+id)
+			if heal and age>=.0 and age<.683:
+				var recovery=16 if e.name=="晨星复苏" else (12 if e.name=="双向接驳" else 0)
+				var sp=mini(recovery,e.before[id].max_sp-e.before[id].sp+(12 if e.name=="双向接驳" and id==actor else 0))
+				if sp>0:
+					center("+%d SP"%sp,dest.x-54.,dest.y+44.,108.,18.,alpha(SPARK,1.-smoothstep(.34,.68,age)),strong,true)
 			if id==4 and hit.damage>0 and e.before[id].get("duel",false) and not hit.broken:
 				_dragon_scales(dest,age,j,e.shown[id].broken)
 			if hit.broken:
@@ -446,7 +384,3 @@ func _effects(e,t):
 		var opacity=clampf((e.duration-e.time)/.177,.0,1.)
 		_fade_strip(641.,755.,318.,44.,alpha(JET,.73*opacity),.29)
 		center(line,644.,785.,312.,22+int(3.*recent),alpha(ac,opacity),strong,true)
-
-	if not app.reduce_motion and e.burst and e.landed==0:
-		var flash=clampf((e.time-e.track[0].at)/.128,0.,1.)
-		if flash<1.:box(0,0,1600,900,alpha(col,.137*sin(flash*PI)))
