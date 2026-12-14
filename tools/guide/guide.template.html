@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>ShiroSync · 霜痕 | 地图、战斗与故障兽图鉴</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:#07111b;color:#ecf4f8;font:16px/1.75 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;--ink:#07111b;--muted:#acc0ce;--cyan:#7df1df;--gold:#ffcf89;--rule:#2a4356;--panel:#0d1d2b;--light:#11283a;--red:#ff948e}
+a{color:inherit;text-decoration:none}button,select,input{color:inherit;font:inherit;line-height:1.45;border:1px solid var(--rule);border-radius:4px;background:#0e1f2d;padding:.68em .95em;cursor:pointer;max-width:100%}input{cursor:text}button:hover,select:hover,summary:hover,.navlinks a:hover{color:var(--cyan);border-color:#55a79f}button:disabled{opacity:.43;cursor:default}:focus-visible{outline:3px solid var(--gold);outline-offset:4px}button[aria-pressed=true],.primary{background:var(--cyan);border-color:var(--cyan);color:#062528;font-weight:750}.primary{display:inline-flex;gap:32px;border:0;padding:.78em 1.5em;clip-path:polygon(0 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%)}.primary:hover{background:#b5fff6;color:#061b24}img{display:block;max-width:100%}svg{display:block}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.28}h2{font-size:clamp(28px,3vw,38px);letter-spacing:.055em}h3{font-size:21px}strong,b{font-weight:720}small,.sub{color:var(--muted);font-size:14px}.intro p,.note{color:#c3d2df}em{color:var(--gold);font-style:normal}kbd{font:650 .9em/1.2 Consolas,"Microsoft YaHei UI",monospace;border:1px solid #526e80;border-bottom-width:2px;border-radius:4px;display:inline-block;background:#112334;color:#e2fbff;white-space:nowrap;padding:.23em .48em;margin:0 .16em}code{overflow-wrap:anywhere;color:var(--cyan);font-size:.96em}.wrap{max-width:1310px;margin:auto;width:90%}.over,.eyebrow,.number,.en{font:650 12px/1.5 "Segoe UI",system-ui,sans-serif;letter-spacing:.16em;color:var(--cyan)}.over{font-size:13px;letter-spacing:.2em}.over:before,.eyebrow:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;transform:rotate(45deg);vertical-align:2px;margin:0 12px 0 2px}.en{color:var(--muted)}header{position:sticky;z-index:30;top:0;border-bottom:1px solid #42627570;background:#07111bf7;backdrop-filter:blur(10px)}.headwrap,.wordmark,.navlinks,.section-head,.split,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}.headwrap{height:68px}.wordmark{justify-content:start;gap:13px;white-space:nowrap}.wordmark b{font:900 23px/1 "Arial Narrow",Arial,sans-serif;letter-spacing:-.04em}.wordmark b span{color:var(--cyan)}.wordmark small{border-left:1px solid #35536b;padding-left:15px;font-weight:650}.seal{width:22px;height:22px;display:grid;place-content:center;position:relative;color:var(--cyan);border:2px solid;transform:rotate(45deg);margin:4px 5px}.seal:after,.seal:before{content:"";background:var(--cyan);position:absolute;width:4px;inset:3px 7px}.seal:after{transform:rotate(90deg)}.navlinks{gap:27px;font-size:14px;color:#cfdfeb;white-space:nowrap}.hero{isolation:isolate;min-height:465px;height:min(56vw,565px);position:relative;display:flex;align-items:center;overflow:hidden;background:#122435}.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 55%;z-index:-2}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06111bf7 0%,#06111bd9 26%,#08121c49 59%,#07111b19),linear-gradient(0deg,#07111b 0%,transparent 32%,#07111b17);z-index:-1}.hero h1{font-size:clamp(54px,6.4vw,86px);margin:20px 0 10px;letter-spacing:.08em;text-shadow:0 5px 34px #031727}.hero .subtitle{letter-spacing:.29em;font-size:13px;color:#d5e3ee;margin:0 0 24px;font-weight:650}.hero p{max-width:495px;font-size:18px;text-wrap:pretty;text-shadow:0 1px 5px #06111b;color:#e5eff4}.actions{display:flex;align-items:center;gap:35px;margin-top:32px}.actions a:not(.primary){border-bottom:1px solid #708b9b}.section{padding:72px 0 0}.section-head{align-items:end;margin-bottom:26px}.eyebrow{margin:0 0 9px}.divider{height:1px;background:var(--rule);flex:1;margin:0 10px 10px}.section-head .sub{max-width:44%;text-align:right;margin-bottom:4px}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#0d1e2b;border-block:1px solid var(--rule)}.steps article{padding:29px 32px 33px;min-width:0}.steps article+article{border-left:1px solid var(--rule)}.number{color:var(--gold);font-size:14px;display:block;margin-bottom:10px}.steps p{margin-top:13px;font-size:15px}.note{display:flex;align-items:flex-start;gap:12px;font-size:15px;margin-top:18px}.note b{white-space:nowrap;color:var(--cyan)}
+#atlas{padding-top:66px}.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}.tabs button{font-size:14px;padding:.65em .97em}.tabs button span{font-size:11px;opacity:.78;font-family:Consolas,monospace;margin-right:6px}.mapbox{background:#0a1926;border:1px solid #375469;overflow:hidden;border-radius:6px}.maptop{padding:20px 24px;align-items:center}.maptop h3{font-size:24px;display:inline-block;margin-right:15px}.maptop .en{white-space:nowrap}.maptop span:last-child{font-size:14px;color:var(--gold)}.mapbody{display:grid;grid-template-columns:minmax(0,1fr) 324px;align-items:stretch;border-top:1px solid var(--rule)}.mapout{min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;background:#06101a;position:relative}.mapscroll{position:relative;overflow:auto;scrollbar-color:#3e5f70 #0d1b28}.surface{position:relative;line-height:0;min-width:570px;isolation:isolate}.surface>img{display:block;width:100%}.surface:after{content:"";position:absolute;inset:0;background:#0008202f;pointer-events:none;z-index:1}.surface svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.pin{display:flex;justify-content:center;align-items:center;position:absolute;transform:translate(-50%,-50%);font:750 12px/1 "Microsoft YaHei UI",system-ui,sans-serif;min-width:22px;width:clamp(22px,1.75vw,27px);aspect-ratio:1;padding:0;color:var(--tag);border:1px solid var(--tag);background:#071520f5;box-shadow:0 1px 7px #000d;border-radius:50%;z-index:3}.pin.dest,.pin.source{color:#09202a;background:var(--tag);font-weight:900;border:2px solid white;box-shadow:0 0 0 3px #061523e6,0 0 0 4.5px var(--tag);z-index:5}.pin.dest{--tag:#ffcd71!important}.pin.source{--tag:#70ffe1!important}.pin:hover,.pin:focus-visible{z-index:10;transform:translate(-50%,-50%) scale(1.22);background:var(--tag);color:#091724}.pin[hidden]{display:none}.mapui{padding:21px;border-left:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center;gap:14px}.mapui label{display:block;font-weight:640;font-size:14px;color:#a4bdcf}.mapui select{display:block;font-weight:500;font-size:15px;width:100%;margin-top:6px;padding:.7em .63em;color:#f2f9fc}.routeBtns{display:flex;flex-wrap:wrap;gap:6px}.routeBtns button{font-size:14px;flex:1 1 auto;padding:.58em .75em}.mapui .eyebrow{font-size:11px;margin-bottom:4px}.mapui hr{width:100%;height:1px;border:0;background:var(--rule);margin:2px 0}.mapui h3{font-size:20px;color:var(--gold);margin-bottom:5px}.mapui p{color:#c1d4e0;font-size:14px;line-height:1.75}.mapui a{font-size:14px;color:var(--cyan)}.mapui .loc{min-height:110px;overflow-wrap:anywhere}.mapui .jump:empty{display:none}.legend{display:flex;flex-wrap:wrap;padding:12px 19px 15px;gap:9px 18px;font-size:13px;background:#0d1e2b;border-top:1px solid var(--rule)}.legend label{cursor:pointer}.legend input{accent-color:var(--cyan);margin-right:6px;vertical-align:-1px}.legend .hint{margin-left:auto;font-size:13px;color:var(--muted)}.linkline{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.linkline button{color:var(--cyan);font-size:13px;padding:.4em .64em}.footnote{font-size:14px;color:var(--muted);margin-top:12px}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.person{position:relative;background:linear-gradient(153deg,var(--glow),transparent 58%),#0c1c29;border:1px solid var(--rule);border-top:2px solid var(--tone);padding:22px 20px}.person .role{font-size:13px;letter-spacing:.12em;color:var(--tone)}.person h3{font-size:26px;margin:5px 0 0}.person .art{height:183px;display:flex;justify-content:center;align-items:flex-end;gap:7px;margin:13px 0 20px}.person .art img{width:48%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0px 4px 2px #050b1288)}.person b{color:var(--tone)}.person p{color:#b8cddd;font-size:14px;margin-top:5px;min-height:52px}.person details{margin-top:17px}.person summary{font-size:14px}.person .skill{padding:12px 0 0;font-size:13px;color:#bad0df}.skill strong{display:block;color:#e4f3fb}.compact{font-size:15px;line-height:1.8;color:#ccdfeb}
+.fight{display:grid;grid-template-columns:1.47fr 1fr;gap:30px;align-items:center}.fight img{border:1px solid var(--rule);border-radius:4px}.battle-tip{display:flex;flex-direction:column;gap:14px}.battle-tip b{color:var(--cyan);margin-right:8px}.battle-tip p{font-size:15px;line-height:1.85;color:#c6dae6}.battle-tip p+p{border-top:1px solid var(--rule);padding-top:13px}details summary{cursor:pointer;font-weight:660;color:#e8f6ff;line-height:1.6}details[open] summary{color:var(--cyan)}.drawer{background:#0c1b29;border:1px solid var(--rule);margin-top:12px;padding:18px 24px}.drawer[open]{padding-bottom:25px}.drawer summary small{margin-left:15px;font-weight:400}.drawer .compact{margin-top:15px}.drawers{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.drawers details{margin:0}.drawer ul,.drawer ol{padding-left:1.55em;margin-bottom:10px}.drawer li{padding-left:6px;margin-bottom:7px}.prize{color:var(--gold);display:block;margin-top:12px;font-size:14px}.keys{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px}.keygroup h3{font-size:20px;color:var(--cyan);padding-bottom:12px;border-bottom:2px solid #315264}.keygroup dl{margin:0}.keygroup div{display:grid;grid-template-columns:39% 61%;align-items:center;padding:12px 0;border-bottom:1px solid #223a4c;font-size:14px}.keygroup dt,.keygroup dd{margin:0}.keygroup dd{color:#c6d9e5}.storage{padding:25px 30px;border-left:3px solid var(--gold);background:#122332;margin-top:26px}.storage p{margin-top:7px}.storage strong{color:var(--gold)}footer{margin-top:80px;padding:27px 0 36px;border-top:1px solid var(--rule);color:var(--muted);font-size:13px}footer a{color:var(--cyan);white-space:nowrap}
+@media(max-width:1110px){.mapbody{grid-template-columns:minmax(0,1fr) 288px}.mapui{padding:16px}.navlinks{gap:18px}.steps article{padding:24px}.people{grid-template-columns:1fr 1fr}.person p{min-height:0}.fight{grid-template-columns:1fr;gap:21px}.roster{grid-template-columns:1fr 1fr}.maptop .en{display:none}}
+@media(max-width:910px){.mapbody{display:block}.mapui{border:0;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;align-items:start;padding:20px}.mapui .loc,.mapui .linkline,.mapui .routeBtns{grid-column:1/-1;min-height:0}.mapui hr{display:none}.mapui select{min-width:0}.mapui label{min-width:0}.steps{grid-template-columns:1fr}.steps article+article{border-left:0;border-top:1px solid var(--rule)}.steps article{padding:24px 27px}.wordmark small{display:none}.wrap{width:92%}.hero{height:auto;min-height:450px}.hero:before{background:linear-gradient(90deg,#06111be8,#09182759),linear-gradient(0deg,#07111b,transparent 50%)}.navlinks{gap:14px}.maptop span:last-child{white-space:normal}.keys{gap:28px;grid-template-columns:1fr}.drawers{grid-template-columns:1fr}}
+@media(max-width:660px){header{position:static}.headwrap{display:block;height:auto;padding-top:17px}.navlinks{overflow:auto;gap:20px;padding:15px 0}.hero{min-height:417px}.hero h1{font-size:53px}.hero p{font-size:16px}.hero .subtitle{font-size:11px;letter-spacing:.2em}.actions{gap:23px}.section,.section#atlas{padding-top:48px}.section-head{display:block}.section-head .sub{max-width:100%;text-align:left;margin-top:10px}.divider{display:none}.steps article{padding:22px}.people{grid-template-columns:1fr}.roster{grid-template-columns:1fr}.drawer{padding:15px}.drawer summary small{margin-left:5px}.drawer[open]{padding-bottom:16px}.storage{padding:18px}.maptop{align-items:flex-start;flex-direction:column;gap:4px;padding:16px}.mapui{padding:14px;gap:14px 9px}.mapui label select{font-size:13px}.legend{gap:7px 12px}.legend .hint{margin-left:0}.tabs{gap:5px}.tabs button{padding:.53em .6em}.tabs button span{display:none}.note{display:block}.note b{margin-right:6px}.footnote{font-size:13px}.person .art{height:168px}.person{padding:19px 24px}footer .row{align-items:start}.surface{min-width:540px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,.actions,.routeBtns,footer{display:none}.section{padding:18pt 0}.hero{min-height:260px}.wrap{width:100%}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.person,.keygroup,.drawer,.mapbox,.steps article{break-inside:avoid}}
+.rimeDex{padding:26px 0 0;margin-top:36px;border-top:1px solid var(--rule)}
+.dexTitle{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.dexTitle h3{font-size:24px}.dexTitle small{color:var(--muted)}
+#creatures{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin:22px 0 0}
+#creatures button{color:#c8d9e7;position:relative;background:transparent;border:none;border-bottom:2px solid #294455;border-radius:0;padding:8px 0 12px;display:flex;align-items:center;flex-direction:column;gap:9px;font-size:14px;white-space:nowrap}
+#creatures button:hover,#creatures button[aria-pressed=true]{color:var(--gold);background:linear-gradient(0deg,#a47d3b24,transparent);border-color:var(--gold)}
+#creatures img{height:67px;width:84%;object-fit:contain;object-position:center bottom;image-rendering:pixelated}
+.dexDetail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;margin-top:18px;background:linear-gradient(115deg,#11283a,#0b1a27 58%,#081521)}
+.dexView{height:330px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 52% 55%,#33516b99,transparent 66%)}
+.dexView:after{position:absolute;content:"";bottom:14%;width:51%;height:6%;background:radial-gradient(ellipse,#06121fbf,transparent 70%);border-radius:50%}
+#beastSprite{image-rendering:pixelated;position:absolute;max-width:none;bottom:17%;z-index:1}
+.dexData{padding:22px 32px 22px 0;min-width:0}.dexData h3{font-size:30px;letter-spacing:.08em}
+#beastWeak{color:var(--gold);font-size:15px;margin-top:12px}
+#beastLore{color:#c2d6e4;max-width:29em;font-size:15px;min-height:55px;margin-top:8px}
+.dexKeys,.dexFrames{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:15px}
+.dexKeys button,.dexFrames button{font-size:14px;border-radius:3px;padding:7px 15px}
+.dexFrames button{padding:5px 10px;border-color:transparent;background:transparent;color:var(--muted);font-size:13px}
+.dexFrames button:hover,.dexFrames button[aria-pressed=true]{color:var(--cyan);background:#17343d}
+.dexKeys button[hidden]{display:none}
+@media(max-width:1000px){#creatures{grid-template-columns:repeat(5,minmax(0,1fr))}.dexDetail{gap:12px}.dexView{height:290px}.dexData{padding-right:15px}}
+@media(max-width:660px){#creatures{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#creatures img{height:47px}#creatures button{font-size:13px;gap:5px;padding-bottom:6px}.dexDetail{grid-template-columns:100%;gap:0}.dexView{height:246px}.dexData{padding:0 18px 22px}.dexData h3{font-size:24px}.dexKeys{gap:6px}.dexKeys button{padding:7px 11px}.dexFrames{gap:2px}.dexFrames button{padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><style>
+body{--cyan:#8bdded;--gold:#f7cf8c;--ink:#0c111b;--panel:#111c29;--light:#1e3040;--rule:#293b4b;background:#0c111b;color:#f6f2e8}
+.hero .primary,.pineLinks button:last-child{background:#d4352c;color:#fffdf7;border:none;clip-path:polygon(6% 4%,100% 0,94% 94%,0 100%);padding-inline:1.6rem}
+.hero .primary:hover,.pineLinks button:last-child:hover{background:#ed493c;color:#fff}
+.hero-photo{object-position:62% 52%}
+.hero h1{letter-spacing:.045em}
+.pineGuide{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,28%);gap:34px;align-items:center;background:#101c29;overflow:hidden;padding:5px 30px 5px 5px;margin-bottom:26px}
+.pineChart{aspect-ratio:1000/734;position:relative;isolation:isolate}
+.pineChart img,.pineChart svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pineChart button{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(22px,2.5vw,35px);aspect-ratio:1;padding:0;min-width:0;border:1.5px solid #9bcddd;background:#0b111b;color:#ecfbff;border-radius:50%;font-size:clamp(11px,1.2vw,16px);font-weight:700;box-shadow:0 2px 6px #0008}
+.pineChart button.enemy{color:#fff;border-color:#ff8970;background:#ad2f27;border-radius:6px;transform:translate(-50%,-50%) rotate(45deg)}
+.pineChart button.enemy span{transform:rotate(-45deg)}
+.pineChart button[aria-pressed=true],.pineChart button:hover{z-index:1;color:#17191f;background:#ffda92;box-shadow:0 0 0 5px #fdd78c42,0 0 0 8px #ffda921a;border-color:#fff6d4}
+#pinePulse{animation:trail 2.8s linear infinite}
+@keyframes trail{to{stroke-dashoffset:-120.5}}
+.pineKey{padding:22px 0}.pineKey h3{font-size:clamp(22px,2vw,34px);margin:10px 0 12px;line-height:1.4}.pineKey p{color:#c9d6e0;line-height:1.9;margin:0 0 15px}
+.pineTargets{color:#ffd792;font-size:.95em;margin:12px 0 23px;line-height:1.85}.pineKey select{width:100%;margin:7px 0 15px;background:#0c1420}.pineKey label{color:#9db6ca;font-size:.9em}
+.pineLinks{display:flex;align-items:center;gap:12px}.pineLinks button{min-height:46px}.pineSteps article{background:#111b28}
+@media (max-width:960px){.pineGuide{grid-template-columns:1fr;padding:0;gap:0}.pineKey{padding:12px 24px 25px}.pineChart button{width:clamp(16px,4.5vw,32px);font-size:clamp(10px,2.7vw,16px)}}
+@media (prefers-reduced-motion:reduce){#pinePulse{animation:none}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap headwrap">
+<a class="wordmark" href="#top"><i class="seal" aria-hidden="true"></i><b>SHIRO<span>SYNC</span></b><small>霜痕 · 试玩手册</small></a>
+<nav class="navlinks" aria-label="章节"><a href="#trail">林道</a><a href="#winter">雪钟镇</a><a href="#guide">出勤</a><a href="#atlas">区域地图</a><a href="#team">小队</a><a href="#combat">战斗</a><a href="#cases">委托</a><a href="#keys">操作与存档</a></nav></div></header>
+<main><div class="hero"><img class="hero-photo" id="heroBg" alt=""><div class="wrap">
+<div class="over">SHIROSYNC　/　RIME　06.1</div><h1>霜痕</h1><div class="subtitle">雪钟镇　/　雾松林道</div>
+<p>钟楼的声音传不到山那边了。穿过下街东口的石桥，去两岸的林子里找找那对旧铃。</p>
+<div class="actions"><a href="#trail" class="primary">查看林道地图 <span>↓</span></a><a href="#bestiary">看怪物动作 ↓</a></div></div></div>
+<div class="wrap">
+<section class="section" id="trail" aria-labelledby="trail-heading">
+<div class="section-head"><div><div class="eyebrow">06.1　/　WHISPERING PINES</div><h2 id="trail-heading">雪线上的回音</h2></div><div class="divider"></div><span class="sub">点选地图上的图标，查看从林道入口出发的路线。红色标记表示巡逻起点。</span></div>
+<div class="pineGuide">
+<div class="pineChart" id="pineChart"><img id="pineImage" alt="雾松林道的两岸、双桥、三段石阶和中继塔"><svg viewBox="0 0 1000 734" aria-hidden="true"><polyline id="pineShade" fill="none" stroke="#121c29" stroke-width="7" stroke-linejoin="round"/><polyline id="pinePath" fill="none" stroke="#ffe4a0" stroke-width="3" stroke-linejoin="round"/><polyline id="pinePulse" fill="none" stroke="#fff9e8" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 24"/></svg></div>
+<div class="pineKey"><span class="eyebrow" id="pineCounter">01</span>
+<h3 id="pineTitle" aria-live="polite"></h3><p id="pineTips"></p>
+<div class="pineTargets" id="pineTargets"></div>
+<label for="pineSelect">选择目的地</label><select id="pineSelect" aria-label="林道目的地"></select>
+<div class="pineLinks"><button type="button" id="pinePrev" aria-label="上个地点">←</button><button type="button" id="pineNext">下一处　→</button></div></div></div>
+<div class="steps pineSteps">
+<article><span class="number">01　/　从下街出发</span><h3>沿灯火向东</h3><p>从钟楼下街往右穿过石桥，进入雾松林道。旧存档若停在教堂或广场，按 <kbd>M</kbd>，再按 <kbd>1</kbd> 回到下街东口。按住 <kbd>Shift</kbd> 可跑步。</p></article>
+<article><span class="number">02　/　主动接敌</span><h3>看清脚下的路</h3><p>只有领队和故障兽接触才开战。靠近时会出现红色叹号，及时拉开距离就能脱离。点击怪物可以追上去，右键取消。自动寻路不会躲开巡逻兽。</p></article>
+<article><span class="number">03　/　营地整备</span><h3>回篝火旁休整</h3><p>战斗胜利后可原地继续、学习技能或返回营地。休整才会恢复全队并刷新普通巡游兽。击败的守库熊和已经打开的宝箱会保留状态。</p></article></div>
+<p class="note"><b>即刻演练</b><span>在雪钟镇或林道自由探索时按 <kbd>F6</kbd>，或停步后按下手柄左摇杆。也可从暂停菜单下方进入「演练」。挑选九组对手之一，队伍按当前装备与技能满状态出战。演练不消耗物品，不发放奖励，离场回到原地。</span></p>
+<p class="note"><b>小队与物品</b><span><kbd>C</kbd> 查看小队，<kbd>K</kbd> 学习技能，<kbd>U</kbd> 换装，<kbd>I</kbd> 使用补给。商贩处用 <kbd>A</kbd> 和 <kbd>D</kbd> 切换购入与出售。单击列表预览，双击或按回车执行，出售非材料物品需要再次确认。</span></p>
+<details class="drawer"><summary>如何完成「雪线上的回音」</summary><ol class="compact"><li>离开下街后，先在巡林小屋前和商贩交谈。初次见面能收到一份急救包。</li><li>西岸铃在营地东北方石阶上层的西端。东岸铃在下游石桥对岸，靠近林地边缘。两边都可以先去。</li><li>过上游吊桥或走东岸石阶去北坡。解除守库熊的警戒，登上最后一段台阶，调查塔前的控制器。重启中继塔会获得饰品「第八声铃」。</li></ol></details>
+<p class="sub">按 <kbd>J</kbd> 查看行程，选中任务并确认追踪。用 <kbd>M</kbd> 打开地图，移动鼠标或按 <kbd>Tab</kbd> 切换目标，回车开始寻路。选中红色标记可查看领头怪的护盾、弱点和敌方数量，金边代表首领。到过雾松林道后，按 <kbd>M</kbd> 再按 <kbd>3</kbd> 可以回营地。</p>
+<details class="drawer"><summary>手柄操作 <small>按 Xbox 键位标示</small></summary><ol class="compact"><li>左摇杆移动，按住 RT 跑步。A 交互，B 返回，X 切换领队，Y 切换指引。</li><li>View 打开地图，十字键浏览目标，A 开始寻路。按 Y 进入快速前往列表，用十字键选择地点，再按 A 出发。</li><li>Start 打开菜单，Y 查看帮助。小队页面用 LB 和 RB 换页。取景时左摇杆平移，右摇杆环绕，A 拍照。</li><li>战斗时十字键上下选招、左右选目标，A 确认，B 返回，肩键调节增幅。按 X 切换倍速，Y 切换自动战斗。</li></ol></details>
+</section>
+<section class="section intro" id="winter">
+<div class="section-head"><div><div class="eyebrow">00　/　FROSTBELL</div><h2>报平安的钟声</h2></div><div class="divider"></div><span class="sub">打开 M 地图，按 2 前往雪阶广场。教堂门口可以远眺下街。</span></div>
+<div class="steps"><article><span class="number">01　/　雪阶广场</span><h3>先沿石阶往下走</h3><p>按 <kbd>S</kbd> 下山，按住 <kbd>Shift</kbd> 奔跑。靠近守阶人按 <kbd>E</kbd> 交谈。也可以点居民，队伍会走到跟前。按 <kbd>M</kbd> 打开本区地图，直接点目标图标。</p></article>
+<article><span class="number">02　/　钟楼下街</span><h3>去炉火边歇脚</h3><p>走进屋子，屋顶会隐去。下街西侧有面包房，东侧有间旅店。试着替见习生捎一封没有门牌的信，再去找教堂门前戴绿帽子的邮差。</p></article>
+<article><span class="number">03　/　祈光大教堂</span><h3>听风和管风琴</h3><p>从广场向上走，大门会自动打开。顺着地毯能到蓝焰祭坛，长椅后面通往西侧小堂。这里处于旧版全感接入网络，桌上的名册记下了它最后一次维护的日子。</p></article></div>
+<details class="drawer"><summary>需要带路时，展开查看铜铃、蜡烛和蓝焰的位置</summary><ol class="compact"><li>从大教堂往下走，和两段石阶之间的守阶人交谈。穿过南边路口前往钟楼下街。</li><li>到下街后向左，登上西边的两段楼梯，在房屋右侧调查铜铃。</li><li>从北口返回雪阶广场，沿正中的台阶一路向上走进教堂。进门后绕到第一排长椅后面，向左到西侧小堂点灯。</li><li>回到中央地毯，一路向北绕过红桌，走上祭台，按 E 靠近蓝焰。也可以先点灯，再敲铃。</li></ol></details>
+<p class="note"><b>雪镇取景</b><span><kbd>F2</kbd> 进入或退出取景。用 <kbd>Q</kbd>、<kbd>E</kbd> 环绕，<kbd>R</kbd>、<kbd>T</kbd> 调俯仰，鼠标拖动平移，滚轮缩放。<kbd>P</kbd> 定格，<kbd>V</kbd> 调景深，<kbd>N</kbd> 切换飘雪，<kbd>F12</kbd> 拍照。按 <kbd>Home</kbd> 复位。</span></p>
+<p class="sub">雪镇会自动保存。领队可用 Tab 或 1 至 4 切换。F1 显示帮助，G 切换追踪指引，B 静音。存档为 <code>winter.cfg</code>，无界面照片在 <code>photos</code> 文件夹中。两个篇章分别保存进度。6.1 首次找不到本篇章存档和备份时，会依次尝试读取 6.0 的 Rime、5.0 的 Snowtrail 和 4.0 的 Frostbell 进度。此后只写入 Rime61 文件夹。</p>
+</section>
+<section class="section" id="guide">
+<div class="section-head"><div><div class="eyebrow">01　/　FIRST SHIFT</div><h2>失响站台</h2></div><div class="divider"></div><span class="sub">在雪镇按 Esc，选择「失响站台」。从标题页可以开始探索、继续巡逻，或返回雪钟镇。</span></div>
+<div class="steps"><article><span class="number">01　/　报到</span><h3>向北走到全息沙盘</h3><p>按 <kbd>W</kbd> 走近雷欧，按 <kbd>F</kbd> 交谈。也可以直接点击他，小队会自行绕过桌椅。按 <kbd>G</kbd> 显示当前任务的路线。</p></article>
+<article><span class="number">02　/　整备</span><h3>学一招，再领补给</h3><p>每人开局有 2 JP。按 <kbd>K</kbd> 给律学「回风刃」。去左侧向军需官桐领两份急救包和一瓶汽水。买了芯片后按 <kbd>U</kbd> 装上。</p></article>
+<article><span class="number">03　/　出发</span><h3>搭东侧电梯去夜市</h3><p>先和台阶旁的程站长说话，再上楼去旧环线。遇到巡逻怪时，绕开它就能避战。想抢先行动，切换悠领队，再按 <kbd>R</kbd> 疾行冲上去。</p></article></div>
+<p class="note"><b>先看战斗</b><span>从标题页进「战术演练」可以直接选战场。演练使用独立属性与补给，结束后保留原有探索进度。</span></p>
+</section>
+<section class="section" id="atlas"><div class="section-head"><div><div class="eyebrow">02　/　CITY ATLAS</div><h2>十区巡逻图</h2></div><div class="divider"></div><span class="sub">点选图标或下拉列表，查看两地之间的步行路线。</span></div>
+<div id="tabs" class="tabs" role="group" aria-label="选择区域"></div>
+<div class="mapbox">
+<div class="maptop row"><div><h3 id="sectionName"></h3><span class="en" id="code"></span></div><span id="sky"></span></div>
+<div class="mapbody"><div class="mapout"><div class="mapscroll" id="mapscroll"><div class="surface" id="surface">
+<img id="mapImg" alt=""><svg id="mapLine" preserveAspectRatio="none" aria-hidden="true"><polyline id="routeShade" fill="none" stroke="#071421" stroke-linejoin="round" stroke-linecap="round" stroke-width="14"/><polyline id="route" fill="none" stroke="#77fff2" stroke-width="7" stroke-dasharray="12 11" stroke-linejoin="round" stroke-linecap="round"/></svg><div id="pins"></div></div></div></div>
+<div class="mapui"><label>从哪里出发<select id="start"></select></label><label>想去哪里<select id="target"></select></label>
+<div class="routeBtns"><button id="swap" type="button">互换起终点</button><button type="button" id="reset">从落点出发</button></div><hr>
+<div class="loc" aria-live="polite"><div class="eyebrow" id="category"></div><h3 id="pointName"></h3><p id="description"></p></div><div class="linkline" id="goTo"></div></div>
+</div><div class="legend" id="legend"><span class="hint">青色为起点，金色为终点。窄屏可左右滑动地图。</span></div></div>
+<p class="footnote">手册按游戏地形计算路线，列出全部 108 个地点，包含需要推进剧情才会出现的目标。移动人员和巡逻怪显示的是起始位置。路线不避开巡逻怪，经过时记得观察周围。</p>
+<p class="note"><b>游戏内导航</b><span>按 <kbd>J</kbd> 选中任务并确认追踪，按 <kbd>G</kbd> 开关路线。首次步行进入一个区域后，按 <kbd>M</kbd> 就能转乘到那里。点当前地区的地图可自设紫色标记，再按 <kbd>G</kbd> 取消标记。</span></p>
+</section>
+<section class="section" id="team"><div class="section-head"><div><div class="eyebrow">03　/　SQUAD</div><h2>一起行动的四个人</h2></div><div class="divider"></div><span class="sub">按 1 至 4 指定领队，按 R 使用现场能力。</span></div>
+<div class="people" id="profiles"></div>
+<p class="note"><b>升级和学习</b><span>小队共享经验，最高 Lv.15。升级会恢复全队。每位队员独立使用 JP，主动技替换第二条战斗指令，学会后可以免费换回。被动技学完立即生效。</span></p>
+<p class="note"><b>装备和补给</b><span>每人可装一个核心、一件防具和一件饰品。在装备页选背包中的新装备进行替换，选已穿戴的栏位可卸下。商店价格下方会显示替换后的属性变化。结晶残片可以卖给商人。</span></p>
+</section>
+<section class="section" id="combat"><div class="section-head"><div><div class="eyebrow">04　/　BATTLE</div><h2>轮到谁，谁上前</h2></div><div class="divider"></div><span class="sub">只有领队实际碰到地图上可见的故障兽，才会进入野外战斗。</span></div>
+<div class="fight"><img id="battleImg" loading="lazy" alt="林道实机战场。律前移，其他三人退回后排，敌人脚下显示剩余护盾和弱点。">
+<div class="battle-tip">
+<p><b>看行动顺序</b>左上角从左至右依次行动，右上角是小队状态。轮到谁，谁就走到前排。用上下键选招，左右键换目标。单体招式按一次确认可看伤害与削盾预估，再按一次出招。</p>
+<p><b>找弱点，打破防</b>每次命中弱点削 1 层护盾。破盾的那一击会震碎盾形光幕，并响起碎裂声。敌人破防后，本回合剩余时间和下回合都无法行动，期间承受 175% 伤害。下下回合开始时护盾回满，敌人重新行动。选中它就能看到恢复回合。</p>
+<p><b>分配增幅点</b>每次最多用 3 BP。每点让普通攻击多打一次，或让可增幅技能的伤害和治疗提高 50%。一轮不消耗 BP，下一轮获得 1 点，最多持有 5 点。</p>
+<p><b>同步爆发</b>同步达到 100 时选第五条指令。换装并施放绝技后，接下来两次行动的输出和治疗提高 35%。绘茉的爆发还能救起全队。</p></div></div>
+<p class="note"><b>试一次连击</b><span>按 F6 选「拟态售货机」。用初始技能让律先用交叉刃，将 4 层盾削到 2 层。悠再用弧光连射，第二段破盾，第三段立刻增伤。如果第 1 回合破盾，售货机要到第 3 回合才会恢复。两只水母仍会照常出招。</span></p>
+<div id="bestiary" class="rimeDex" aria-labelledby="dexHead">
+<div class="dexTitle"><h3 id="dexHead">故障兽图鉴</h3><small>选择故障兽，播放动作或点选单帧</small></div>
+<div id="creatures" role="group" aria-label="故障兽"></div>
+<div class="dexDetail">
+<div class="dexView" id="beastView"><img id="beastSprite" alt=""></div>
+<div class="dexData"><h3 id="beastName" aria-live="polite"></h3>
+<p id="beastWeak"></p><p id="beastLore"></p>
+<div class="dexKeys"><button id="beastPlay" type="button">▶　出招</button><button id="beastWalk" type="button">▶　巡逻</button><button id="beastReset" type="button">复位</button></div>
+<div class="dexFrames" role="group" aria-label="战斗姿势" id="beastFrames"></div>
+</div></div>
+<p class="footnote">图鉴用游戏原帧拆解动作。林道五种巡游兽有独立巡逻帧。图中护盾为标准难度，巡逻篇高压演练会提高护盾。</p>
+</div>
+
+</section>
+<section class="section" id="cases"><div class="section-head"><div><div class="eyebrow">05　/　REQUESTS</div><h2>街坊的六份委托</h2></div><div class="divider"></div><span class="sub">下面的折叠项包含路线和解谜提示，可按需展开。</span></div>
+<div class="drawers" id="optional"></div>
+<details class="drawer"><summary>主线与结案后的调查 <small>含首领名称与谜题顺序</small></summary>
+<ol class="compact"><li>在第七治安局找雷欧，搭东侧电梯到夜市。找程站长开启闸机，经台阶进入旧环线。</li><li>碰触并击败拟态售货机，再调查站台右侧车门。到此可以从东南隧道下行。再次调查车门可进入末班车厢。</li><li>在潮痕渠桥找入口旁的抢修员苇，依次接通信号桩。北岸和东北水闸这两处没有先后限制。</li><li>从东侧进入沉降街口，击败窥镜蛛。沿右侧折返坡道上行，调查中继器，再去东北端的裂隙。</li><li>在回声井先校准西侧星盘，再校准东侧星盘。接触中央北侧的代码巨龙。胜利后打开地图，转乘回第七治安局向雷欧复命。</li><li>结案后选择继续巡逻。搭沙盘西北侧的冷存电梯进入零度档案库，调查西库送达回执和东库原始音轨。打败出现的守卫，登上中央阶梯，在终端听完最后一段录音。</li></ol></details>
+<details class="drawer"><summary>三个容易错过的细节</summary><ul class="compact"><li>进入牵引机房后，先看入口西侧值班记录。按东、西、北的顺序合闸，操作失误可以重来。</li><li>末班车厢内调查第七个座位和纸鹤，再去东端的留声机，还原车厢录音。</li><li>在阿满面馆换四位不同的领队，分别调查窗边四人桌。夜班套餐可恢复全队，并让下一次野外战斗的初始同步增加 15，不会刷新巡逻怪。</li></ul></details>
+</section>
+<section class="section" id="keys"><div class="section-head"><div><div class="eyebrow">06　/　CONTROLS</div><h2>巡逻篇按键与存档</h2></div><div class="divider"></div><span class="sub">按 F11 或 Alt + Enter 切换窗口与全屏。</span></div>
+<div class="keys">
+<article class="keygroup"><h3>探索与交谈</h3><dl>
+<div><dt><kbd>WASD</kbd> 方向键</dt><dd>按住 Shift 切换跑姿，松开回到步行。也可点击地面寻路，途中按住 Shift 奔跑。</dd></div>
+<div><dt><kbd>F</kbd><kbd>E</kbd><kbd>Enter</kbd></dt><dd>靠近后交互。对话时用 F 或回车继续，Tab 跳过，左方向键回看上一句。</dd></div>
+<div><dt><kbd>1–4</kbd><kbd>Q</kbd><kbd>R</kbd></dt><dd>指定或轮换领队，R 发动现场能力。</dd></div>
+<div><dt><kbd>G</kbd><kbd>J</kbd><kbd>M</kbd></dt><dd>路线、任务、地图。滚轮或加减键可缩放探索镜头。</dd></div>
+<div><dt><kbd>Tab</kbd><kbd>Esc</kbd></dt><dd>打开小队终端、打开系统或返回。右键也可取消。</dd></div>
+</dl></article>
+<article class="keygroup"><h3>整备与交易</h3><dl>
+<div><dt><kbd>C</kbd><kbd>K</kbd><kbd>U</kbd><kbd>I</kbd></dt><dd>队伍、技能、装备、背包。按原快捷键关闭对应页面。</dd></div>
+<div><dt><kbd>W</kbd><kbd>S</kbd><kbd>F</kbd></dt><dd>上下选择，确认学习、使用或交易。鼠标单击商品只选中，点击购买按钮才会扣款。</dd></div>
+<div><dt><kbd>A</kbd><kbd>D</kbd></dt><dd>切换队员，或切换买入与出售。技能、装备和背包页也可按 1 至 4 选人。</dd></div>
+<div><dt><kbd>Q</kbd><kbd>E</kbd><kbd>Tab</kbd></dt><dd>切换终端标签页。按 Shift + Tab 可向前翻页。</dd></div>
+<div><dt><kbd>H</kbd><kbd>V</kbd></dt><dd>探索说明、探索时静音。</dd></div>
+</dl></article>
+<article class="keygroup"><h3>回合指令</h3><dl>
+<div><dt><kbd>A</kbd><kbd>D</kbd><kbd>W</kbd><kbd>S</kbd></dt><dd>上下选招，左右选目标。用回车或空格确认。单体技再确认一次目标，群体技直接发动。</dd></div>
+<div><dt><kbd>1–6</kbd><kbd>B</kbd></dt><dd>选择对应指令。B 为同步爆发，6 为急救包。鼠标点目标也能执行当前指令。</dd></div>
+<div><dt><kbd>Q</kbd><kbd>E</kbd> 滚轮</dt><dd>减少或增加本次使用的 BP。</dd></div>
+<div><dt><kbd>T</kbd><kbd>Tab</kbd><kbd>L</kbd></dt><dd>开关自动指挥、切换一倍与二倍速度、查看战斗记录。</dd></div>
+<div><dt><kbd>P</kbd><kbd>Esc</kbd><kbd>H</kbd><kbd>M</kbd></dt><dd>暂停、取消、战斗指南、静音。失败后可重试或撤到入口，保留战前物资。</dd></div>
+</dl></article>
+<article class="keygroup"><h3>实景取景</h3><dl>
+<div><dt><kbd>F2</kbd><kbd>F10</kbd></dt><dd>标题、行动档案、探索及手动指令时可取景。F10 保存当前原生尺寸的 PNG。平时按 F10 会保留游戏界面。</dd></div>
+<div><dt><kbd>WASD</kbd> 滚轮</dt><dd>平移、缩放。Home 复位，空格定格，H 隐藏提示。</dd></div>
+<div><dt><kbd>Q</kbd><kbd>E</kbd><kbd>Tab</kbd><kbd>R</kbd></dt><dd>在档案预览中切换对象、换装和切换待机、蓄势、出招、回身、防御五种姿势。查看故障兽时 Tab 也可切换姿势。</dd></div>
+<div><dt><kbd>F2</kbd><kbd>Esc</kbd> 右键</dt><dd>退出取景。取景时任务和战斗指令均暂停。</dd></div>
+<div><dt>系统设置</dt><dd>默认保留正常待机。想关闭角色和怪物的轻微浮动，可开「静止待机」。另有「减弱镜头运动」。</dd></div>
+</dl></article></div>
+<div class="storage"><strong>回到上次行动的位置</strong><p>探索时按 <kbd>F5</kbd> 保存手动档，<kbd>F9</kbd> 确认读取。任务推进、出入区域和战斗胜利会自动保存。重新开始会覆盖自动档，手动档保留。战斗中退出，下次从探索进度继续。</p>
+<p>按 Win + R 粘贴 <code>%APPDATA%\ShiroSync\Rime61</code> 打开数据目录。<code>districts.cfg</code> 保存自动档、手动档和偏好，<code>districts.cfg.bak</code> 是上一次备份，截图在 <code>captures</code> 子目录中。迁移到另一台电脑前，请先关闭游戏，再复制整个目录。</p>
+<p class="sub">这份手册完全离线，地点图和技能表来自本版工程。手册不会读取或改变游戏进度。</p></div>
+</section></div></main><footer><div class="wrap row"><span>SHIROSYNC　/　失响站台　·　第七治安局　/　Windows 6.1</span><a href="#top">返回顶部 ↑</a></div></footer>
+<noscript>互动地图需要浏览器允许本地 JavaScript。常用操作也可在「开始游戏.txt」中查阅。</noscript>
+<script id="data" type="application/json">__FIELD_DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const d=JSON.parse($('data').textContent);
+const areas=d.areas;
+(function pineMap(){
+ const place=$('pineChart'), menu=$('pineSelect'), pins=[];
+ const entries={
+ quarter:['商','巡林商贩','营地小屋门前。第一次见面后会开放交易。可以在这里买补给和装备，也可以把结晶残片换成信用点。'],
+ rest:['火','巡林营地','在篝火旁恢复全队，或者选择返回下街。只使用地图快传不会刷新敌人。'],
+ from_trail:['西','钟楼下街','这座石砌高架桥通回镇内。沿路往左走过两盏路灯，就能看见旅店和钟楼。'],
+ cache_w:['箱','西岸雪窝','顺着下层林道南边的小路，绕过矮岩，前往石桥西端下方。箱里有两份急救包和 59 信用点。'],
+ relay_w:['铃','西岸铃','从商贩小屋沿雪径向东，走营地东北方的石阶上高地。上阶后左转，在林缘找到第一只旧铃。'],
+ cache_ridge:['箱','水轮房外','上游吊桥的西北方有一块被松树遮住的空地。沿着林缘往北找，可以拿到「虹光矩阵」和 68 信用点。'],
+ relay_e:['铃','东岸铃','从下游石桥向东，穿过旧桥守卫的巡逻路段。铃就立在林道转弯处的北侧。'],
+ cache_e:['箱','东岸雪径','在东岸铃以南沿小路绕行，留意冻原狼群。这里有「海萤耳坠」和 80 信用点。'],
+ logbook:['簿','残缺的值班簿','东岸上层的残垣旁还放着一本值班簿，记下了两处信号铃的位置。'],
+ summit:['塔','北境中继塔','两岸信号铃接通，守库熊被击败后，到北坡塔前接上最后一段回路。'],
+ vista:['望','雪钟镇眺望处','北坡最高处向西走去，越过塔脚的几棵雪松，能从崖边望向家乡。'],
+ cache_summit:['箱','塔后藏箱','从塔前绕到东侧，树下的木箱里藏着「暮光怀表」和 132 信用点。'],
+ pine_wolf:['兽','雪径追迹','银鬃机械狼在营地东面的主路上巡逻。想避开它，可以走小屋前的岔道上石阶。'],
+ tree_wisp:['兽','碎光游群','三只水母沿西岸高地巡游。选择群体技能，可以同时削减多个目标的护盾。'],
+ stave:['兽','旧桥守卫','下游石桥的东端。先看盾牌下的弱点，再决定把增幅留给谁。'],
+ icepack:['兽','冻原狼群','东岸南侧的林地。可以等它们走远，再绕过去取补给箱。'],
+ watch:['兽','断翼守望者','上游吊桥东侧的巡逻队。先观察敌人的行动顺序，再决定要优先破谁的盾。'],
+ sentinel:['首','极昼守库熊','北坡石阶下方的守卫。留意它的护盾和下回合的行动，把多段攻击留给弱点。击败后不会再巡逻。']};
+ const list=Object.keys(entries).map(k=>d.pine.find(p=>p.id===k));
+ $('pineImage').src=d.paper;
+ let selected=0;
+ function choose(index){
+  selected=(index+list.length)%list.length;
+  const p=list[selected], entry=entries[p.id];
+  menu.selectedIndex=selected;pins.forEach((b,j)=>b.setAttribute('aria-pressed',String(selected===j)));
+  $('pineCounter').textContent='TRAIL    /    '+String(selected+1).padStart(2,'0')+'   ·   '+list.length;
+  $('pineTitle').textContent=entry[1];$('pineTips').textContent=entry[2];
+  const details=$('pineTargets');details.replaceChildren();
+  if(p.targets){
+   const groups=new Map();
+   for(const [name,guard,weak] of p.targets){
+    const text=name+'　盾 '+guard+'　'+weak.join(' / ');groups.set(text,1+(groups.get(text)||0));
+   }
+   for(const [text,count] of groups){const row=document.createElement('div');row.textContent=text+(count>1?'  × '+count:'');details.append(row)}
+   const prize=document.createElement('div');prize.textContent=p.prize[0]+' 信用点　'+p.prize[1]+' EXP　'+p.prize[2]+' JP';details.append(prize);
+  }
+  ['pineShade','pinePath','pinePulse'].forEach(id=>$(id).setAttribute('points',p.steps.map(pair=>pair.join(',')).join(' ')));
+ }
+ list.forEach((p,i)=>{
+  const entry=entries[p.id],pin=document.createElement('button'),icon=document.createElement('span');
+  pin.type='button';pin.title=entry[1];pin.setAttribute('aria-label',entry[1]);pin.className=p.type==='beast'?'enemy':'';
+  pin.style.left=(p.at[0]/10)+'%';pin.style.top=(p.at[1]/7.34)+'%';icon.textContent=entry[0];pin.append(icon);place.append(pin);
+  pins.push(pin);pin.onclick=()=>choose(i);menu.add(new Option(entry[1],p.id));
+ });
+ menu.onchange=()=>choose(menu.selectedIndex);$('pineNext').onclick=()=>choose(selected+1);$('pinePrev').onclick=()=>choose(selected-1);choose(4);
+})();
+const types={
+ home:['起','转乘落点','#7bf9e3',0],exit:['出','区域出口','#7bf9e3',0],
+ talk:['人','交谈','#cde1ff',1],shop:['商','购买与出售','#ffdb92',1],rest:['休','休整与用餐','#9ff0bb',1],
+ read:['查','调查','#dab8ff',2],relay:['桩','终端与机关','#dab8ff',2],item:['物','线索','#dab8ff',2],chest:['箱','补给箱','#ffd279',3],
+ foe:['敌','巡逻队','#ff9385',4],boss:['首','特殊敌人','#ff847d',4]
+};
+const hints={
+ start:'从地图转乘到本区时，小队在这里落地。步行过区时的入口可能不同。',
+ leo:'在沙盘正南侧与雷欧交谈。接到任务后，乘大厅东侧电梯出发。',clinic:'免费休整，补满 HP、SP 和现场能力。普通巡逻怪刷新，已击败的首领保持清除。',camp:'免费休整。附近的救援车也能购买补给。',
+ supply:'第一次交谈可领急救包和汽水。商品包括芯片、风衣和饰品。',lift:'先在沙盘前接到出勤任务，再搭电梯。',vault:'主线结案后，沙盘西北侧的冷存电梯恢复运行。',master:'与程站长对话后，台阶上方的旧线入口开放。',metro:'先和阶梯旁的程站长说话。',tech:'第一次可以选择接下停电委托，或者先看商品。任务进行中也能购物。',cook:'阿满等着人给她哥带一碗面。店铺入口在摊位西北侧。',eat_in:'进店后可调查借伞架、吃夜宵，或者和队友聊几句。',
+ train_door:'先解决拟态售货机，再调查一次车门确认乘客情况。第二次调查即可进入车厢。',service:'从站台左侧的检修车进入牵引机房。',ticket:'接受雨衣客的委托后，半截车票才会出现。',tunnel:'确认末班车乘客情况后，沿站台东南边下行。',repair:'与抢修员交谈后，再去接通北岸和水闸的两座信号桩。',post_a:'经中段的台阶向北上行。',post_b:'绕过废弃电车，沿东北弯道上行。',east:'接通两座信号桩后可以东行。',rift:'调查中继器后，东北侧的裂隙才会开放。',relay:'先处理街口的窥镜蛛，再沿东侧坡道上行。',sleep:'带好急救包，可以在这里帮助住民。',tag:'南环路上的旧终端，关联夜市投递机的委托。',log6:'值班记录里写着三处断路器的顺序。',gate_w:'从日落的方向开始。',gate_e:'西侧星盘亮起后再调查这里。',wyrm:'两座星盘校准后，目标出现在阶梯前。',custodian:'在两翼找齐档案线索后，守卫会回到中央通道。',last_bell:'中央通道畅通后，登上台阶调查终端。',cab_audio:'检查座位与纸鹤，再来这里听录音。',supper:'夜班套餐恢复全队，下一场野外战斗初始同步增加 15。',table:'换领队调查四人桌，可以听到不同的谈话。',jukebox:'切换店内正在播放的曲目。',umbrellas:'调查门帘右侧的借伞架，接取「借给下一站」。',yellow:'调查黄伞上的借用牌。',postman:'夜市东南侧护栏边的投递机，正在寻找一位特殊收件人。',cat:'这只黑猫叫芝麻，喜欢待在夜市的西边。'
+};
+const tips={talk:'走近后按 F 说话。对话可能随任务进展变化。',shop:'与店主交谈，按 A 或 D 切换购买和出售。',rest:'走近后按 F 查看休整选项。',read:'靠近按 F 调查。重要发现会写入小队终端。',relay:'走近并按 F 操作，部分终端需要先完成相关任务。',item:'部分线索只在接到相关委托后出现。',exit:'从这里步行切换区域。首次到达后，地图可直接转乘。'};
+const node=(t,cl='',text='')=>{const n=document.createElement(t);if(cl)n.className=cl;if(text)n.textContent=text;return n};
+const add=(p,t,c='',s='')=>{const el=node(t,c,s);p.append(el);return el};
+const pad=n=>String(n).padStart(2,'0');
+$('heroBg').src=d.snow;$('battleImg').src=d.battle;
+let zone=0,source=0,dest=1;
+const show=[true,true,true,true,true];
+function selectZone(idx){
+ zone=idx; const a=areas[idx]; source=0;
+ const focus=['leo','master','mimic','repair','lens','gate_w','log6','spool_l','seat7','table'];
+ dest=a.nodes.findIndex(o=>o.id===focus[idx]);if(dest<0)dest=1;
+ Array.from($('tabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===idx)));
+ $('sectionName').textContent=a.name;$('code').textContent=a.en;
+ $('sky').textContent=a.label+'　/　'+a.weather+(a.lv?'　·　建议 Lv.'+a.lv:'　·　安全区');
+ $('mapImg').src=a.img;$('mapImg').alt=a.name+'区域平面图';
+ $('mapImg').width=a.size[0];$('mapImg').height=a.size[1];$('mapImg').style.height='auto';
+ $('mapLine').setAttribute('viewBox','0 0 '+a.size.join(' '));
+ for(const key of ['start','target','pins'])$(key).replaceChildren();
+ a.nodes.forEach((o,i)=>{
+  const spec=types[o.role];const btn=add($('pins'),'button','pin',spec[0]);
+  btn.type='button';btn.setAttribute('aria-label',o.name);btn.title=o.name;
+  btn.style.left=(o.at[0]/a.size[0]*100)+'%';btn.style.top=(o.at[1]/a.size[1]*100)+'%';btn.style.setProperty('--tag',spec[2]);
+  btn.onclick=()=>{dest=i;refresh(false)};
+  for(const key of ['start','target']){const opt=add($(key),'option','',spec[0]+'　'+o.name);opt.value=i}
+ });refresh(true);
+}
+function refresh(scroll){
+ const a=areas[zone];const first=a.nodes[source],last=a.nodes[dest];
+ $('start').value=String(source);$('target').value=String(dest);
+ const key=Math.min(source,dest)+'-'+Math.max(source,dest);
+ let via=(a.paths[key]||[]).slice();if(source>dest)via.reverse();
+ const coords=source===dest?'':[first.at,...via,last.at].map(p=>p.join(',')).join(' ');
+ for(const id of ['route','routeShade'])$(id).setAttribute('points',coords);
+ const pins=Array.from($('pins').children);
+ pins.forEach((b,i)=>{
+  const spec=types[a.nodes[i].role];const active=i===source||i===dest;
+  b.hidden=!active&&!show[spec[3]];b.className='pin'+(i===source?' source':i===dest?' dest':'');
+  b.textContent=i===source?'起':i===dest?'终':spec[0];
+  b.setAttribute('aria-pressed',String(i===dest))
+ });
+ if(scroll){const sc=$('mapscroll');sc.scrollLeft=Math.max(0,pins[dest].offsetLeft-sc.clientWidth/2)}
+ $('pointName').textContent=last.name;$('category').textContent=types[last.role][1]+(last.mobile?'　/　移动中':'');
+ const extra=last.pack?'敌方成员有'+last.pack+'。领头敌人的弱点为'+last.weak+'。':last.loot?'内有 '+last.loot+'。':'';
+ $('description').textContent=(hints[last.id]||(!extra?tips[last.role]||'':''))+(extra?' '+extra:'');
+ $('goTo').replaceChildren();
+ if(last.link!==undefined){
+  const goto=add($('goTo'),'button','','查看 '+areas[last.link].name+' →');
+  goto.onclick=()=>selectZone(last.link)
+ }else if(source!==dest){
+  const set=add($('goTo'),'button','','以此处为下一段起点');
+  set.onclick=()=>{source=dest;refresh(false);$('target').focus()}
+ }
+ $('swap').disabled=source===dest;$('reset').disabled=source===0;
+}
+areas.forEach((a,i)=>{const b=add($('tabs'),'button');add(b,'span','',pad(i+1));b.append(a.name);b.onclick=()=>selectZone(i)});
+['出入口','人物与商店','调查与机关','补给箱','故障兽'].forEach((label,i)=>{
+ const l=node('label');const c=add(l,'input');c.type='checkbox';c.checked=true;c.onchange=()=>{show[i]=c.checked;refresh(false)};
+ l.append(label);$('legend').insertBefore(l,$('legend').lastElementChild);
+});
+$('start').onchange=e=>{source=Number(e.target.value);refresh(false)};
+$('target').onchange=e=>{dest=Number(e.target.value);refresh(true)};
+$('swap').onclick=()=>{[source,dest]=[dest,source];refresh(true)};
+$('reset').onclick=()=>{source=0;refresh(true)};
+selectZone(0);
+d.people.forEach((hero,i)=>{
+ const el=add($('profiles'),'article','person');const c=['#8ccfff','#76f2df','#c5afff','#a1efc4'][i];
+ el.style.setProperty('--tone',c);el.style.setProperty('--glow',c+'22');
+ add(el,'div','role',pad(i+1)+'　/　'+hero.role);add(el,'h3','',hero.name);const p=add(el,'div','art');
+ for(const key of ['base','burst']){const img=add(p,'img');img.src=hero[key];img.alt=hero.name+(key==='base'?'常态':'爆发装');img.loading='lazy'}
+ add(el,'b','',hero.talent);add(el,'p','',hero.hint+'。');const more=add(el,'details');add(more,'summary','','技能与爆发');
+ hero.skills.forEach(s=>{const a=add(more,'div','skill');add(a,'strong','',s[0]+'　Lv.'+s[1]+' / '+s[2]+' JP');a.append(s[3])});add(more,'div','skill','同步爆发　·　'+hero.ultimate)
+});
+(function bestiary(){
+ const sprites=$('beastSprite'),view=$('beastView'),buttons=[],frames=[];
+ const titles=['待机','出招','蓄势','迈步','疾行','失衡'];
+ let entry=null,images=[],job=0,frame=0;
+ function scaleSprite(){
+   if(!images.length||!images.every(im=>im.naturalHeight>0))return;
+   const factor=Math.min(view.clientHeight*.77/Math.max(...images.map(im=>im.naturalHeight)),view.clientWidth*.86/Math.max(...images.map(im=>im.naturalWidth)),4);
+   const im=images[frame];
+   sprites.style.width=Math.round(im.naturalWidth*factor)+'px';
+   sprites.style.height=Math.round(im.naturalHeight*factor)+'px';
+ }
+ function display(index){
+   frame=index;
+   sprites.src=entry.cels[index];
+   sprites.alt=entry.name+'　'+(titles[index]||'巡逻 '+(index-5));
+   frames.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+   scaleSprite();
+ }
+ function stop(){
+   window.clearTimeout(job);job=0;
+   $('beastPlay').setAttribute('aria-pressed','false');
+   $('beastWalk').setAttribute('aria-pressed','false');
+ }
+ function play(walk){
+   if(walk&&entry.cels.length<12)return;
+   stop();
+   const list=walk?[6,7,8,9,10,11,6,7,8,9,10,11,6,7,8,9,10,11]:[0,3,2,4,1,4,3];
+   const delay=walk?Array(list.length).fill(entry.id==='jelly'?170:135):[180,165,360,95,240,120,165];
+   const target=walk?$('beastWalk'):$('beastPlay');
+   target.setAttribute('aria-pressed','true');
+   let n=0;
+   function step(){
+     if(n===list.length){stop();display(0);return}
+     display(list[n]);job=window.setTimeout(step,delay[n++]);
+   }
+   step();
+ }
+ function select(i){
+   stop();entry=d.enemies[i];
+   buttons.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+   $('beastName').textContent=entry.name;
+   $('beastWeak').textContent=entry.rank+' 级　·　护盾 '+entry.guard+'　·　'+entry.weak.join(' / ');
+   $('beastLore').textContent=entry.description;
+   $('beastWalk').hidden=entry.cels.length===6;
+   images=entry.cels.map(src=>{const im=new Image();im.onload=scaleSprite;im.src=src;return im});
+   display(0);
+ }
+ d.enemies.forEach((e,i)=>{
+   const item=add($('creatures'),'button');item.type='button';
+   const img=add(item,'img');img.src=e.cels[0];img.alt='';
+   add(item,'span','',e.name);item.onclick=()=>select(i);buttons.push(item)
+ });
+ for (const i of [0,3,2,4,1,5]){
+   const b=add($('beastFrames'),'button','',titles[i]);b.type='button';
+   b.onclick=()=>{stop();display(i)};frames[i]=b;
+ }
+ $('beastPlay').onclick=()=>play(false);
+ $('beastWalk').onclick=()=>play(true);
+ $('beastReset').onclick=()=>{stop();display(0)};
+ window.addEventListener('resize',scaleSprite);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&job){stop();display(0)}});
+ select(0);
+})();
+d.cases.forEach((q,i)=>{
+ const item=add($('optional'),'details','drawer');const summary=add(item,'summary','',q.name);add(summary,'small','',q.from);
+ const steps=add(item,'ol','compact');q.steps.slice(0,-1).forEach(s=>add(steps,'li','',s));
+ if(i===2)add(item,'p','compact','检修顺序为东、西、北。');if(i===0)add(item,'p','compact','完成后商铺和面馆套餐长期九折。');
+ add(item,'span','prize',q.reward)
+});
+</script></body></html>

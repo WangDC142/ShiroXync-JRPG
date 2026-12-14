@@ -1,0 +1,39 @@
+; 雪钟镇 · ShiroSync
+config_version=5
+[application]
+config/name="雪钟镇 · ShiroSync"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="ShiroSync/Rime61"
+config/description="霜痕 · 雪钟镇与雾松林道"
+config/version="6.1.0"
+run/main_scene="res://shirosync.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://art/sigil.svg"
+
+[display]
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/size/window_width_override=1600
+window/size/window_height_override=900
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/dpi/allow_hidpi=true
+window/stretch/aspect="keep"
+window/vsync/vsync_mode=1
+
+[editor]
+; Avoid a Windows 4.7 first-import race while writing multiple font resources.
+import/use_multiple_threads=false
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/canvas_textures/default_texture_filter=2
+environment/defaults/default_clear_color=Color(0.025,0.04,0.12,1)
+anti_aliasing/quality/msaa_3d=0
+lights_and_shadows/directional_shadow/size=4096
+[gui]
+theme/default_font_multichannel_signed_distance_field=false
+[audio]
+driver/mix_rate=44100
