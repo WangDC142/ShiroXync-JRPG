@@ -1,4 +1,4 @@
-extends "res://game/timber.gd"
+extends "res://game/hearth.gd"
 ## Remnants of the old winter network. Warm light is reserved for inhabited
 ## places. The clear blue lamps belong to the signal system beyond the town.
 func cabin_camp(q):
@@ -57,31 +57,6 @@ func cabin_camp(q):
 	winter_detail(q+Vector3(.046,1.526,.348),9,2.153,.594,false,.0,Color("e6cbbe"),.019)
 	winter_detail(q+Vector3(1.928,1.542,.354),9,1.529,.514,false,.0,Color("e6cdbe"),.019)
 	flush("WayStation")
-
-func firepit(q):
-	# Three independent depths. The hanging kettle is clear of the fire,
-	# with the rack behind, and a foreshortened circle of glowing logs.
-	for j in 11:rng.randf()
-	var birch=Color("e2d8c9")
-	var embers=Color("dbd2c9")
-	fixture(q+Z*.31-Y*.013,P.COALS,1.737,.531,.048,Basis.IDENTITY,embers,.107,.041,.822)
-	fixture(q-Z*.087-Y*.024,P.RACK,2.48,1.971,.072,Basis.IDENTITY,birch,.115,.078,.171)
-	var hot=q+Y*.556+Z*.238
-	effect(hot,Vector2(.923,.794),WARM,1.,1)
-	effect(hot+Y*.791,Vector2(1.28,1.621),Color("ffdd8e"),.854,9)
-	glow(hot,.876,Color("ffba68"),.275)
-	glow(hot,2.282,Color("ff8948"),.245)
-	glow(hot,3.661,Color("ffae68"),.119)
-	light_patch(q,4.743,4.139,Color("ff963d"),.199)
-	ao(q,2.343,1.767,.839)
-	flames.append(hot)
-	practical(hot+Y*.136,Color("ff9d60"),4.01,1.433)
-	mist(q+Vector3(.0,1.709,-.068),.681,1.511,.142)
-	for k in [-1,1]:
-		var pos=q+X*k*1.554+Z*.157
-		fixture(pos+Z*.379-Y*.014,P.LOGS,.825,.615,.104,Basis(Y,-k*.225),Color("c2bdb9"),.083,.042,.576,k==1)
-		ao(pos,1.091,1.627,.716)
-	flush("WatchFire")
 
 func relay(q,id):
 	var east=id=="relay_e"

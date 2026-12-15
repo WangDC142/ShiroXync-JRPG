@@ -14,7 +14,9 @@ const DEEP=Color("07111df2")
 var heavy:Font
 const STEEL=Color("243e53")
 const C=[Color("83cfff"),Color("6ee9e8"),Color("cbadff"),Color("92ecc2")]
-const E={"斩击":Color("ffb989"),"脉冲":Color("75d8ff"),"星光":Color("c9a3ff"),"电弧":Color("ffe18b"),"治疗":Color("7cf1bb"),"防御":Color("9edaff"),"侵蚀":Color("ff9177"),"破防":Color("ffce70")}
+const E={"双刀":Color("9fedff"),"大剑":Color("ffcc83"),"手枪":Color("8bd9ff"),"机枪":Color("ff9eb1"),
+	"法杖":Color("ebc789"),"匕首":Color("85e9c0"),"火焰":Color("ff9364"),"冰霜":Color("82e5ff"),
+	"闪电":Color("ffe379"),"神秘":Color("ceadff"),"未知":Color("aab7c3"),"斩击":Color("ffb989"),"脉冲":Color("75d8ff"),"星光":Color("c9a3ff"),"电弧":Color("ffe18b"),"治疗":Color("7cf1bb"),"防御":Color("9edaff"),"侵蚀":Color("ff9177"),"破防":Color("ffce70")}
 const KINDS=["vendor","jelly","spider","mantis","gargoyle","dragon","tortoise","wolf","bear"]
 const FACE=[Rect2(274,20,474,402),Rect2(274,12,464,395),Rect2(225,62,482,413),Rect2(278,20,476,406)]
 var app
@@ -245,6 +247,48 @@ func symbol(which,p:Vector2,r:float,col):
 	var x=p.x
 	var y=p.y
 	match which:
+		"未知":
+			polyline([p+Vector2(-.43,-.38)*r,p+Vector2(-.22,-.71)*r,p+Vector2(.25,-.71)*r,p+Vector2(.46,-.42)*r,p+Vector2(.4,-.16)*r,p+Vector2(0,.17)*r,p+Vector2(0,.32)*r],col,maxf(1.7,r*.205))
+			box(x-r*.13,y+r*.551,r*.256,r*.256,col)
+		"双刀":
+			for s in [-1.,1.]:
+				var v=Vector2(.71*s,-.73)
+				var t=Vector2(.88*s,.72)
+				shape([p+v*r*1.3,p+v*r*.67+t*r*.14,p-v*r*.53+t*r*.092,p-v*r*.53-t*r*.102,p+v*r*.64-t*r*.12],col)
+				draw_line(p-v*r*.48-t*r*.29,p-v*r*.48+t*r*.29,col,maxf(1.6,r*.18))
+				draw_line(p-v*r*.46,p-v*r*.98,col,maxf(1.48,r*.17))
+		"大剑":
+			shape([p+Vector2(-.66,.11)*r,p+Vector2(.33,-.88)*r,p+Vector2(.964,-.98)*r,p+Vector2(.84,-.36)*r,p+Vector2(-.14,.62)*r],col)
+			ln(x-.9*r,y+.044*r,x-.03*r,y+.9*r,col,maxf(1.8,r*.19))
+			ln(x-.45*r,y+.42*r,x-.93*r,y+.939*r,col,r*.29)
+		"匕首":
+			shape([p+Vector2(0,-1.)*r,p+Vector2(.38,-.04)*r,p+Vector2(.0,.34)*r,p+Vector2(-.38,-.04)*r],col)
+			ln(x-r*.56,y+r*.33,x+r*.56,y+r*.33,col,maxf(1.7,r*.17))
+			ln(x,y+r*.33,x,y+r*.967,col,r*.263)
+		"法杖":
+			var a=p+Vector2(.326,-.434)*r
+			draw_arc(a,r*.532,-.016,4.394,13,col,maxf(1.75,r*.231),true)
+			draw_line(p+Vector2(-.66,1.)*r,a+Vector2(-.23,.37)*r,col,maxf(1.6,r*.22))
+			diamond(x+.53*r,y-.64*r,r*.219,col)
+		"手枪":
+			shape([p+Vector2(-.88,-.31)*r,p+Vector2(.81,-.72)*r,p+Vector2(.939,-.17)*r,p+Vector2(.48,-.02)*r,p+Vector2(.13,.879)*r,p+Vector2(-.24,.772)*r,p+Vector2(-.12,.083)*r,p+Vector2(-.786,.19)*r],col)
+			draw_line(p+Vector2(-.451,.41)*r,p+Vector2(.16,.271)*r,col,r*.145)
+		"机枪":
+			for n in 3:
+				var a=p+Vector2(-.98+.023*n,-.43+.537*n)*r
+				var v=Vector2(1.,-.243)*r
+				shape([a,a+v*(1.357 if n==1 else 1.069)+u*r*.139,a+v*(2.02 if n==1 else 1.64),a+v*.32-u*r*.171],col)
+		"火焰":
+			var outline=[]
+			for d in [Vector2(-.09,-1.07),Vector2(.413,-.33),Vector2(.59,-.612),Vector2(.8,.16),Vector2(.628,.696),Vector2(.056,.994),Vector2(.308,.48),Vector2(.032,.078),Vector2(-.328,.565),Vector2(-.286,.928),Vector2(-.72,.557),Vector2(-.79,.068),Vector2(-.378,-.349),Vector2(-.332,-.001)]:
+				outline.append(p+d*r)
+			shape(outline,col)
+		"冰霜":
+			for i in 6:
+				var v=Vector2.from_angle(-PI*.5+i*PI/3.)*r
+				draw_line(p,p+v,col,maxf(r*.148,1.43),false)
+				for s in [-1.,1.]:
+					draw_line(p+v*.47,p+v*.747+v.orthogonal()*s*.214,col,maxf(r*.115,1.27),false)
 		"斩击","blade":
 			shape([p+Vector2(-.62,.4)*r,p+Vector2(.39,-.77)*r,p+Vector2(.96,-.96)*r,p+Vector2(.78,-.35)*r,p+Vector2(-.43,.6)*r],col)
 			ln(x-.84*r,y+.16*r,x-.17*r,y+.84*r,col,maxf(1.8,r*.16))
@@ -254,11 +298,11 @@ func symbol(which,p:Vector2,r:float,col):
 			draw_arc(p,r*.79,3.36,4.45,10,col,maxf(1.5,r*.13),true)
 			diamond(x,y,r*.4,col)
 			for d in [u,b,-u,-b]:draw_line(p+d*r*.68,p+d*r*1.05,col,r*.13,true)
-		"星光","star":
+		"星光","神秘","star":
 			draw_arc(p,r*.64,.1,6.08,24,col,r*.094,true)
 			star(x,y,r*1.13,col)
 			star(x+r*.65,y-r*.57,r*.36,col)
-		"电弧","bolt":
+		"电弧","闪电","bolt":
 			var vs=[]
 			for v in [Vector2(.11,-.95),Vector2(.72,-.95),Vector2(.14,-.13),Vector2(.68,-.13),Vector2(-.47,1.03),Vector2(-.19,.16),Vector2(-.73,.16)]:vs.append(p+v*r)
 			shape(vs,col)

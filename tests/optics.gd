@@ -98,13 +98,16 @@ func run():
 	for node in s.room:node.hide()
 	get_viewport().transparent_bg=true
 	var keys=s.textures.keys()
-	if fast:keys=["h0","h5","dragon_alt","spider","wolf","bear_alt","jelly"]
+	if fast:keys=["h0","h5","dragon_alt","spider","wolf","bear_alt","jelly","twin_03","heavy_04","volley_11","sidearm_10","dagger_02","staff_05","medic_05"]
 	var beast_frames=preload("res://scripts/beast_motion.gd")
 	for key in keys:
 		var hh=139.
 		var kind=key.get_slice("_",0)
 		if kind.begins_with("dragon"):
 			hh=411.*beast_frames.ratio(s.textures,"dragon",key)
+		elif kind in ["twin","heavy","sidearm","volley","staff","dagger","medic"]:
+			var scale={"twin":141.,"heavy":141.,"sidearm":132.,"volley":132.,"staff":146.,"dagger":135.,"medic":99.6}
+			hh=scale[kind]*s.textures[key].get_height()/60.
 		elif kind.begins_with("p"):
 			hh=[141.,132.,146.,135.][int(kind.substr(1))%4]*s.textures[key].get_height()/60.
 		elif s.HEIGHTS.has(kind):

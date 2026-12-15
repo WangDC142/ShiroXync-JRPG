@@ -122,7 +122,10 @@ func _archive():
 			txt((["初始弱点","初始护盾","栖息地"] if KINDS[i]=="dragon" else ["弱点","护盾","栖息地"])[j],x+49.,y,20,CHALK,-1,0,strong)
 		for j in spec[4].size():
 			var ele=spec[4][j]
-			var px=x+194.+j*129.
+			var species="dragon_1" if KINDS[i]=="dragon" else KINDS[i]
+			var journal=app.field.book.d.get("research",{})
+			if ele not in journal.get(species,[]):ele="未知"
+			var px=x+194.+j*102.
 			symbol(ele,Vector2(px,522.),15.,E[ele])
 			txt(ele,px+25.,530.,21,E[ele],98.,0,strong)
 		for j in spec[3]:kite(Vector2(x+194.+j*29.,591.),8.,point)

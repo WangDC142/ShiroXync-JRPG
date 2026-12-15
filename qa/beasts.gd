@@ -95,7 +95,7 @@ func run():
 		check(found.has(species+"_wind") and found.size()>=5,"anticipation, action and recovery "+species)
 		check(advance>29.,"world movement "+species+" "+str(advance))
 		set_fight([species,"jelly"],0)
-		b.battle.units[4].shield=1;b.battle.units[4].weak=["斩击"]
+		b.battle.units[4].shield=1;b.battle.units[4].weak=["双刀"]
 		b.execute(1,4,0)
 		tick(30)
 		check(b.stage.poses[4]==species+("_wind" if species=="wolf" else "_hurt"),"shield break cel "+species)
@@ -127,7 +127,7 @@ func run():
 	b.choose_skill(1);tick(10);await snap("bear_pick")
 	set_fight(["wolf","jelly"],0)
 	b.battle.units[4].shield=1
-	b.battle.units[4].weak=["斩击"]
+	b.battle.units[4].weak=["双刀"]
 	b.execute(1,4)
 	for j in 75:
 		tick()

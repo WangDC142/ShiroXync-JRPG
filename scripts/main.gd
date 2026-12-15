@@ -103,6 +103,10 @@ func _start_trail_battle():
 	if in_drill():
 		source_record=trail_owner.Records.new()
 		source_record.restore(trail_owner.book.d.duplicate(true))
+		if trail_pack.get("trial_arts",false):
+			for known in source_record.d.skills:
+				for idx in [4,5]:
+					if idx not in known:known.append(idx)
 		source_record.recover()
 		if source_record.count("kit")<3:source_record.add("kit",3-source_record.count("kit"))
 	field.bind_encounter(self,source_record,trail_pack)
@@ -333,17 +337,23 @@ func step_story(skip=false):
 	dialogue_no+=1
 	_set_line()
 
-func enter_battle(n,advanced=false,practice=true):
+func battle_log():
+	# No combat log spoilers while an attack is still in flight.
+	if not ev.is_empty() and ev.landed<ev.track.size()-1:return battle.history.slice(1)
+	return battle.history
+
+func enter_battle(n,advanced=false,practice=true,retrying=false):
+	var discoveries=battle.retry_notes(ev) if retrying else {}
 	page("fight")
 	stage_id=n
 	hard=advanced
 	drill=practice
 	auto_play=false
 	if not practice and field_battle:
-		battle.start(stage_id,hard,field.book.combat_config(),field.encounter)
+		battle.start(stage_id,hard,field.book.combat_config(),field.encounter,discoveries)
 	else:
 		field_battle=false
-		battle.start(stage_id,hard)
+		battle.start(stage_id,hard,{},{},discoveries)
 	var plate={3:"canal",4:"yard",6:"plant",7:"ice"}.get(field.book.d.area,"") if field_battle else ""
 	stage.set_room(n,"snowtrail" if trail_owner else plate)
 	for enemy_id in battle.living(false):
@@ -417,9 +427,18 @@ func selection():
 	if m.scope in ["allies","enemies"]:return battle.targets(active_skill)
 	return [selected_id] if selected_id in battle.targets(active_skill) else []
 
+func _switch_weapon(page=-1):
+	if not _can_order() or picking:return
+	if not battle.stance(page):return
+	forecast_key=""
+	forecast_cache={}
+	last_hover=""
+	_set_skill(active_skill if active_skill in battle.command_indices() else 0)
+	sound.play("move",.77)
+
 func _set_skill(n):
 	if battle.actor<0 or battle.actor>=4 or not ev.is_empty():return
-	if n<0 or n>5:return
+	if n not in battle.command_indices():return
 	var old=active_skill
 	active_skill=n
 	var m=battle.skills()[n]
@@ -436,6 +455,7 @@ func _set_skill(n):
 
 func choose_skill(n):
 	if not _can_order():return
+	if n not in battle.command_indices():return
 	var was=picking and n==active_skill
 	_set_skill(n)
 	var m=battle.skills()[active_skill]
@@ -555,7 +575,7 @@ func _advance_frame(dt):
 		if decision_wait<=0.:
 			if battle.actor>=4:execute()
 			elif auto_play and battle.actor>=0:
-				var plan=battle.recommend()
+				var plan=battle.recommend(true)
 				execute(plan[0],plan[1],plan[2])
 	else:
 		var prev=ev_time
@@ -623,7 +643,7 @@ func pop_overlay():
 
 func _change_choice(amount):
 	if overlay!="":
-		var limit={"pause":5,"settings":7,"guide":5,"log":maxi(1,battle.history.size()-8),"leave":2,"quit":2,"retry":2}[overlay]
+		var limit={"pause":5,"settings":7,"guide":5,"log":maxi(1,battle_log().size()-8),"leave":2,"quit":2,"retry":2}[overlay]
 		menu=posmod(menu+amount,limit)
 		sound.play("move")
 		return
@@ -653,7 +673,7 @@ func _menu_confirm():
 			if menu==0:pop_overlay()
 			else:
 				if overlay=="quit":_close_game()
-				elif overlay=="retry":enter_battle(stage_id,hard,drill)
+				elif overlay=="retry":enter_battle(stage_id,hard,drill,true)
 				elif in_drill():finish_contact("drills")
 				elif trail_owner:finish_contact("flee")
 				else:title()
@@ -697,24 +717,24 @@ func confirm():
 		"result":
 			if in_drill():
 				if choice==0:finish_contact("drills")
-				elif choice==1:enter_battle(stage_id,hard,false)
+				elif choice==1:enter_battle(stage_id,hard,false,true)
 				else:finish_contact("resume")
 				return
 			if trail_owner:
 				if battle.result=="win":finish_contact(["victory","learn","camp"][choice])
-				elif choice==0:enter_battle(stage_id,hard,false)
+				elif choice==0:enter_battle(stage_id,hard,false,true)
 				else:finish_contact("flee")
 				return
 			if field_battle:
 				if choice==2:title()
-				elif battle.result=="lose" and choice==0:field.enter_current()
+				elif battle.result=="lose" and choice==0:field.enter_current(true)
 				elif battle.result=="lose":field.after_battle(true)
 				else:field.after_battle(false,choice==1)
 				return
 			if choice==2:title()
 			elif choice==1 or battle.result=="lose" and choice==0:
 				if choice==1 and battle.result=="lose":title();page("chapters");choice=stage_id
-				else:enter_battle(stage_id,hard,drill)
+				else:enter_battle(stage_id,hard,drill,true)
 			elif drill:
 				var n=stage_id
 				var h=hard
@@ -774,7 +794,10 @@ func _navigate(d,vert):
 	elif mode=="fight":
 		if not _can_order():return
 		if picking or not vert:cycle_target(d)
-		else:_set_skill(posmod(active_skill+d,6));sound.play("move")
+		else:
+			var line=battle.command_indices()
+			_set_skill(line[posmod(line.find(active_skill)+d,line.size())])
+			sound.play("move")
 	elif mode=="dialogue":
 		if d>0:step_story()
 		elif dialogue_no>0:dialogue_no-=1;_set_line()
@@ -807,6 +830,7 @@ func handle_area(op:String,n:int,pressed:bool):
 		"switch":_switch_tab()
 		"variant":transformed=not transformed;sound.play("confirm")
 		"showcase":_viewfinder(true)
+		"weapon":_switch_weapon(n)
 		"skill":choose_skill(n)
 		"target":
 			if _can_order() and n in battle.targets(active_skill):
@@ -876,6 +900,7 @@ func _input(event):
 			JOY_BUTTON_BACK:
 				if overlay=="guide":pop_overlay()
 				elif overlay=="" and mode in ["fight","title","chapters"]:push_overlay("guide")
+			JOY_BUTTON_LEFT_STICK:_switch_weapon()
 			JOY_BUTTON_RIGHT_STICK:
 				if overlay=="log":pop_overlay()
 				elif overlay=="" and mode=="fight":push_overlay("log")
@@ -919,18 +944,19 @@ func _input(event):
 			KEY_T:_auto()
 			KEY_Q:_boost(-1)
 			KEY_E:_boost(1)
+			KEY_R:_switch_weapon()
 			KEY_B:choose_skill(4)
-		if k>=KEY_1 and k<=KEY_6:choose_skill(k-KEY_1)
+		if k>=KEY_1 and k<=KEY_7:choose_skill(k-KEY_1)
 	elif mode=="archive" and k==KEY_E:_switch_tab()
 	elif mode=="chapters" and k in [KEY_Q,KEY_E]:_switch_tab()
 
 
 func predict():
 	if not _can_order():return {}
-	var key=str([battle.actor,battle.round_no,active_skill,selected_id,boost,battle.stage,battle.kits])
+	var key=str([battle.actor,battle.round_no,active_skill,selected_id,boost,battle.stage,battle.kits,battle.units[battle.actor].style])
 	if key!=forecast_key:
 		forecast_key=key
-		forecast_cache=battle.forecast(active_skill,selected_id,boost)
+		forecast_cache=battle.forecast(active_skill,selected_id,boost,true)
 	return forecast_cache
 
 func _exit_tree():
@@ -1088,7 +1114,7 @@ func _cycle_model(dir):
 	_show_model()
 	sound.play("move",.47)
 func _cycle_pose():
-	stage.archive_pose=posmod(stage.archive_pose+1,stage.Beasts.poses_for(ui.KINDS[choice]).size() if left_tab else stage.Heroes.GALLERY.size())
+	stage.archive_pose=posmod(stage.archive_pose+1,stage.Beasts.poses_for(ui.KINDS[choice]).size() if left_tab else stage.Heroes.titles(choice).size())
 	_refresh_model()
 	sound.play("turn",.4)
 func _cycle_form():

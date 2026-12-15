@@ -137,11 +137,11 @@ func west_shore():
 	# Packed snow between the lodge wall, the firs and the cooking rack.
 	# The sealed recess cannot be selected from the path in front of the fire.
 	block(-19.14,-17.11,-.43,3.36)
-	barrier(Vector3(-18.269,.0,4.027),2.028,1.441)
-	barrier(Vector3(-16.716,.0,4.318),.535,1.331)
-	barrier(Vector3(-19.786,.0,4.318),.464,1.338)
+	barrier(Vector3(-18.269,.0,4.146),2.329,1.754)
+	barrier(Vector3(-16.716,.0,4.318),.823,1.37)
+	barrier(Vector3(-19.807,.0,4.318),.81,1.373)
 	person("quarter",Vector3(-21.935,.04,3.969),2,"巡林商贩",1.087,true)
-	prompt("rest",Vector3(-18.234,.025,4.888),"篝火休整","camp",1.723)
+	prompt("rest",Vector3(-18.234,.025,5.081),"篝火休整","camp",1.723)
 	prompt("from_trail",Vector3(-26.69,.023,8.449),"钟楼下街","gate",1.777)
 	waymark(Vector3(-23.906,.017,6.651),1)
 	guiding_light(Vector3(-25.766,.0,10.629),2.482,.986)

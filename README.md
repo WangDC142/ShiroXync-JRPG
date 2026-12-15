@@ -1,12 +1,47 @@
-# ShiroSync 6.3 · 霜痕
+# ShiroSync 6.4 · 霜痕
 
 使用 Godot 4.7 标准版打开 `project.godot`，完成导入后按 F5。目标平台为 Windows x86-64，使用 Compatibility 渲染器。工程自带 15 个已烘焙场景以及字体、美术、音乐、音效和导出模板。玩游戏时无需 Blender、Python 或网络。为提高 Windows 上首次打开工程的稳定性，本项目在编辑器中依次导入资源。此项设置只影响导入过程，游戏内仍会后台构建寻路图。
 
-## 快速挑战代码巨龙
+## 6.4 · 换招与探明弱点
 
-在雪钟镇或雾松林道按 **F6**，选最后一项「代码巨龙」，回车进入。手柄停步后按左摇杆，按 A 确认。按 Tab 切到 1× 可以看完整演出。登场时按回车、手柄 A 或点「跳过」直接开始第一回合。演练使用当前队伍，不改变背包、巡逻或剧情进度。要用固定的初始队伍挑战标准或高压难度，可从「失响站台」标题页进入「战术演练」，选「深渊回声」。
+雪镇或林道自由探索时，依次按 **F6 → ↑ → Tab → 回车**。选中代码巨龙、打开「研习技试用」，四人就能带着八招新技能上场。演练只借用队伍数据，不会扣除 JP 或物品，也不会把技能和弱点写回存档。战斗中 Tab 切换 1× 和 2×。按回车、手柄 A 或点击「跳过」可以略过登场。
 
-## 6.3 · 三相与四人爆发
+- 轮到自己时，按 **R**、按下手柄左摇杆或点指令上方的武器栏切换。切换不消耗行动、增幅点或 SP。已在确认目标时，先取消选敌。**7** 选择当前页的研习技，**B** 选择同步爆发，**L** 回看探明的弱点和每招结果。
+- 探索中按 **K**，在每人最后两项学习研习技。第一项需要 Lv.1 和 2 JP，第二项需要 Lv.3 和 3 JP。学会后对应页自动多一条指令，原有主动技和被动技都能保留。
+
+| 队员 | 第一页与研习技 | 第二页与研习技 |
+| --- | --- | --- |
+| 律 | 双刀 · 燎原双刃，双刀与火焰二连击 | 大剑 · 霜落断岳，大剑与冰霜二连击 |
+| 悠 | 手枪 · 焰尾弹，火焰攻击全体 | 机枪 · 雷光齐射，闪电四连击 |
+| 露娜 | 星术 · 星轨叩击，法杖与神秘二连击 | 杖击 · 霜花杖，法杖与冰霜攻击全体两次 |
+| 绘茉 | 治疗无人机 · 光谱扫描，神秘攻击并额外揭示一项未知弱点 | 匕首 · 薄冰回刃，匕首与冰霜三连击 |
+
+悠的爆发继续使用浮游炮。绘茉的无人机负责治疗、救援和扫描。露娜的纯法术仅试探元素，法杖实际敲中才试探法杖弱点。
+
+### 每次命中分别结算
+
+六种物理弱点为双刀、大剑、手枪、机枪、法杖、匕首。四种属性为闪电、火焰、冰霜、神秘。未探明的图标显示问号。带属性的物理攻击每一击分别检验两项，单项命中削 1 盾，两项都命中削 2 盾。伤害系数分别为 1.16 和 1.24。失衡后基础伤害系数为 1.75，追击不会延长失衡。部分绝技有保底削盾，详见技能说明。预估和自动战斗只使用已掌握的信息。
+
+同种敌人共享探明记录。巨龙分阶段记录。野外获胜后纳入该篇章的存档，同一场重试会保留已命中的试探，退出演练后还原。破盾后本回合剩余行动和下回合行动均取消，下下回合开始恢复。战斗中按 F1 查看十个标记的含义。
+
+<details>
+<summary>代码巨龙三阶段攻略（含弱点）</summary>
+
+| 阶段 | 标准难度恢复护盾 | 弱点 | 可尝试的组合 |
+| --- | --- | --- | --- |
+| 伏钟 · 开场 | 12 | 双刀、手枪、闪电、火焰 | 燎原双刃两击削 4 盾，弧光连射三击削 6 盾 |
+| 折光 · 生命降至 69% | 9 | 双刀、机枪、法杖、火焰、神秘 | 星轨叩击一次检验法杖和神秘 |
+| 终刻 · 生命降至 34% | 13 | 大剑、匕首、闪电、冰霜、神秘 | 霜落断岳和薄冰回刃合计最多削 10 盾 |
+
+换相保留剩余盾数与失衡回合。恢复时按所在阶段回盾，高压难度每阶段再加 2 盾。想用固定队伍挑战高压难度，可以从「失响站台」标题页进入「战术演练」，选「深渊回声」。
+
+</details>
+
+### 在教堂与营地近看
+
+祈光大教堂的六盏吊灯悬在柱间。圣火亭的屋脊、四柱、石阶和火盆都有独立的体积，烛台的分枝向前后错开。雾松林道的营火改为四脚支架、悬锅、河石和两堆木柴。按 **F2** 取景，滚轮可以推得更近，按 **Q / E** 环绕，按 **R / T** 改变俯仰。
+
+## 6.3 更新记录 · 三相与四人爆发
 
 - 看巨龙的翼骨便能辨认阶段。伏钟披着绿鳞和黄铜胸甲，折光长出冰晶翼和刃尾，终刻展开裂翼，露出铠甲下的熔火炉心。生命降到 69% 和 34% 时换相。三套造型各有 12 个姿势，普通受击只后仰。伏地时换相仍保持原有的破盾时限。
 - 普通攻击、主动技能和可学习的替换技都按招式设计动作与特效。每位角色的两套服装各新增 6 个动作，共 48 张透明角色帧。战斗数值、增幅与技能费用沿用 6.2。
@@ -26,12 +61,12 @@
 
 ## 第一次进入
 
-新队伍从钟楼下街东段出发，向右穿过石桥就能到达雾松林道。若从 6.2、6.1、6.0、5.0 或 4.0 接续，在雪镇按 M 再按 1 可直接到东口。林道与雪镇共用存档和队伍。按 Esc 选择「失响站台」可前往原有十区巡逻篇，该篇单独记录进度。
+新队伍从钟楼下街东段出发，向右穿过石桥就能到达雾松林道。若从 6.3、6.2、6.1、6.0、5.0 或 4.0 接续，在雪镇按 M 再按 1 可直接到东口。林道与雪镇共用存档和队伍。按 Esc 选择「失响站台」可前往原有十区巡逻篇，该篇单独记录进度。
 
 - WASD 或方向键移动，Shift 跑步，E 或 F 交互。可以点地面、居民、宝箱或怪物，右键取消。点怪物会持续追赶，领队碰到怪物时进入回合战斗。停在安全处、打开地图和查看菜单均无随机遇敌。
-- M 地图，J 行程，G 罗盘，C 队伍，K 技能，U 装备，I 背包。鼠标移到地点上或按 Tab 切换目标即可预览路线，回车前往。路线会经过巡逻范围。地图上金边红标表示首领，选中怪物后，按钮下方会显示领头怪的护盾、弱点以及这组敌人的总数。
+- M 地图，J 行程，G 罗盘，C 队伍，K 技能，U 装备，I 背包。鼠标移到地点上或按 Tab 切换目标即可预览路线，回车前往。路线会经过巡逻范围。地图上金边红标表示首领，选中怪物后，按钮下方会显示领头怪的护盾、已探明的弱点以及这组敌人的总数。
 - 在雪镇或林道自由探索时，按 F6、停步后按下手柄左摇杆或点暂停菜单下方的「演练」，可反复选择九组敌人。演练沿用队伍等级、技能和装备，用满状态副本与至少三个急救包开始战斗。没有奖励，不消耗背包，不改变巡逻状态。返回后仍在原处。
-- 战斗时上下选招，左右换目标，Q 和 E 调整增幅。单体指令确认后会显示伤害和护盾预估，再确认一次出招。按 1 至 6 可直达对应指令，B 选爆发，T 切换自动，Tab 切换倍速，Esc 返回或暂停，F1 查看指南。林道战后可继续探索、学习技能或回营地。
+- 战斗时上下选招，左右换目标，Q 和 E 调整增幅。单体指令确认后会显示伤害和护盾预估，再确认一次出招。按 1 至 6 可直达基础指令，R 切换武器页，7 选择研习技，B 选爆发，T 切换自动，Tab 切换倍速，Esc 返回或暂停，F1 查看指南。林道战后可继续探索、学习技能或回营地。
 - 林道有两条过河路线、三段石阶、六组巡逻、四个补给箱、两只信号铃和一座中继塔。「雪线上的回音」允许从任一岸开始。接通双铃、击败守库熊之后登塔可获得「第八声铃」。篝火休整只重置普通巡游兽。可见巡逻兽的位置会随时间变化。
 - 手柄使用 Xbox 提示。View 打开地图，Y 进入快传列表，十字键选地点，A 确认，B 取消。Start 打开菜单，Y 查看帮助，LB 和 RB 换页。取景时可用双摇杆移动和环绕。
 - F2 开关取景，滚轮调整缩放，Q 和 E 环绕，R 和 T 俯仰，P 定格，Home 复位，V 调整景深，N 开关飘雪，H 开关界面，F12 拍照。
@@ -57,6 +92,8 @@
 | `shirosync.tscn`、`game/chapters.gd` | 篇章切换、野外接战和战后返回 |
 | `winter.tscn`、`game/adventure.gd` | 运行入口、输入和交互 |
 | `game/roam.gd`、`game/ledger.gd` | 巡逻、警戒与追击、奖励、商店、背包、任务和存读档 |
+| `game/chancel.gd`、`game/hearth.gd`、`game/sculpture.gd` | 吊灯、圣火亭、烛台、营火、木柴及其共用建模函数 |
+| `scripts/arsenal.gd`、`scripts/armory_fx.gd`、`shaders/forge.gdshader` | 指令配置、弱点与加成、武器及复合属性演出 |
 | `game/temple.gd`、`game/hollow.gd`、`game/landmarks.gd`、`game/timber.gd` | 场景装配、林道及战场、营地、水轮、塔楼、桥梁和河道 |
 | `game/fixture_parts.gd`、`game/carving.gd`、`tools/production/fixtures/` | 部件尺寸、像素轮廓厚度与侧壁、原始透明图和制作脚本 |
 | `game/masonry.gd`、`game/ward.gd`、`game/parish.gd` | 基础网格、街区、教堂和居民 |
@@ -85,7 +122,7 @@
 
 ## 存档与兼容
 
-Windows 数据目录为 `%APPDATA%\ShiroSync\Rime63`。雪镇和林道写入 `winter.cfg`，巡逻篇写入 `districts.cfg`，前一份进度保存在同名的 `.bak`。一个篇章在新目录主档和备份均不存在时，依次尝试只读加载相邻的 `Rime62` 6.2、`Rime61` 6.1、`Rime` 6.0、`Snowtrail` 5.0 和 `Frostbell` 4.0 进度。游戏只在新目录中继续保存。4.0 雪镇档没有林道队伍时会创建初始队伍。取景照片分别保存在 `photos` 和 `captures`。
+Windows 数据目录为 `%APPDATA%\ShiroSync\Rime64`。雪镇和林道写入 `winter.cfg`，巡逻篇写入 `districts.cfg`，前一份进度保存在同名的 `.bak`。一个篇章在新目录主档和备份均不存在时，依次尝试只读加载相邻的 `Rime63` 6.3、`Rime62` 6.2、`Rime61` 6.1、`Rime` 6.0、`Snowtrail` 5.0 和 `Frostbell` 4.0 进度。游戏只在新目录中继续保存。若旧角色站位与新烛台或柴堆重叠，会移到同一高度附近能落脚的位置。4.0 雪镇档没有林道队伍时会创建初始队伍。取景照片分别保存在 `photos` 和 `captures`。
 
 ## 修改怪物原帧
 
@@ -95,6 +132,15 @@ Windows 数据目录为 `%APPDATA%\ShiroSync\Rime63`。雪镇和林道写入 `wi
 
 ```powershell
 godot --headless --path . --script res://tools/production/compile_beasts.gd
+godot --headless --path . --import
+```
+
+## 重建 6.4 战斗素材
+
+内置图像生成工具制作的七张透明原稿与同名提示词在 `tools/production/armory/`。下列命令会重建 `art/armory/` 的 72 张常态与爆发装武器姿势，另有治疗无人机 6 帧。开发者可在第一条命令末尾加 `-- --inspect`，在工程上一级查看拼版。
+
+```powershell
+godot --headless --path . --script res://tools/production/compile_armory.gd
 godot --headless --path . --import
 ```
 
@@ -130,19 +176,24 @@ godot --headless --path . --script res://qa/network.gd
 godot --headless --path . --script res://qa/routes.gd
 ```
 
-`--live` 直接组装雪镇和林道网格。`--pine` 只更新 `sets/snowtrail.scn`。`--mill` 更新林道和雪林战场的水车。改用 `--new` 会烘焙下街、林道和雪林战场。无额外参数则生成本篇五个场景。十区巡逻篇使用独立的 `tests/bake_sets.gd`。雪镇音轨可由 `tools/production/winter_audio.py` 重新合成，河流底噪复用工程内已有的 `audio/river_bank.ogg`。
+`--live` 直接组装雪镇和林道网格。`--sanctuary` 更新教堂与林道，`--nave` 只更新教堂。`--pine` 只更新 `sets/snowtrail.scn`。`--mill` 更新林道和雪林战场的水车。改用 `--new` 会烘焙下街、林道和雪林战场。无额外参数则生成本篇五个场景。十区巡逻篇使用独立的 `tests/bake_sets.gd`。雪镇音轨可由 `tools/production/winter_audio.py` 重新合成，河流底噪复用工程内已有的 `audio/river_bank.ogg`。
 
 ## 验收与复现
 
 ```powershell
+godot --headless --path . --script res://tests/armory_rules.gd
+godot --headless --path . --script res://tests/relief_rules.gd
 godot --headless --path . --script res://tests/break_window.gd
 godot --headless --path . --script res://tests/dragon_rules.gd
 godot --headless --path . -- --reel --dragon-film --dry --rate=60
 godot --headless --path . -- --walktest --background --rate=60
 godot --headless --path . -- --trailqa --full-trip
 godot --headless --path . -- --fieldqa --logic
-New-Item -ItemType Directory -Force ../Rime63_QA
-$shots = (Resolve-Path -LiteralPath '../Rime63_QA').Path
+New-Item -ItemType Directory -Force ../Rime64_QA
+$shots = (Resolve-Path -LiteralPath '../Rime64_QA').Path
+godot --path . --resolution 1920x1080 -- --proof --relief --all "--out=$shots"
+godot --path . --resolution 1920x1080 -- --trailqa --armory-qa "--out=$shots"
+godot --path . --resolution 1366x768 -- --trailqa --armory-qa --fast --gentle "--out=$shots"
 godot --path . --resolution 1920x1080 -- --proof --fixtures "--out=$shots"
 godot --path . --resolution 1920x1080 -- --trailqa --dragon-qa --dense "--out=$shots"
 godot --path . --resolution 1366x768 -- --trailqa --dragon-qa --fast --gentle "--out=$shots"
@@ -161,18 +212,20 @@ godot --path . --resolution 1920x1080 -- --optics "--out=$shots"
 godot --path . --resolution 1920x1080 -- --proof --only=rope,rise,tower "--out=$shots"
 ```
 
+`tests/armory_rules.gd` 验证六种武器、四种属性、技能学习、预测和分阶段探明。`--trailqa --armory-qa` 通过实际键位、手柄事件和鼠标点击检查演练、回合内切换、命中时序和存档隔离。`--reel --armory-film --rate=60` 可以重放四处取景与两回合巨龙战。`--proof --relief --all` 记录教堂和林道的三个角度，`tests/relief_rules.gd` 检查烘焙后的尺寸、灯具净空及可行走区域。
+
 `tests/dragon_rules.gd` 覆盖重招中断、同一轮的多次阈值变化、失衡恢复、队员提前倒下、伤害预览、单次回调与高压策略。`--dragon-qa` 通过实际演练入口测试登场、选招、暂停、重试和退出。`--dense` 按每秒 60 个状态检查普通受击、失衡姿势和画面边界。`--reel --dragon-film --rate=60` 配合 Godot Movie Maker 录制吊桥水车和一场完整的 1× 对决。录制脚本通过按键输入内置推荐策略，不直接改动生命、护盾、行动顺序或进度。`--dry` 只演算流程。
 
-用 `--trailqa --encore-qa --logic` 在雪林演练中检查 55 组指令、两套衣装、提前击倒和暂停。去掉 `--logic` 并指定 `--out` 后会保存动作截图。可加 `--fast --gentle` 复测二倍速和减弱镜头。
+用 `--trailqa --encore-qa --logic` 在雪林演练中检查 95 组指令、两套衣装、提前击倒和暂停。去掉 `--logic` 并指定 `--out` 后会保存动作截图。可加 `--fast --gentle` 复测二倍速和减弱镜头。
 
-自动测试使用进程专属的临时档。`--proof --fixtures` 检查居民对白、场景出入口、铃、箱和水轮。`--trailqa --break-qa` 在演练中用交叉刃与弧光连射破盾，检查第 1、2 回合停手、第 3 回合恢复及其他怪物的行动。`--trailqa` 检查接战、结算、重试和篝火状态。`--full-trip` 从下街用真实移动、交互、战斗和装备流程完成六组遭遇及双铃委托。`--practice-qa` 检验演练胜败与存档隔离。`--beasts` 检验九种怪物的动作、落点、受击与破盾。`--gallery --all-poses` 检查并导出全部怪物战斗姿势。`--migration` 在临时目录构造四代旧版数据，检查升级与备份优先级。像素比较需要 GPU，覆盖行走、奔跑、居民及六组野怪双朝向。6.1 的短片用 `--reel --winter-details --rate=60` 重放。前半段剪接下街、林道、祭坛等机位，后半段使用演练的真实回合顺序。连续探索路线位于 `qa/snowreel.gd`，用 `--reel --trail-film --rate=60` 配合 Godot Movie Maker 即可重放。在此命令后加 `--motion-showcase` 会改为九场单独布置的出招演示，固定攻击方和招式轮次便于比较。这个开关只影响录制模式。
+自动测试使用进程专属的临时档。`--proof --fixtures` 检查居民对白、场景出入口、铃、箱和水轮。`--trailqa --break-qa` 在演练中用交叉刃与弧光连射破盾，检查第 1、2 回合停手、第 3 回合恢复及其他怪物的行动。`--trailqa` 检查接战、结算、重试和篝火状态。`--full-trip` 从下街用真实移动、交互、战斗和装备流程完成六组遭遇及双铃委托。`--practice-qa` 检验演练胜败与存档隔离。`--beasts` 检验九种怪物的动作、落点、受击与破盾。`--gallery --all-poses` 检查并导出全部怪物战斗姿势。`--migration` 在临时目录构造多代旧版数据，检查升级与备份优先级。像素比较需要 GPU，覆盖行走、奔跑、居民及六组野怪双朝向。6.1 的短片用 `--reel --winter-details --rate=60` 重放。前半段剪接下街、林道、祭坛等机位，后半段使用演练的真实回合顺序。连续探索路线位于 `qa/snowreel.gd`，用 `--reel --trail-film --rate=60` 配合 Godot Movie Maker 即可重放。在此命令后加 `--motion-showcase` 会改为九场单独布置的出招演示，固定攻击方和招式轮次便于比较。这个开关只影响录制模式。
 
 ## 导出
 
 ```powershell
-New-Item -ItemType Directory -Force ../霜痕6.3_试玩
-godot --headless --path . --export-release "Windows Desktop" "../霜痕6.3_试玩/雪钟镇.exe"
-python tools/guide/build_guide.py --godot godot --out "../霜痕6.3_试玩/霜痕手册.html"
+New-Item -ItemType Directory -Force ../霜痕6.4_试玩
+godot --headless --path . --export-release "Windows Desktop" "../霜痕6.4_试玩/雪钟镇.exe"
+python tools/guide/build_guide.py --godot godot --out "../霜痕6.4_试玩/霜痕手册.html"
 ```
 
 发行版在可执行文件中内嵌资源。引擎及第三方许可见 `tools/windows_template`，字体许可见 `fonts`。重新发布时附带许可文本。若修改了林道地点，用 `--wild-ui --print-guide` 配合上方的截图命令，将生成的 `paper.png` 和 `pine_routes.json` 更新到 `tools/guide` 并核对地点名称，再编译离线手册。

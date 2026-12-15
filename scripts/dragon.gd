@@ -3,9 +3,10 @@ extends RefCounted
 ## unit so forecasts, retries and animation snapshots cannot share mutable state.
 const HP=14200
 const ARMOR=12
+const PLATES=[ARMOR,9,13]
 const PIVOTS=[.69,.34]
 const PHASES=["伏钟","折光","终刻"]
-const WEAK=[["脉冲","电弧","斩击"],["星光","脉冲"],["斩击","星光","电弧"]]
+const WEAK=[["双刀","手枪","闪电","火焰"],["双刀","机枪","法杖","火焰","神秘"],["大剑","匕首","闪电","冰霜","神秘"]]
 const CYCLE=[
 	["talon","breath","prism","thunder"],
 	["prism","thunder","talon","breath"],
@@ -76,7 +77,7 @@ static func check_phase(f,event,team,units):
 	# Keep existing shield damage. A phase change cannot stand the dragon up.
 	if not f.broken:plan(f,team,units)
 	event.phase_shift=phase
-	event.notes.append(PHASES[phase-1]+" · 弱点转为"+"、".join(f.weak))
+	event.notes.append(PHASES[phase-1]+" · 弱点变化")
 
 static func resolve(game,e,f):
 	var mode=f.mode

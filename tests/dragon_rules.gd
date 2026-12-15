@@ -96,7 +96,7 @@ func recover(c,round_broken,age,phase):
 		check((4 in c.next_order)==(c.round_no==round_broken+1),"correct next round preview")
 		c.act(3,c.actor);steps+=1
 	check(c.round_no==round_broken+2 and u.recover_round==0 and not u.broken,"only recovers on R+2")
-	check(u.shield==[12,9,10][phase-1]+2*int(c.hard) and u.shield==u.max_shield and u.age==age,"phase-specific refill")
+	check(u.shield==Dragon.PLATES[phase-1]+2*int(c.hard) and u.shield==u.max_shield and u.age==age,"phase-specific refill")
 	for j in 5:
 		if c.actor==4:break
 		c.act(3,c.actor)
@@ -114,6 +114,7 @@ func transitions():
 				d.shield=1 if crack else 7
 				c._plan(d)
 				arrange(c,[1,4,0,2,3])
+				c.stance(index) # pistol hits phase 1, machine gun hits phase 2
 				var snapshot=c.units.duplicate(true)
 				var p=c.forecast(0,4,1)
 				check(c.units==snapshot and c.stats.breaks==0 and c.order==[1,4,0,2,3],"forecast is isolated")
@@ -147,9 +148,10 @@ func interrupt():
 		c._plan(d)
 		arrange(c,[0,4,1,2,3])
 		check(d.mode==key and Dragon.heavy(d.mode),"visible telegraph "+key)
-		var p=c.forecast(1,4,0)
+		c.stance(1)
+		var p=c.forecast(0,4,1)
 		check(p[4]["break"] and not d.severed and d.mode==key,"no preview cancellation")
-		var e=c.act(1,4)
+		var e=c.act(0,4,1)
 		check(e.interrupted==Dragon.MOVES[key][0] and d.severed and d.mode=="stun","interrupt "+key)
 		check(c.history[0].contains("打断"+e.interrupted),"battle log names the cancelled attack")
 		var reply=recover(c,1,0,3)
@@ -193,20 +195,20 @@ func mitigation():
 			check(e.hits[2].damage==loss and e.hits[2].text==("抵御" if guard or cover else ""),"thunder mitigation")
 
 func policy(c):
+	# Veteran route. Open by testing both early channels, heal the claw
+	# target, then prepare the front line for the third form's ground slam.
 	var a=c.units[c.actor]
 	var d=c.units[4]
-	var skills=c.skills()
-	var plan=c.recommend()
-	if a.id==0 and d.mode in ["thunder","midnight"] and 4 in c.order:
-		if skills[4].enabled:return [4,4,0]
-		if skills[2].enabled:return [2,0,0]
-	if a.id==3 and skills[4].enabled:
-		var loss=0
-		for i in 4:loss+=c.units[i].max_hp-c.units[i].hp
-		if loss>=330 or c.living(true).size()<4:return [4,3,0]
-	if plan[0] in [4,5] or a.id==3 and plan[0] in [1,2]:return plan
-	if not d.broken and a.bp>0 and d.shield>1 and skills[0].element in d.weak:
-		if a.bp>=2 or (a.id!=0 and (a.id!=1 or "电弧" not in d.weak)):return [0,4,mini(3,a.bp)]
+	var plan=c.recommend(true)
+	if c.round_no==1 and a.id==1:
+		c.stance(0)
+		return [1,4,2]
+	if c.round_no==1 and a.id==3:
+		c.stance(0)
+		return [1,0,1]
+	if a.id==3 and d.phase==2 and d.broken and d.recover_round==c.round_no+1 and c.skills(0)[1].enabled:
+		c.stance(0)
+		return [1,0,mini(a.bp,2)]
 	return plan
 
 func full_duel(hard):
@@ -221,7 +223,7 @@ func full_duel(hard):
 		if c.result!="":break
 		var cmd=[0,-1,0]
 		if c.actor<4:
-			cmd=policy(c) if hard else c.recommend()
+			cmd=policy(c) if hard else c.recommend(true)
 			turns+=1
 			secs+=1.45
 		else:secs+=.32

@@ -165,10 +165,10 @@ func _dragon_cue(u):
 		var heading=("Ⅱ    " if u.phase==2 else "Ⅲ    ")+Wyrm.PHASES[u.phase-1]
 		_dragon_caption(heading,"弱点变化",696.,color,fade,false)
 		for i in u.weak.size():
-			var el=u.weak[i]
-			var p=Vector2(800.+(i-.5*(u.weak.size()-1))*99.,739.)
-			symbol(el,p-Vector2(25.,.0),11.,alpha(E[el],fade))
-			txt(el,p.x-4.,p.y+7.,20.,alpha(MILK,fade),59.,0,strong,true)
+			var el=Rules.Gear.silhouette(u,i)
+			var p=Vector2(800.+(i-.5*(u.weak.size()-1))*50.,739.)
+			draw_circle(p,16.,alpha(MUTED_INK,fade*.8))
+			symbol(el,p,11.,alpha(E[el],fade))
 	else:
 		var factor=smoothstep(.0,.24,t)*(1.-smoothstep(.6,1.97,t))
 		_dial(mid,260.*(1.-.61*smoothstep(.53,1.55,t)),color,factor*.81,t,1.)
@@ -221,14 +221,14 @@ func _dragon_status(u,acting,selected,valid):
 		clickable(Rect2(x-206.,y-33.,412.,117.),"target",4)
 		if chosen:_hand(Vector2(at.x-w*.472-17.,aim.y),BRASS)
 	if boss_act:return
-	var width=274.
+	var width=349.
 	var start=x-width*.5
 	var life=float(u.hp)/u.max_hp
 	var bar=Color("ed9874") if life<=.34 else tint
 	_fade_strip(start-62.,y-36.,width+124.,93.,Color("081422b5"),.22)
 	txt("代码巨龙",start,y-8.,22.,FROST,116.,0,strong,true)
 	txt(Wyrm.PHASES[u.phase-1],start+105.,y-9.,17.,tint,85.,0,strong,true)
-	right(str(u.hp),start+180.,y-8.,94.,23.,MILK,small)
+	right(str(u.hp),start+width-94.,y-8.,94.,23.,MILK,small)
 	box(start-1.,y,width+2.,7.,JET)
 	box(start,y+1.,width*life,4.,bar)
 	if chosen and 4 in valid:
@@ -245,11 +245,11 @@ func _dragon_status(u,acting,selected,valid):
 		txt(interrupted+"   ·   第 %d 回合恢复"%u.recover_round,start+41.,row+6.,18.,BRASS,264.,0,strong,true)
 		return
 	for i in u.weak.size():
-		var el=u.weak[i]
+		var el=Rules.Gear.silhouette(u,i)
 		var at=Vector2(start+48.+i*27.,row)
 		draw_circle(at,12.,MUTED_INK)
 		symbol(el,at,9.,E[el])
-		if chosen and 4 in valid and el==app.battle.skills()[app.active_skill].element:
+		if chosen and 4 in valid and el in app.battle.skills()[app.active_skill].tags:
 			draw_arc(at,12.,.0,TAU,24,BRASS,1.5)
 	var warn=Wyrm.heavy(u.mode)
 	var msg=u.intent
@@ -258,7 +258,7 @@ func _dragon_status(u,acting,selected,valid):
 		if u.second>=0:msg+="、"+Rules.NAMES[u.second]
 	else:msg+=" · 全体"
 	var left=start+41.+u.weak.size()*27.
-	txt(msg,left,row+6.,17.,RUST if warn else MILK,139.+(3-u.weak.size())*27.,0,strong,true)
+	txt(msg,left,row+6.,17.,RUST if warn else MILK,width+10.-(left-start),0,strong,true)
 	if warn:
 		_fade_strip(x-160.,y+57.,320.,34.,Color("251622db"),.26)
 		center("破盾打断　或用掩护减伤",x-156.,y+80.,312.,17.,SUN,strong,true)

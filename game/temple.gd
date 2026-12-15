@@ -1,4 +1,4 @@
-extends "res://game/hollow.gd"
+extends "res://game/chancel.gd"
 func build(which):
 	init_world(which)
 	match which:
@@ -33,14 +33,6 @@ func candle(q,s=1.,humid=false):
 	column(lit-Y*.086*s,.047*s,.01*s,.194*s,6,-1,LIT,.999)
 	glow(lit,.423*s,Color("ff983f"),.56)
 	if humid:practical(lit+Z*.074,WARM,2.76,.695)
-func candlestand(q,s=1.,tier=3,enabled=true):
-	var w=(.892 if tier==5 else .644)*s
-	var h=1.459*s
-	fixture(q,P.CANDLES,w,h,.056*s,Basis.IDENTITY,Color("eddfcd"),.172,.046*s)
-	for k in range(-2,3):
-		var at=q+Vector3(w*k*.204,h*(.994-.06*absf(k)),.092)
-		glow(at,.343*s,Color("ffb167"),.406)
-	if enabled:practical(q+Y*1.174*s,WARM,3.518,.932)
 func capital(q,h=5.66,r=.593):
 	# Bundled marble shaft with four standing fins and carved bronze canopy.
 	for row in [[0.,1.22,1.22,.21,21],[.202,1.196,1.16,.145,20],[.335,1.15,1.,.137,21],[.461,1.,.849,.192,20],[.65,.873,.86,1.97,21],[2.616,.98,1.026,.14,21],[2.744,1.05,.842,.248,27],[2.975,.807,.83,h-2.972,21]]:
@@ -64,24 +56,6 @@ func capital(q,h=5.66,r=.593):
 		column(q+Y*(h+row[0]),r*row[1],r*row[2],row[3],8,row[4])
 	ao(q,2.731,1.828,.84)
 	barrier(q,1.46,1.47)
-func chandelier(q,r=.997):
-	# A hanging, pierced metal hoop. Lamps have their own fronts and returns.
-	strut(q+Y*1.237,q+Y*4.36,.033,-1,BRONZE)
-	for j in 12:
-		var v=Vector3(cos(j*TAU/12.),0.,sin(j*TAU/12.))*r
-		var next=v.rotated(Y,-TAU/12.)
-		var at=q+v
-		strut(at,q+next,.069,22,Color("be9674"),.084,.088)
-		strut(at-Y*.056,q+next-Y*.056,.021,-1,GOLD,.172,.069)
-		if j%3==0:strut(at,q+Y*1.416,.032,-1,BRONZE,.17)
-		if j%2==0:
-			lantern(at+Y*.177,.707)
-		else:
-			# Brass drop below each mounting.
-			strut(at,at-Y*.124,.02,-1,GOLD,.161)
-			box(at-Y*.171,Vector3(.084,.084,.057),-1,GOLD,.23,Basis(Z,PI*.25))
-	glow(q+Y*.27,r*1.628,Color("f89249"),.252)
-	practical(q+Y*.336,Color("ffab65"),5.742,2.783)
 func processional(x,z0,z1,y,w=2.552):
 	var a=x-w*.5;var b=x+w*.5
 	floor_tile(a,b,z0,z1,y,18,Color("c2bdd3"),1.512)
@@ -128,33 +102,14 @@ func tabernacle(q):
 		quad(start,mid-n*.043,point,mid+n*.043,-1,tint,.112,Vector2.ONE,Y)
 		var add=p+d*1.415
 		if i%2==1:box(add,Vector3(.065,.012,.065),-1,edge,.239,Basis(Y,a+PI*.25))
-	# The rear pilasters stay narrower and darker in the light from the apse.
+	flush("InlaidDais")
 	for side in [-1.,1.]:
-		var back=q+Vector3(side*1.086,.417,-.841)
-		var near=q+Vector3(side*1.282,.412,.628)
-		fixture(back,P.PILASTER,.397,3.216,.103,Basis.IDENTITY,Color("ad937f"),.074,.067,.0,side>0.)
-		fixture(near,P.PIER,.581,3.047,.166,Basis.IDENTITY,Color("eadac3"),.154,.08,.0,side<0.)
-		strut(back+Y*3.071,near+Y*2.95,.142,22,Color("bb8d68"),.083,.173)
-		strut(back+Y*3.131,near+Y*3.017,.033,-1,edge,.233,.183)
-		for j in 3:
-			var base=back.lerp(near,(j+.5)/3.)+Y*2.937
-			var drop=.159+.061*(j%2)
-			strut(base,base-Y*drop,.022,-1,edge,.138)
-			box(base-Y*drop,Vector3(.063,.084,.063),-1,Color("84b2d4"),.319,Basis(Z,.785))
-	fixture(q+Vector3(.0,3.286,-.884),P.BALDAQUIN,3.741,1.364,.099,Basis.IDENTITY,Color("8e8082"),.061,-.139,-.748,false,Rect2i(0,21,161,62))
-	fixture(q+Vector3(.0,3.061,.546),P.BALDAQUIN,4.184,2.332,.163,Basis.IDENTITY,Color("e8d8c5"),.2,.421,.891)
-	# The animated votive flame sits inside the bowl, not over the gilding.
-	fixture(q+Vector3(.0,.427,.016),P.FONT,1.301,1.316,.148,Basis.IDENTITY,Color("e9dfd5"),.159,.153)
-	var fire=q+Vector3(.0,2.184,.185)
-	effect(fire,Vector2(1.162,1.353),Color("779fff"),.974,5)
-	effect(fire+Y*.515,Vector2(1.061,1.492),Color("b3dfff"),.887,9)
-	glow(fire,2.53,Color("456fff"),.386)
-	glow(fire,.974,Color("a9edff"),.641)
-	practical(fire+Z*.142,Color("80b0ff"),4.57,2.379)
-	light_patch(q+Y*.448,3.379,3.046,Color("6d9eff"),.343)
-	barrier(q,3.211,2.976)
-	flames.append(fire)
-	flush("Sanctuary")
+		for depth in [-1.,1.]:
+			var foot=q+Vector3(side*(1.212 if depth>.0 else .929),.426,depth*.877)
+			reliquary_pier(foot)
+	sanctuary_basin(q+Y*.426)
+	shrine_roof(q)
+	barrier(q,3.286,2.982)
 func nave():
 	# The foreground of the hall is left open like a cutaway. Light is
 	# concentrated at the columns, narrow windows and the central crossing.
@@ -184,7 +139,7 @@ func nave():
 			if k<4:
 				var arch=post+Y*5.11
 				strut(arch,arch-Z*5.22,.314,21)
-			if k%2==0:chandelier(post-X*s*.628+Y*4.543,.973)
+			if k%2==0:hanging_crown(post,s,k)
 			else:practical(post+Vector3(-s*.58,2.731,.76),Color("ffa757"),5.614,3.733)
 			var flag=post+Z*.787+Y*5.369
 			front(flag,.881,2.583,28,Color("b3819d"),.15)
@@ -230,7 +185,9 @@ func nave():
 				practical(q+Y*2.13+Z*1.982,Color("ffe4bc"),6.611,2.187)
 		flush("Apse")
 	tabernacle(Vector3(0.,.742,-16.338))
-	stairs(-1.727,1.727,-15.063,-14.019,1.158,.744,3,.097,17,false,false)
+	stairs(-1.557,1.557,-14.867,-13.596,1.18,.751,3,.097,17,false,true)
+	for sign_x in [-1.,1.]:
+		block(1.469*sign_x-.143,1.469*sign_x+.143,-14.886,-13.735)
 	red_desk(Vector3(0.,.035,-6.684),3.577)
 	box(Vector3(0.,4.53,-20.65),Vector3(23.279,9.141,.427),20,WHITE,0.,Basis.IDENTITY,1.746)
 	front(Vector3(0.,6.13,-20.387),3.11,3.11,26,WHITE,.518)
@@ -248,7 +205,7 @@ func nave():
 		var q=Vector3(x,.202,9.441-[0,1,1,3,1,2,4,4,5,7,6][j]*1.503-.389)
 		person("pew"+str(j),q,i,"",.928,j%2==0,false)
 	prompt("outside",Vector3(0.,.032,16.07),"回到雪阶广场","gate",1.861)
-	prompt("blue_flame",Vector3(0.,.74,-14.535),"靠近圣火","inspect",1.717)
+	prompt("blue_flame",Vector3(0.,1.048,-14.535),"靠近圣火","inspect",1.717)
 	prompt("ledger",Vector3(.0,.032,-6.034),"摊开的名册","inspect",1.483)
 func aisle():
 	# The south-west transept. It remains part of the nave; the daylight through

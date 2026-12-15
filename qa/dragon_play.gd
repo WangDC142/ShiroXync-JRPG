@@ -106,7 +106,7 @@ func run():
 				check(b.overlay=="guide" and b.menu==4,"dragon tactics in guide")
 				await photo_once("guide")
 				tap(b,KEY_ESCAPE)
-			var plan=b.battle.recommend()
+			var plan=b.battle.recommend(true)
 			b._set_skill(plan[0])
 			b.selected_id=plan[1]
 			for k in plan[2]:b._boost(1)
@@ -151,7 +151,9 @@ func run():
 	for j in 45:b._process(1./60.)
 	await photo_once("victory")
 	if b.mode=="result":
+		var discovered=b.battle.notebook.duplicate(true)
 		tap(b,KEY_RIGHT);tap(b,KEY_ENTER)
+		check(discovered.size()>=3 and b.battle.notebook==discovered and b.battle.units[4].tried==discovered.get("dragon_1",[]),"retry keeps discoveries across phases")
 		check(b.stage.cinema=="entry" and b.battle.units[4].phase==1,"retry restarts intro and phase")
 		tap(b,KEY_ENTER);b._process(.02)
 		check(b.stage.cinema=="" and b.ev.is_empty() and b.battle.stats.actions==0,"skip entry has no free attack")

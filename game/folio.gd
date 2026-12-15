@@ -5,8 +5,8 @@ const MENU_ART=["go","map","squad","learn","gear","bag","journal","settings","tr
 const MENU_KEYS=["","M","C","K","U","I","J"]
 const SET_ART=["squad","focus","snow","sound","compass","screen","tip","back"]
 const SHORT_LESSONS=[
-	["全体斩击两次，每次命中弱点都能削盾。","生命上限 +90，承受伤害减少 6%。","单体三连斩，对已破防目标增伤 35%。","全队初始同步 +9，自身初始 BP +1。"],
-	["对全体敌人发动两次电弧攻击。","速度 +17，SP 上限 +10。","单体五连脉冲，连续击破弱点护盾。","初始 BP +1，所有伤害增加 15%。"],
+	["双刀连斩全体两次，每次命中弱点都能削盾。","生命上限 +90，承受伤害减少 6%。","单体三连斩，对已破防目标增伤 35%。","全队初始同步 +9，自身初始 BP +1。"],
+	["附电手枪攻击全体两次。","速度 +17，SP 上限 +10。","手枪单体五连射，连续击破弱点护盾。","初始 BP +1，所有伤害增加 15%。"],
 	["集中星光，连续命中一个目标三次。","每次行动后恢复 5 SP，SP 上限 +8。","全体星光两次，第一击必定削盾。","初始同步 +17，所有伤害增加 13%。"],
 	["救起或治疗一人，并为其恢复 12 SP。","SP 上限 +16，速度 +10。","为全队治疗，同时救起倒下的同伴。","治疗与伤害增加 20%，行动后恢复 4 SP。"]
 ]
@@ -240,7 +240,14 @@ func practice_page():
 	gradient(Rect2(cx-128.,700.,256.,49.),Color("345771db") if enter else Color("1d3b51cd"),Color("091726cc"),true)
 	glyph("go",cx-68.,725.,19.,gold)
 	center("开始演练",cx-65.,733.,168.,22.,gold,strong,true)
-	txt("沿用小队装备与技能，满状态出战。演练不消耗物资，也不发放奖励。",x,822.,20.,CHALK,816.,0,strong,true)
+	var trial=clickable(Rect2(x-6.,710.,397.,56.),"trial_arts")
+	var c=gold if app.trial_arts or trial else CHALK
+	tab_key("X" if app.pad else "TAB",x,744.)
+	txt("研习技试用",x+83.,746.,21.,c,177.,0,strong,true)
+	glyph("check" if app.trial_arts else "next",x+237.,739.,18.,c)
+	txt("开启" if app.trial_arts else "关闭",x+262.,746.,20.,c,85.,0,strong,true)
+	var hint="临时开放八招研习技。战斗中按 "+("L3" if app.pad else "R")+" 切换武器，不消耗行动。" if app.trial_arts else "沿用队伍装备和技能，满状态出战。演练不消耗物资，也不发放奖励。"
+	txt(hint,x,822.,20.,CHALK,1018.,0,strong,true)
 	tab_key("A" if app.pad else "ENTER",1186.,824.,"出战")
 	tab_key("B" if app.pad else "ESC",1360.,824.,"返回")
 	corner_back("back",1515.,63.,app.pad)
@@ -373,31 +380,40 @@ func lessons_page():
 	var i=app.ledger_member;var book=app.book;var d=book.d
 	var row=app.ledger_row;var entries=app.Records.LESSONS[i]
 	detail_heading("learn","学习技能",str(d.jp[i])+"   JP")
-	for j in 4:
+	for j in entries.size():
 		var lesson=entries[j];var active=row==j
-		var x=749.-6.*j;var y=217.+78.*j
+		var x=749.-4.*j;var y=207.+54.*j
 		var learnt=j in d.skills[i]
 		var status=""
 		if j==d.panel[i]:status="装配中"
-		elif learnt:status="已生效" if j%2==1 else "已学习"
+		elif learnt:status="已习得" if j>=4 else ("已生效" if j%2==1 else "已学习")
 		elif lesson[1]>d.lv:status="Lv. "+str(lesson[1])
 		else:status=str(lesson[2])+"  JP"
-		var type="lock" if lesson[1]>d.lv else ("unit" if j%2==1 else "learn")
-		table_row(x,y,716.,64.,active,type,lesson[0],status,lesson[1]>d.lv)
-		clickable(Rect2(x,y,716.,68.),"row",j)
+		var type="lock" if lesson[1]>d.lv else ("unit" if j in [1,3] else "learn")
+		table_row(x,y,716.,49.,active,type,lesson[0],status,lesson[1]>d.lv)
+		if j>=4:
+			var gear=app.Rules.Gear.PAGES[i][j-4]
+			txt(gear,x+343.,y+33.,19,GLACIER if active else CHALK,162.,0,strong)
+		clickable(Rect2(x,y,716.,52.),"row",j)
 	var px=722.
-	var info="被动" if row%2 else "主动"
+	var info="研习" if row>=4 else ("被动" if row%2 else "主动")
 	var lesson=entries[row]
-	brush(Rect2(px,566.,93.,35.),GLACIER,11.,2.)
-	center(info,px,591.,93.,20,CARBON,heavy)
-	if row%2==0:
-		var ability=app.Records.ABILITIES[i][0 if row==0 else 1]
-		symbol(ability[1],Vector2(px+127.,584.),12.,E.get(ability[1],RICE))
-		txt(ability[1]+"   /   "+str(ability[3])+" SP",px+151.,592.,20,CHALK)
-	txt(lesson[0],px,654.,36,RICE,424.,0,heavy)
-	txt(SHORT_LESSONS[i][row],px,699.,22,CHALK,734.,0,strong)
+	brush(Rect2(px,554.,93.,35.),GLACIER,11.,2.)
+	center(info,px,579.,93.,20,CARBON,heavy)
+	if row not in [1,3]:
+		var ability=app.Rules.Gear.ARTS[i][row-4] if row>=4 else app.Records.ABILITIES[i][0 if row==0 else 1]
+		var xx=px+128.
+		for tag in ([ability[1],ability[7]] if ability.size()>7 else [ability[1]]):
+			symbol(tag,Vector2(xx,572.),12.,E.get(tag,RICE))
+			txt(tag,xx+21.,579.,20,CHALK,86.,0,strong)
+			xx+=96.
+		txt(str(ability[3])+" SP",xx,579.,20,GLACIER,107.,0,strong)
+	txt(lesson[0],px,643.,35,RICE,424.,0,heavy)
+	txt(lesson[3] if row>=4 else SHORT_LESSONS[i][row],px,688.,22,CHALK,742.,0,strong)
 	var extra="学习后自动生效" if row%2==1 else "装配后替换「"+app.Rules.MOVES[i][1][0]+"」"
-	txt(extra,px,745.,18,GLACIER,688.,0,strong)
+	if row>=4:
+		extra="加入"+app.Rules.Gear.PAGES[i][row-4]+"页，不替换原招。战斗中按 "+("L3" if app.pad else "R")+" 切换。"
+	txt(extra,px,735.,19,GLACIER,722.,0,strong)
 func detail_row(id,i):
 	var book=app.book
 	if id.begins_with("slot"):
@@ -501,7 +517,7 @@ func ledger_page():
 	var action=["任命领队","学习","装配","使用","购买","出售"][view]
 	var rows=app.ledger_items()
 	if view==1 and app.ledger_row in app.book.d.skills[i]:
-		action="已生效" if app.ledger_row%2 else ("卸下" if app.book.d.panel[i]==app.ledger_row else "装配")
+		action="已习得" if app.ledger_row>=4 else "已生效" if app.ledger_row%2 else ("卸下" if app.book.d.panel[i]==app.ledger_row else "装配")
 	elif view==2 and app.ledger_row<3:action="卸下"
 	elif view==3 and rows.size()>0:
 		var kind=app.Records.ITEMS[rows[app.ledger_row]][1]
@@ -509,6 +525,7 @@ func ledger_page():
 		if kind==4:action="查看"
 	elif view==5 and app.sale_confirm!="":action="确认出售"
 	var actionable=not rows.is_empty()
+	if view==1 and app.ledger_row not in [0,2] and app.ledger_row in app.book.d.skills[i]:actionable=false
 	if view==2 and app.ledger_row<3 and app.book.d.equipment[i][app.ledger_row]=="":actionable=false
 	if view==3 and actionable and app.Records.ITEMS[rows[app.ledger_row]][1]==4:actionable=false
 	if actionable:

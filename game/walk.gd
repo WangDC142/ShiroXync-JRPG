@@ -32,6 +32,14 @@ func load_district(which,where,face=3):
 	old_roof=-1
 	cancel_walk()
 	super(which,where,face)
+	# Only the rebuilt chancel and the cooking fire have changed footprints.
+	var in_choir=room==2 and Rect2(-9.9,-18.6,19.8,5.99).has_point(flat(hero))
+	var by_hearth=room==3 and Rect2(-20.55,3.199,4.44,2.129).has_point(flat(hero))
+	if in_choir or by_hearth:
+		var spot=StreetGraph.new()
+		spot.bind(floors,stops)
+		var restored=spot.clear_footing(hero)
+		if restored.is_finite():hero=restored
 	var ground_y=ground(flat(hero))
 	if ground_y< -50.:
 		hero=START[room];ground_y=ground(flat(hero))

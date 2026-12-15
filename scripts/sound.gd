@@ -23,6 +23,10 @@ var note_players=[]
 var note_index=0
 const ARIAS=["aegis","hunt","luna","dawn"]
 const LAUNCH={
+	"重斩":"whirl","山崩斩":"stone","横断":"cut","燎原双刃":"whirl","霜落断岳":"thrust",
+	"点射":"bullet","逐光扫射":"spray","冷凝弹幕":"screen","焰尾弹":"bullet","雷光齐射":"zap",
+	"杖击":"brace","燎火环":"wave","冰棱雨":"stone","星轨叩击":"orbit","霜花杖":"wave",
+	"突刺":"thrust","夜缝":"cut","闪切":"zap","光谱扫描":"scan","薄冰回刃":"whirl",
 	"瞬斩":"cut","交叉刃":"thrust","掩护阵列":"brace","回风刃":"whirl","破晓三式":"cut","苍蓝守界":"thrust",
 	"脉冲弹":"bullet","弧光连射":"zap","霓虹散射":"spray","磁暴连锁":"tether","穿云五连":"bullet","霓虹乱流":"zap",
 	"星屑":"light","月相回旋":"orbit","雷云坠落":"cloud","坠星":"stone","银海潮汐":"wave","月陨天幕":"stone",
@@ -70,6 +74,10 @@ func release(e,b,speed):
 	if e.name=="破晓三式":key=["thrust","whirl","cut"][b.idx]
 	if e.name=="苍蓝守界" and b.idx==0:key="brace"
 	var pitch=.96+.046*b.idx+.041*(speed-1)
+	if e.get("sheet","")=="heavy":pitch*=.79
+	elif e.get("sheet","")=="dagger":pitch*=1.264
+	if e.get("affinity","")=="火焰":note("note_cloud",.51,.90+float(b.idx)*.15)
+	elif e.get("affinity","")=="冰霜":note("note_light",.49,1.24-float(b.idx)*.063)
 	if e.before[e.actor].burst>0:pitch-=.071
 	note("note_"+key,.72 if not e.burst else .69,pitch)
 
@@ -81,6 +89,11 @@ func contact(e,beat):
 	if e.name in ["弧光连射","磁暴连锁","霓虹乱流"]:sample="static"
 	if e.name=="雷云坠落":sample="toll"
 	if e.name=="破晓三式" and beat.idx==2:sample="toll"
+	if e.get("sheet","")=="heavy":sample="toll" if beat.idx==e.track.size()-1 else "steel"
+	if e.get("sheet","")=="staff":sample="stone"
+	if e.get("sheet","")=="dagger":sample="steel"
+	if e.get("affinity","")=="冰霜":note("note_dust",.55,1.26)
+	if beat.idx==0 and beat.hits.any(func(h):return h.get("dual",false)):note("note_beacon",.6,1.38)
 	var pitch=.975+.031*beat.idx
 	note("note_"+sample,.84 if beat.idx==e.track.size()-1 else .674,pitch)
 

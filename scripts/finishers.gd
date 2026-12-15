@@ -1,4 +1,4 @@
-extends "res://scripts/hero_fx.gd"
+extends "res://scripts/armory_fx.gd"
 ## Four set pieces on the actual field. All lights, summons, projectiles and
 ## environmental reactions take their time from the same score as the actors.
 func _finisher(e):

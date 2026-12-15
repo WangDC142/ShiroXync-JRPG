@@ -8,8 +8,8 @@ var checks=0
 var fast=false
 const Motion=preload("res://scripts/hero_motion.gd")
 const CONTACTS={
-	"瞬斩":[4,1,"r",5],"交叉刃":[1,"r"],"回风刃":["r",4],"破晓三式":[1,"a",5],"苍蓝守界":[4,1,5],
-	"脉冲弹":[1,5,2,"a"],"弧光连射":[3,1,2],"穿云五连":[3,1,"a",2,5],"磁暴连锁":[3,"r"],"霓虹乱流":[1,5,3,2,1],
+	"瞬斩":[2,4,5,4],"交叉刃":[2,4],"回风刃":[5,4],"破晓三式":[2,4,5],"苍蓝守界":[4,2,5],
+	"脉冲弹":[3,5,4,2],"弧光连射":[5,3,4],"穿云五连":[5,3,2,4,5],"磁暴连锁":[3,5],"霓虹乱流":[1,5,3,2,1],
 	"星屑":[3,5,"a",0],"月相回旋":["r",3],"月陨天幕":[3,0],"坠星":[2,"a",0],"银海潮汐":[3,"r"],
 	"电流针":[0,"r","a",5]
 }
@@ -64,18 +64,19 @@ func battle(who,skill,speed,shield,name,targets=1,boost=0,lesson=-1):
 		step_until(app.cut+b.at-.144)
 		verify(e.shown[4].hp==hp,"following strike prematurely changed HP")
 		var prep=Motion.key_at(Motion.KEYS[e.name],b.base-.144)[0]
-		verify(app.stage.poses[who]==Motion.pose_name(who,prep,e.burst),"wind-up "+name+" "+str(b.idx)+" "+app.stage.poses[who])
+		verify(app.stage.poses[who]==Motion.pose_name(who,prep,e.burst,e.sheet),"wind-up "+name+" "+str(b.idx)+" "+app.stage.poses[who])
 		if n==0 and name in ["double","burst"]:await snap(name+"_wind")
 		step_until(app.cut+b.at+.009)
 		verify(e.landed==n and e.launches==n+1,"one launch per strike")
 		var cur=app.stage.poses[who]
-		var expected_pose=Motion.pose_name(who,CONTACTS[e.name][b.cue],e.burst)
+		var expected_pose=Motion.pose_name(who,CONTACTS[e.name][b.cue],e.burst,e.sheet)
 		verify(cur!=last and cur==expected_pose,"contact pose "+e.name+" "+cur+" expected "+expected_pose)
 		last=cur
-		verify(e.shown[4].shield==maxi(0,shield-n-1),"visible shield "+name)
+		var layers=(n+1)*e.tags.size()
+		verify(e.shown[4].shield==maxi(0,shield-layers),"visible shield "+name)
 		verify(e.shown[4].hp<hp,"visible hp decreases")
-		verify(e.break_sounds==int(n+1>=shield),"break should only sound once per group")
-		verify(e.break_count==int(n+1>=shield)*targets,"each enemy shatters once")
+		verify(e.break_sounds==int(layers>=shield),"break should only sound once per group")
+		verify(e.break_count==int(layers>=shield)*targets,"each enemy shatters once")
 		hp=e.shown[4].hp
 		verify(b.hits.size()==targets,"target count")
 		for h in b.hits:

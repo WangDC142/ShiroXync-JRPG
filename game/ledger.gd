@@ -74,7 +74,7 @@ func ledger_items():
 	var rows=[]
 	match ledger_view:
 		0:return [0,1,2,3]
-		1:return [0,1,2,3]
+		1:return range(Records.LESSONS[ledger_member].size())
 		2:
 			for k in 3:rows.append("slot"+str(k))
 			rows.append_array(book.bag_list(true))

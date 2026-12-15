@@ -168,6 +168,7 @@ var active_pack={}
 # and reuse their exact composition, health, power and enemy turn logic.
 const RIME_ROSTER=["pine_wolf","tree_wisp","stave","icepack","watch","sentinel","vendor","spider","dragon"]
 var practice_row=0
+var trial_arts=false
 var practice_tex={}
 func select_drill(delta):
 	practice_row=posmod(practice_row+delta,RIME_ROSTER.size())
@@ -184,6 +185,7 @@ func drill_tex(id):
 func begin_drill():
 	if panel!="practice" or in_fight or not get_parent().has_method("contact") or get_parent().changing:return
 	active_pack=drill_info(practice_row)
+	active_pack.trial_arts=trial_arts
 	close_panel()
 	in_fight=true
 	key_down.clear();halt();chase_id=""

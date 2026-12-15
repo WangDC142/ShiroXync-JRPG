@@ -507,6 +507,7 @@ func chart():
 			ln(1227.,387.,1223.,407.,alpha(METAL,.74),1.44)
 			for k in info[4].size():
 				var e=info[4][k]
+				if e not in app.book.d.research.get(foe.kind,[]):e="未知"
 				symbol(e,Vector2(1251.+k*32.,397.),10.4,E.get(e,RICE))
 			glyph("squad",1417.,397.,22.,METAL)
 			num("× "+str(foe.pack.wave.size()),1436.,405.,21,CHALK)

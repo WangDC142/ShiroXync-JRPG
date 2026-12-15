@@ -33,7 +33,7 @@ func single(species,late,hard,last):
 	while game.actor!=0:wait_slot(game)
 	var at=game.round_no
 	var age=u.age
-	u.weak=["斩击"]
+	u.weak=["双刀"]
 	u.shield=1
 	var saved=game.units.duplicate(true)
 	var planned=game.forecast(1,4,0)
@@ -67,7 +67,7 @@ func simultaneous():
 	c.start(1,false,{},{"wave":["bear","dragon","tortoise"],"life":4.})
 	line(c,[4,2,0,5,3,6,1]);c.act()
 	for i in [4,5,6]:
-		c.units[i].weak=["星光"];c.units[i].shield=i-3
+		c.units[i].weak=["神秘"];c.units[i].shield=i-3
 	var e=c.act(1,4)
 	check(e.frames.size()==2 and c.stats.breaks==2 and c.order==[0,3,6,1],"AoE breaks one already moved and one pending")
 	check(c.units[4].recover_round==3 and c.units[5].recover_round==3 and not c.units[6].broken and c.units[6].shield==1,"AoE independent shields")
@@ -86,7 +86,7 @@ func repeat_and_ko():
 	var c=Combat.new()
 	c.start(0,false,{},{"wave":["bear"],"life":2.})
 	var f=c.units[4]
-	f.weak=["斩击"];f.shield=1
+	f.weak=["双刀"];f.shield=1
 	for r in [1,3]:
 		while c.actor!=0 or c.round_no<r:wait_slot(c)
 		var e=c.act(0,4)
@@ -106,7 +106,7 @@ func forecast_at_rollover():
 	var c=Combat.new()
 	c.start(0,false,{},{"wave":["bear"]})
 	var f=c.units[4]
-	f.weak=["斩击"];f.shield=2
+	f.weak=["双刀"];f.shield=2
 	var combo=c.forecast(1,4,0)
 	check(combo[4].shield==0 and combo[4].hits==2 and combo[4]["break"],"preview follows final impact of a combo")
 	check(f.shield==2 and not f.broken and c.round_no==1,"preview does not consume the shield")

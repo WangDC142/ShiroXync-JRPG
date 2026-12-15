@@ -37,6 +37,24 @@ func can_step(at,to,clearance=RADIUS):
 	for offset in [Vector2(1.,1.),Vector2(-1.,1.),Vector2(1.,-1.),Vector2(-1.,-1.)]:
 		if not ok(center,to+offset*clearance):return false
 	return true
+# A 6.3 save can be tucked under a new candlestand or the enlarged
+# woodpile. Resolve that small overlap without snapping the player across
+# the district. Only sample the local floor, never a graph under construction.
+func clear_footing(saved):
+	var origin=Vector2(saved.x,saved.z)
+	var y=elevation(origin)
+	var p=Vector3(saved.x,y,saved.z)
+	if y> -10. and can_step(p,origin):return p
+	for ring in range(1,19):
+		for spoke in 24:
+			var a=TAU*spoke/24.
+			var q=origin+Vector2(sin(a),cos(a))*(ring*.061)
+			var h=elevation(q)
+			if h< -10. or absf(saved.y-h)>.257:continue
+			var cell=Vector3(q.x,h,q.y)
+			if can_step(cell,q,PLAN_RADIUS):return cell
+	return Vector3.INF
+
 func snapshot():
 	return {"v":ATLAS_VERSION,"tile":STEP,"extent":Vector2i(W,H),"base":ORIGIN,"present":present,"top":top,"points":graph.get_point_count(),"chart":make_paper()}
 func can_unpack():

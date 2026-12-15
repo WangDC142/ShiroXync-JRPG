@@ -8,25 +8,32 @@ var shifts=0
 
 func choose(b):
 	var a=b.battle
-	var plan=a.recommend()
+	var original_page=a.units[a.actor].style
+	var plan=a.recommend(true)
+	var desired_page=a.units[a.actor].style
+	a.stance(original_page)
 	var skill=plan[0]
 	var who=plan[1]
 	var points=plan[2]
 	var first_turn=actions==0
-	var single=a.skills()[skill].scope in ["enemy","ally"]
+	var single=a.skills(desired_page)[skill].scope in ["enemy","ally"]
 	var start=frames
 	var span=1.286+float((actions*7)%6)*.045+(.11 if skill==4 else .0)
 	if first_turn:span+=.827
 	if a.units[4].mode in ["midnight","thunder"] and not a.units[4].broken:span+=.162
 	await hold(.294+(.536 if first_turn else .0))
-	var delta=posmod(skill-b.active_skill,6)
-	for j in mini(delta,6-delta):
-		button(b,KEY_DOWN if delta<=3 else KEY_UP)
+	if desired_page!=original_page:
+		button(b,KEY_R)
+		await hold(.174)
+	var line=a.command_indices()
+	var delta=posmod(line.find(skill)-line.find(b.active_skill),line.size())
+	for j in mini(delta,line.size()-delta):
+		button(b,KEY_DOWN if delta<=line.size()-delta else KEY_UP)
 		await hold(.128)
 	for j in points:
 		button(b,KEY_E)
 		await hold(.146)
-	check(b.active_skill==skill and b.boost==points,"menu choice")
+	check(b.active_skill==skill and b.boost==points and a.units[a.actor].style==desired_page,"menu choice")
 	if single:
 		await hold(.209)
 		button(b,KEY_ENTER)

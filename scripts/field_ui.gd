@@ -600,24 +600,24 @@ func _learn(e):
 	var d=e.book.d;var i=e.hero
 	right("%d JP"%d.jp[i],1168.,174.,311.,28,GILT,small)
 	dash_line(Vector2(742.,214.),Vector2(1482.,214.),alpha(METAL,.62))
-	for j in 4:
+	for j in Data.LESSONS[i].size():
 		var info=Data.LESSONS[i][j]
-		var y=239.+j*75.
+		var y=226.+j*53.
 		var known=j in d.skills[i]
 		var eq=d.panel[i]==j
-		var mark="已装配" if eq else (("常驻" if j%2 else "可装配") if known else ("%d JP"%info[2] if d.lv>=info[1] else "Lv. %d"%info[1]))
-		var icon="lock" if d.lv<info[1] else ("spark" if j%2 else ["sword","shock","learn","heal"][i])
-		table_row(737.,y,750.,60.,j==e.row,icon,info[0],mark,d.lv<info[1])
-		clickable(Rect2(730.,y,766.,63.),"f_row",j)
+		var mark="已装配" if eq else (("已习得" if j>=4 else "常驻" if j%2 else "可装配") if known else ("%d JP"%info[2] if d.lv>=info[1] else "Lv. %d"%info[1]))
+		var icon="lock" if d.lv<info[1] else ("spark" if j in [1,3] else ["sword","shock","learn","heal"][i])
+		table_row(737.,y,750.,49.,j==e.row,icon,info[0],mark,d.lv<info[1])
+		clickable(Rect2(730.,y,766.,51.),"f_row",j)
 	var now=Rules.MOVES[i][1][0] if d.panel[i]<0 else Data.LESSONS[i][d.panel[i]][0]
 	var info=Data.LESSONS[i][e.row]
 	var known=e.row in d.skills[i]
-	var action=("换回原招" if d.panel[i]==e.row else ("已生效" if e.row%2 else "装配")) if known else "学习"
+	var action=("换回原招" if d.panel[i]==e.row else ("已习得" if e.row>=4 else "已生效" if e.row%2 else "装配")) if known else "学习"
 	brush(Rect2(740.,564.,89.,34.),GLACIER,9.,1.)
-	center("被动" if e.row%2 else "主动",741.,589.,83.,19,CARBON,heavy)
+	center("研习" if e.row>=4 else "被动" if e.row%2 else "主动",741.,589.,83.,19,CARBON,heavy)
 	txt(info[0],847.,593.,30,RICE,514.,0,heavy)
 	paragraph(info[3],743.,644.,735.,21,PAPER,12.)
-	txt("当前战技   /   "+now,743.,732.,18,GLACIER,459.,0,strong)
+	txt(("加入"+Rules.Gear.PAGES[i][e.row-4]+"页   ·   战斗中切换武器" if e.row>=4 else "当前战技   /   "+now),743.,732.,18,GLACIER,459.,0,strong)
 	primary(action,Rect2(1230.,696.,249.,53.),"f_accept",0,d.lv>=info[1] and (known or d.jp[i]>=info[2]))
 
 func _inventory(e):

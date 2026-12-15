@@ -1,5 +1,5 @@
 extends RefCounted
-## In-process fixtures for 4.0, 5.0, 6.0, 6.1 and 6.2 -> 6.3. The project save names are never used as
+## In-process fixtures for 4.0, 5.0, 6.0, 6.1, 6.2 and 6.3 -> 6.4. The project save names are never used as
 ## destinations, even if the script is attached without --linktest by mistake.
 var qa
 var dir=""
@@ -40,10 +40,10 @@ func winter(test,a):
 	var saved=ConfigFile.new()
 	qa.check(saved.load(slot)==OK and saved.has_section_key("trail","party") and saved.get_value("game","night")[4],"new save stores party without replacing old file")
 	a.story.bread=false;a.book.fresh();a.read_progress(slot,old,slot)
-	qa.check(a.story.bread and a.book.has("relay_e") and a.allow_backup,"version 6.3 primary outranks older backup")
+	qa.check(a.story.bread and a.book.has("relay_e") and a.allow_backup,"version 6.4 primary outranks older backup")
 	a.save_progress();invalid.save(slot);a.book.fresh()
 	a.read_progress(slot,old,slot)
-	qa.check(not a.allow_backup and a.book.has("relay_e"),"version 6.3 backup outranks old directory")
+	qa.check(not a.allow_backup and a.book.has("relay_e"),"version 6.4 backup outranks old directory")
 	qa.check(sha==[FileAccess.get_sha256(source),FileAccess.get_sha256(source+".bak")],"both original winter hashes unchanged")
 	a.save_file=original;a.book.fresh();a.book.d.diary.clear()
 	a.story=a.Night.new();a.story.places.append(a.room)
@@ -80,7 +80,7 @@ func snowtrail(test,a):
 	a.room=raw[0];a.hero=raw[1];a.direction=raw[2]
 	a.book.mark("relay_e");a.save_progress();a.book.fresh()
 	var saved=a.read_progress(slot,old,slot)
-	qa.check(saved==raw and a.allow_backup and a.both_lit() and a.book.d.credits==549 and a.book.d.defeated==["sentinel"],"6.3 slot keeps both relays and exact trail position")
+	qa.check(saved==raw and a.allow_backup and a.both_lit() and a.book.d.credits==549 and a.book.d.defeated==["sentinel"],"6.4 slot keeps both relays and exact trail position")
 	qa.check(sha==[FileAccess.get_sha256(source),FileAccess.get_sha256(source+".bak")],"5.0 primary and backup hashes unchanged")
 	a.room=before[0];a.hero=before[1];a.direction=before[2];a.rotate_leader(before[3]);a.fight_info=before[4]
 	a.guide_mode=before[5];a.guided=before[6];a.zoom=before[7];a.snow=before[8];a.saved_at=before[9]
@@ -92,7 +92,7 @@ func snowtrail(test,a):
 func rime(test,a):
 	# Build a miniature profile tree. Verify the order using real old and
 	# backup files, without resolving any paths in the player's active save.
-	setup(test,"winter.cfg","Rime62")
+	setup(test,"winter.cfg","Rime63")
 	var original=a.save_file
 	a.save_file=slot
 	var resolver=preload("res://game/legacy.gd")
@@ -110,17 +110,18 @@ func rime(test,a):
 			var name=where.path_join("winter.cfg")+suffix
 			var b=a.Records.new();b.fresh()
 			b.d.credits=691-100*i-int(suffix!="")
+			b.d.erase("research") # real pre-6.4 saves did not have a notebook
 			if i==0:b.mark("cache_w");b.mark("relay_e")
 			c.set_value("trail","party",b.d)
 			c.save(name);hashes[name]=FileAccess.get_sha256(name)
 	var list=resolver.paths(slot,slot,dirs)
-	qa.check(list.size()==10 and list[0]==source and list[1]==source+".bak" and list[2].ends_with("/Rime61/winter.cfg") and list[4].ends_with("/Rime/winter.cfg") and list[6].ends_with("/Snowtrail/winter.cfg") and list[8].ends_with("/Frostbell/winter.cfg"),"6.2 > 6.1 > 6.0 > 5.0 > 4.0 profile order")
+	qa.check(list.size()==12 and list[0]==source and list[1]==source+".bak" and list[2].ends_with("/Rime62/winter.cfg") and list[4].ends_with("/Rime61/winter.cfg") and list[6].ends_with("/Rime/winter.cfg") and list[8].ends_with("/Snowtrail/winter.cfg") and list[10].ends_with("/Frostbell/winter.cfg"),"6.3 > 6.2 > 6.1 > 6.0 > 5.0 > 4.0 profile order")
 	qa.check(resolver.paths(slot,original,dirs)==[slot,slot+".bak"],"explicit custom slot does not load old data")
 	var raw=a.read_progress(slot,dirs,slot)
-	qa.check(raw[0]==3 and a.book.d.credits==691 and a.book.has("cache_w") and a.book.has("relay_e"),"6.2 primary, opened chest and active relay restored")
-	a.book.d.credits=192;a.save_progress()
+	qa.check(raw[0]==3 and a.book.d.credits==691 and a.book.has("cache_w") and a.book.has("relay_e") and a.book.d.research.is_empty(),"6.3 primary, opened chest and active relay restored")
+	a.book.d.credits=192;a.book.d.research={"wolf":["双刀","火焰"]};a.book.learn(0,4);a.save_progress()
 	a.book.fresh();a.read_progress(slot,dirs,slot)
-	qa.check(a.book.d.credits==192 and a.allow_backup,"6.3 takes precedence after saving")
+	qa.check(a.book.d.credits==192 and a.book.d.research=={"wolf":["双刀","火焰"]} and 4 in a.book.d.skills[0] and a.allow_backup,"6.4 takes precedence after saving")
 	for path in hashes:
 		qa.check(hashes[path]==FileAccess.get_sha256(path),"upgrading leaves "+path.get_file()+" unchanged")
 		if path!=source and path!=source+".bak":DirAccess.remove_absolute(ProjectSettings.globalize_path(path))

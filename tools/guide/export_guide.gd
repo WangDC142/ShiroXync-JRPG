@@ -6,6 +6,8 @@ const Rules=preload("res://scripts/combat.gd")
 const Book=preload("res://scripts/rpg/records.gd")
 const Files=preload("res://scripts/rpg/cases.gd")
 const Tour=preload("res://scripts/field/expedition.gd")
+const Hero=preload("res://scripts/hero_motion.gd")
+const Gear=preload("res://scripts/arsenal.gd")
 const Motion=preload("res://scripts/beast_motion.gd")
 const KINDS=["wolf","jelly","tortoise","gargoyle","mantis","bear","vendor","spider","dragon"]
 func media(path,lossless=false):
@@ -61,7 +63,19 @@ func _initialize():
 	for i in 4:
 		var info={"name":Rules.NAMES[i],"en":Rules.EN[i],"role":Rules.ROLES[i],"talent":Tour.TALENTS[i],"hint":Tour.TALENT_HINTS[i],"ultimate":Rules.UT[i],"skills":Book.LESSONS[i],"base":media("party/h"+str(i),true),"burst":media("party/h"+str(i+4),true)}
 		info.motion=[]
-		info.actions=preload("res://scripts/hero_motion.gd").TITLES[i]
+		info.actions=Hero.TITLES[i]
+		info.disciplines=Gear.PAGES[i]
+		info.arts=Gear.ARTS[i]
+		info.armory=[]
+		for key in Hero.COLLECTION[i]:
+			var outfit={"name":Hero.WEAPON_TITLES[key][0].get_slice(" · ",0),"names":[],"frames":[]}
+			for name in Hero.WEAPON_TITLES[key]:outfit.names.append(name.get_slice(" · ",1))
+			for n in 12:outfit.frames.append(media("armory/%s_%02d"%[key,n],true))
+			info.armory.append(outfit)
+		if i==3:
+			var drone={"name":"无人机","names":["收拢","升空","跟随","放电","扫描","救援"],"frames":[]}
+			for n in 6:drone.frames.append(media("armory/medic_%02d"%n,true))
+			info.armory.append(drone)
 		for form in 2:
 			var set=[]
 			for cel in 6:set.append(media("encore/p%d_%d"%[i+4*form,cel],true))
@@ -78,6 +92,7 @@ func _initialize():
 			var boss=output.enemies[-1]
 			boss.forms=[images]
 			boss.phases=Rules.Dragon.PHASES
+			boss.shields=Rules.Dragon.PLATES
 			boss.weaknesses=Rules.Dragon.WEAK
 			for phase in [2,3]:
 				var cels=[]

@@ -46,6 +46,21 @@ a{color:inherit;text-decoration:none}button,select,input{color:inherit;font:inhe
 .actionSelect{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0 0 14px}
 .actionSelect button{font-size:14px;padding:6px 2px}
 .actionSelect button:first-child{grid-column:1/-1}
+.person .typeSelect{display:flex;gap:4px;align-items:stretch;min-width:0;margin:0 0 9px;border-bottom:1px solid var(--rule)}
+.person .typeSelect button{white-space:nowrap;flex:1 1 auto;background:transparent;padding:8px 3px;font-size:14px;line-height:1.4;border:none;border-bottom:2px solid transparent;border-radius:0;color:var(--muted)}
+.person .typeSelect button[aria-pressed=true]{color:var(--tone);border-color:var(--tone);background:linear-gradient(0deg,var(--glow),transparent)}
+.person .art img[hidden]{display:none}
+.person .art.single{align-items:center}
+.person .art.single img{height:70%;object-position:center}
+.person .lesson{color:#d8e5eb;display:flex;flex-direction:column;gap:3px;line-height:1.75;font-size:13px;margin:0 0 8px}
+.person .lesson span{color:var(--tone)}
+.person .lesson strong{color:#f6dfb2;font-weight:500}
+.person .lesson p{margin:0;min-height:0}
+#phaseTips{margin-top:16px;border:0;border-left:2px solid var(--gold)}
+#phaseTips .steps{margin-top:14px}
+#phaseTips .steps article{padding:22px 17px}
+#phaseTips .phaseWeak{color:var(--gold);font-style:normal;font-size:14px}
+@media(max-width:1280px) and (min-width:1111px){.person{padding:18px 12px}.person .typeSelect button,.actionSelect button{font-size:13px}}
 .person .art.preview img{image-rendering:pixelated;width:48%;height:100%;object-fit:contain}
 .person .art.preview{padding:6px 0}
 .person .moveNote{font-size:14px;line-height:1.76;color:#c6d9e5;margin:9px 0 14px;min-height:0}
@@ -76,12 +91,12 @@ body{--cyan:#8bdded;--gold:#f7cf8c;--ink:#0c111b;--panel:#111c29;--light:#1e3040
 <a class="wordmark" href="#top"><i class="seal" aria-hidden="true"></i><b>SHIRO<span>SYNC</span></b><small>霜痕 · 试玩手册</small></a>
 <nav class="navlinks" aria-label="章节"><a href="#trail">林道</a><a href="#winter">雪钟镇</a><a href="#guide">出勤</a><a href="#atlas">区域地图</a><a href="#team">小队</a><a href="#combat">战斗</a><a href="#cases">委托</a><a href="#keys">操作与存档</a></nav></div></header>
 <main><div class="hero"><img class="hero-photo" id="heroBg" alt=""><div class="wrap">
-<div class="over">SHIROSYNC　/　RIME　06.3</div><h1>霜痕</h1><div class="subtitle">雪钟镇　/　雾松林道</div>
+<div class="over">SHIROSYNC　/　RIME　06.4</div><h1>霜痕</h1><div class="subtitle">雪钟镇　/　雾松林道</div>
 <p>钟楼的声音传不到山那边了。穿过下街东口的石桥，去两岸的林子里找找那对旧铃。</p>
 <div class="actions"><a href="#trail" class="primary">查看林道地图 <span>↓</span></a><a href="#wyrm">挑战代码巨龙 ↓</a><a href="#bestiary">看怪物动作 ↓</a></div></div></div>
 <div class="wrap">
 <section class="section" id="trail" aria-labelledby="trail-heading">
-<div class="section-head"><div><div class="eyebrow">06.3　/　WHISPERING PINES</div><h2 id="trail-heading">雪线上的回音</h2></div><div class="divider"></div><span class="sub">点选地图上的图标，查看从林道入口出发的路线。红色标记表示巡逻起点。</span></div>
+<div class="section-head"><div><div class="eyebrow">06.4　/　WHISPERING PINES</div><h2 id="trail-heading">雪线上的回音</h2></div><div class="divider"></div><span class="sub">点选地图上的图标，查看从林道入口出发的路线。红色标记表示巡逻起点。</span></div>
 <div class="pineGuide">
 <div class="pineChart" id="pineChart"><img id="pineImage" alt="雾松林道的两岸、双桥、三段石阶和中继塔"><svg viewBox="0 0 1000 734" aria-hidden="true"><polyline id="pineShade" fill="none" stroke="#121c29" stroke-width="7" stroke-linejoin="round"/><polyline id="pinePath" fill="none" stroke="#ffe4a0" stroke-width="3" stroke-linejoin="round"/><polyline id="pinePulse" fill="none" stroke="#fff9e8" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 24"/></svg></div>
 <div class="pineKey"><span class="eyebrow" id="pineCounter">01</span>
@@ -93,10 +108,10 @@ body{--cyan:#8bdded;--gold:#f7cf8c;--ink:#0c111b;--panel:#111c29;--light:#1e3040
 <article><span class="number">01　/　从下街出发</span><h3>沿灯火向东</h3><p>从钟楼下街往右穿过石桥，进入雾松林道。旧存档若停在教堂或广场，按 <kbd>M</kbd>，再按 <kbd>1</kbd> 回到下街东口。按住 <kbd>Shift</kbd> 可跑步。</p></article>
 <article><span class="number">02　/　主动接敌</span><h3>看清脚下的路</h3><p>只有领队和故障兽接触才开战。靠近时会出现红色叹号，及时拉开距离就能脱离。点击怪物可以追上去，右键取消。自动寻路不会躲开巡逻兽。</p></article>
 <article><span class="number">03　/　营地整备</span><h3>回篝火旁休整</h3><p>战斗胜利后可原地继续、学习技能或返回营地。休整才会恢复全队并刷新普通巡游兽。击败的守库熊和已经打开的宝箱会保留状态。</p></article></div>
-<p class="note"><b>即刻演练</b><span>在雪钟镇或林道自由探索时按 <kbd>F6</kbd>，或停步后按下手柄左摇杆。也可从暂停菜单下方进入「演练」。挑选九组对手之一，队伍按当前装备与技能满状态出战。演练不消耗物品，不发放奖励，离场回到原地。</span></p>
+<p class="note"><b>即刻演练</b><span>在雪钟镇或林道自由探索时按 <kbd>F6</kbd>，或停步后按下手柄左摇杆。也可从暂停菜单下方进入「演练」。挑选九组对手之一，队伍按当前装备与技能满状态出战。按 <kbd>Tab</kbd> 或手柄 X 开启研习技试用。演练不消耗物品，不发放奖励，离场回到原地。</span></p>
 <p class="note"><b>小队与物品</b><span><kbd>C</kbd> 查看小队，<kbd>K</kbd> 学习技能，<kbd>U</kbd> 换装，<kbd>I</kbd> 使用补给。商贩处用 <kbd>A</kbd> 和 <kbd>D</kbd> 切换购入与出售。单击列表预览，双击或按回车执行，出售非材料物品需要再次确认。</span></p>
 <details class="drawer"><summary>如何完成「雪线上的回音」</summary><ol class="compact"><li>离开下街后，先在巡林小屋前和商贩交谈。初次见面能收到一份急救包。</li><li>西岸铃在营地东北方石阶上层的西端。东岸铃在下游石桥对岸，靠近林地边缘。两边都可以先去。</li><li>过上游吊桥或走东岸石阶去北坡。解除守库熊的警戒，登上最后一段台阶，调查塔前的控制器。重启中继塔会获得饰品「第八声铃」。</li></ol></details>
-<p class="sub">按 <kbd>J</kbd> 查看行程，选中任务并确认追踪。用 <kbd>M</kbd> 打开地图，移动鼠标或按 <kbd>Tab</kbd> 切换目标，回车开始寻路。选中红色标记可查看领头怪的护盾、弱点和敌方数量，金边代表首领。到过雾松林道后，按 <kbd>M</kbd> 再按 <kbd>3</kbd> 可以回营地。</p>
+<p class="sub">按 <kbd>J</kbd> 查看行程，选中任务并确认追踪。用 <kbd>M</kbd> 打开地图，移动鼠标或按 <kbd>Tab</kbd> 切换目标，回车开始寻路。选中红色标记可查看领头怪的护盾、已探明的弱点和敌方数量，金边代表首领。到过雾松林道后，按 <kbd>M</kbd> 再按 <kbd>3</kbd> 可以回营地。</p>
 <details class="drawer"><summary>手柄操作 <small>按 Xbox 键位标示</small></summary><ol class="compact"><li>左摇杆移动，按住 RT 跑步。A 交互，B 返回，X 切换领队，Y 切换指引。</li><li>View 打开地图，十字键浏览目标，A 开始寻路。按 Y 进入快速前往列表，用十字键选择地点，再按 A 出发。</li><li>Start 打开菜单，Y 查看帮助。小队页面用 LB 和 RB 换页。取景时左摇杆平移，右摇杆环绕，A 拍照。</li><li>战斗时十字键上下选招、左右选目标，A 确认，B 返回，肩键调节增幅。按 X 切换倍速，Y 切换自动战斗。</li></ol></details>
 </section>
 <section class="section intro" id="winter">
@@ -106,7 +121,7 @@ body{--cyan:#8bdded;--gold:#f7cf8c;--ink:#0c111b;--panel:#111c29;--light:#1e3040
 <article><span class="number">03　/　祈光大教堂</span><h3>听风和管风琴</h3><p>从广场向上走，大门会自动打开。顺着地毯能到蓝焰祭坛，长椅后面通往西侧小堂。这里处于旧版全感接入网络，桌上的名册记下了它最后一次维护的日子。</p></article></div>
 <details class="drawer"><summary>需要带路时，展开查看铜铃、蜡烛和蓝焰的位置</summary><ol class="compact"><li>从大教堂往下走，和两段石阶之间的守阶人交谈。穿过南边路口前往钟楼下街。</li><li>到下街后向左，登上西边的两段楼梯，在房屋右侧调查铜铃。</li><li>从北口返回雪阶广场，沿正中的台阶一路向上走进教堂。进门后绕到第一排长椅后面，向左到西侧小堂点灯。</li><li>回到中央地毯，一路向北绕过红桌，走上祭台，按 E 靠近蓝焰。也可以先点灯，再敲铃。</li></ol></details>
 <p class="note"><b>雪镇取景</b><span><kbd>F2</kbd> 进入或退出取景。用 <kbd>Q</kbd>、<kbd>E</kbd> 环绕，<kbd>R</kbd>、<kbd>T</kbd> 调俯仰，鼠标拖动平移，滚轮缩放。<kbd>P</kbd> 定格，<kbd>V</kbd> 调景深，<kbd>N</kbd> 切换飘雪，<kbd>F12</kbd> 拍照。按 <kbd>Home</kbd> 复位。</span></p>
-<p class="sub">雪镇会自动保存。领队可用 Tab 或 1 至 4 切换。F1 显示帮助，G 切换追踪指引，B 静音。存档为 <code>winter.cfg</code>，无界面照片在 <code>photos</code> 文件夹中。两个篇章分别保存进度。6.3 首次找不到本篇章存档和备份时，会依次尝试读取 6.2 的 Rime62、6.1 的 Rime61、6.0 的 Rime、5.0 的 Snowtrail 和 4.0 的 Frostbell 进度。此后只写入 Rime63 文件夹。</p>
+<p class="sub">雪镇会自动保存。领队可用 Tab 或 1 至 4 切换。F1 显示帮助，G 切换追踪指引，B 静音。存档为 <code>winter.cfg</code>，无界面照片在 <code>photos</code> 文件夹中。两个篇章分别保存进度。6.4 首次找不到本篇章存档和备份时，会依次尝试读取 6.3 的 Rime63、6.2 的 Rime62、6.1 的 Rime61、6.0 的 Rime、5.0 的 Snowtrail 和 4.0 的 Frostbell 进度。此后只写入 Rime64 文件夹。</p>
 </section>
 <section class="section" id="guide">
 <div class="section-head"><div><div class="eyebrow">01　/　FIRST SHIFT</div><h2>失响站台</h2></div><div class="divider"></div><span class="sub">在雪镇按 Esc，选择「失响站台」。从标题页可以开始探索、继续巡逻，或返回雪钟镇。</span></div>
@@ -128,26 +143,28 @@ body{--cyan:#8bdded;--gold:#f7cf8c;--ink:#0c111b;--panel:#111c29;--light:#1e3040
 <p class="footnote">手册按游戏地形计算路线，列出全部 108 个地点，包含需要推进剧情才会出现的目标。移动人员和巡逻怪显示的是起始位置。路线不避开巡逻怪，经过时记得观察周围。</p>
 <p class="note"><b>游戏内导航</b><span>按 <kbd>J</kbd> 选中任务并确认追踪，按 <kbd>G</kbd> 开关路线。首次步行进入一个区域后，按 <kbd>M</kbd> 就能转乘到那里。点当前地区的地图可自设紫色标记，再按 <kbd>G</kbd> 取消标记。</span></p>
 </section>
-<section class="section" id="team"><div class="section-head"><div><div class="eyebrow">03　/　SQUAD</div><h2>一起行动的四个人</h2></div><div class="divider"></div><span class="sub">按 1 至 4 指定领队，按 R 使用现场能力。</span></div>
+<section class="section" id="team"><div class="section-head"><div><div class="eyebrow">03　/　SQUAD</div><h2>一起行动的四个人</h2></div><div class="divider"></div><span class="sub">点武器，再选姿势，对比常态和爆发装。绘茉还可以单独查看无人机。</span></div>
 <div class="people" id="profiles"></div>
-<p class="note"><b>升级和学习</b><span>小队共享经验，最高 Lv.15。升级会恢复全队。每位队员独立使用 JP，主动技替换第二条战斗指令，学会后可以免费换回。被动技学完立即生效。</span></p>
+<p class="note"><b>升级和学习</b><span>小队共享经验，最高 Lv.15。升级会恢复全队。每位队员独立使用 JP，旧主动技可替换第一页的第二条指令。被动技学完立即生效。按 K 学习每人最后两招研习技，分别需要 Lv.1 与 2 JP、Lv.3 与 3 JP，学会后对应页自动增加一条指令。</span></p>
 <p class="note"><b>装备和补给</b><span>每人可装一个核心、一件防具和一件饰品。在装备页选背包中的新装备进行替换，选已穿戴的栏位可卸下。商店价格下方会显示替换后的属性变化。结晶残片可以卖给商人。</span></p>
 </section>
 <section class="section" id="combat"><div class="section-head"><div><div class="eyebrow">04　/　BATTLE</div><h2>轮到谁，谁上前</h2></div><div class="divider"></div><span class="sub">只有领队实际碰到地图上可见的故障兽，才会进入野外战斗。</span></div>
-<div class="fight"><img id="battleImg" loading="lazy" alt="代码巨龙演练。终刻阶段，悠召出电虎完成霓虹乱流。">
+<div class="fight"><img id="battleImg" loading="lazy" alt="律对伏钟阶段的代码巨龙使用燎原双刃，双刀与火焰同时命中弱点。">
 <div class="battle-tip">
-<p><b>看行动顺序</b>左上角从左至右依次行动，右上角是小队状态。轮到谁，谁就走到前排。用上下键选招，左右键换目标。单体招式按一次确认可看伤害与削盾预估，再按一次出招。</p>
-<p><b>找弱点，打破防</b>每次命中弱点削 1 层护盾。破盾的那一击会震碎盾形光幕，并响起碎裂声。敌人破防后，本回合剩余时间和下回合都无法行动，期间承受 175% 伤害。下下回合开始时护盾回满，敌人重新行动。选中它就能看到恢复回合。</p>
-<p><b>分配增幅点</b>每次最多用 3 BP。每点让普通攻击多打一次，或让可增幅技能的伤害和治疗提高 50%。一轮不消耗 BP，下一轮获得 1 点，最多持有 5 点。</p>
-<p><b>同步爆发</b>同步达到 100 时选第五条指令。换装并施放绝技后，接下来两次行动的输出和治疗提高 35%。绘茉的爆发还能救起全队。</p></div></div>
+<p><b>切换招式</b>轮到自己时，按 <kbd>R</kbd>、按下左摇杆或点击武器栏，免费切换两页招式。按 <kbd>7</kbd> 选用本页的研习技。单体招式先选目标，确认后才会出手。</p>
+<p><b>探明弱点</b>问号表示尚未探明。带属性的物理技能每击可同时检验两项，命中一项削 1 盾，两项都中削 2 盾。野外战斗获胜后，同种敌人共享发现。巨龙按阶段记录。同一场重试时，已探明的弱点会保留。</p>
+<p><b>打破护盾</b>敌人本回合剩余行动与下回合行动取消，失衡期间承受 175% 伤害。下下回合开始时护盾回满，敌人重新行动。选中目标可查看恢复回合。</p>
+<p><b>把握时机</b>每次最多用 3 BP。每点让普攻多打一击，或让可增幅技能的伤害和治疗提高 50%。同步满 100 按 <kbd>B</kbd> 爆发，随后两次行动的输出和治疗提高 35%。</p></div></div>
+<p class="note"><b>十种标记</b><span>双刀、大剑、手枪、机枪、法杖、匕首是六种物理弱点。闪电、火焰、冰霜、神秘是四种属性。只有敲中敌人的杖击才检验法杖。绘茉的无人机负责治疗、救援与扫描，悠的爆发仍由浮游炮完成。战斗中按 <kbd>F1</kbd> 查看图例，按 <kbd>L</kbd> 查看战斗记录。</span></p>
 <div id="wyrm" class="duelGuide">
 <div class="dexTitle"><h3>回声井之主　·　代码巨龙</h3><small>单体首领　／　标准演练约三分钟</small></div>
-<p>在雪镇或林道按 <kbd>F6</kbd>，选最后一项「代码巨龙」，按回车开战。按 <kbd>Tab</kbd> 切换倍速。登场时按回车或手柄 A 可跳过。</p>
+<p>在雪镇或林道按 <kbd>F6</kbd>，再按 <kbd>↑</kbd> 选中代码巨龙。用 <kbd>Tab</kbd> 开启八招研习技试用，按回车开战。进入战斗后 <kbd>Tab</kbd> 改为切换倍速。演练不写入技能和探明记录。</p>
+<details id="phaseTips" class="drawer"><summary>查看巨龙的三组弱点与连招建议 <small>含阶段攻略</small></summary>
 <div class="steps">
-<article><span class="number">Ⅰ　/　伏钟</span><h3>留意双爪的目标</h3><p><em>脉冲、电弧、斩击</em></p><p>绿鳞与黄铜胸甲标志着伏钟阶段。标准演练开场有 12 层护盾。断空双爪会连续攻击同一人，赤噪吐息则会扫过全队两次。打中弱点的普攻每加一点增幅，就能多削一盾。</p></article>
-<article><span class="number">Ⅱ　/　折光</span><h3>留一次多段攻击</h3><p><em>星光、脉冲</em></p><p>生命降到 69% 时，龙翼长出冰晶，弱点随之改变。镜翼飞刃会追击两人，第一位目标会受击两次。若看到天极雷阵，趁它出手前破盾，整招就会被取消。</p></article>
-<article><span class="number">Ⅲ　/　终刻</span><h3>守住最后三击</h3><p><em>斩击、星光、电弧</em></p><p>生命降到 34% 时，鳞甲变黑，胸前的炉心亮起。逆时震之后要小心零时坠星。来不及破盾时，用律的掩护阵列保护全队，或让濒危队员先防御。</p></article>
-</div><p class="footnote">巨龙只在破防时伏地。换阶段不会提前回盾，也不会缩短失衡时间。想用固定队伍挑战高压难度，可在「失响站台」标题页进「战术演练」，选择「深渊回声」并按 Tab 调整难度。</p></div>
+<article><span class="number">Ⅰ　/　伏钟</span><h3>先试燎原双刃</h3><p><em class="phaseWeak"></em></p><p>开场 12 盾。律以火焰双刀连击，可探明两项、合计削 4 盾。接着用悠的弧光连射试探另两项，三击最多削 6 盾。留意双爪锁定的队员。</p></article>
+<article><span class="number">Ⅱ　/　折光</span><h3>敲碎晶翼</h3><p><em class="phaseWeak"></em></p><p>生命降至 69% 时进入折光，失衡结束后恢复 9 盾。露娜可用星轨叩击检验法杖与神秘。天极雷阵出现时，赶在它出手前破盾就能取消整招。</p></article>
+<article><span class="number">Ⅲ　/　终刻</span><h3>冰霜追击</h3><p><em class="phaseWeak"></em></p><p>生命降至 34% 时进入终刻，失衡结束后恢复 13 盾。霜落断岳接薄冰回刃，最多能削 10 盾。来不及打断零时坠星时，用律的掩护阵列或防御。</p></article>
+</div><p class="footnote">换相保留已有盾数与失衡时间。想挑战固定队伍的高压难度，从「失响站台」标题页进入「战术演练」，选「深渊回声」并按 Tab 调整难度。高压下每阶段多 2 盾。</p></details></div>
 <p class="note"><b>试一次连击</b><span>按 F6 选「拟态售货机」。用初始技能让律先用交叉刃，将 4 层盾削到 2 层。悠再用弧光连射，第二段破盾，第三段立刻增伤。如果第 1 回合破盾，售货机要到第 3 回合才会恢复。两只水母仍会照常出招。</span></p>
 <div id="bestiary" class="rimeDex" aria-labelledby="dexHead">
 <div class="dexTitle"><h3 id="dexHead">故障兽图鉴</h3><small>选择故障兽，播放动作或点选单帧</small></div>
@@ -189,6 +206,7 @@ body{--cyan:#8bdded;--gold:#f7cf8c;--ink:#0c111b;--panel:#111c29;--light:#1e3040
 <article class="keygroup"><h3>回合指令</h3><dl>
 <div><dt><kbd>A</kbd><kbd>D</kbd><kbd>W</kbd><kbd>S</kbd></dt><dd>上下选招，左右选目标。用回车或空格确认。单体技再确认一次目标，群体技直接发动。</dd></div>
 <div><dt><kbd>1–6</kbd><kbd>B</kbd></dt><dd>选择对应指令。B 为同步爆发，6 为急救包。鼠标点目标也能执行当前指令。</dd></div>
+<div><dt><kbd>R</kbd><kbd>7</kbd></dt><dd>切换武器页，选择本页研习技。选敌时先按 Esc 退回。手柄按下左摇杆切换。</dd></div>
 <div><dt><kbd>Q</kbd><kbd>E</kbd> 滚轮</dt><dd>减少或增加本次使用的 BP。</dd></div>
 <div><dt><kbd>T</kbd><kbd>Tab</kbd><kbd>L</kbd></dt><dd>开关自动指挥、切换一倍与二倍速度、查看战斗记录。</dd></div>
 <div><dt><kbd>P</kbd><kbd>Esc</kbd><kbd>H</kbd><kbd>M</kbd></dt><dd>暂停、取消、战斗指南、静音。失败后可重试或撤到入口，保留战前物资。</dd></div>
@@ -196,14 +214,14 @@ body{--cyan:#8bdded;--gold:#f7cf8c;--ink:#0c111b;--panel:#111c29;--light:#1e3040
 <article class="keygroup"><h3>实景取景</h3><dl>
 <div><dt><kbd>F2</kbd><kbd>F10</kbd></dt><dd>标题、行动档案、探索及手动指令时可取景。F10 保存当前原生尺寸的 PNG。平时按 F10 会保留游戏界面。</dd></div>
 <div><dt><kbd>WASD</kbd> 滚轮</dt><dd>平移、缩放。Home 复位，空格定格，H 隐藏提示。</dd></div>
-<div><dt><kbd>Q</kbd><kbd>E</kbd><kbd>Tab</kbd><kbd>R</kbd></dt><dd>在档案预览中切换对象、换装和切换待机、蓄势、出招、回身、防御五种姿势。查看故障兽时 Tab 也可切换姿势。</dd></div>
+<div><dt><kbd>Q</kbd><kbd>E</kbd><kbd>Tab</kbd><kbd>R</kbd></dt><dd>在档案预览中切换对象、换装和浏览基础、武器与爆发姿势。查看故障兽时 Tab 也可切换姿势。</dd></div>
 <div><dt><kbd>F2</kbd><kbd>Esc</kbd> 右键</dt><dd>退出取景。取景时任务和战斗指令均暂停。</dd></div>
 <div><dt>系统设置</dt><dd>默认保留正常待机。想关闭角色和怪物的轻微浮动，可开「静止待机」。另有「减弱镜头运动」。</dd></div>
 </dl></article></div>
 <div class="storage"><strong>回到上次行动的位置</strong><p>探索时按 <kbd>F5</kbd> 保存手动档，<kbd>F9</kbd> 确认读取。任务推进、出入区域和战斗胜利会自动保存。重新开始会覆盖自动档，手动档保留。战斗中退出，下次从探索进度继续。</p>
-<p>按 Win + R 粘贴 <code>%APPDATA%\ShiroSync\Rime63</code> 打开数据目录。<code>districts.cfg</code> 保存自动档、手动档和偏好，<code>districts.cfg.bak</code> 是上一次备份，截图在 <code>captures</code> 子目录中。迁移到另一台电脑前，请先关闭游戏，再复制整个目录。</p>
+<p>按 Win + R 粘贴 <code>%APPDATA%\ShiroSync\Rime64</code> 打开数据目录。<code>districts.cfg</code> 保存自动档、手动档和偏好，<code>districts.cfg.bak</code> 是上一次备份，截图在 <code>captures</code> 子目录中。迁移到另一台电脑前，请先关闭游戏，再复制整个目录。</p>
 <p class="sub">这份手册完全离线，地点图和技能表来自本版工程。手册不会读取或改变游戏进度。</p></div>
-</section></div></main><footer><div class="wrap row"><span>SHIROSYNC　/　失响站台　·　第七治安局　/　Windows 6.3</span><a href="#top">返回顶部 ↑</a></div></footer>
+</section></div></main><footer><div class="wrap row"><span>SHIROSYNC　/　失响站台　·　第七治安局　/　Windows 6.4</span><a href="#top">返回顶部 ↑</a></div></footer>
 <noscript>互动地图需要浏览器允许本地 JavaScript。常用操作也可在「开始游戏.txt」中查阅。</noscript>
 <script id="data" type="application/json">__FIELD_DATA__</script>
 <script>
@@ -341,17 +359,38 @@ d.people.forEach((hero,i)=>{
  el.style.setProperty('--tone',c);el.style.setProperty('--glow',c+'22');
  add(el,'div','role',pad(i+1)+'　/　'+hero.role);add(el,'h3','',hero.name);const p=add(el,'div','art');
  for(const key of ['base','burst']){const img=add(p,'img');img.src=hero[key];img.alt=hero.name+(key==='base'?'常态':'爆发装');img.loading='lazy'}
+ const sets=add(el,'div','typeSelect');sets.setAttribute('role','group');sets.setAttribute('aria-label',hero.name+'的装备');
  const tabs=add(el,'div','actionSelect');tabs.setAttribute('role','group');tabs.setAttribute('aria-label',hero.name+'的战斗姿势');
- ['待机',...hero.actions].forEach((name,k)=>{
-   const bt=add(tabs,'button','',name);bt.type='button';bt.setAttribute('aria-pressed',String(k===0));
-   bt.onclick=()=>{
-     [...tabs.children].forEach((a,j)=>a.setAttribute('aria-pressed',String(k===j)));
-     p.classList.toggle('preview',k>0);
-     [...p.children].forEach((im,j)=>{
-       im.src=k===0?hero[j===0?'base':'burst']:hero.motion[j][k-1];
-       im.alt=hero.name+(j?'爆发装':'常态')+' · '+name;
-     });
-   };
+ const groups=[{name:'基础',names:hero.actions,frames:hero.motion.flat()},...hero.armory];
+ function choose(index,pose){
+   const page=groups[index],single=page.frames.length===6;
+   [...sets.children].forEach((a,j)=>a.setAttribute('aria-pressed',String(index===j)));
+   [...tabs.children].forEach((a,j)=>{
+     a.textContent=j===0?(index===0?'待机':'返回待机'):page.names[j-1];
+     a.setAttribute('aria-pressed',String(pose===j));
+   });
+   p.classList.toggle('preview',pose>0);
+   p.classList.toggle('single',pose>0&&single);
+   [...p.children].forEach((im,j)=>{
+     im.hidden=single&&pose>0&&j>0;
+     im.src=pose===0?hero[j===0?'base':'burst']:page.frames[(single?0:j*6)+pose-1];
+     im.alt=hero.name+(pose===0||!single?(j?'爆发装':'常态'):'')+' · '+page.name+' · '+(pose?page.names[pose-1]:'待机');
+   });
+   current=index;
+ }
+ let current=0;
+ groups.forEach((group,index)=>{
+   const bt=add(sets,'button','',group.name);bt.type='button';
+   bt.onclick=()=>choose(index,index===0?0:1);
+ });
+ for(let pose=0;pose<=6;pose++){
+   const bt=add(tabs,'button');bt.type='button';
+   bt.onclick=()=>choose(pose===0?0:current,pose);
+ }
+ choose(1,1);
+ const skillRow=add(el,'div','lesson');
+ hero.arts.forEach((tech,index)=>{
+   const r=add(skillRow,'p');add(r,'span','',hero.disciplines[index]+'　');add(r,'strong','',tech[0]);
  });
  add(el,'p','moveNote',[
   '苍蓝守界先以翼盾突进，挑斩后跃起落剑。三次命中敌方全体，并为队伍提供掩护。',
@@ -360,8 +399,15 @@ d.people.forEach((hero,i)=>{
   '晨星复苏展开双翼，救起并治疗全队，每人恢复 16 SP。'
  ][i]);
  add(el,'b','',hero.talent);add(el,'p','',hero.hint+'。');const more=add(el,'details');add(more,'summary','','技能与爆发');
- hero.skills.forEach(s=>{const a=add(more,'div','skill');add(a,'strong','',s[0]+'　Lv.'+s[1]+' / '+s[2]+' JP');a.append(s[3])});add(more,'div','skill','同步爆发　·　'+hero.ultimate)
+ hero.skills.forEach((s,k)=>{
+   const a=add(more,'div','skill'), tech=hero.arts[k-4];
+   add(a,'strong','',s[0]+'　Lv.'+s[1]+' / '+s[2]+' JP');
+   if(tech)add(a,'div','',hero.disciplines[k-4]+'　·　'+[tech[1],tech[7]].filter(Boolean).join(' + ')+'　·　'+tech[3]+' SP');
+   a.append(s[3]);
+ });add(more,'div','skill','同步爆发　·　'+hero.ultimate)
 });
+const wyrm=d.enemies.find(row=>row.id==='dragon');
+document.querySelectorAll('.phaseWeak').forEach((el,n)=>el.textContent=wyrm.weaknesses[n].join(' / '));
 (function bestiary(){
  const sprites=$('beastSprite'),view=$('beastView'),buttons=[],frames=[];
  let entry=null,images=[],job=0,frame=0,form=0,cels=[];
@@ -426,7 +472,7 @@ d.people.forEach((hero,i)=>{
    stop();form=id;
    cels=entry.forms?entry.forms[id]:entry.cels;
    if(entry.forms){
-     $('beastWeak').textContent=entry.rank+' 级　·　'+['开场 12 盾','恢复时 9 盾','恢复时 10 盾'][id]+'　·　'+entry.weaknesses[id].join(' / ');
+     $('beastWeak').textContent=entry.rank+' 级　·　'+(id?'恢复时 ':'开场 ')+entry.shields[id]+' 盾'+'　·　'+entry.weaknesses[id].join(' / ');
      Array.from($('dragonForms').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===id)));
    }
    images=cels.map(src=>{const im=new Image();im.onload=scaleSprite;im.src=src;return im});

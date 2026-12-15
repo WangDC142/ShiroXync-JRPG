@@ -372,13 +372,13 @@ func _transition():
 	combat_transition=.48
 	app.sound.play("cast",.66)
 	app.ui.reset_focus()
-func enter_current():
+func enter_current(retrying=false):
 	if encounter.is_empty():return
 	panel=""
 	scene.hide_field()
 	app.stage.show();app.stage.cam.make_current()
 	app.field_battle=true
-	app.enter_battle(encounter.stage,false,false)
+	app.enter_battle(encounter.stage,false,false,retrying)
 func settle_win():
 	if encounter.is_empty():return
 	var old_lv=book.d.lv
@@ -711,7 +711,8 @@ func list_data():
 		"system":return SYSTEM
 		"map":return Atlas.NAMES
 		"journal":return ["main"]+Cases.SIDE+["diary"]
-		"squad","study":return [0,1,2,3]
+		"squad":return [0,1,2,3]
+		"study":return range(Records.LESSONS[hero].size())
 		"ask":return [0,1]
 	return []
 func _clamp_row():row=clampi(row,0,maxi(0,list_data().size()-1))

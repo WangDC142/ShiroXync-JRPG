@@ -155,6 +155,10 @@ func _ready():
 		for k in ["h","a","d","g","w","r"]:
 			var code=k+str(i)
 			textures[code]=load("res://art/party/"+code+".png")
+	for sheet in ["twin","heavy","sidearm","volley","staff","dagger","medic"]:
+		for n in (6 if sheet=="medic" else 12):
+			var label="%s_%02d"%[sheet,n]
+			textures[label]=load("res://art/armory/"+label+".png")
 	for key in HEIGHTS:
 		Beasts.load_cels(textures,key)
 
@@ -208,11 +212,19 @@ const SOCKETS=[
 	[Vector2(.071,.71),Vector2(.047,.506),Vector2(.105,.668),Vector2(.048,.214),Vector2(.045,.449),Vector2(.064,.699)],
 	[Vector2(.148,.829),Vector2(.103,.166),Vector2(.139,.377),Vector2(.10,.478),Vector2(.16,.512),Vector2(.288,.089)],
 	[Vector2(.08,.476),Vector2(.176,.57),Vector2(.296,.119),Vector2(.402,.653),Vector2(.052,.451),Vector2(.099,.885)]]
+const HANDS={
+	"twin":[Vector2(.052,.77),Vector2(.044,.31),Vector2(.055,.13),Vector2(.079,.11),Vector2(.049,.46),Vector2(.046,.59)],
+	"heavy":[Vector2(.038,.937),Vector2(.97,.26),Vector2(.949,.123),Vector2(.032,.937),Vector2(.026,.545),Vector2(.13,.941)],
+	"sidearm":[Vector2(.10,.71),Vector2(.061,.65),Vector2(.047,.448),Vector2(.064,.194),Vector2(.07,.71),Vector2(.08,.537)],
+	"volley":[Vector2(.067,.79),Vector2(.028,.561),Vector2(.042,.546),Vector2(.055,.15),Vector2(.04,.54),Vector2(.052,.746)],
+	"staff":[Vector2(.113,.381),Vector2(.864,.506),Vector2(.136,.133),Vector2(.09,.642),Vector2(.102,.823),Vector2(.107,.106)],
+	"dagger":[Vector2(.057,.809),Vector2(.929,.733),Vector2(.039,.574),Vector2(.095,.216),Vector2(.079,.863),Vector2(.122,.902)]}
 func emitter(i):
 	var sprite=poses[i]
 	var tex=textures[sprite]
 	var q=Vector2(.12,.51)
-	if sprite.begins_with("p"):q=SOCKETS[i][int(sprite.right(1))]
+	if sprite.get_slice("_",0) in HANDS:q=HANDS[sprite.get_slice("_",0)][int(sprite.right(2))%6]
+	elif sprite.begins_with("p"):q=SOCKETS[i][int(sprite.right(1))]
 	elif sprite.begins_with("r"):q=Vector2(.097,.844)
 	elif sprite.begins_with("a") and i==2:q=Vector2(.098,.123)
 	elif sprite.begins_with("w"):q=Vector2(.892,.273)
@@ -446,8 +458,17 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 				stance="g"
 			if not home and action and flash>.13 and ev.actor>=4:
 				stance="g" if ally_burst or u.guard or units[0].cover else "d"
-			if archive_actor==i:stance=Heroes.GALLERY[archive_pose]
-			sprite=Heroes.pose_name(i,stance,ally_burst)
+			var sheet=ev.get("sheet","") if act else ""
+			if archive_actor==i:
+				var k=archive_pose-Heroes.GALLERY.size()
+				if k<0:stance=Heroes.GALLERY[archive_pose]
+				else:
+					sheet=Heroes.COLLECTION[i][floori(k/6.)]
+					stance=k%6
+			if stance is String and stance=="h" and not home and archive_actor<0 and not act and focus=="fight":
+				sheet=preload("res://scripts/arsenal.gd").CELLS[i][u.style]
+				if sheet!="":stance=0
+			sprite=Heroes.pose_name(i,stance,ally_burst,sheet)
 			if stance is int:h*=textures[sprite].get_height()/60.
 			elif stance=="g":h*=.92
 			elif stance=="w":h*=[.88,.86,.92,.86,1.,.87,1.,.85][idx]

@@ -472,9 +472,17 @@ func gallery():
 			if pass_id==0:
 				for variant in 2:
 					check(app.transformed==bool(variant),"model form")
-					for pose in 11:
+					for pose in s.Heroes.titles(id).size():
 						app._process(.025)
 						var expected=(["h","w","a","r","g"][pose]+str(id+4*variant)) if pose<5 else "p%d_%d"%[id+4*variant,pose-5]
+						if pose>=11:
+							var k=pose-11
+							var sheet=s.Heroes.COLLECTION[id][floori(k/6.)]
+							expected="%s_%02d"%[sheet,k%6+variant*6]
+							var center=s.at(slot)
+							var h=s.height_at(slot)
+							var half=.5*h*s.textures[expected].get_width()/s.textures[expected].get_height()
+							check(center.x>=half and center.x+half<=1600. and center.y>=h and center.y<=900.,"equipped preview fits "+expected)
 						check(s.poses[slot]==expected,"hero preview "+expected)
 						if pose==0 or id==2 and variant==1:await snap("inspect_"+expected,1)
 						press(KEY_R)

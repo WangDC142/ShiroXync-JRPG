@@ -17,7 +17,7 @@ func challenge(row,book,auto=true):
 	verify(b.living(false).size()==row[3].size(),"correct active enemy count")
 	var turns=0
 	while b.result=="" and turns<300:
-		var plan=b.recommend()
+		var plan=b.recommend(true)
 		var before=b.units.duplicate(true)
 		var preview=b.forecast(plan[0],plan[1],plan[2])
 		verify(b.units==before,"preview isolated")
@@ -40,12 +40,23 @@ func _initialize():
 		verify(not rec.valid(damaged),"reject bad "+stat)
 	rec.grant(15000,99999,75)
 	verify(rec.d.lv==Record.MAX_LEVEL and rec.d.xp==0,"level cap")
+	var learned=0
 	for k in 4:
-		for j in 4:
+		for j in Record.LESSONS[k].size():
+			var active=rec.d.panel[k]
 			var ticket=rec.d.jp[k]
 			verify(rec.learn(k,j),"learn "+str([k,j]))
 			verify(ticket-rec.d.jp[k]==Record.LESSONS[k][j][2],"individual JP cost")
-			if j%2==0:
+			learned+=1
+			if j>=4:
+				var after=rec.d.jp[k]
+				verify(rec.d.panel[k]==active and not rec.learn(k,j) and rec.d.jp[k]==after,"research shares no slot or repeat cost")
+				var c=Rules.new()
+				c.start(0,false,rec.combat_config())
+				c.actor=k
+				var slot=c.skills(j-4)
+				verify(slot.size()==7 and slot[6].name==Record.LESSONS[k][j][0],"technique reaches the correct page")
+			elif j%2==0:
 				verify(rec.d.panel[k]==j and rec.stats(k).move[0]==Record.LESSONS[k][j][0],"lesson equipped")
 				verify(rec.learn(k,j) and rec.d.panel[k]==-1,"restore original move")
 				var left=rec.d.jp[k]
@@ -79,7 +90,7 @@ func _initialize():
 		for j in [0,2]:
 			rec.d.panel[i]=j
 			var c=Rules.new()
-			c.start(0,false,rec.combat_config()) # The vendor has no starlight weakness and two allies.
+			c.start(0,false,rec.combat_config()) # The vendor has no mystery weakness and two allies.
 			c.actor=i
 			c.order.erase(i);c.order.push_front(i)
 			if i==3:c.units[0].hp=0;c.units[0].sp=0;c.units[2].hp=0
@@ -133,5 +144,5 @@ func _initialize():
 			stats.rest()
 			verify(stats.d.patrol.is_empty() and ((row[0] in stats.d.defeated)==bool(row[10])),"only patrol respawns")
 			total+=1
-	print("RPG SYSTEMS  maps=",Atlas.NAMES.size()," packs=",total," lessons=16  audits=",checks," failures=",failed)
+	print("RPG SYSTEMS  maps=",Atlas.NAMES.size()," packs=",total," lessons=",learned,"  audits=",checks," failures=",failed)
 	quit(int(failed>0))

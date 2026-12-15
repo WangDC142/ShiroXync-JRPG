@@ -111,6 +111,38 @@ void fragment(){
 		float fleck=weathering(p*17.);
 		base*=.74+.408*grain+.223*rings-.43*cleft;
 		base+=.093*step(.671,fleck)*step(.533,rings);
+	}else if(kind>=57.){
+		// Facet shading and hammered edges for the close-up joinery.
+		// Quantize in local scene units so grain never follows the camera.
+		vec2 p=marks.xy+vec2(.67*marks.z,.54*marks.z);
+		float coarse=weathering(p*5.1);
+		float fleck=cell_noise(floor(p*24.));
+		float grain=.794+.256*coarse+.139*fleck;
+		if(kind==57. || kind==58.){
+			float nick=step(.891,fleck);
+			float verdigris=smoothstep(.61,.83,coarse+.059*fleck);
+			base=mix(base,base*vec3(.826,.943,1.052),verdigris);
+			base*=grain+nick*.10;
+			float key=dot(normal,normalize(vec3(-.62,.71,.34)));
+			float glint=step(.73,key)*(.045+.064*step(.36,fleck));
+			base+=vec3(.97,.855,.711)*glint*(kind==58.?.54:1.);
+			base*=.81+.152*step(-.17,key)+.108*step(.39,key);
+		}else if(kind==59.){
+			base*=.767+.259*coarse+.128*fleck-.18*step(.943,fleck);
+		}else if(kind==60.){
+			float bark=weathering(vec2(p.x*22.,p.y*3.1));
+			base*=.61+.393*bark+.204*fleck+.129*coarse;
+			base+=vec3(.076,.052,.045)*step(.793,fleck);
+		}else{
+			vec2 roof=pixeluv(UV,vec2(31.));
+			float row=floor(roof.y*7.94);
+			float seam=fract(roof.x*5.91+row*.50);
+			float tip=fract(roof.y*7.94)+.41*abs(seam-.5);
+			float pat=cell_noise(vec2(floor(roof.x*5.91+row*.5),row));
+			base*=.593+.29*coarse+.182*fleck+.217*pat-.22*(1.-step(.145,seam));
+			base+=vec3(.121,.111,.095)*step(.735,tip);
+			base-=vec3(.113,.105,.098)*step(.984,tip);
+		}
 	}else if(kind>=43.){
 		float k=kind-43.;
 		vec2 cell=vec2(mod(k,3.),mod(floor(k/3.),2.));
@@ -257,6 +289,10 @@ void fragment(){
 		vec3 spill=lamp/(1.+lamp*.63);
 		vec3 daylight=illumination*(interior?1.035:1.103)+vec3(.04,.034,.023);
 		result=base*daylight+(base*.572+.011)*spill*.596;
+	}
+	if(kind>=57. && kind<=61.){
+		vec3 bounce=lamp/(1.+lamp*.52);
+		result=base*(illumination+vec3(.036,.028,.029))+(base*.693+.021)*bounce*.746;
 	}
 	if(kind==6.){
 		// Limewash takes a cool pool of moonlight but holds its texture

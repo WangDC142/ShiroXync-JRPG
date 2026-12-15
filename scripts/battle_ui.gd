@@ -175,7 +175,7 @@ func _enemy_label(u,marked,can_select,acting,third):
 	if marked:
 		var aim=Vector2(at.x-width*.43-11.,at.y-height*.57)
 		_hand(aim+Vector2(0. if app.reduce_motion else 1.9*sin(time*4.4),0.),BRASS)
-	var w=79. if u.weak.size()==3 else 58.
+	var w=6.+25.5*u.weak.size()
 	if u.broken:w=51.
 	var left=roundf(p.x-(w+35.)*.5)
 	var x=left+36.
@@ -189,10 +189,10 @@ func _enemy_label(u,marked,can_select,acting,third):
 		txt("破防",x+2.,y+4.,17,BRASS,52.,0,strong,true)
 	else:
 		for n in u.weak.size():
-			var el=u.weak[n]
+			var el=Rules.Gear.silhouette(u,n)
 			var here=Vector2(x+11.+n*25.5,y-3.)
 			draw_circle(here,11.6,Color("0b1727ed"),true,-1.,true)
-			var selected=focus and can_select and el==app.battle.skills()[app.active_skill].element
+			var selected=focus and can_select and el in app.battle.skills()[app.active_skill].tags
 			if selected:draw_arc(here,11.4,0.,TAU,24,BRASS,1.4,true)
 			symbol(el,here,8.05,E[el])
 	box(x-2.,y+10.,w+2.,4.5,JET)
@@ -253,6 +253,30 @@ func _boost_small(hero,x,y):
 		if j>=n:_pip(p,4.28,JET)
 		else:_pip(p,2.25,FROST)
 
+func _weapon_switch(u,x,y):
+	var over=clickable(Rect2(x-6.,y-18.,42.,36.),"weapon",-1)
+	_fade_strip(x-16.,y-16.,CARD_W+32.,32.,Color("183748f5") if over else Color("091828de"),.1)
+	var names=Rules.Gear.PAGES[u.id]
+	var key="L3" if app.using_pad else "R"
+	center(key,x+1.,y+6.,33.,17.,BRASS,small)
+	_rime_line(x+5.,y+10.,23.,BRASS)
+	var w=(CARD_W-37.)*.5
+	for i in 2:
+		var left=x+36.+w*i
+		var active=i==u.style
+		var hovered=clickable(Rect2(left,y-18.,w+(7. if i==1 else 0.),36.),"weapon",i)
+		if hovered and not active:
+			gradient(Rect2(left,y-13.,w,26.),Color("2b5364aa"),Color("284a5e79"),true)
+			_rime_line(left+3.,y+13.,w-6.,MIST)
+		if active:
+			gradient(Rect2(left,y-13.,w,26.),Color("416774ae"),Color("25455580"),true)
+			_rime_line(left+2.,y+13.,w-4.,BRASS)
+		var name=names[i] if names[i]!="治疗无人机" else "无人机"
+		var el=["神秘","法杖"][i] if u.id==2 else ("治疗" if u.id==3 and i==0 else name)
+		var span=16.+name.length()*17.
+		var start=left+(w-span)*.5
+		symbol(el,Vector2(start+5.,y-.5),8.1,E[el] if active else MIST)
+		txt(name,start+18.,y+6.,17.,BRASS if active else MILK,w-22.,0,strong if active else font)
 func _command_row(hero):
 	var b=app.battle
 	var skills=b.skills();var k=app.active_skill;var move=skills[k];var u=b.units[hero]
@@ -262,17 +286,21 @@ func _command_row(hero):
 	if app.picking:
 		_target_readout(hero,move)
 		return
+	_weapon_switch(u,x,y-60.)
 	_boost_small(hero,x,y-23.)
 	var h=ROW_H*6.
 	gradient(Rect2(x-4.,y-3.,CARD_W+8.,h+6.),Color("081221eb"),Color("0d1c2ac8"))
 	var rail=Color("c8dce55b")
 	_rime_line(x-20.,y-3.,CARD_W+40.,rail)
 	_rime_line(x-20.,y+h+3.,CARD_W+40.,rail)
-	for j in 6:
+	var indices=b.command_indices()
+	var step=h/indices.size()
+	for line in indices.size():
+		var j=indices[line]
 		var scope=skills[j]
 		var chosen=j==k
-		var cy=y+ROW_H*(j+.5)
-		var rect=Rect2(x-4.,cy-ROW_H*.5,CARD_W+8.,ROW_H)
+		var cy=y+step*(line+.5)
+		var rect=Rect2(x-4.,cy-step*.5,CARD_W+8.,step)
 		clickable(rect,"skill",j)
 		var ink=FROST if scope.enabled else Color("91a1b0")
 		var mark_color=E.get(scope.element,MIST) if scope.enabled else Color("738697")
@@ -281,20 +309,25 @@ func _command_row(hero):
 			var px=x-11.-ease*4.
 			var end=x+CARD_W+10.
 			var chosen_ink=Color("2d5164f7") if scope.enabled else Color("343844ee")
-			gradient(Rect2(px,cy-17.,end-px,34.),chosen_ink,Color("122638f4"),true)
-			ln(px,cy-17.,end,cy-17.,alpha(BRASS,.86),1.17)
-			ln(px,cy+17.,end,cy+17.,alpha(BRASS,.56),1.02)
+			gradient(Rect2(px,cy-step*.473,end-px,step*.946),chosen_ink,Color("122638f4"),true)
+			ln(px,cy-step*.473,end,cy-step*.473,alpha(BRASS,.86),1.17)
+			ln(px,cy+step*.473,end,cy+step*.473,alpha(BRASS,.56),1.02)
 			_hand(Vector2(px-3.,cy),BRASS)
 			ink=FROST
-		elif j!=k-1 and j<5:_rime_line(x+5.,cy+18.,CARD_W-10.,Color("c2dbe52c"))
+		elif line!=indices.find(k)-1 and j<5:_rime_line(x+5.,cy+step*.5,CARD_W-10.,Color("c2dbe52c"))
 		var tag=scope.element
 		if j==4:tag="burst"
 		elif j==5:tag="kit"
-		elif j==1 and tag=="斩击":tag="blade2"
-		symbol(tag,Vector2(x+17.,cy),10.24,mark_color)
+		if scope.tags.size()>1 and j!=4:
+			symbol(tag,Vector2(x+10.,cy),8.82,mark_color)
+			symbol(scope.tags[1],Vector2(x+28.,cy),8.18,E[scope.tags[1]] if scope.enabled else mark_color)
+		else:symbol(tag,Vector2(x+17.,cy),10.24,mark_color)
+		if j==6:
+			if app.using_pad:_pip(Vector2(x+139.,cy),3.67,BRASS if scope.enabled else MIST)
+			else:center("7",x+132.,cy+5.,15.,14.,BRASS if scope.enabled else MIST,small)
 		var name=scope.name
 		if j==4 and not scope.enabled:name="爆发" if u.burst==0 else "强化中"
-		txt(name,x+40.,cy+7.,20. if chosen else 19.,ink,121.,0,strong if chosen else font)
+		txt(name,x+43.,cy+7.,20. if chosen else 19.,ink,121.,0,strong if chosen else font)
 		var cost=""
 		if scope.cost:cost=str(scope.cost)+" SP"
 		elif j==4:cost=str(u.sync)+"%" if not u.burst else str(u.burst)
@@ -307,7 +340,7 @@ func _help_line(move,k):
 	var ink=MIST
 	if move.enabled:
 		var scope={"enemy":"单体","enemies":"全体","self":"自身","ally":"单人","allies":"全队"}.get(move.scope,"")
-		label=scope+move.element
+		label=scope+"  "+"＋".join(move.tags)
 		ink=FROST
 		var count=move.count+(app.boost if k==0 else 0)
 		if count>1:label+=" × "+str(count)
@@ -322,7 +355,13 @@ func _help_line(move,k):
 		elif k==0:label+="  ·  回复 4 SP"
 		elif k==4:label+="  ·  "+("全队掩护" if app.battle.actor==0 else "无视弱点削盾")
 		elif move.name=="银海潮汐":label+="  ·  首击必削盾"
-		elif move.name in ["破晓三式","雷云坠落"]:label+="  ·  破防增伤 "+("35%" if move.name=="破晓三式" else "30%")
+		elif move.name=="光谱扫描":label+="  ·  多揭示一项"
+		elif move.name in ["破晓三式","雷云坠落","山崩斩"]:label+="  ·  破防增伤 "+("35%" if move.name=="破晓三式" else "30%")
+		if move.tags.size()>0 and app.selected_id>=4:
+			var target=app.battle.units[app.selected_id]
+			if not target.broken and Rules.Gear.count_known(move.tags,target)==2:
+				label+="  ·  双弱点"
+			elif Rules.Gear.pending(move.tags,target) and k!=4 and move.name!="光谱扫描":label+="  ·  待探明"
 	elif k==4:label="同步满 100% 后可用" if app.battle.units[app.battle.actor].burst==0 else move.reason
 	elif move.cost:label="SP 不足"
 	var x=CARD_X+CARD_W*.5
@@ -340,6 +379,8 @@ func _target_readout(hero,move):
 			detail=("复苏   " if report.revive else "")+"+"+str(absi(report.total))+" HP"
 		else:
 			detail=(str(report.hits)+" 段   " if report.hits>1 else "")+str(report.total)+" 伤害"
+			if report.get("pending",false):detail="待探明  ·  至少 "+str(report.total)+" 伤害"
+			elif report.get("dual",false) and not who.broken:detail="双弱点  ·  "+str(report.total)+" 伤害"
 			if report.down:detail+="   击倒"
 			elif report["break"]:detail+="   破防"
 			elif who.shield>report.shield:detail+="   盾 "+str(who.shield)+" → "+str(report.shield)
@@ -422,6 +463,7 @@ func _fight():
 	var selected=app.selection()
 	var can=app._can_order()
 	var valid=b.targets(app.active_skill) if can else []
+	if view[3].hp>0 and view[3].style==0 and (not act or actor!=3) and (not act or not app.ev.burst):call("_pilot")
 	if not act:call("_beast_idle",view)
 	elif actor<4 and app.ev_time>=app.cut:call("_hero_action",app.ev)
 	if view[4].get("duel",false):call("_dragon_status",view[4],act,selected,valid)

@@ -1,8 +1,8 @@
 extends RefCounted
-## v6.3 owns only the Rime63 folder. Old slots are read in place, newest game first.
+## v6.4 owns only the Rime64 folder. Old slots are read in place, newest game first.
 ## An explicit test/custom slot is always isolated from the real profiles.
 static func sources(parent:String):
-	return [parent.path_join("Rime62"),parent.path_join("Rime61"),parent.path_join("Rime"),parent.path_join("Snowtrail"),parent.path_join("Frostbell")]
+	return [parent.path_join("Rime63"),parent.path_join("Rime62"),parent.path_join("Rime61"),parent.path_join("Rime"),parent.path_join("Snowtrail"),parent.path_join("Frostbell")]
 
 static func paths(path:String,standard:String,legacy=""):
 	var own=[path,path+".bak"]

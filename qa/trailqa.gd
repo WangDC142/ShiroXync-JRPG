@@ -94,7 +94,7 @@ func run():
 		b._process(1./60.)
 		if b.mode=="result":break
 		if b.ev.is_empty() and b.battle.actor>=0 and b.battle.actor<4:
-			var plan=b.battle.recommend()
+			var plan=b.battle.recommend(true)
 			b.execute(plan[0],plan[1],plan[2])
 		elif not b.ev.is_empty():
 			if not combo and b.ev.track.size()>1 and b.progress>.383:

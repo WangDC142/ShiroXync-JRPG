@@ -2,6 +2,8 @@ extends SceneTree
 const Plans=preload("res://game/temple.gd")
 func _initialize():
 	for id in Plans.FILES.size():
+		if "--sanctuary" in OS.get_cmdline_user_args() and id not in [2,3]:continue
+		if "--nave" in OS.get_cmdline_user_args() and id!=2:continue
 		if "--pine" in OS.get_cmdline_user_args() and id!=3:continue
 		if "--mill" in OS.get_cmdline_user_args() and id not in [3,4]:continue
 		if "--new" in OS.get_cmdline_user_args() and id in [1,2]:continue

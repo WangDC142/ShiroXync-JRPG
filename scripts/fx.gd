@@ -80,7 +80,7 @@ func _cut_in(i,t):
 		var yy=mid+15.
 		var hue=Color("080f22")
 		_fade_strip(xx-57.,mid-101.,419.,36.,alpha(hue,.45),.22)
-		symbol(["斩击","脉冲","星光","治疗"][i],Vector2(xx+12.,mid-84.),11.,accent)
+		symbol(["大剑","闪电","神秘","治疗"][i],Vector2(xx+12.,mid-84.),11.,accent)
 		txt(Rules.NAMES[i],xx+40.,mid-75.,26.,accent,112.,0,strong,true)
 		var width=dimension(Rules.UT[i],heavy,68.)
 		txt(Rules.UT[i],xx-3.,yy+7.,68.,Color("080611"),-1,0,heavy)
@@ -178,9 +178,12 @@ func _impact_number(hit,age,dest,beat,group,heal):
 	var col=Color("b6ffe1") if heal or hit.damage<0 else (GOLD if hit.weak or hit.broken else WHITE)
 	var number=("+" if hit.damage<0 else "")+str(absi(hit.damage))
 	var status="复苏" if hit.revived else ("WEAK" if hit.weak and not hit.broken else "")
+	if not heal and hit.get("dual",false):
+		status="双弱点" if hit.stripped<2 else "双弱点   −2"
+	elif not hit.get("found",[]).is_empty():status="探明  "+"＋".join(hit.found)
 	if not hit.damage and not heal:number=hit.text
 	if status!="":
-		center(status,head.x-85,head.y-48,170,21,alpha(CYAN if hit.revived else GOLD,fade),strong if hit.revived else display,true)
+		center(status,head.x-85,head.y-48,170,21,alpha(CYAN if hit.revived else GOLD,fade),display if status=="WEAK" else strong,true)
 	var sz=42+int(12.*sin(clampf(t*3.2,0.,1.)*PI))
 	center(number,head.x-103,head.y,206,sz if hit.damage or heal else 26,alpha(col,fade),title_font if hit.damage or heal else strong,true)
 

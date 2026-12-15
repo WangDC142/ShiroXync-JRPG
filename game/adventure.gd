@@ -23,6 +23,7 @@ func _ready():
 	if proof:
 		set_process(false);set_process_input(false)
 		var path="fixture_walk" if "--fixtures" in args else "field"
+		if "--relief" in args:path="sculpture"
 		if "--trailqa" in args:path="field_play" if "--full-trip" in args else "trailqa"
 		if "--beasts" in args and "--trailqa" in args:path="beasts"
 		if "--practice-qa" in args and "--trailqa" in args:path="practice"
@@ -30,11 +31,13 @@ func _ready():
 		if "--wild-ui" in args:path="wild_ui"
 		if "--dragon-qa" in args and "--trailqa" in args:path="dragon_play"
 		if "--encore-qa" in args and "--trailqa" in args:path="encore_play"
+		if "--armory-qa" in args and "--trailqa" in args:path="armory_play"
 		if "--walktest" in args or "--verify" in args:path="walktest"
 		if recording:path="snowreel" if "--trail-film" in args else "reel"
 		if recording and "--motion-showcase" in args:path="motion_showcase"
 		if recording and "--winter-details" in args:path="winter_details"
 		if recording and "--dragon-film" in args:path="dragon_reel"
+		if recording and "--armory-film" in args:path="armory_reel"
 		if "--idle" in args:path="idle"
 		if "--bench" in args:path="bench"
 		if "--controls" in args:path="controls"
@@ -159,7 +162,7 @@ func turn_member(index):
 	pending_save=true;notify(PARTY[lead]+"  领队",1.33)
 func change_zoom(dx):
 	if panel!="" or not dialog.is_empty():return
-	zoom=clampf(zoom+dx,.52 if camera_mode else .675,1.44 if camera_mode else 1.32)
+	zoom=clampf(zoom+dx,.34 if camera_mode else .675,1.44 if camera_mode else 1.32)
 	if not camera_mode:pending_save=true
 
 func act_key(code):
@@ -299,7 +302,8 @@ func panel_key(code,confirm,back):
 			if vert:setting_row=posmod(setting_row+d,SETTINGS.size());ambient.cue("tick",.74)
 			elif horiz or confirm:apply_setting(d)
 		"practice":
-			if horiz or vert:select_drill(d)
+			if code==KEY_TAB:trial_arts=not trial_arts;ambient.cue("tick")
+			elif horiz or vert:select_drill(d)
 			elif confirm:begin_drill()
 		"camp":
 			if horiz or vert:camp_action=posmod(camp_action+d,TENTS.size());ambient.cue("tick")
@@ -342,6 +346,7 @@ func ui_command(op,i):
 		"task":journal_index=i
 		"track":track_task(journal_index)
 		"drills":panel_to("practice","menu" if panel=="menu" else "")
+		"trial_arts":trial_arts=not trial_arts;ambient.cue("tick")
 		"practice":practice_row=i;begin_drill()
 		"camp":camp_action=i;confirm_camp()
 		"quit":
@@ -458,7 +463,7 @@ func take_photo(path="user://photos"):
 	var target=path.path_join(Time.get_datetime_string_from_system().replace(":","-")+"-"+str(Time.get_ticks_msec()%1000)+".png")
 	var err=img.save_png(target)
 	interface.show();gallery=false
-	if err==OK:screenshot_flash=.155;notify("已拍摄  ·  Rime63 / photos",2.1)
+	if err==OK:screenshot_flash=.155;notify("已拍摄  ·  Rime64 / photos",2.1)
 	else:notify("照片未保存，请检查文件夹权限。")
 
 func _process(dt):

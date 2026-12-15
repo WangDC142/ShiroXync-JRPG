@@ -13,7 +13,7 @@ func _initialize():
 			c.start(stage,hard)
 			var turns=0
 			while c.result=="" and turns<250:
-				var plan=c.recommend()
+				var plan=c.recommend(true)
 				var state_before=c.units.duplicate(true)
 				var predicted=c.forecast(plan[0],plan[1],plan[2])
 				check(c.units==state_before,"forecast mutated match")

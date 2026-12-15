@@ -135,7 +135,7 @@ func _overlay():
 			var pages=Story.HELP
 			if duel:
 				pages=pages.duplicate()
-				pages[4]=["代码巨龙","血条上的两个刻度代表换阶段。看脚下的弱点和下一招，破防时换阶段也不会提前起身。","看到雷阵或坠星，优先用多段弱点攻击破盾。来不及时，让律展开掩护阵列，或让目标防御。"]
+				pages[4]=["代码巨龙","每过一道刻度，巨龙就会换形并改变弱点。三种形态分别记录。换形不会解除破防。","看到雷阵或坠星，优先用多段弱点攻击破盾。来不及时，让律切到双刀页展开掩护阵列，或让目标防御。"]
 			var topic=pages[idx]
 			var ids=["sword","guard","level","learn","mask"]
 			for j in 5:
@@ -154,10 +154,12 @@ func _overlay():
 					_legend(tx+154.,ty,across,"目标")
 					_legend(tx+312.,ty,enter,"确认")
 				1:
-					for j in 4:
-						var el=Rules.ELEMENTS[j];var xx=tx+20.+j*136.
-						symbol(el,Vector2(xx,ty-6.),13.,E[el])
-						txt(el,xx+24.,ty,19.,E[el],91.,0,strong,true)
+					for j in Rules.ELEMENTS.size():
+						var el=Rules.ELEMENTS[j]
+						var xx=tx+14.+(j if j<6 else j-6)*103.
+						var yy=ty+(-24. if j<6 else 25.)
+						symbol(el,Vector2(xx,yy-6.),12.,E[el])
+						txt(el,xx+20.,yy,18.,E[el],70.,0,strong,true)
 				2:
 					for k in 5:_pip(Vector2(tx+9.+k*24.,ty-8.),8.,BRASS if k<3 else METAL)
 					txt("每次最多使用 3 BP",tx+157.,ty,19.,BRASS,-1,0,strong,true)
@@ -172,7 +174,7 @@ func _overlay():
 			glyph("next" if idx<4 else "check",1049.,695.,19.,ink)
 			_legend(x,820.,vertical,"切换");_legend(x+175.,820.,enter,"翻页");_legend(x+345.,820.,esc,"返回")
 		"log":
-			var events=app.battle.history
+			var events=app.battle_log()
 			var bottom=mini(events.size(),idx+9)
 			if events.is_empty():txt("还没有行动记录",x+13.,262.,22.,MIST,-1,0,strong,true)
 			for j in range(idx,bottom):
@@ -189,7 +191,7 @@ func _overlay():
 				_legend(x,820.,vertical,"翻阅")
 			_legend(x+(167. if events.size()>9 else 0.),820.,esc,"返回")
 		_:
-			var prompts={"quit":"探索进度会自动保存。确定退出游戏吗？","leave":"回到对手列表，保留物资和探索进度。" if app.in_drill() else ("保留战前状态和物资，返回林道营地。" if trail else "将放弃本次战斗进度。"),"retry":"将从本场战斗的第一回合重新开始。"}
+			var prompts={"quit":"探索进度会自动保存。确定退出游戏吗？","leave":"回到对手列表，保留物资和探索进度。" if app.in_drill() else ("保留战前状态和物资，返回林道营地。" if trail else "将放弃本次战斗进度。"),"retry":"从第一回合重来，保留本场已探明的弱点。"}
 			txt(prompts[kind],x+6.,425.,23.,MILK,664.,0,strong,true)
 			for j in 2:_menu_row(x+16.+j*205.,517.,173.,"取消" if j==0 else "确认","back" if j==0 else "check",idx==j,j)
 			_legend(x,820.,across,"选择");_legend(x+166.,820.,enter,"确定")

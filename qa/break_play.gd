@@ -61,7 +61,7 @@ func run():
 		else:
 			if a.round_no==1 and a.actor in [0,1]:
 				var who=a.actor
-				check(a.skills()[1].element==("斩击" if who==0 else "电弧"),"stock skill "+str(who))
+				check(a.skills()[1].element==("双刀" if who==0 else "手枪"),"stock skill "+str(who))
 				b.choose_skill(1);tick(24)
 				if who==1:
 					check(victim.shield==2 and has_slot(lineup()),"enemy has a turn until impact")

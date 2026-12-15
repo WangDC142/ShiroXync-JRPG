@@ -7,7 +7,7 @@ const MAX_LEVEL=15
 const TYPES=["消耗品","核心","防具","饰品","物资"]
 # 名称、类别、买价、效果说明、属性（% 或固定值）
 const ITEMS={
-	"kit":["急救包",0,65,"战斗中可选第六项救起一人。野外使用为全队恢复 170 HP。",{}],
+	"kit":["急救包",0,65,"战斗中可按数字 6 救起一人。野外使用为全队恢复 170 HP。",{}],
 	"soda":["青柚汽水",0,48,"探索中饮用，为全队恢复 20 SP。",{}],
 	"meal":["热汤面",0,95,"全队恢复最大 HP 和 SP 的 45%。",{}],
 	"gel":["医疗胶囊",0,120,"为全队恢复 55% 的最大 HP。",{}],
@@ -38,29 +38,32 @@ const SHOPS={
 const SHOP_NAMES={"supply":"外勤军需处","tech":"青禾修配铺","noodle":"末班面馆","van":"流动救援站"}
 # Name, required level, JP, long description. Active moves replace one named slot.
 const LESSONS=[
-	[["回风刃",1,2,"主动技 · 替换交叉刃。对全体敌人发动两次斩击，每次命中弱点都能削盾。"],
+	[["回风刃",1,2,"主动技 · 替换交叉刃。对全体敌人发动两轮双刀攻击，每次命中弱点都能削盾。"],
 	["不动如山",2,2,"被动技 · 最大 HP 提升 90，所有受到的伤害再降低 6%。"],
-	["破晓三式",3,3,"主动技 · 替换交叉刃。单体三段斩击，对失衡目标额外增伤 35%。"],
-	["队长指令",5,4,"被动技 · 全队初始同步 +9。律自身初始 BP 另加 1。"]],
-	[["磁暴连锁",1,2,"主动技 · 替换弧光连射。对敌方全体发动两次电弧攻击。"],
+	["破晓三式",3,3,"主动技 · 替换交叉刃。双刀三连击，对失衡目标额外增伤 35%。"],
+	["队长指令",5,4,"被动技 · 全队初始同步 +9。律自身初始 BP 另加 1。"],
+	["燎原双刃",1,2,Combat.Gear.ARTS[0][0][6]],
+	["霜落断岳",3,3,Combat.Gear.ARTS[0][1][6]]],
+	[["磁暴连锁",1,2,"主动技 · 替换弧光连射。对敌方全体发动两轮手枪附电攻击。"],
 	["飞驰",2,2,"被动技 · 速度 +17，最大 SP +10。"],
-	["穿云五连",3,3,"主动技 · 替换弧光连射。单体五段脉冲，适合快速击破护盾。"],
-	["零点超频",5,4,"被动技 · 初始 BP +1，所有伤害增加 15%。"]],
-	[["坠星",1,2,"主动技 · 替换月相回旋。集中星光攻击一个目标三次。"],
+	["穿云五连",3,3,"主动技 · 替换弧光连射。手枪连续攻击五次，适合快速击破护盾。"],
+	["零点超频",5,4,"被动技 · 初始 BP +1，所有伤害增加 15%。"],
+	["焰尾弹",1,2,Combat.Gear.ARTS[1][0][6]],
+	["雷光齐射",3,3,Combat.Gear.ARTS[1][1][6]]],
+	[["坠星",1,2,"主动技 · 替换月相回旋。集中星术攻击一个目标三次。"],
 	["浅眠",2,2,"被动技 · 每次行动结束后恢复 5 SP，最大 SP +8。"],
-	["银海潮汐",3,3,"主动技 · 替换月相回旋。两次星光冲击全体，第一击无视弱点削盾。"],
-	["新月咏唱",5,4,"被动技 · 初始同步 +17，所有伤害增加 13%。"]],
+	["银海潮汐",3,3,"主动技 · 替换月相回旋。两次神秘冲击全体，第一击无视弱点削盾。"],
+	["新月咏唱",5,4,"被动技 · 初始同步 +17，所有伤害增加 13%。"],
+	["星轨叩击",1,2,Combat.Gear.ARTS[2][0][6]],
+	["霜花杖",3,3,Combat.Gear.ARTS[2][1][6]]],
 	[["双向接驳",1,2,"主动技 · 替换生命回路。救起或治疗单人，并为目标补充 12 SP。"],
 	["备用电池",2,2,"被动技 · 最大 SP 提升 16，速度 +10。"],
 	["返航信标",3,3,"主动技 · 替换生命回路。治疗或救起全队，消耗 24 SP。"],
-	["晨间巡护",5,4,"被动技 · 治疗量与伤害提升 20%，每次行动恢复 4 SP。"]]
+	["晨间巡护",5,4,"被动技 · 治疗量与伤害提升 20%，每次行动恢复 4 SP。"],
+	["光谱扫描",1,2,Combat.Gear.ARTS[3][0][6]],
+	["薄冰回刃",3,3,Combat.Gear.ARTS[3][1][6]]]
 ]
-const ABILITIES=[
-	[["回风刃","斩击","enemies",13,51,2,"全体斩击 2 次，每次命中弱点均可削盾。"],["破晓三式","斩击","enemy",14,69,3,"单体三连斩，对已破防目标额外增伤 35%。"]],
-	[["磁暴连锁","电弧","enemies",14,54,2,"全体电弧攻击 2 次。"],["穿云五连","脉冲","enemy",16,44,5,"对单个目标连续发动 5 次脉冲。"]],
-	[["坠星","星光","enemy",12,65,3,"对单个目标连续发动 3 次星光攻击。"],["银海潮汐","星光","enemies",19,68,2,"全体星光 2 次，第一击无视弱点削盾。"]],
-	[["双向接驳","治疗","ally",12,218,0,"救起或治疗一人，并为其恢复 12 SP。"],["返航信标","治疗","allies",24,140,0,"一次治疗全队，并救起所有倒下的队员。"]]
-]
+const ABILITIES=Combat.Gear.VARIANTS
 const PERKS=[
 	[{"hp":90,"def":6},{"bp":1}],
 	[{"spd":17,"sp":10},{"bp":1,"pow":15}],
@@ -72,7 +75,7 @@ var last_loot={}
 var last_message=""
 func fresh():
 	d={"ver":2,"area":0,"pos":Vector2(783,708),"face":3,"step":0,"credits":360,"lv":1,"xp":0,"leader":0,
-		"bag":{"kit":3,"soda":2,"meal":1},"jp":[2,2,2,2],"skills":[[],[],[],[]],"panel":[-1,-1,-1,-1],
+		"bag":{"kit":3,"soda":2,"meal":1},"jp":[2,2,2,2],"research":{},"skills":[[],[],[],[]],"panel":[-1,-1,-1,-1],
 		"equipment":[["","",""],["","",""],["","",""],["","",""]],
 		"hp":[],"sp":[],"flags":{},"cases":{},"visited":[0],"defeated":[],"patrol":[],"tasks":[0,0,0,0,0,0],
 		"field_cd":[0.,0.,0.],"first_aid":true,"switches":[],"kills":0,"minutes":0.0,"rev":0,"seen":[],"tracked":-1,"stepcount":0,"checks":0,"diary":[],"time":"黄昏"}
@@ -97,6 +100,13 @@ func valid(raw):
 	if raw.has("cases") and not raw.cases is Dictionary:return false
 	for key in ["visited","defeated","patrol","seen","switches","diary"]:
 		if raw.has(key) and not raw[key] is Array:return false
+	if not raw.get("research",{}) is Dictionary:return false
+	for key in raw.get("research",{}):
+		if key not in Combat.BESTIARY and key not in ["dragon_1","dragon_2","dragon_3"]:return false
+		var page=raw.research[key]
+		if not page is Array or page.size()>Combat.ELEMENTS.size():return false
+		for tag in page:
+			if tag not in Combat.ELEMENTS or page.count(tag)!=1:return false
 	for id in raw.get("visited",[]):
 		if not id in range(Atlas.NAMES.size()):return false
 	for j in raw.tasks.size():
@@ -117,7 +127,7 @@ func valid(raw):
 			var id=raw.equipment[i][k]
 			if id!="" and (not id in ITEMS or ITEMS[id][1]!=k+1):return false
 		for index in raw.skills[i]:
-			if not index in range(4):return false
+			if not index is int or not index in range(LESSONS[i].size()):return false
 		if raw.panel[i] not in [-1,0,2]:return false
 		if raw.panel[i]>=0 and not raw.panel[i] in raw.skills[i]:return false
 	return true
@@ -169,10 +179,11 @@ func combat_config():
 	for i in 4:
 		var s=stats(i)
 		if has("well_fed"):s.sync+=15
+		s.learned=d.skills[i].duplicate()
 		s.current=d.hp[i]
 		s.remaining=d.sp[i]
 		team.append(s)
-	return {"team":team,"kits":count("kit")}
+	return {"team":team,"kits":count("kit"),"research":d.research.duplicate(true)}
 func grant(cash,xp,jp,loot={}):
 	var old=d.lv
 	d.credits+=cash
@@ -203,7 +214,9 @@ func rest():
 	note("小队完成休整，野外巡游的故障兽重新出现。")
 func learn(i,j):
 	last_message=""
+	if i not in range(4) or j not in range(LESSONS[i].size()):return false
 	if j in d.skills[i]:
+		if j>=4:last_message="研习技已加入"+Combat.Gear.PAGES[i][j-4]+"页。";return false
 		if j%2==1:last_message="此被动技已生效。";return false
 		d.panel[i]=-1 if d.panel[i]==j else j
 		last_message="已换回 "+Combat.MOVES[i][1][0] if d.panel[i]==-1 else "已装配 "+LESSONS[i][j][0]
@@ -214,9 +227,9 @@ func learn(i,j):
 	var before=stats(i)
 	d.jp[i]-=l[2]
 	d.skills[i].append(j)
-	if j%2==0:d.panel[i]=j
+	if j in [0,2]:d.panel[i]=j
 	_adjust_max(i,before)
-	last_message=Combat.NAMES[i]+" 学会了 "+l[0]+("，已装配" if j%2==0 else "，已生效")
+	last_message=Combat.NAMES[i]+" 学会了 "+l[0]+("，已加入"+Combat.Gear.PAGES[i][j-4]+"页" if j>=4 else ("，已装配" if j%2==0 else "，已生效"))
 	note(last_message)
 	return true
 func _adjust_max(i,before):
@@ -307,6 +320,7 @@ func consume(id):
 	return true
 func finish_fight(battle,enc):
 	if battle.result!="win":return
+	d.research=battle.notebook.duplicate(true)
 	for i in 4:
 		var u=battle.units[i]
 		# Unconscious members are stabilised, not silently reset to full HP.

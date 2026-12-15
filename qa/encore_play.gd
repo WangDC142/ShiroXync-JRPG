@@ -29,9 +29,11 @@ func fixture(actor,idx,form,sync,shield,dmg=false):
 	d.phase=form;d.weak=c.Dragon.WEAK[form-1].duplicate()
 	d.hp=[14000,9400,4550][form-1];d.shield=shield
 	c._plan(d)
-	var skill=[0,1,2,1,1,4,3,5][idx]
+	var skill=[0,1,2,1,1,4,3,5,0,1,2,6,6][idx]
 	var u=c.units[actor]
 	u.sync=100;u.bp=3
+	u.learned=[4,5]
+	if idx in [8,9,10,12]:c.stance(1)
 	if sync:u.burst=2
 	if idx==3 or idx==4:u.custom=Learn.ABILITIES[actor][idx-3].duplicate(true)
 	if dmg:
@@ -49,7 +51,7 @@ func fixture(actor,idx,form,sync,shield,dmg=false):
 	b.open_turn()
 	b.stage.slots.clear()
 	for i in 31:b._process(1./60.)
-	b.execute(skill,target,3 if idx==0 else 0)
+	b.execute(skill,target,3 if idx in [0,8] else 0)
 	return b.ev
 
 func inspect_actor(id,name):
@@ -113,7 +115,7 @@ func act(actor,idx,sync,form,scars=12,lethal=false):
 	check(e.launches==e.track.size() and e.landed==e.frames.size()-1 and b.ev.is_empty(),"unique markers "+name)
 	check(e.track.size()==e.frames.size() and (not lethal or e.frames.size()==1),"no ghost beat "+name)
 	if lethal:check(e.track[0].cue==HM.SCORE[e.name][0].size()-1,"abbreviated finale "+name)
-	if not lethal and idx<6:
+	if not lethal and idx not in [6,7]:
 		var sig=",".join(cols)
 		check(not signatures.has(sig) and cols.size()>=4,"different pose chain "+e.name+" "+sig)
 		signatures[sig]=name
@@ -134,18 +136,40 @@ func run():
 	b.reduce_motion="--gentle" in args;b._apply_settings()
 	var book=app.book.d.duplicate(true)
 	for hero in 4:
-		for idx in [5,0,1,2,3,4,6,7]:
+		for idx in [5,0,1,2,3,4,6,7,8,9,10,11,12]:
 			await act(hero,idx,false,[2,3,1,3][hero] if idx==5 else hero%3+1)
-			if idx<5:await act(hero,idx,true,(hero+idx)%3+1,2)
+			if idx<5 or idx>=8:await act(hero,idx,true,(hero+idx)%3+1,2)
 		if hero<3:await act(hero,5,false,3,1,true)
 	if only.is_empty():
 		var missing=[]
+		# Every new equipped cel must be reached by an actual normal or
+		# Overdrive attack, independent of the legacy pose viewer.
+		for group in ["twin","heavy","sidearm","volley","staff","dagger"]:
+			for i in 12:
+				var label="%s_%02d"%[group,i]
+				if label not in samples:missing.append(label)
+		check(missing.is_empty(),"all 72 weapon poses animated "+str(missing))
+		missing.clear()
+		# Keep the previous 48 illustrations playable in the gallery.
 		for actor in 8:
 			for i in 6:
 				var key="p%d_%d"%[actor,i]
-				if not samples.has(key):missing.append(key)
-		check(missing.is_empty(),"all 48 new cels played "+str(missing))
-		check(tested==55,"full command battery")
+				var id=actor%4
+				b.stage.archive_actor=id
+				b.stage.archive_pose=5+i
+				b.battle.units[id].burst=2 if actor>=4 else 0
+				b.battle.units[id].hp=99
+				b.stage.frame(.0,b.battle.units,-1,[],{},.0,"display",true)
+				if b.stage.poses[id]!=key:missing.append(key)
+			for k in range(HM.GALLERY.size(),HM.titles(actor%4).size()):
+				b.stage.archive_pose=k
+				b.stage.frame(.0,b.battle.units,-1,[],{},.0,"display",true)
+				var col=k-HM.GALLERY.size()
+				var page=HM.COLLECTION[actor%4][floori(col/6.)]
+				check(b.stage.poses[actor%4]==HM.pose_name(actor%4,col%6,actor>=4,page),"gallery "+page+" "+str(k))
+		b.stage.archive_actor=-1
+		check(missing.is_empty(),"all 48 gallery cels played "+str(missing))
+		check(tested==95,"full command battery")
 	if not b.sound.logic_only:
 		b.sound.mute()
 		check(not b.sound.scene_voice.playing and b.sound.note_players.all(func(p):return not p.playing),"mute stops all character audio")
