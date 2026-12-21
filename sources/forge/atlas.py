@@ -42,7 +42,7 @@ def build(area):
  for i in range(560 if sea else 0):
   x=r.uniform(-56,56);y=r.uniform(-37,37) if area=='chimes' else r.uniform(-26,26)
   ripples(x,y,r.uniform(.19,.68),r.choice(['#41787a','#315c63','#5b8984']))
- for s,edge in enumerate(banks if not ext else []):
+ for s,edge in enumerate(banks if village or not ext else []):
   for j in range(4):
    path([(edge+(1 if s==0 else -1)*(.13+.156*j+.064*math.sin(t*.897+j)),t*.43-25) for t in range(110)],'#487a79',.048,alpha=.79-j*.16)
  if area=='crown':
@@ -72,7 +72,7 @@ def build(area):
   fill=('#5c6b59' if high else '#4b5c4e') if village else ('#53644e' if high else '#485a48')
   if h>4:fill='#626c55'
   if h<-.5:fill='#46594e'
-  if ext:fill={'port':'#53575a','levee':'#525c57','snow':'#8395a2','mist':'#3d5c59','gold':'#948049','downs':'#85703f','root':'#38604a','crown':'#446953','col':'#657370'}.get(area,'#53654f') if not high else {'snow':'#9caab2','crown':'#507851','col':'#899695','port':'#6e6862'}.get(area,'#63765b')
+  if ext and not village:fill={'port':'#53575a','levee':'#525c57','snow':'#8395a2','mist':'#3d5c59','gold':'#948049','downs':'#85703f','root':'#38604a','crown':'#446953','col':'#657370'}.get(area,'#53654f') if not high else {'snow':'#9caab2','crown':'#507851','col':'#899695','port':'#6e6862'}.get(area,'#63765b')
   if not built and 'banks' not in opt:
    pts=[]
    for (x0,y0),(x1,y1) in [((x,y),(X,y)),((X,y),(X,Y)),((X,Y),(x,Y)),((x,Y),(x,y))]:
@@ -131,7 +131,7 @@ def build(area):
    return a<=x<=b
   return True
  def segments(p):
-  if not ext:return [p]
+  if village or not ext:return [p]
   # Clip ink strokes against the same surfaces the actor samples.
   parts=[];line=[]
   for A,B in zip(p,p[1:]):
@@ -174,6 +174,7 @@ def build(area):
    ps=[q(-w,-h),q(w,-h),q(w,h),q(-w,h)]
    poly([(u+.217,v+.317) for u,v in ps],'#273833')
    tones={'snow':('#577492','#445776','#d3deea'),'port':('#426f71','#315057','#a8c4af'),'lake':('#a75f47','#844437','#d5b581'),'gold':('#a04b36','#743e33','#ddb271')}.get(area,('#8f6552','#75503d','#d0af79'))
+   if village and w>5 and x<-24:tones=('#397e82','#224e66','#e9c77e')
    poly(ps,'#62483a',tones[2],.102)
    poly([q(-w,-h),q(w,-h),q(w-h*.47,0),q(-w+h*.47,0)],tones[0],tones[2],.045)
    poly([q(-w,h),q(w,h),q(w-h*.47,0),q(-w+h*.47,0)],tones[1],tones[2],.05)
@@ -181,6 +182,13 @@ def build(area):
    for j in range(5):
     z=-w+h*.57+j*(2*w-1.14*h)/4
     path([q(z,-h+.06),q(z,0),q(z,h-.06)],'#362b28',.036,alpha=.55)
+   if village and w>5 and x<-24:
+    poly([q(-1.8,-h),q(1.8,-h),q(1.8,h),q(-1.8,h)],'#295569','#e8bf7e',.085)
+    path([q(0,-h),q(0,h)],'#eccb87',.11)
+    circle(x,y,.72,'#163e51','#f3d995',.09)
+    for a in range(4):
+     u=math.cos(a*math.pi/4)*.53;v=math.sin(a*math.pi/4)*.53
+     path([(x-u,y-v),(x+u,y+v)],'#f7da8d',.09)
   elif not built and abs(x-ox)<(34 if ext else 24.17) and abs(y-oy)<(22 if ext else 15.8) and .38<w<2.6:
    k=min(1.41,w*.92)
    if h>.62 and r.random()<.61:pine(x,y,k,r.choice(['#385b4e','#304d44','#425945']))
@@ -285,7 +293,7 @@ def build(area):
   circle(x,y,k*.199,line,'#443726',.065)
  if village:
   for x,h,y,k in plan['leaf']:
-   if y>11.1 or y<-14.1 or x<-26.8 or x>23.5:continue
+   if y>11.1 or y<-14.1 or x<-38.2 or x>23.5:continue
    for off in [-.316,.271,0.]:
     circle(x+off,y+(0 if off else -.47),min(1.,k*.413),r.choice(['#83563a','#7e6641','#977143']),'#af8b59',.056,.84)
   for x,y,w in [(-7.416,1.376,3.46),(-13.243,1.23,3.32),(12.298,-4.985,3.32)]:

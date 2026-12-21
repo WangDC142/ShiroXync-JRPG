@@ -76,9 +76,9 @@ func _overlay():
 	var confirm_dialog=kind in ["leave","retry"]
 	var guide=kind=="guide"
 	var log_open=kind=="log"
-	var title={"settings":"战斗设置","guide":"战斗指南","log":"战斗记录","leave":Journey.battle_exit() if app.story_fight else "重新选择","retry":"重新挑战","pause":"暂停"}[kind]
-	var icon={"settings":"settings","guide":"tip","log":"book","leave":"camp","retry":"replay","pause":"pause"}[kind]
-	var width=1328. if guide else (1084. if log_open else (895. if kind=="settings" or confirm_dialog else 742.))
+	var title={"audio":"声音设置","settings":"战斗设置","guide":"战斗指南","log":"战斗记录","leave":Journey.battle_exit() if app.story_fight else "重新选择","retry":"重新挑战","pause":"暂停"}[kind]
+	var icon={"audio":"sound","settings":"settings","guide":"tip","log":"book","leave":"camp","retry":"replay","pause":"pause"}[kind]
+	var width=1328. if guide else (1084. if log_open else (895. if kind in ["settings","audio"] or confirm_dialog else 742.))
 	var x=112.;var y=335. if confirm_dialog else (153. if kind!="pause" else 217.)
 	draw_rect(DUMMY_SIZE,Color("04091675") if guide or log_open or app.mode!="fight" else Color("04091633"))
 	gradient(Rect2(0,0,width,900.),Color("071220f7"),Color("08132209"),true)
@@ -105,24 +105,32 @@ func _overlay():
 			glyph("pin",x+15.,665.,21.,WATER)
 			txt(operation_place()+"  /  "+operation_title(),x+37.,672.,19.,MILK,478.,0,strong,true)
 			_legend(x,820.,enter,"确认");_legend(x+158.,820.,esc,"返回")
-		"settings":
-			var names=["背景音乐","音效","战斗速度","减弱运镜","全屏","静止待机","完成"]
-			var icons=["rhythm","sound","skip","focus","screen","snow","back"]
-			var shorts=["%d%%"%(10*app.sound_levels[0]),"%d%%"%(10*app.sound_levels[1]),str(app.speed)+"×","开" if app.reduce_motion else "关","开" if app.fullscreen else "关","开" if app.still_idle else "关",""]
-			for j in 7:
+		"settings","audio":
+			var audio=kind=="audio"
+			var names=["声音设置","战斗速度","减弱运镜","全屏","静止待机","完成"]
+			var icons=["sound","skip","focus","screen","snow","back"]
+			var shorts=["进入",str(app.speed)+"×","开" if app.reduce_motion else "关","开" if app.fullscreen else "关","开" if app.still_idle else "关",""]
+			var tips=["分别调节音乐、音效和环境音","切换正常速度与二倍速","减少镜头震动和推进","切换窗口与全屏显示","停止待机浮动，保留出招和换位","保存并返回"]
+			if audio:
+				names=["声音总开关","音乐音量","音效音量","环境音量","返回"]
+				icons=["sound","rhythm","sound","pin","back"]
+				shorts=["关" if app.muted else "开","","","",""]
+				tips=["关闭总开关会保留各项音量","探索和战斗配乐 · 确认恢复 50%","脚步、木门、菜单和战斗 · 确认恢复 70%","风声、水流等环境声 · 确认恢复 70%","返回战斗设置"]
+				for i in 3:shorts[i+1]="%d%%"%(10*app.sound_levels[i])
+			for j in names.size():
 				var px=x+12.;var py=243.+63.*j
 				_menu_row(px,py,466.,names[j],icons[j],j==idx,j)
-				if j==6:continue
+				if j==names.size()-1:continue
 				var col=BRASS if j==idx else FROST
-				if j<2:
-					for k in 10:box(px+286.+k*9.,py+2.-k*1.2,6.,5.+k*1.2,WATER if k<app.sound_levels[j] else Color("42566a"))
+				if audio and j>0:
+					for k in 10:box(px+286.+k*9.,py+2.-k*1.2,6.,5.+k*1.2,WATER if k<app.sound_levels[j-1] else Color("42566a"))
 					right(shorts[j],px+371.,py+7.,59.,20.,col,small)
 				else:center(shorts[j],px+287.,py+7.,132.,21.,col,strong,true)
+				if not audio and j==0:continue
 				for d in [-1,1]:
 					var cx=px+352.+d*99.
 					var hot_arrow=clickable(Rect2(cx-21.,py-23.,43.,46.),"adjust_down" if d<0 else "adjust_up",j)
 					glyph("prev" if d<0 else "next",cx,py,17.,BRASS if hot_arrow else col)
-			var tips=["调整背景音乐音量","调整打击、破盾和菜单音量","切换正常速度与二倍速","减少镜头震动和推进","切换窗口与全屏显示","停止待机浮动，保留出招和换位","保存并返回"]
 			txt(tips[idx],x+11.,717.,20.,MILK,575.,0,strong,true)
 			_legend(x,820.,across,"调整");_legend(x+171.,820.,esc,"返回")
 		"guide":

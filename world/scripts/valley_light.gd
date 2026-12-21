@@ -28,6 +28,7 @@ var wind_chimes:ShaderMaterial
 var clock=0.
 var _mirror_age=99.
 var _mirror_at=Vector3.INF
+var _mirror_dir=Vector3.ZERO
 var _previous=-1.
 var _wave_phase=0.
 var rng=RandomNumberGenerator.new()
@@ -43,10 +44,21 @@ var lane_hold=0.
 const LANE_LAYER=1<<18
 const LANE_RADIUS=2.59
 
+var magnification=1.
+
+func set_magnification(value:float):
+	magnification=value
+	RenderingServer.global_shader_parameter_set("travel_magnification",value)
+
+func screen_point(point:Vector3)->Vector2:
+	var middle=cam.get_viewport().get_visible_rect().size*.5
+	return middle+(cam.unproject_position(point)-middle)*magnification
+
 func install(scene:Node3D,lens_camera:Camera3D,plan:Dictionary,dusk:bool,in_fight=false,lite=false):
 	environment=plan
 	cam=lens_camera
 	combat=in_fight
+	set_magnification(1.)
 	reduced=lite
 	water_level=plan.get("water",-1.79)
 	province=int(plan.get("climate",0))
@@ -175,12 +187,12 @@ func _track_lane(anchor,dt):
 		lens.set_shader_parameter("lane_depth",-1.)
 		return
 	var px=cam.get_viewport().get_visible_rect().size
-	var center=cam.unproject_position(anchor)/px
+	var center=screen_point(anchor)/px
 	var dist=-cam.to_local(anchor).z
 	if dist<2. or center.x<-.33 or center.y<-.33 or center.x>1.33 or center.y>1.33:
 		lens.set_shader_parameter("lane_depth",-1.)
 		return
-	var slope=tan(deg_to_rad(cam.fov)*.5)
+	var slope=tan(deg_to_rad(cam.fov)*.5)/magnification
 	var radius=LANE_RADIUS
 	if Journey.area=="chimes" and not combat:
 		radius+=9.8*(1.-smoothstep(4.8,11.,absf(anchor.x-.26)))*(1.-smoothstep(-27.,-22.,anchor.z))
@@ -199,7 +211,7 @@ func _enable_mirror():
 	if not view:
 		view=SubViewport.new()
 		view.name="WaterReflection"
-		view.size=Vector2i(896,504) if province==2 else Vector2i(576,324)
+		view.size=Vector2i(896,504)
 		view.own_world_3d=false
 		view.world_3d=get_viewport().world_3d
 		view.render_target_update_mode=SubViewport.UPDATE_DISABLED
@@ -249,7 +261,11 @@ func _halo(pos,radius,energy,col):
 func _lighting():
 	RenderingServer.global_shader_parameter_set("night_mix",night)
 	sun.light_color=Color("ffe4b9").lerp(Color("9ab9ec"),night)
-	sun.light_energy=lerpf(.757,.346,night)
+	var town=environment.get("key","")=="town" and not combat
+	sun.light_energy=lerpf(.945 if town else .757,.346,night)
+	if town:
+		sun.light_color=Color("ffedce").lerp(Color("9ab9ec"),night)
+	RenderingServer.global_shader_parameter_set("environment_light",lerpf(1.105,1.,night) if town else 1.)
 	sky.background_color=Color("b4c9cd").lerp(Color("1d374d"),night)
 	if province>0:
 		var day={1:"ffe5bc",2:"ffebcb",3:"bfdcda",4:"d6e4f3",5:"dae8ff",6:"c2d5df",7:"aecbdf",8:"ffda92",9:"d1f5c0",10:"a5dccc"}.get(province,"ffe5bc")
@@ -413,15 +429,21 @@ func step(dt:float,anchor:Vector3,focal:float,brightness=1.,flash=0.):
 				node.rotation.z=.022*sin(clock*.83)
 	_mirror_age+=dt
 	if view and not reduced and not _disabled:
-		var motion=cam.global_position.distance_squared_to(_mirror_at)>.00016
-		if _mirror_age>(.0 if province==2 and motion else (.044 if motion else .12)):
+		# Screen-space reflections must follow each moving frame, including rotation.
+		var screen=cam.get_viewport().get_visible_rect().size
+		var size=Vector2i(roundi(504.*screen.x/maxf(1.,screen.y)),504)
+		var motion=cam.global_position.distance_squared_to(_mirror_at)>.00000025 or cam.global_basis.z.distance_squared_to(_mirror_dir)>.000000001
+		var mirror_fov=rad_to_deg(2.*atan(tan(deg_to_rad(cam.fov)*.5)/magnification))
+		if motion or _mirror_age>.12 or view.size!=size or not is_equal_approx(reflected.fov,mirror_fov):
+			if view.size!=size:view.size=size
+			_mirror_dir=cam.global_basis.z
 			_mirror_age=0.
 			_mirror_at=cam.global_position
 			var cp=_mirror_at
 			cp.y=water_level*2.-cp.y
 			var dir=-cam.global_basis.z
 			dir.y=-dir.y
-			reflected.fov=cam.fov
+			reflected.fov=mirror_fov
 			reflected.look_at_from_position(cp,cp+dir,Vector3.UP)
 			view.render_target_update_mode=SubViewport.UPDATE_ONCE
 

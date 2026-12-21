@@ -32,18 +32,18 @@ func run():
 	for i in 4:key(KEY_DOWN)
 	check(w.state=="settings" and w.selection==4,"settings")
 	for i in 21:key(KEY_LEFT)
-	check(w.walk_pitch()==16.,"floor")
+	check(w.walk_pitch()==12.,"floor")
 	key(KEY_RIGHT);check(j.pitch_step==1,"increase");key(KEY_E)
 	check(is_equal_approx(w.walk_pitch(),w.plan.camera[1]),"reset")
 	for i in 12:key(KEY_LEFT)
 	await shot("options",true)
 	if DisplayServer.get_name()!="headless":
 		var click=InputEventMouseButton.new()
-		click.button_index=MOUSE_BUTTON_LEFT;click.position=Vector2(344.,520.);click.pressed=true
+		click.button_index=MOUSE_BUTTON_LEFT;click.position=Vector2(344.,w.hud.setting_row(4).get_center().y+18.);click.pressed=true
 		w._input(click);check(j.pitch_step==0,"slider left")
-		var motion=InputEventMouseMotion.new();motion.position=Vector2(516.,520.);w._input(motion)
+		var motion=InputEventMouseMotion.new();motion.position=Vector2(516.,click.position.y);w._input(motion)
 		check(j.pitch_step==20,"slider right")
-		motion.position=Vector2(412.8,520.);w._input(motion)
+		motion.position=Vector2(412.8,click.position.y);w._input(motion)
 		click.pressed=false;w._input(click);check(not w.pitch_drag and j.pitch_step==8,"slider release")
 	for i in 8:key(KEY_LEFT)
 	j.default_path=out+"/prefs.cfg";j.no_disk=false;check(j.save_now(),"save");j.pitch_step=17;j.read_save();j.no_disk=true
@@ -72,7 +72,7 @@ func run():
 		check(j.area==zone and w.plan.key==zone and not j.sailing and j.last_pier=="","destination "+zone)
 		check(w.terrain.free_at(j.foot,w.terrain.sample(j.foot)),"landing "+zone)
 		check(j.story==2 and j.silver==127 and j.opened.has("lake_salt"),"progress")
-		check(absf(rad_to_deg(w.cam.rotation.x)+16.)<.01,"angle "+zone)
+		check(absf(rad_to_deg(w.cam.rotation.x)+12.)<.01,"angle "+zone)
 		await shot(zone)
 		print(zone," ",j.foot," pitch ",rad_to_deg(w.cam.rotation.x))
 		if zone=="chimes":

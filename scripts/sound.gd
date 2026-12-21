@@ -8,7 +8,7 @@ var fx={}
 var tracks={}
 var airs={}
 var pointer=0
-var levels=[.54,.72]
+var levels=[.54,.72,.72]
 var current=""
 var current_air=""
 var silent=false
@@ -171,8 +171,8 @@ func _ready():
 		m.loop=true
 		if key=="river_bank":airs[key]=m
 		else:tracks[key]=m
-func set_levels(bg,fx_level):
-	levels=[bg,fx_level]
+func set_levels(bg,fx_level,ambient_level):
+	levels=[bg,fx_level,ambient_level]
 	if scene_voice:scene_voice.volume_db=linear_to_db(maxf(.00001,fx_level*scene_gain))
 	_mix(0.)
 	if silent or fx_level<.001:
@@ -229,7 +229,7 @@ func _mix(dt):
 	duck=maxf(0.,duck-dt)
 	for group in [decks,ambience]:
 		var bg=group==decks
-		var level=(levels[0]*.53 if bg else levels[1]*.40) if not silent else 0.
+		var level=(levels[0]*.53 if bg else levels[2]*.40) if not silent else 0.
 		level*=1.-.60*smoothstep(.0,.38,duck)
 		for v in group:
 			if not v.p.playing:continue
@@ -239,7 +239,7 @@ func _mix(dt):
 func _process(dt):_mix(dt)
 func mute():
 	silent=not silent
-	set_levels(levels[0],levels[1])
+	set_levels(levels[0],levels[1],levels[2])
 
 
 func stop_all():

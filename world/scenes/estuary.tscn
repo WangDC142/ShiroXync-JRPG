@@ -1,310 +1,379 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Water_OuterLake.res" id="1_upbdk"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_LightTrace.res" id="2_eygic"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Bellwater.res" id="3_pfgll"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_WestFork.res" id="4_yjp7v"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_ColdPool.res" id="5_jcsnp"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Watergate.res" id="6_2p8an"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_FerryLine.res" id="7_8s7cf"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Lantern.res" id="8_esjn5"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Sandbar.res" id="9_sajlr"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Fishers.res" id="10_n0swx"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Backwater.res" id="11_ix7nj"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Landing0.res" id="12_shj4h"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Trestle.res" id="13_6umx5"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Landing1.res" id="14_if6na"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Trestle_02.res" id="15_00g3d"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Landing2.res" id="16_ka3bp"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Trestle_03.res" id="17_bemfs"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Landing3.res" id="18_luia7"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Trestle_04.res" id="19_l7rni"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Landing4.res" id="20_x40of"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Trestle_05.res" id="21_fj03c"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Landing5.res" id="22_shqq8"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Trestle_06.res" id="23_eu4na"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Landing6.res" id="24_8188h"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Trestle_07.res" id="25_o347p"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_TwinSpan.res" id="26_q4d5w"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Twin_Rails.res" id="27_07wnn"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Ferry_Railing.res" id="28_hedlr"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Lake_Tender.res" id="29_fj28m"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Skiff.res" id="30_gcxbr"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Skiff_02.res" id="31_gorjt"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Catch_Baskets.res" id="32_kkew8"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Waymark_estuary_to_fen.res" id="33_mx544"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Lantern_Tide.res" id="34_br8q7"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Lantern_Third.res" id="35_frxsr"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Lantern_Ferry.res" id="36_v2c00"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Land_Gull.res" id="37_31k6r"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Marsh_Edge_Gull.res" id="38_p2r6t"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Meadow_Gull.res" id="39_jvy0j"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Rain_Willow.res" id="40_jhk8k"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_02.res" id="41_v428x"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_03.res" id="42_q5x1c"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_04.res" id="43_7bfym"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_05.res" id="44_a1qmc"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_06.res" id="45_0anhk"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_07.res" id="46_o81t2"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_08.res" id="47_qh4or"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_09.res" id="48_g7apa"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_10.res" id="49_3jpue"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_11.res" id="50_knkna"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_12.res" id="51_4os6m"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_13.res" id="52_brbtb"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_14.res" id="53_10peh"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Lock_Headworks.res" id="54_rxj36"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/White_Egrets.res" id="55_144kx"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Lake_Wings.res" id="56_441w5"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Lake_Wings_02.res" id="57_hmhjj"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Highlands.res" id="58_fyed1"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Treasures_fen_nest.res" id="59_vhi4p"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Treasures_fen_nest_lid.res" id="60_4e02u"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Treasures_delta_hook.res" id="61_qne4u"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Treasures_delta_hook_lid.res" id="62_5r3jb"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Water_OuterLake.res" id="1_if6na"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_LightTrace.res" id="2_00g3d"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Bellwater.res" id="3_ka3bp"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_WestFork.res" id="4_bemfs"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_ColdPool.res" id="5_luia7"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Watergate.res" id="6_l7rni"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_FerryLine.res" id="7_x40of"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Lantern.res" id="8_fj03c"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Sandbar.res" id="9_shqq8"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Fishers.res" id="10_eu4na"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Backwater.res" id="11_8188h"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Landing0.res" id="12_o347p"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Trestle.res" id="13_q4d5w"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Landing1.res" id="14_07wnn"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Trestle_02.res" id="15_hedlr"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Landing2.res" id="16_fj28m"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Trestle_03.res" id="17_gcxbr"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Landing3.res" id="18_gorjt"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Trestle_04.res" id="19_kkew8"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Landing4.res" id="20_mx544"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Trestle_05.res" id="21_br8q7"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Landing5.res" id="22_frxsr"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Trestle_06.res" id="23_v2c00"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Landing6.res" id="24_31k6r"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Trestle_07.res" id="25_p2r6t"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_TwinSpan.res" id="26_jvy0j"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Twin_Rails.res" id="27_jhk8k"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Ferry_Railing.res" id="28_v428x"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Lake_Tender.res" id="29_q5x1c"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Skiff.res" id="30_7bfym"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Pier_Skiff_02.res" id="31_a1qmc"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Catch_Baskets.res" id="32_0anhk"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Waymark_estuary_to_fen.res" id="33_o81t2"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Lantern_Tide.res" id="34_qh4or"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Lantern_Third.res" id="35_g7apa"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Lantern_Ferry.res" id="36_3jpue"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Land_Gull.res" id="37_knkna"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Marsh_Edge_Gull.res" id="38_4os6m"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Meadow_Gull.res" id="39_brbtb"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Rain_Willow.res" id="40_10peh"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_02.res" id="41_rxj36"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_03.res" id="42_144kx"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_04.res" id="43_441w5"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_05.res" id="44_hmhjj"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_06.res" id="45_fyed1"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_07.res" id="46_vhi4p"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_08.res" id="47_4e02u"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_09.res" id="48_qne4u"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_10.res" id="49_5r3jb"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_11.res" id="50_nlu1e"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_12.res" id="51_jqabo"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_13.res" id="52_jmini"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Silver_Plumes_14.res" id="53_8pvgp"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Outer_Plumes.res" id="54_lajde"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Outer_Plumes_02.res" id="55_jvv3c"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Outer_Plumes_03.res" id="56_rvb0v"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Outer_Plumes_04.res" id="57_h6s03"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Outer_Plumes_05.res" id="58_cbgj0"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Outer_Plumes_06.res" id="59_ojrak"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Outer_Plumes_07.res" id="60_oshpp"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Outer_Plumes_08.res" id="61_i38p3"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Outer_Plumes_09.res" id="62_d8wqg"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Outer_Plumes_10.res" id="63_sxsvp"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Outer_Plumes_11.res" id="64_o64hk"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Outer_Plumes_12.res" id="65_ow8pl"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Outer_Plumes_13.res" id="66_0ydch"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Outer_Plumes_14.res" id="67_jj2cu"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Lock_Headworks.res" id="68_76dwn"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/White_Egrets.res" id="69_fqei1"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Lake_Wings.res" id="70_rb8jo"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Lake_Wings_02.res" id="71_earx8"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Treasures_fen_nest.res" id="72_3t8p5"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Treasures_fen_nest_lid.res" id="73_pu3m1"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Treasures_delta_hook.res" id="74_nnnvm"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/estuary/Treasures_delta_hook_lid.res" id="75_r5ixd"]
 
-[node name="Estuary" type="Node3D" unique_id=907576634]
+[node name="Estuary" type="Node3D" unique_id=57858960]
 
-[node name="Water" type="Node3D" parent="." unique_id=520949065]
+[node name="Water" type="Node3D" parent="." unique_id=314699776]
 
-[node name="Water_OuterLake" type="MeshInstance3D" parent="Water" unique_id=1410351841]
+[node name="Water_OuterLake" type="MeshInstance3D" parent="Water" unique_id=1458557355]
 layers = 2
 cast_shadow = 0
-mesh = ExtResource("1_upbdk")
+mesh = ExtResource("1_if6na")
 metadata/action = "water"
 metadata/params = {
 "folder": "Water"
 }
 
-[node name="Quays" type="Node3D" parent="." unique_id=920786230]
+[node name="Quays" type="Node3D" parent="." unique_id=1195137314]
 
-[node name="Pier_LightTrace" type="MeshInstance3D" parent="Quays" unique_id=885620667]
+[node name="Pier_LightTrace" type="MeshInstance3D" parent="Quays" unique_id=1095552924]
 cast_shadow = 2
-mesh = ExtResource("2_eygic")
+mesh = ExtResource("2_00g3d")
 
-[node name="Pier_Bellwater" type="MeshInstance3D" parent="Quays" unique_id=724611076]
+[node name="Pier_Bellwater" type="MeshInstance3D" parent="Quays" unique_id=1439183940]
 cast_shadow = 2
-mesh = ExtResource("3_pfgll")
+mesh = ExtResource("3_ka3bp")
 
-[node name="Pier_WestFork" type="MeshInstance3D" parent="Quays" unique_id=211049210]
+[node name="Pier_WestFork" type="MeshInstance3D" parent="Quays" unique_id=910989611]
 cast_shadow = 2
-mesh = ExtResource("4_yjp7v")
+mesh = ExtResource("4_bemfs")
 
-[node name="Pier_ColdPool" type="MeshInstance3D" parent="Quays" unique_id=1448610955]
+[node name="Pier_ColdPool" type="MeshInstance3D" parent="Quays" unique_id=1835584353]
 cast_shadow = 2
-mesh = ExtResource("5_jcsnp")
+mesh = ExtResource("5_luia7")
 
-[node name="Pier_Watergate" type="MeshInstance3D" parent="Quays" unique_id=1901164343]
+[node name="Pier_Watergate" type="MeshInstance3D" parent="Quays" unique_id=167471670]
 cast_shadow = 2
-mesh = ExtResource("6_2p8an")
+mesh = ExtResource("6_l7rni")
 
-[node name="Pier_FerryLine" type="MeshInstance3D" parent="Quays" unique_id=279437670]
+[node name="Pier_FerryLine" type="MeshInstance3D" parent="Quays" unique_id=1577397630]
 cast_shadow = 2
-mesh = ExtResource("7_8s7cf")
+mesh = ExtResource("7_x40of")
 
-[node name="Pier_Lantern" type="MeshInstance3D" parent="Quays" unique_id=1018275569]
+[node name="Pier_Lantern" type="MeshInstance3D" parent="Quays" unique_id=561037766]
 cast_shadow = 2
-mesh = ExtResource("8_esjn5")
+mesh = ExtResource("8_fj03c")
 
-[node name="Pier_Sandbar" type="MeshInstance3D" parent="Quays" unique_id=242917284]
+[node name="Pier_Sandbar" type="MeshInstance3D" parent="Quays" unique_id=1990083712]
 cast_shadow = 2
-mesh = ExtResource("9_sajlr")
+mesh = ExtResource("9_shqq8")
 
-[node name="Pier_Fishers" type="MeshInstance3D" parent="Quays" unique_id=168283558]
+[node name="Pier_Fishers" type="MeshInstance3D" parent="Quays" unique_id=1596681948]
 cast_shadow = 2
-mesh = ExtResource("10_n0swx")
+mesh = ExtResource("10_eu4na")
 
-[node name="Pier_Backwater" type="MeshInstance3D" parent="Quays" unique_id=37476094]
+[node name="Pier_Backwater" type="MeshInstance3D" parent="Quays" unique_id=1486216005]
 cast_shadow = 2
-mesh = ExtResource("11_ix7nj")
+mesh = ExtResource("11_8188h")
 
-[node name="Pier_Landing0" type="MeshInstance3D" parent="Quays" unique_id=1553938217]
-mesh = ExtResource("12_shj4h")
+[node name="Pier_Landing0" type="MeshInstance3D" parent="Quays" unique_id=750588731]
+mesh = ExtResource("12_o347p")
 
-[node name="Trestle" type="MeshInstance3D" parent="Quays" unique_id=1786608061]
-mesh = ExtResource("13_6umx5")
+[node name="Trestle" type="MeshInstance3D" parent="Quays" unique_id=628556820]
+mesh = ExtResource("13_q4d5w")
 
-[node name="Pier_Landing1" type="MeshInstance3D" parent="Quays" unique_id=975760706]
-mesh = ExtResource("14_if6na")
+[node name="Pier_Landing1" type="MeshInstance3D" parent="Quays" unique_id=1503408272]
+mesh = ExtResource("14_07wnn")
 
-[node name="Trestle_02" type="MeshInstance3D" parent="Quays" unique_id=1791689393]
-mesh = ExtResource("15_00g3d")
+[node name="Trestle_02" type="MeshInstance3D" parent="Quays" unique_id=646763212]
+mesh = ExtResource("15_hedlr")
 
-[node name="Pier_Landing2" type="MeshInstance3D" parent="Quays" unique_id=1549396479]
-mesh = ExtResource("16_ka3bp")
+[node name="Pier_Landing2" type="MeshInstance3D" parent="Quays" unique_id=1144839323]
+mesh = ExtResource("16_fj28m")
 
-[node name="Trestle_03" type="MeshInstance3D" parent="Quays" unique_id=183696992]
-mesh = ExtResource("17_bemfs")
+[node name="Trestle_03" type="MeshInstance3D" parent="Quays" unique_id=25173953]
+mesh = ExtResource("17_gcxbr")
 
-[node name="Pier_Landing3" type="MeshInstance3D" parent="Quays" unique_id=1853134926]
-mesh = ExtResource("18_luia7")
+[node name="Pier_Landing3" type="MeshInstance3D" parent="Quays" unique_id=979555511]
+mesh = ExtResource("18_gorjt")
 
-[node name="Trestle_04" type="MeshInstance3D" parent="Quays" unique_id=148648856]
-mesh = ExtResource("19_l7rni")
+[node name="Trestle_04" type="MeshInstance3D" parent="Quays" unique_id=1575373498]
+mesh = ExtResource("19_kkew8")
 
-[node name="Pier_Landing4" type="MeshInstance3D" parent="Quays" unique_id=728803637]
-mesh = ExtResource("20_x40of")
+[node name="Pier_Landing4" type="MeshInstance3D" parent="Quays" unique_id=577999527]
+mesh = ExtResource("20_mx544")
 
-[node name="Trestle_05" type="MeshInstance3D" parent="Quays" unique_id=262939650]
-mesh = ExtResource("21_fj03c")
+[node name="Trestle_05" type="MeshInstance3D" parent="Quays" unique_id=626059287]
+mesh = ExtResource("21_br8q7")
 
-[node name="Pier_Landing5" type="MeshInstance3D" parent="Quays" unique_id=918215515]
-mesh = ExtResource("22_shqq8")
+[node name="Pier_Landing5" type="MeshInstance3D" parent="Quays" unique_id=1740845391]
+mesh = ExtResource("22_frxsr")
 
-[node name="Trestle_06" type="MeshInstance3D" parent="Quays" unique_id=1677827110]
-mesh = ExtResource("23_eu4na")
+[node name="Trestle_06" type="MeshInstance3D" parent="Quays" unique_id=2053563620]
+mesh = ExtResource("23_v2c00")
 
-[node name="Pier_Landing6" type="MeshInstance3D" parent="Quays" unique_id=547422993]
-mesh = ExtResource("24_8188h")
+[node name="Pier_Landing6" type="MeshInstance3D" parent="Quays" unique_id=1042280672]
+mesh = ExtResource("24_31k6r")
 
-[node name="Trestle_07" type="MeshInstance3D" parent="Quays" unique_id=536436512]
-mesh = ExtResource("25_o347p")
+[node name="Trestle_07" type="MeshInstance3D" parent="Quays" unique_id=823652746]
+mesh = ExtResource("25_p2r6t")
 
-[node name="Pier_TwinSpan" type="MeshInstance3D" parent="Quays" unique_id=1064344442]
-mesh = ExtResource("26_q4d5w")
+[node name="Pier_TwinSpan" type="MeshInstance3D" parent="Quays" unique_id=1326042114]
+mesh = ExtResource("26_jvy0j")
 
-[node name="Twin_Rails" type="MeshInstance3D" parent="Quays" unique_id=1743604393]
+[node name="Twin_Rails" type="MeshInstance3D" parent="Quays" unique_id=1597150819]
 cast_shadow = 2
-mesh = ExtResource("27_07wnn")
+mesh = ExtResource("27_jhk8k")
 
-[node name="Ferry_Railing" type="MeshInstance3D" parent="Quays" unique_id=1547669840]
+[node name="Ferry_Railing" type="MeshInstance3D" parent="Quays" unique_id=1649721148]
 cast_shadow = 2
-mesh = ExtResource("28_hedlr")
+mesh = ExtResource("28_v428x")
 
-[node name="Lake_Tender" type="MeshInstance3D" parent="Quays" unique_id=242875377]
+[node name="Lake_Tender" type="MeshInstance3D" parent="Quays" unique_id=606729245]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.71, -0.48, -23.17)
 cast_shadow = 2
-mesh = ExtResource("29_fj28m")
+mesh = ExtResource("29_q5x1c")
 metadata/action = "boat"
 metadata/params = {
 "double": true,
 "folder": "Quays"
 }
 
-[node name="Pier_Skiff" type="MeshInstance3D" parent="Quays" unique_id=354861411]
+[node name="Pier_Skiff" type="MeshInstance3D" parent="Quays" unique_id=235379302]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.47, -0.48, 18.69)
-mesh = ExtResource("30_gcxbr")
+mesh = ExtResource("30_7bfym")
 metadata/action = "boat"
 metadata/params = {
 "folder": "Quays"
 }
 
-[node name="Pier_Skiff_02" type="MeshInstance3D" parent="Quays" unique_id=1502052720]
+[node name="Pier_Skiff_02" type="MeshInstance3D" parent="Quays" unique_id=854239479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.31, -0.48, 2.85)
-mesh = ExtResource("31_gorjt")
+mesh = ExtResource("31_a1qmc")
 metadata/action = "boat"
 metadata/params = {
 "folder": "Quays"
 }
 
-[node name="Catch_Baskets" type="MeshInstance3D" parent="Quays" unique_id=1519664953]
-mesh = ExtResource("32_kkew8")
+[node name="Catch_Baskets" type="MeshInstance3D" parent="Quays" unique_id=802629486]
+mesh = ExtResource("32_0anhk")
 
-[node name="Roads" type="Node3D" parent="." unique_id=913156009]
+[node name="Roads" type="Node3D" parent="." unique_id=989440983]
 
-[node name="Waymark_estuary_to_fen" type="MeshInstance3D" parent="Roads" unique_id=1527783631]
-mesh = ExtResource("33_mx544")
+[node name="Waymark_estuary_to_fen" type="MeshInstance3D" parent="Roads" unique_id=489179817]
+mesh = ExtResource("33_o81t2")
 
-[node name="Lantern_Tide" type="MeshInstance3D" parent="Roads" unique_id=978242976]
+[node name="Lantern_Tide" type="MeshInstance3D" parent="Roads" unique_id=425526000]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.09, 0, -12.63)
-mesh = ExtResource("34_br8q7")
+mesh = ExtResource("34_qh4or")
 
-[node name="Lantern_Third" type="MeshInstance3D" parent="Roads" unique_id=1371478953]
+[node name="Lantern_Third" type="MeshInstance3D" parent="Roads" unique_id=1042834497]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.66, 0, 8.48)
-mesh = ExtResource("35_frxsr")
+mesh = ExtResource("35_g7apa")
 
-[node name="Lantern_Ferry" type="MeshInstance3D" parent="Roads" unique_id=1679689761]
+[node name="Lantern_Ferry" type="MeshInstance3D" parent="Roads" unique_id=1689324892]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.97, 0, -12.54)
-mesh = ExtResource("36_v2c00")
+mesh = ExtResource("36_3jpue")
 
-[node name="Terrain" type="Node3D" parent="." unique_id=1519639487]
+[node name="Terrain" type="Node3D" parent="." unique_id=1916522503]
 
-[node name="Land_Gull" type="MeshInstance3D" parent="Terrain" unique_id=813190024]
+[node name="Land_Gull" type="MeshInstance3D" parent="Terrain" unique_id=1931526723]
 cast_shadow = 0
-mesh = ExtResource("37_31k6r")
+mesh = ExtResource("37_knkna")
 
-[node name="Marsh_Edge_Gull" type="MeshInstance3D" parent="Terrain" unique_id=1281371906]
+[node name="Marsh_Edge_Gull" type="MeshInstance3D" parent="Terrain" unique_id=1791097471]
 cast_shadow = 2
-mesh = ExtResource("38_p2r6t")
+mesh = ExtResource("38_4os6m")
 
-[node name="Groves" type="Node3D" parent="." unique_id=1796296853]
+[node name="Groves" type="Node3D" parent="." unique_id=815530386]
 
-[node name="Meadow_Gull" type="MeshInstance3D" parent="Groves" unique_id=1051459537]
+[node name="Meadow_Gull" type="MeshInstance3D" parent="Groves" unique_id=1715699026]
 cast_shadow = 2
-mesh = ExtResource("39_jvy0j")
+mesh = ExtResource("39_brbtb")
 
-[node name="Rain_Willow" type="MeshInstance3D" parent="Groves" unique_id=527789145]
+[node name="Rain_Willow" type="MeshInstance3D" parent="Groves" unique_id=50451192]
 cast_shadow = 2
-mesh = ExtResource("40_jhk8k")
+mesh = ExtResource("40_10peh")
 
-[node name="Silver_Plumes_02" type="MeshInstance3D" parent="Groves" unique_id=877956987]
+[node name="Silver_Plumes_02" type="MeshInstance3D" parent="Groves" unique_id=1418556908]
 cast_shadow = 2
-mesh = ExtResource("41_v428x")
+mesh = ExtResource("41_rxj36")
 
-[node name="Silver_Plumes_03" type="MeshInstance3D" parent="Groves" unique_id=10906619]
+[node name="Silver_Plumes_03" type="MeshInstance3D" parent="Groves" unique_id=183591568]
 cast_shadow = 2
-mesh = ExtResource("42_q5x1c")
+mesh = ExtResource("42_144kx")
 
-[node name="Silver_Plumes_04" type="MeshInstance3D" parent="Groves" unique_id=391188110]
+[node name="Silver_Plumes_04" type="MeshInstance3D" parent="Groves" unique_id=433668481]
 cast_shadow = 2
-mesh = ExtResource("43_7bfym")
+mesh = ExtResource("43_441w5")
 
-[node name="Silver_Plumes_05" type="MeshInstance3D" parent="Groves" unique_id=1280838071]
+[node name="Silver_Plumes_05" type="MeshInstance3D" parent="Groves" unique_id=204036253]
 cast_shadow = 2
-mesh = ExtResource("44_a1qmc")
+mesh = ExtResource("44_hmhjj")
 
-[node name="Silver_Plumes_06" type="MeshInstance3D" parent="Groves" unique_id=469564480]
+[node name="Silver_Plumes_06" type="MeshInstance3D" parent="Groves" unique_id=2096376117]
 cast_shadow = 2
-mesh = ExtResource("45_0anhk")
+mesh = ExtResource("45_fyed1")
 
-[node name="Silver_Plumes_07" type="MeshInstance3D" parent="Groves" unique_id=1502078861]
+[node name="Silver_Plumes_07" type="MeshInstance3D" parent="Groves" unique_id=711301659]
 cast_shadow = 2
-mesh = ExtResource("46_o81t2")
+mesh = ExtResource("46_vhi4p")
 
-[node name="Silver_Plumes_08" type="MeshInstance3D" parent="Groves" unique_id=751692432]
+[node name="Silver_Plumes_08" type="MeshInstance3D" parent="Groves" unique_id=1101764443]
 cast_shadow = 2
-mesh = ExtResource("47_qh4or")
+mesh = ExtResource("47_4e02u")
 
-[node name="Silver_Plumes_09" type="MeshInstance3D" parent="Groves" unique_id=2005368614]
+[node name="Silver_Plumes_09" type="MeshInstance3D" parent="Groves" unique_id=106707302]
 cast_shadow = 2
-mesh = ExtResource("48_g7apa")
+mesh = ExtResource("48_qne4u")
 
-[node name="Silver_Plumes_10" type="MeshInstance3D" parent="Groves" unique_id=1322011493]
+[node name="Silver_Plumes_10" type="MeshInstance3D" parent="Groves" unique_id=843548]
 cast_shadow = 2
-mesh = ExtResource("49_3jpue")
+mesh = ExtResource("49_5r3jb")
 
-[node name="Silver_Plumes_11" type="MeshInstance3D" parent="Groves" unique_id=1746307321]
+[node name="Silver_Plumes_11" type="MeshInstance3D" parent="Groves" unique_id=882410435]
 cast_shadow = 2
-mesh = ExtResource("50_knkna")
+mesh = ExtResource("50_nlu1e")
 
-[node name="Silver_Plumes_12" type="MeshInstance3D" parent="Groves" unique_id=783988135]
+[node name="Silver_Plumes_12" type="MeshInstance3D" parent="Groves" unique_id=1739220127]
 cast_shadow = 2
-mesh = ExtResource("51_4os6m")
+mesh = ExtResource("51_jqabo")
 
-[node name="Silver_Plumes_13" type="MeshInstance3D" parent="Groves" unique_id=1750003380]
+[node name="Silver_Plumes_13" type="MeshInstance3D" parent="Groves" unique_id=577088551]
 cast_shadow = 2
-mesh = ExtResource("52_brbtb")
+mesh = ExtResource("52_jmini")
 
-[node name="Silver_Plumes_14" type="MeshInstance3D" parent="Groves" unique_id=1497244483]
+[node name="Silver_Plumes_14" type="MeshInstance3D" parent="Groves" unique_id=1453536571]
 cast_shadow = 2
-mesh = ExtResource("53_10peh")
+mesh = ExtResource("53_8pvgp")
 
-[node name="Waterworks" type="Node3D" parent="." unique_id=1563128695]
+[node name="Outer_Plumes" type="MeshInstance3D" parent="Groves" unique_id=159032485]
+cast_shadow = 0
+mesh = ExtResource("54_lajde")
 
-[node name="Lock_Headworks" type="MeshInstance3D" parent="Waterworks" unique_id=1803059378]
+[node name="Outer_Plumes_02" type="MeshInstance3D" parent="Groves" unique_id=1965762284]
+cast_shadow = 0
+mesh = ExtResource("55_jvv3c")
+
+[node name="Outer_Plumes_03" type="MeshInstance3D" parent="Groves" unique_id=894119141]
+cast_shadow = 0
+mesh = ExtResource("56_rvb0v")
+
+[node name="Outer_Plumes_04" type="MeshInstance3D" parent="Groves" unique_id=1833151491]
+cast_shadow = 0
+mesh = ExtResource("57_h6s03")
+
+[node name="Outer_Plumes_05" type="MeshInstance3D" parent="Groves" unique_id=1427364353]
+cast_shadow = 0
+mesh = ExtResource("58_cbgj0")
+
+[node name="Outer_Plumes_06" type="MeshInstance3D" parent="Groves" unique_id=424518044]
+cast_shadow = 0
+mesh = ExtResource("59_ojrak")
+
+[node name="Outer_Plumes_07" type="MeshInstance3D" parent="Groves" unique_id=484963102]
+cast_shadow = 0
+mesh = ExtResource("60_oshpp")
+
+[node name="Outer_Plumes_08" type="MeshInstance3D" parent="Groves" unique_id=677243463]
+cast_shadow = 0
+mesh = ExtResource("61_i38p3")
+
+[node name="Outer_Plumes_09" type="MeshInstance3D" parent="Groves" unique_id=959357154]
+cast_shadow = 0
+mesh = ExtResource("62_d8wqg")
+
+[node name="Outer_Plumes_10" type="MeshInstance3D" parent="Groves" unique_id=488225734]
+cast_shadow = 0
+mesh = ExtResource("63_sxsvp")
+
+[node name="Outer_Plumes_11" type="MeshInstance3D" parent="Groves" unique_id=1826164293]
+cast_shadow = 0
+mesh = ExtResource("64_o64hk")
+
+[node name="Outer_Plumes_12" type="MeshInstance3D" parent="Groves" unique_id=1217556972]
+cast_shadow = 0
+mesh = ExtResource("65_ow8pl")
+
+[node name="Outer_Plumes_13" type="MeshInstance3D" parent="Groves" unique_id=1531849049]
+cast_shadow = 0
+mesh = ExtResource("66_0ydch")
+
+[node name="Outer_Plumes_14" type="MeshInstance3D" parent="Groves" unique_id=2057813753]
+cast_shadow = 0
+mesh = ExtResource("67_jj2cu")
+
+[node name="Waterworks" type="Node3D" parent="." unique_id=956449299]
+
+[node name="Lock_Headworks" type="MeshInstance3D" parent="Waterworks" unique_id=263007128]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -5)
 cast_shadow = 2
-mesh = ExtResource("54_rxj36")
+mesh = ExtResource("68_76dwn")
 
-[node name="White_Egrets" type="MeshInstance3D" parent="Waterworks" unique_id=1951201784]
-mesh = ExtResource("55_144kx")
+[node name="White_Egrets" type="MeshInstance3D" parent="Waterworks" unique_id=46036691]
+mesh = ExtResource("69_fqei1")
 
-[node name="Horizon" type="Node3D" parent="." unique_id=309464882]
+[node name="Horizon" type="Node3D" parent="." unique_id=1505502889]
 
-[node name="Lake_Wings" type="MeshInstance3D" parent="Horizon" unique_id=2108711317]
+[node name="Lake_Wings" type="MeshInstance3D" parent="Horizon" unique_id=212661263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.41, -32.3)
 cast_shadow = 0
-mesh = ExtResource("56_441w5")
+mesh = ExtResource("70_rb8jo")
 metadata/action = "gulls"
 metadata/params = {
 "folder": "Horizon",
@@ -312,10 +381,10 @@ metadata/params = {
 "phase": 0.0
 }
 
-[node name="Lake_Wings_02" type="MeshInstance3D" parent="Horizon" unique_id=515352286]
+[node name="Lake_Wings_02" type="MeshInstance3D" parent="Horizon" unique_id=596316960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 4.4, -43.4)
 cast_shadow = 0
-mesh = ExtResource("57_hmhjj")
+mesh = ExtResource("71_earx8")
 metadata/action = "gulls"
 metadata/params = {
 "folder": "Horizon",
@@ -323,42 +392,38 @@ metadata/params = {
 "phase": 2.42
 }
 
-[node name="Highlands" type="MeshInstance3D" parent="Horizon" unique_id=1025735250]
-cast_shadow = 0
-mesh = ExtResource("58_fyed1")
+[node name="Treasures" type="Node3D" parent="." unique_id=1167443183]
 
-[node name="Treasures" type="Node3D" parent="." unique_id=1258050726]
-
-[node name="Treasures_fen_nest" type="MeshInstance3D" parent="Treasures" unique_id=63208745]
+[node name="Treasures_fen_nest" type="MeshInstance3D" parent="Treasures" unique_id=530447220]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.221, 0, 1.327)
-mesh = ExtResource("59_vhi4p")
+mesh = ExtResource("72_3t8p5")
 metadata/action = "chest"
 metadata/params = {
 "folder": "Treasures",
 "tag": "fen_nest"
 }
 
-[node name="Treasures_fen_nest_lid" type="MeshInstance3D" parent="Treasures" unique_id=964223378]
+[node name="Treasures_fen_nest_lid" type="MeshInstance3D" parent="Treasures" unique_id=1568941932]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.27495, 0.548, 0.97005)
-mesh = ExtResource("60_4e02u")
+mesh = ExtResource("73_pu3m1")
 metadata/action = "lid"
 metadata/params = {
 "folder": "Treasures",
 "tag": "fen_nest"
 }
 
-[node name="Treasures_delta_hook" type="MeshInstance3D" parent="Treasures" unique_id=1046136502]
+[node name="Treasures_delta_hook" type="MeshInstance3D" parent="Treasures" unique_id=2122706116]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.74, 0, 16.52)
-mesh = ExtResource("61_qne4u")
+mesh = ExtResource("74_nnnvm")
 metadata/action = "chest"
 metadata/params = {
 "folder": "Treasures",
 "tag": "delta_hook"
 }
 
-[node name="Treasures_delta_hook_lid" type="MeshInstance3D" parent="Treasures" unique_id=957160263]
+[node name="Treasures_delta_hook_lid" type="MeshInstance3D" parent="Treasures" unique_id=2012439618]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.68605, 0.548, 16.16305)
-mesh = ExtResource("62_5r3jb")
+mesh = ExtResource("75_r5ixd")
 metadata/action = "lid"
 metadata/params = {
 "folder": "Treasures",

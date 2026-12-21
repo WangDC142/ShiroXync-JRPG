@@ -22,8 +22,8 @@ def sluice(g,x,z):
 def build():
  g=make('fen',13798,W,(-12.,17.7),29.7,29.4,-1.48)
  g.info['layout_revision']=2
- g.info['outlooks']=[[-17.8,-18.6,5.25,1.32,.19,2.26,5.41],[0,0,5.6,.64,.088,2.3,6.9]]
- water_sheet(g,'Delta',-91,-82,91,64,W,size=2.24)
+ g.info['outlooks']=[[-17.8,-18.6,5.25,1.32,.19,2.26,5.41]]
+ water_sheet(g,'Delta',-136,-144,136,76,W,size=3.0)
  # The dry western bank tapers into three fingers. Two wooden loops meet below the lookout.
  plots=[(-12,19.5,2.09,2.04),(-17.8,-11.6,4.13,2.47),(12.77,4.58,2.92,2.23),(18.2,-10.1,3.06,2.25)]
  routes=[
@@ -92,7 +92,7 @@ def build():
  ward(g,'Second',-11.18,0,3.92,.79)
  ward(g,'Last',14.67,0,3.01,.83)
  mosaic(g,walks,plots,[(5.4,7.12),(6.41,7.47),(-4.6,-5.74),(-3.68,-5.97),(3.91,12.61)],[(-6.62,20.55,4.1,1.44)])
- backdrop(g,'fen',-4.65,-30,27,-42,49)
+ # The observation deck overlooks open marsh. Only the near trail has autumn trees.
  gate(g,'town',-12,0,20.793,'S',3.19,False,'乘渡船返回风铃渡？',manual=True)
  visit(g,'fen_board','post',-14.16,0,6.73,'守滩人的路牌','往北登观雁台，往东过听芦洲。沿长栈道向东，过了提水闸再找蓝旗渡口。')
  person(g,'fen_guide','sailor','守滩人 · 霭',-14.71,15.385,0,['进了苇荡，就认准青灯。两条路都能到东边的长栈道。','想去镜湖乡？过了提水闸，顺着蓝旗去找摆渡人。'])

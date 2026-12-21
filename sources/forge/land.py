@@ -60,6 +60,11 @@ def rock(g,x,y,z,rx,ry,rz=None,col='c9c0b0',layers=3,count=7,mat='schist',moss=.
    f=2.5
    uv=[((xx*.7+zz*.61)/f,-yy/f) for xx,yy,zz in p]
    if abs(uv[0][0]-uv[1][0])<.07:uv=[((xx*.67-zz*.78)/f,-yy/f) for xx,yy,zz in p]
+   if g.key=='town' and x< -30:
+    # Project along each face's horizontal tangent, including narrow side faces.
+    dx=p[1][0]-p[0][0];dz=p[1][2]-p[0][2]
+    span=max(.001,hypot(dx,dz))*f
+    uv=[((xx*dx+zz*dz)/span,-yy/f) for xx,yy,zz in p]
    a0=mix(.52,.99,j/layers);a1=mix(.52,1.0,(j+1)/layers)
    kcol=tint(c,r.uniform(.91,1.05))
    g.face(p,mat,kcol,uv,ao=[a0,a0,a1,a1])
@@ -69,33 +74,39 @@ def rock(g,x,y,z,rx,ry,rz=None,col='c9c0b0',layers=3,count=7,mat='schist',moss=.
   p=[top,rings[-1][(i+1)%count],rings[-1][i]]
   g.face(p,tmat,tint(c,1.03 if tmat==mat else .96),[(xx/2.88,zz/2.88) for xx,yy,zz in p])
 
-def tree(g,x,y,z,h,s='maple',block=True,detail=True,col=1.,anchored=False):
+def tree(g,x,y,z,h,s='maple',block=True,detail=True,col=1.,anchored=False,plant=True):
  r=g.r
- if block:g.block(x,z,.12*h+.13,.12*h+.13)
+ if plant and block:g.block(x,z,.12*h+.13,.12*h+.13)
  if s=='wild':s=r.choice(['maple','ginkgo','fir','fir'])
  tone=tint(col,r.choice(['e0d8cc','c0baa7','e7dacd','b9bbb3','c9c5ac']))
  if s=='fir':tone=tint(col,r.choice(['c2cdce','b8c6c6','c6cdcc','bccecb','abb6b8']))
  flip=r.choice([True,False]);drift=r.uniform(-.12,.12)
+ # Sample the same crown variations for cleared beds so removing a tree
+ # does not reshuffle the ground cover or the rest of the seeded valley.
+ roots=[r.random()*.51 for _ in range(4)] if s!='fir' and detail else []
+ crowns=[(.36+.14*r.random(),r.uniform(.44,.58),r.uniform(.34,.44)) for _ in range(3)] if s=='maple' and detail else []
+ w=h*(r.uniform(.54,.755) if s=='fir' else r.uniform(.83,1.086))
+ if not plant:return
  if s!='fir' and detail:
   # A solid stem with exposed roots and branches into separate crowns.
   scale=h/6
   g.pole((x,y-.18,z),(x-h*.052,y+h*.28,z-.03),h*.053,h*.031,'oak','988474',8)
   g.pole((x-h*.052,y+h*.25,z-.03),(x+h*.05,y+h*.54,z-.34),h*.036,h*.014,'oak','ae9181',7)
   for i in range(4):
-   t=i*tau/4+r.random()*.51
+   t=i*tau/4+roots[i]
    g.pole((x+h*.108*cos(t),y-.06,z+h*.1*sin(t)),(x-.012*h,y+h*.12,z),.04*h,.018*h,'oak','867560',5)
   for i in range(5):
    t=i*tau/5;xx=x+h*.242*cos(t);zz=z+h*.166*sin(t)
    g.pole((x-h*.048,y+h*.28,z),(xx,y+.61*h,zz),h*.028,h*.009,'oak','9c8a77',6)
    if s=='maple' and (i%2==0):
-    g.card('crown',xx,y+h*(.36+.14*r.random()),zz,h*r.uniform(.44,.58),h*r.uniform(.34,.44),tint(tone,.86),a=.52*cos(t),lean=.12*h,flip=i%3!=0)
+    lift,width,height=crowns[i//2]
+    g.card('crown',xx,y+h*lift,zz,h*width,h*height,tint(tone,.86),a=.52*cos(t),lean=.12*h,flip=i%3!=0)
    elif s=='ginkgo' and i%2==0:
     g.card('ginkgo',xx,y+h*.285,zz-.15,h*.51,h*.546,tone,a=.3*cos(t),lean=h*.045,flip=i==2,crop=.28)
   if not anchored:g.info['leaf'].append([x,y+.77*h,z,h*.44])
  elif detail:
   g.pole((x,y-.13,z),(x,y+h*.65,z-.04),h*.043,h*.011,'oak','937968',7)
   g.card('fir',x,y,z,h*.58,h*.95,tint(tone,.78),a=1.29+drift,lean=.04*h,flip=not flip,crop=.15)
- w=h*(r.uniform(.54,.755) if s=='fir' else r.uniform(.83,1.086))
  g.card(s,x,y-.038,z+.05,w,h,tone,a=drift,lean=h*.084,flip=flip,base=.73,crop=(.148 if s=='fir' else .26) if detail else 0.)
 def shrub(g,x,y,z,s,what='briar',color=1.,solid=False):
  r=g.r

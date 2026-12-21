@@ -18,12 +18,20 @@ uniform sampler2D outbound_n : hint_normal, filter_linear_mipmap_anisotropic, re
 uniform sampler2D noise_map : filter_linear_mipmap, repeat_enable;
 uniform int family=0;
 uniform float weight=0.75;
+uniform bool stained_glass=false;
 uniform float internal_light=0.;
 uniform float grain=1.;
 uniform float contact=1.;
 uniform float warmth=0.;
 uniform vec3 dye: source_color = vec3(1.);
 uniform bool clip_front = true;
+uniform float leaf_angle = 0.;
+uniform vec2 door_axis = vec2(1.,0.);
+// Inner edge of the stone reveal on the original 81 x 100 cottage card.
+bool in_leaf(vec2 px){
+ vec2 q=vec2(px.x-40.5,min(px.y-38.5,0.));
+ return dot(q,q)<20.35*20.35 && px.y<91.6;
+}
 varying vec3 world_pos;
 varying vec3 wn;
 varying float shade;
@@ -35,7 +43,10 @@ varying float soft;
 float dither(vec2 pix) {
  return fract(52.982 * fract(dot(floor(pix), vec2(.06711,.005838))));
 }
+#include "res://world/shaders/travel_projection.gdshaderinc"
 void vertex(){
+ travel_projection(PROJECTION_MATRIX,CAMERA_VISIBLE_LAYERS);
+
  vec3 pos=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
  if (family==22) {
   float f=1.-UV.y;
@@ -63,7 +74,7 @@ void vertex(){
  land=UV2;
  float distance_3d=distance(CAMERA_POSITION_WORLD,world_pos);
  float focus=length(CAMERA_POSITION_WORLD.y-surface_level)*2.02;
- float fd=province==0?clamp(focus,20.,36.):trip_focus;
+ float fd=province==0?max(trip_focus,clamp(focus,20.,36.)):trip_focus;
  if (province==3) {
   atmosphere=smoothstep(fd-5.,fd+11.6,distance_3d);
   soft=smoothstep(fd-.5,fd+18.,distance_3d);
@@ -95,10 +106,49 @@ void fragment(){
  vec2 crisp=(floor(px)+clamp((fract(px)-.5)/max(fp,vec2(.24))+.5,0.,1.))/texsize;
  sample_uv=mix(crisp,UV,smoothstep(.48,1.15,max(fp.x,fp.y)));
  bool solid=(family==0 || family==11);
- vec4 src=texture(paint,solid?UV:sample_uv,family==11?.54:(solid?.19:.0));
+ // Thin brass tracery needs a continuous footprint, independent of pixel snapping.
+ // Filter relief more broadly than color so a narrow bevel cannot reverse the light.
+ vec4 src;
+ vec3 ntex;
+ if(stained_glass){
+  vec2 dx=dFdx(UV), dy=dFdy(UV);
+  vec2 footprint=vec2(length(dx*texsize),length(dy*texsize));
+  float lod=log2(max(1.,max(footprint.x,footprint.y)*1.17));
+  src=textureLod(paint,UV,lod);
+  ntex=textureGrad(relief,UV,dx*2.15,dy*2.15).rgb;
+ }else{
+  src=texture(paint,solid?UV:sample_uv,family==11?.54:(solid?.19:.0));
+  ntex=texture(relief,UV,solid?.51:.12).rgb;
+ }
  bool plant=(family==3 || family==4 || family==7 || family==22 || family==23);
  if ((plant || family==5 || family==6 || family==27 || family==28) && src.a<.42) discard;
- vec3 ntex=texture(relief,UV,solid?.51:.12).rgb;
+ // Inverse ray/plane intersection for an inward swing about the left hinge.
+ // Retain the unmodified baked card, UVs, relief and lighting when closed.
+ float doorway_light=0.;
+ if (leaf_angle>0. && family==5 && in_leaf(px)) {
+  vec3 ray=world_pos-CAMERA_POSITION_WORLD;
+  float depth=max(.05,-dot(ray.xz,vec2(-door_axis.y,door_axis.x)));
+  float sn=sin(leaf_angle);
+  float cs=cos(leaf_angle);
+  float run=(px.x-20.15)/max(.015,cs-sn*dot(ray.xz,door_axis)/depth);
+  vec2 swung=vec2(20.15+run,px.y-ray.y/depth*sn*run*(1.96/2.45)*(100./81.));
+  if(in_leaf(swung)){
+   src.rgb=textureLod(paint,swung/texsize,0.).rgb*(.39+.61*cs);
+   ntex=textureLod(relief,swung/texsize,0.).rgb;
+  }else{
+   // Lit plaster behind the leaf, with a darker skirting and a shallow oak sill.
+   float floor_band=smoothstep(68.,70.,px.y);
+   float baseboard=smoothstep(63.,64.,px.y)*(1.-floor_band);
+   float reveal=smoothstep(0.,4.,20.35-length(vec2(px.x-40.5,min(px.y-38.5,0.))));
+   float wash=.68+.32*reveal;
+   float pool=smoothstep(20.,52.,px.y)*(1.-smoothstep(76.,93.,px.y));
+   vec3 wall=mix(vec3(.18,.105,.059),vec3(.36,.217,.11),pool);
+   vec3 boards=mix(vec3(.24,.117,.052),vec3(.51,.313,.157),smoothstep(70.,92.,px.y));
+   src.rgb=mix(wall,boards,floor_band)*wash*(1.-.48*baseboard);
+   doorway_light=wash*(.72+.86*pool)*(1.-.46*baseboard-.21*floor_band);
+   ntex=vec3(.5,.5,1.);
+  }
+ }
  vec3 c=src.rgb;
  float ao=shade;
  float scatter=0.;
@@ -176,7 +226,14 @@ void fragment(){
   glow=internal_light*warm;
   vec3 glass=vec3(.149,.187,.208)*(.46+.61*luma);
   vec3 amber=vec3(.90,.625,.316)*(.59+.39*luma);
-  if(family==5) c=mix(c,mix(glass,amber,night_mix),warm);
+  // The academy's gold inlay is metal, not a warm window-light mask.
+  if(stained_glass && family==5){
+   // Preserve the blue panes; compress highlights continuously instead of
+   // switching between a dark daytime pane and a brass line at a threshold.
+   c*=mix(vec3(1.),vec3(.53,.58,.68),smoothstep(.03,.46,src.r));
+   glow=internal_light*smoothstep(.12,.85,luma)*.63;
+   c=mix(c,amber,night_mix*.42*smoothstep(.12,.85,luma));
+  }else if(family==5) c=mix(c,mix(glass,amber,night_mix),warm);
   else { c*=mix(.77,1.,night_mix); glow*=.34; }
  }
  // Only occupied cabins have lamps. The old districts and flooded holds stay unlit.
@@ -201,7 +258,7 @@ void fragment(){
  // Lift the pool a little more than the lamp so its glass and frame stay legible.
  const vec3 lamp_core=vec3(.622,.395,.146);
  const vec3 lamp_spill=vec3(.309,.180,.074);
- local+=night_mix*(lamp_core*glow+c*lamp_spill*baked);
+ local+=night_mix*(lamp_core*(glow+doorway_light)+c*lamp_spill*baked);
  if(family==26){
   float pane=smoothstep(.016,.27,src.b-src.r);
   vec3 opal=vec3(.185,.294,.455)*(.731+.33*src.g);

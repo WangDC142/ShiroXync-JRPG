@@ -1,26 +1,32 @@
 """Windbell Crossing. Two bridges join the clock terrace, mill, quay and orchard."""
 from crossings import *
+from academy import academy,court,X as SX,Z as SZ,YAW as SCHOOL_YAW,D as SCHOOL_DEPTH
 def build():
  g=World('town',63019);r=g.r
  W=1.28;E=7.93;N=-3.52;H=1.69;Q=-.99
- g.info.update(title='风铃渡',subtitle='白榆河谷',water=-1.79,spawn=[-2.19,4.61],bounds=[-26.81,-13.91,24.857,14.742],camera=[25.8,24.5,2.8])
+ g.info.update(title='风铃渡',subtitle='白榆河谷',water=-1.79,spawn=[-2.19,4.61],chart=[-6.65,.55,68.,44.685714],bounds=[-38.2,-13.91,24.857,14.742],camera=[25.8,24.5,2.8])
  # A continuous lower lane with two turnoffs. The high bridge closes the loop.
- g.path([[-23.1,4.8],[-15.,4.3],[-11.4,4.85],[-7.5,4.56],[-3.4,4.1],[1.4,3.92],[8.1,3.9],[12.2,4.17],[16.5,3.42],[20.7,3.78],[25.,3.9]],1.82)
+ g.path([[-36.83,4.74],[-33.34,4.68],[-30.55,4.64],[-26.75,4.89],[-23.1,4.8],[-15.,4.3],[-11.4,4.85],[-7.5,4.56],[-3.4,4.1],[1.4,3.92],[8.1,3.9],[12.2,4.17],[16.5,3.42],[20.7,3.78],[25.,3.9]],1.82)
  g.path([[-2.52,10.66],[-3.139,5.03],[-3.18,1.08],[-3.16,-3.66],[-3.87,-6.24],[-3.806,-8.49]],1.71)
  g.path([[-24.1,-7.58],[-21,-6.63],[-15.6,-6.55],[-10.84,-6.83],[-7.27,-7.09],[-3.69,-7.5],[1.26,-8.1],[8,-8.1],[12.6,-8.26],[15.17,-7.45],[16.03,-3.49],[16.19,4.1],[15.52,7.19]],1.57)
  g.path([[-16.83,3.53],[-16.46,-.7],[-16.41,-3.3],[-16.54,-7.32]],1.11)
  g.path([[-10.26,4.26],[-10.126,1.82],[-9.748,.756]],1.17)
  g.path([[10.62,4.06],[10.056,1.79],[10.17,.176]],1.47)
- g.path([[-20.17,4.18],[-20.42,2.96],[-20.51,1.96]],1.09)
+ g.path([[-20.85,4.58],[-20.85,2.03]],1.09)
  g.path([[-6.43,4.47],[-3.14,3.9],[-.45,3.78]],2.58)
  g.path([[11.,4.28],[10.58,6.22],[11.13,7.51]],1.2)
  g.path([[-12.71,4.33],[-14.38,5.31],[-15.63,7.05]],1.12)
  g.path([[-20.8,12.14],[-15.6,12.36],[-10.27,12.01],[-5.12,12.57],[-2.53,12.55]],1.26)
+ # Keep the path and chart pin on the rotated entrance axis.
+ def school_front(distance):
+  return [SX+sin(SCHOOL_YAW)*distance,SZ+cos(SCHOOL_YAW)*distance]
+ g.path([school_front(6.27),school_front(SCHOOL_DEPTH/2+.335)],1.49)
  # Separate silhouettes, doors and roof pitches; the river remains visible between the upper houses.
  cottage(g,'AmberInn',-10.02,.01,-2.477,6.34,5.46,4.96,2.79,.117,True,1,'tankard')
- cottage(g,'Orchard',-20.85,.013,-.871,4.23,4.22,3.335,2.46,.126,False,3,smoke=False)
+ cottage(g,'Orchard',-20.85,.013,-.415,4.23,4.22,3.335,2.46,0.,False,3,smoke=False)
  cottage(g,'Bakery',-13.327,H,-11.148,5.72,4.5,3.705,2.59,.087,False,0,'sheaf')
  cottage(g,'Books',-18.977,H,-13.81,4.67,4.28,4.464,2.477,.235,True,4,smoke=False)
+ # The original clock terrace address is now a private dwelling.
  cottage(g,'Harmonium',-7.87,H,-12.41,5.27,5.01,4.34,2.75,-.011,False,2,smoke=False)
  tower(g,-3.71,H,-11.52,-.043)
  cottage(g,'Millhouse',10.66,.01,-2.981,6.1,5.12,4.07,2.533,-.153,False,4,'sheaf')
@@ -90,7 +96,7 @@ def build():
   fence(g,8.25,9.793,15.234,9.793,0.,.86,'rope')
   fence(g,15.234,9.793,23.68,9.793,.0,.7,'timber')
   fence(g,23.68,9.793,23.68,6.09,.0,.7,'timber')
-  fence(g,-23.53,9.24,-23.53,-3.41,0.,.86,'timber')
+
   fence(g,-26.79,-3.69,-26.79,-13.88,H,.84,'timber')
   fence(g,-26.79,-3.69,-18.41,-3.69,H,.72,'timber')
   fence(g,22.22,-10.,22.22,-3.61,H,.74,'timber')
@@ -131,7 +137,7 @@ def build():
  }.items():
   with g.group('Trees_'+name,(items[0][0],0,items[0][1]),folder='Groves',double=True):
    for x,z,h,s in items:
-    tree(g,x,0,z,h,s)
+    tree(g,x,0,z,h,s,plant=not (-20<x<-10 and z>7.))
     for j in range(4):shrub(g,x+r.uniform(-.91,.91),.021,z+r.uniform(-.58,.81),r.uniform(.52,1.33),r.choice(['briar','briar','fern','lupine']))
  with g.group('Trees_Churchyard',(0,H,-9),folder='Groves',double=True):
   for x,z,h,s in [(-.187,-5.34,4.27,'maple'),(9.324,-4.922,4.213,'ginkgo'),(21.32,-5.1,3.22,'fir')]:
@@ -141,12 +147,20 @@ def build():
  for f in list(g.info['floors']):
   if f[7]=='stairs':
    for xx in [f[0]-.15,f[2]+.15]:g.block(xx,(f[1]+f[3])*.5,.225,f[3]-f[1]-.269)
+ original_state=r.getstate()
+ academy(g)
+ court(g)
+ field(g,'SchoolCourt',-41,N,-31,9.42,0,'path',False,.466,'d1c4b5')
+ field(g,'SchoolBank',-41,-22,-32,N,H,'path',False,.614,'d6cec1')
+ wall(g,'WestTerrace',-41,N,-32,N,H,-.145,True,True,True)
+ wall(g,'WestQuay',-41,9.443,-31,9.443,0,-2.42)
+ r.setstate(original_state)
  field(g,'Plaza',-31,N,W,9.42,0,'path',False,.466,'d1c4b5')
  field(g,'Chapel',-32,-22,W,N,H,'path',False,.614,'d6cec1')
  field(g,'East',E,N,26.,11.42,0,'eastroad',False,.548,'d8cdb9')
  field(g,'Overlook',E,-21.,39.,N,H,'path',False,.564,'d4c6b8')
  field(g,'Landing',-31.,9.42,W,13.96,Q-.014,'trail',False,.48,'cbbb9e',rough=.0)
- g.floor(-23.55,N,W-.153,9.42,0)
+ g.floor(-38.2,N,W-.153,9.42,0)
  g.floor(-26.81,-13.25,W-.159,N,H)
  # Close service alleys behind the stalls and the unusable strip behind the inn.
  for x,z,w,d in [(-13.87,-1.55,1.17,3.48),(-6.16,-1.4,1.38,3.93),(22.56,-3.07,1.92,.63),(18.27,-1.61,.52,3.76),(-22.17,-3.31,2.19,.49),(-18.44,-1.75,.45,3.02)]:
@@ -159,10 +173,8 @@ def build():
  with g.group('Land_Lowland',folder='Terrain',noshadow=True):
   g.flat(-32.,-37.,1.29,-21.9,H-.09,'moss','a7ad99')
   g.flat(7.93,-35.,32.,-20.94,H-.12,'moss','adb19f')
-  g.flat(-34,-12,-31.,21.,-.11,'moss','b7b6a5')
-  g.flat(-32,13.91,-11.164,29.,-1.04,'moss','c2c5ae')
+  g.flat(-31,13.91,-11.164,29.,-1.04,'moss','c2c5ae')
   g.flat(E-.10,11.31,40.,39.,-.64,'moss','c2c4b2')
-  g.flat(-43,-5.,-30.96,28.,-1.14,'moss','939e87')
   g.box(21.42,-1.59,11.35,27.25,3.1,.32,'schist','89847b')
   g.box(-15.45,-2.33,13.853,33.51,2.55,.38,'schist','938c77')
   g.box(-11.141,-1.74,24.19,.6,1.05,20.63,'schist','8f9681')
@@ -238,7 +250,7 @@ def build():
   ['linn','keeper',-4.338,2.461,0.,1.55,'琳恩','front'],
   ['turin','trader',-6.19,2.99,0.,1.652,'图林','front'],
   ['aya','child',.071,2.56,0.,1.194,'小杏','left'],
-  ['moss','miller',10.743,1.247,0.,1.594,'磨坊主','left'],
+  ['moss','miller',-1.312,4.928,0.,1.594,'磨坊主','left'],
   ['greta','weaver',-8.987,-6.592,H,1.54,'织娘','front'],
   ['nico','bard',-5.518,-8.508,H,1.566,'守钟人','front'],
   ['ward','guard',19.575,2.468,0.,1.616,'巡路人','left'],
@@ -246,7 +258,9 @@ def build():
   ['crop','weaver',-13.656,2.603,0.,1.51,'果农','front'],
   ['hugh','sailor',10.765,-6.8,H,1.622,'木匠','left']]
  g.info['events'] += [['east','exit',22.982,.0,3.867],['board','post',.133,.0,6.67],['way','post',18.76,0.,5.663],['inn','inn',-9.687,0.,.68],['bell','bell',-3.71,H,-8.938],['well','well',-12.635,.0,6.946]]
- for t in [('clock','钟楼',-3.73,-10.369,H,'bell'),('inn','琥珀旅店',-10.02,-2.453,0.,'inn'),('quay','渡船码头',-1.28,13.64,Q,'pier'),('mill','水磨坊',10.93,-2.85,0.,'mill'),('mart','集市',-6.86,2.25,0.,'shop'),('training','演武场',19.51,2.49,0.,'fight'),('east','望雁古道',23.68,3.867,0.,'exit')]:g.mark(*t)
+ for t in [('clock','钟楼',-3.73,-10.369,H,'bell'),('inn','琥珀旅店',-10.02,-2.453,0.,'inn'),('quay','渡船码头',-1.28,13.64,Q,'pier'),('mill','水磨坊',10.93,-2.85,0.,'mill'),('mart','秋果市',-6.86,2.25,0.,'shop'),('training','演武场',19.51,2.49,0.,'fight'),('east','望雁古道',23.68,3.867,0.,'exit')]:g.mark(*t)
+ g.info["marks"].extend([['home', '露娜家', -23.63, -8.03, 1.69, 'house'], ['herbal', '药草铺', -20.85, 2.368, 0, 'shop'], ['school', '魔法学舍', *school_front(SCHOOL_DEPTH/2+.673), 0., 'school'], ['smith', '武器修理铺', 18.25, -8.52, 1.69, 'shop'], ['bakery', '面包房', -13.08, -8.26, 1.69, 'shop']])
+ g.info.setdefault("offsets",{}).update({'home': [9, -29], 'herbal': [-7, -33], 'school': [0, -39], 'smith': [0, -33], 'bakery': [-19, -25]})
  from fringe import town_banks
  town_banks(g,H,Q)
  from province import gate
@@ -258,5 +272,7 @@ def build():
   g.ball(-5.04,Q+2.38,14.433,.085,'metal','efbf60')
   g.glow(-5.017,Q+1.37,14.41,2.47,.91)
 
+ from academy import woodland
+ woodland(g)
  g.write()
 if __name__=='__main__':build()

@@ -23,7 +23,7 @@ var stroke_distance=.0
 var toll=0.
 signal vesper_strike
 const AUDIO="res://world/audio/"
-const LEVELS={"thousand_bells":-8.3,"snow_step":-15.,"wet_step":-15.,"oar":-13.5,"vespers":-12.6,"tick":-17.,"open":-13.,"cancel":-14.,"travel":-13.,"night":-12.,"bell":-6.,"song":-8.,"loot":-10.,"quest":-9.,"grass":-17.,"stone":-16.,"wood":-15.}
+const LEVELS={"oak_open":-4.,"oak_exit":-4.,"thousand_bells":-8.3,"snow_step":-15.,"wet_step":-15.,"oar":-13.5,"vespers":-12.6,"tick":-17.,"open":-13.,"cancel":-14.,"travel":-13.,"night":-12.,"bell":-6.,"song":-8.,"loot":-10.,"quest":-9.,"grass":-17.,"stone":-16.,"wood":-15.}
 var quiet=false
 var area_key=""
 var time=0.
@@ -34,19 +34,57 @@ var sounds={}
 var pool=[]
 var cursor=0
 var last_step=-5.
+var steps
 var night=.0
 var dusk=false
 var fade_out=1.
 var river_db=-35.
 var stopping=false
 
-func _voice():
+# Use the same 0..10 preferences as the battle mixer. Keep the previous
+# exploration mix at the existing defaults (50% music, 70% effects).
+const BUSES=["TravelMusic","TravelEffects","TravelAmbience"]
+const LEVEL_KEYS=["music","fx","ambience"]
+const DEFAULTS=[5,7,7]
+var levels=DEFAULTS.duplicate()
+
+func _setup_levels():
+	var cfg=ConfigFile.new()
+	if not Journey.no_disk:cfg.load("user://arena.cfg")
+	for i in BUSES.size():
+		var bus=AudioServer.get_bus_index(BUSES[i])
+		if bus<0:
+			AudioServer.add_bus()
+			bus=AudioServer.bus_count-1
+			AudioServer.set_bus_name(bus,BUSES[i])
+			AudioServer.set_bus_send(bus,"Master")
+		set_level(i,int(cfg.get_value("battle",LEVEL_KEYS[i],levels[1] if i==2 else DEFAULTS[i])))
+
+func set_level(i,value):
+	levels[i]=clampi(value,0,10)
+	var bus=AudioServer.get_bus_index(BUSES[i])
+	AudioServer.set_bus_mute(bus,levels[i]==0)
+	AudioServer.set_bus_volume_db(bus,linear_to_db(maxf(.0001,float(levels[i])/DEFAULTS[i])))
+
+func save_levels():
+	if Journey.no_disk:return
+	var cfg=ConfigFile.new()
+	var err=cfg.load("user://arena.cfg")
+	if err!=OK and err!=ERR_FILE_NOT_FOUND:
+		push_warning("无法读取音量设置："+error_string(err))
+		return
+	for i in levels.size():cfg.set_value("battle",LEVEL_KEYS[i],levels[i])
+	err=cfg.save("user://arena.cfg")
+	if err!=OK:push_warning("无法保存音量设置："+error_string(err))
+
+func _voice(bus="TravelEffects"):
 	var v=AudioStreamPlayer.new()
+	v.bus=bus
 	add_child(v)
 	return v
 
-func _loop(path):
-	var v=_voice()
+func _loop(path,bus="TravelEffects"):
+	var v=_voice(bus)
 	var track=load(path) as AudioStreamOggVorbis
 	track.loop=true
 	v.stream=track
@@ -54,16 +92,18 @@ func _loop(path):
 	v.play()
 	return v
 
-func mount(area,evening,silent=false):
+func mount(area,evening,silent=false,plan={}):
+	steps=preload("res://world/scripts/footsteps.gd").new(plan if plan.has("key") else {"key":area})
+	_setup_levels()
 	area_key=area
 	quiet=silent
 	dusk=evening
 	night=1. if evening else 0.
 	AudioServer.set_bus_mute(0,quiet)
 	score=LANDSCAPE.get(area,LANDSCAPE.passage)
-	player=_loop(AUDIO+score[0]+".ogg")
-	ambient=_loop(AUDIO+score[1]+".ogg")
-	water=_loop(("res://audio/" if score[2]=="river_bank" else AUDIO)+score[2]+".ogg")
+	player=_loop(AUDIO+score[0]+".ogg","TravelMusic")
+	ambient=_loop(AUDIO+score[1]+".ogg","TravelAmbience")
+	water=_loop(("res://audio/" if score[2]=="river_bank" else AUDIO)+score[2]+".ogg","TravelAmbience")
 	river_db=score[5]
 	toll=8.54
 	var voices=["bell","song","night","loot","quest","stone","wood","grass"]
@@ -96,15 +136,15 @@ func effect(tag):
 	v.pitch_scale=1.+.036*sin(time*28.91) if tag in ["wood","stone","grass","snow_step","wet_step","oar"] else 1.
 	v.play()
 
-func step(kind,_p):
-	if time-last_step<.115:return
+func step(kind,p,running=false):
+	if quiet or stopping or time-last_step<.115:return
 	last_step=time
-	if kind in ["wood","pier","sling"] or area_key=="crown":effect("wood")
-	elif area_key in ["port","levee"]:effect("wet_step")
-	elif area_key=="snow" and kind=="ground":effect("snow_step")
-	elif area_key in ["lake","chimes"]:effect("stone")
-	elif area_key=="town" or kind in ["stairs","arch"]:effect("stone")
-	else:effect("grass")
+	var tag=steps.surface(kind,p)
+	if tag=="snow_step":
+		effect(tag)
+		return
+	steps.play(pool[cursor],tag,running)
+	cursor=(cursor+1)%pool.size()
 
 func row(delta):
 	stroke_distance+=delta

@@ -70,7 +70,7 @@ func scan(zone):
  fp=FileAccess.open(out+"/"+zone+"_views.json",FileAccess.WRITE);fp.store_string(JSON.stringify(samples));fp.close()
  print("GRID ",zone," points=",w.points.size()," misses=",failed," camera sites=",samples.size())
  w.music.stop_all();current_scene=null;w.queue_free()
- for i in 4:await process_frame
+ for i in 12:await process_frame
 func go():
  j=root.get_node("Journey")
  if not j.no_disk:quit(2);return

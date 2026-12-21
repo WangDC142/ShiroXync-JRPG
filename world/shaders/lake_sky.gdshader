@@ -2,6 +2,11 @@ shader_type spatial;
 render_mode unshaded, fog_disabled, cull_disabled, shadows_disabled;
 global uniform float night_mix;
 uniform sampler2D distant : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+#include "res://world/shaders/travel_projection.gdshaderinc"
+void vertex(){
+ travel_projection(PROJECTION_MATRIX,CAMERA_VISIBLE_LAYERS);
+
+}
 void fragment(){
  vec2 tc=vec2(1.-abs(mod(UV.x,2.)-1.),clamp(UV.y,.003,.997));
  vec3 c=texture(distant,tc).rgb;

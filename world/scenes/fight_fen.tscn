@@ -16,23 +16,23 @@
 [ext_resource type="ArrayMesh" path="res://world/mesh/fight_fen/Pier_Stile.res" id="14_6kttw"]
 [ext_resource type="ArrayMesh" path="res://world/mesh/fight_fen/Pier_Skiff.res" id="15_h281j"]
 
-[node name="FightFen" type="Node3D" unique_id=589210782]
+[node name="FightFen" type="Node3D" unique_id=1587416016]
 
-[node name="Terrain" type="Node3D" parent="." unique_id=1710581755]
+[node name="Terrain" type="Node3D" parent="." unique_id=433632805]
 
-[node name="Land_Parade" type="MeshInstance3D" parent="Terrain" unique_id=786986270]
+[node name="Land_Parade" type="MeshInstance3D" parent="Terrain" unique_id=1118205584]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.335)
 cast_shadow = 0
 mesh = ExtResource("1_eum4d")
 
-[node name="Land_LongBank" type="MeshInstance3D" parent="Terrain" unique_id=1930810598]
+[node name="Land_LongBank" type="MeshInstance3D" parent="Terrain" unique_id=747153982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, -26.209)
 cast_shadow = 0
 mesh = ExtResource("2_1rrkl")
 
-[node name="Water" type="Node3D" parent="." unique_id=1423174877]
+[node name="Water" type="Node3D" parent="." unique_id=588165465]
 
-[node name="Water_Shallows" type="MeshInstance3D" parent="Water" unique_id=1313690421]
+[node name="Water_Shallows" type="MeshInstance3D" parent="Water" unique_id=295543027]
 layers = 2
 cast_shadow = 0
 mesh = ExtResource("3_bi8c0")
@@ -41,56 +41,56 @@ metadata/params = {
 "folder": "Water"
 }
 
-[node name="Waterworks" type="Node3D" parent="." unique_id=1002173951]
+[node name="Waterworks" type="Node3D" parent="." unique_id=1044190374]
 
-[node name="Bank" type="MeshInstance3D" parent="Waterworks" unique_id=190045352]
+[node name="Bank" type="MeshInstance3D" parent="Waterworks" unique_id=1611049772]
 cast_shadow = 2
 mesh = ExtResource("4_6oqwd")
 
-[node name="Lock_Headworks" type="MeshInstance3D" parent="Waterworks" unique_id=1927142459]
+[node name="Lock_Headworks" type="MeshInstance3D" parent="Waterworks" unique_id=1244048670]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.77, 0, -8.138)
 cast_shadow = 2
 mesh = ExtResource("5_lrmeb")
 
-[node name="Watch_Bank" type="MeshInstance3D" parent="Waterworks" unique_id=200466249]
+[node name="Watch_Bank" type="MeshInstance3D" parent="Waterworks" unique_id=317879813]
 cast_shadow = 2
 mesh = ExtResource("6_qoj30")
 
-[node name="Groves" type="Node3D" parent="." unique_id=238976242]
+[node name="Groves" type="Node3D" parent="." unique_id=44698878]
 
-[node name="Wings" type="MeshInstance3D" parent="Groves" unique_id=392679021]
+[node name="Wings" type="MeshInstance3D" parent="Groves" unique_id=1802111150]
 cast_shadow = 2
 mesh = ExtResource("7_y30kx")
 
-[node name="FarBank" type="MeshInstance3D" parent="Groves" unique_id=1482451139]
+[node name="FarBank" type="MeshInstance3D" parent="Groves" unique_id=1420349182]
 cast_shadow = 0
 mesh = ExtResource("8_js2yi")
 
-[node name="Fen_Autumn" type="MeshInstance3D" parent="Groves" unique_id=697567338]
+[node name="Fen_Autumn" type="MeshInstance3D" parent="Groves" unique_id=430623389]
 cast_shadow = 2
 mesh = ExtResource("9_qw5yx")
 
-[node name="Fen_Autumn_02" type="MeshInstance3D" parent="Groves" unique_id=59685544]
+[node name="Fen_Autumn_02" type="MeshInstance3D" parent="Groves" unique_id=539439104]
 cast_shadow = 2
 mesh = ExtResource("10_yt85b")
 
-[node name="Fen_Autumn_03" type="MeshInstance3D" parent="Groves" unique_id=2057653117]
+[node name="Fen_Autumn_03" type="MeshInstance3D" parent="Groves" unique_id=2135040266]
 cast_shadow = 2
 mesh = ExtResource("11_ksi74")
 
-[node name="Fen_Autumn_04" type="MeshInstance3D" parent="Groves" unique_id=1052293395]
+[node name="Fen_Autumn_04" type="MeshInstance3D" parent="Groves" unique_id=1823199399]
 cast_shadow = 2
 mesh = ExtResource("12_xs6rm")
 
-[node name="Quays" type="Node3D" parent="." unique_id=2948606]
+[node name="Quays" type="Node3D" parent="." unique_id=516208484]
 
-[node name="Pier_Lockbar" type="MeshInstance3D" parent="Quays" unique_id=17354181]
+[node name="Pier_Lockbar" type="MeshInstance3D" parent="Quays" unique_id=1781986579]
 mesh = ExtResource("13_tapsg")
 
-[node name="Pier_Stile" type="MeshInstance3D" parent="Quays" unique_id=1897490793]
+[node name="Pier_Stile" type="MeshInstance3D" parent="Quays" unique_id=1704829635]
 mesh = ExtResource("14_6kttw")
 
-[node name="Pier_Skiff" type="MeshInstance3D" parent="Quays" unique_id=1740693702]
+[node name="Pier_Skiff" type="MeshInstance3D" parent="Quays" unique_id=1659210231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.117, -1.068, -7.784)
 mesh = ExtResource("15_h281j")
 metadata/action = "boat"

@@ -162,7 +162,7 @@ def places(g):
 
 
 def build():
- g=make('chimes',937116,W,(13.3,32.13),32.4,27.2,1.18)
+ g=make('chimes',937116,W,(13.3,32.13),31.36,26.77,1.18)
  g.info.update(bounds=[-34.,-35.,34.,35.],chart=[0.,0.,112.,73.6])
  main_roads(g);laneside(g);workshops(g);tower(g);places(g)
  trees=[]

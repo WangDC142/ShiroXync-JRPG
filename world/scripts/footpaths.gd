@@ -28,6 +28,14 @@ func _init(plan):
 	surfaces=plan.floors
 	for t in plan.get("thresholds",[]):
 		thresholds.append([t[0],t[1],t[2],t[3],cos(t[4]),sin(t[4]),t[5]])
+	# Rope ends come from the same post pairs as the visible mesh. Breaks at
+	# landings stay open. Use the same spatial index as ordinary obstacles.
+	for line in plan.get("ropes",[]):
+		var a=Vector2(line[0],line[1])
+		var b=Vector2(line[2],line[3])
+		var mid=(a+b)*.5
+		var axis=(b-a).normalized()
+		_index_block(mid.x,mid.y,a.distance_to(b)*.5,.15,axis.x,-axis.y,BODY+.10)
 	for block in plan.blocks:
 		var x=block[0];var z=block[1]
 		# Only extend the front face of a building with a matching doorstep.
@@ -48,17 +56,25 @@ func _init(plan):
 			x+=sn*extra*.5
 			z+=c*extra*.5
 		var depth=block[3]+extra*.5
-		var d=block[2]+depth+.41
-		var b=[x,z,block[2],depth,c,sn]
-		for i in range(floori((x-d)/3.),floori((x+d)/3.)+1):
-			for j in range(floori((z-d)/3.),floori((z+d)/3.)+1):
-				var key=Vector2i(i,j)
-				if not cells.has(key):cells[key]=[]
-				cells[key].append(b)
+		# The shared fence builder exports 22 cm wide rails along local X.
+		if block[2]>.45 and is_equal_approx(block[3],.11) and front==INF:
+			depth=.25
+		_index_block(x,z,block[2],depth,c,sn)
+
+func _index_block(x,z,width,depth,c,sn,radius=BODY):
+	var d=width+depth+radius
+	var b=[x,z,width,depth,c,sn,radius*radius]
+	for i in range(floori((x-d)/3.),floori((x+d)/3.)+1):
+		for j in range(floori((z-d)/3.),floori((z+d)/3.)+1):
+			var key=Vector2i(i,j)
+			if not cells.has(key):cells[key]=[]
+			cells[key].append(b)
 
 func sample(p:Vector2,visible=false,record=false):
 	for f in surfaces:
 		if p.x<f[0] or p.y<f[1] or p.x>f[2] or p.y>f[3]:continue
+		# Walkable bridge strips already stop 15–23 cm short of the outer edge.
+		if f[7] in ["arch","sling"] and f[6]=="x" and minf(p.y-f[1],f[3]-p.y)<.34:return VOID
 		if f[8].has("banks"):
 			var rows=f[8].banks
 			var i=1
@@ -94,7 +110,7 @@ func free_at(p:Vector2,h:float,with_people=true):
 			var dx=p.x-b[0];var dz=p.y-b[1]
 			var x=maxf(0.,absf(dx*b[4]-dz*b[5])-b[2])
 			var z=maxf(0.,absf(dx*b[5]+dz*b[4])-b[3])
-			if x*x+z*z<BODY*BODY:return false
+			if x*x+z*z<b[6]:return false
 	if with_people:
 		for a in persons:
 			if not a.visible or absf(a.position.y-h)>1.02:continue
@@ -106,7 +122,39 @@ func safe(p:Vector2,origin:float):
 	var h:float=sample(p)
 	return absf(h-origin)<.235 and free_at(p,h)
 
-func walk(start:Vector2,step:Vector2):
+# A held direction may clear a shallow lip, but never seek a route along a wall.
+# Probe both sides nearest-first. Only spend this substep's movement budget.
+const CORNER_STEP=.04
+const CORNER_RANGE=10
+func _corner_step(p:Vector2,h:float,shift:Vector2)->Vector2:
+	var forward=shift.normalized()
+	var lateral=forward.orthogonal()
+	var open=[true,true]
+	var heights=[h,h]
+	for i in range(1,CORNER_RANGE+1):
+		for side in 2:
+			if not open[side]:continue
+			var offset=lateral*(CORNER_STEP*i if side==0 else -CORNER_STEP*i)
+			var edge=p+offset
+			if not safe(edge,heights[side]):
+				open[side]=false
+				continue
+			heights[side]=sample(edge)
+			var y:float=heights[side]
+			var clear=true
+			for j in range(1,6):
+				var ahead=edge+forward*(.06*j)
+				if not safe(ahead,y):
+					clear=false
+					break
+				y=sample(ahead)
+			if clear:
+				var next=p+offset.limit_length(shift.length())
+				if safe(next,h):return next
+		if not open[0] and not open[1]:break
+	return p
+
+func walk(start:Vector2,step:Vector2,assist:bool=false):
 	if step.length_squared()<.0000001:return start
 	var p=start
 	var count=maxi(1,ceili(step.length()/.079))
@@ -128,7 +176,11 @@ func walk(start:Vector2,step:Vector2):
 				var side=p+shift.rotated(angle)*cos(angle)
 				if safe(side,h):
 					p=side;passed=true;break
-			if not passed:break
+			if not passed:
+				if not assist:break
+				var nudge=_corner_step(p,h,shift)
+				if nudge==p:break
+				p=nudge
 	return p
 
 func closest_safe(at:Vector2):

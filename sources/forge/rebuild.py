@@ -21,7 +21,7 @@ SCENES = ROOT / "world" / "scenes"
 CHARTS = ROOT / "world" / "charts"
 DISTRICTS = ("town", "passage", "fen", "estuary", "lake", "chimes", "col", "mist", "snow", "levee", "port", "downs", "gold", "root", "crown")
 FIELDS = ("fen", "col", "mist", "levee", "downs", "root", "estuary")
-PAINT = ("paint", "province_paint", "district_paint", "atelier_paint")
+PAINT = ("academy_paint", "paint", "province_paint", "district_paint", "atelier_paint")
 STAGES = ("arena", *(f"fight_{k}" for k in FIELDS))
 
 def require(executable):

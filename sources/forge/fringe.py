@@ -2,9 +2,10 @@
 from crossings import *
 
 def distant(g,base):
+ west=14. if g.key=="town" else 0.
  r=g.r
  def height(x,z):
-  slope=max(abs(x)-30.,-z-27.,z-40.,0.)
+  slope=max(x-30.,-x-30.-west,-z-27.,z-40.,0.)
   return base-3.74+min(11.,slope*.61)+min(1.,slope*.1)*(1.65*sin(.27*x+.11*z)+1.3*sin(.35*z-.09*x)+.49*sin(.51*x))
  field(g,'OuterValley',-94,-106,94,63,0,'trail',False,2.05,'93a187',base=2.,custom=lambda x,z,h,b,a:(height(x,z),1.,a))
  with g.group('Groves_RidgeBeyond',folder='Horizon',noshadow=True):
@@ -12,13 +13,27 @@ def distant(g,base):
    x=r.uniform(-68,68);z=r.uniform(-69,41)
    if z>21 or (abs(x)<37 and -34<z):continue
    if abs(x)>32 and 1<z<8:continue
+   if x< -35.:x-=west
    tree(g,x,height(x,z)-.37,z,r.uniform(4.1,10.6),'wild',False,False,'a2b1a0')
   for s in [-1,1]:
    for i in range(45):
     x=s*r.uniform(35.7,43.);z=r.uniform(-32,23.)
     if 1<z<9 or z>16:continue
+    if s<0:x-=west
     rock(g,x,-3.8,z,r.uniform(3.,5.),r.uniform(5.1,9.7),3.6,'8b9a86',layers=3,moss=.84)
  hills(g,'DistantRidge',-74.,74.,-51.,7.,36)
+ if west:
+  state=r.getstate()
+  with g.group('West_Pine_Slope',(-51,1,4),folder='Horizon',double=True):
+   for j in range(175):
+    x=r.uniform(-61.,-47.);z=r.uniform(-21.,21.)
+    y=height(x,z)
+    tree(g,x,y-.53,z,r.uniform(3.9,8.4),'wild',False,False,'b5c0a6')
+   for j in range(48):
+    x=r.uniform(-48.,-42.);z=r.uniform(-6.,15.)
+    y=-.12 if z<9.42 else -1.19
+    tree(g,x,y-.48,z,r.uniform(3.1,6.92),'wild',False,False,'adb59a')
+  r.setstate(state)
 
 def verge(g,name,a,b,y,n,tall=False):
  r=g.r
@@ -40,6 +55,7 @@ def foothills(g,label,sign,y,start,end,opening=False):
     z=start+1.86*i+r.uniform(-.51,.51)
     if opening and .4<z<9.53:continue
     x=sign*(29.13+2.53*j+.72*sin(z*.53)+r.uniform(-.48,.48))
+    if label=='Orchard':x-=14.5
     h=y(z);size=r.uniform(1.32,2.46)
     rock(g,x,h-1.12,z,size,r.uniform(2.19,3.78),1.88,'909487',layers=3,moss=.76)
     shrub(g,x-sign*1.14,h,z+.28,1.74,'briar')
@@ -48,6 +64,7 @@ def foothills(g,label,sign,y,start,end,opening=False):
    if opening and .2<z<9.9:continue
    x=sign*(26.16+r.uniform(-.26,.24))
    if label=='Orchard' and (z<.71 or z>8.91):continue
+   if label=='Orchard':x-=14.5
    tree(g,x,y(z)-.11,z,r.uniform(2.46,5.56),'wild',False,False,'b3beab')
 
 def town_banks(g,H,Q):
@@ -60,9 +77,9 @@ def town_banks(g,H,Q):
  field(g,'PilgrimRoad',26.,-3.52,45.,11.42,0,'trail',False,.58,'d6c2a7',base=1.,custom=edge)
  verge(g,'QuayEnd',(-21.92,10.01),(-22.21,14.14),Q,5,True)
  verge(g,'QuayGrass',(-22.36,14.97),(-11.51,14.91),Q-.06,11)
- verge(g,'CliffReturn',(-31.7,8.74),(-22.34,11.49),Q,11,True)
+ verge(g,'CliffReturn',(-31.7,10.88),(-22.34,11.49),Q,11,True)
  verge(g,'CliffShadow',(-32.51,10.6),(-24.37,14.94),Q,9,True)
- verge(g,'Orchard',(-24.73,2.63),(-25.18,8.39),0.,7)
+ verge(g,'Orchard',(-39.27,2.63),(-39.51,8.39),0.,7)
  verge(g,'WestRidge',(-28.13,-14.06),(-28.34,-4.09),H,9,True)
  verge(g,'EastRidge',(23.89,-9.73),(25.36,-4.15),H,6,True)
  verge(g,'GateNorth',(25.21,.22),(39.68,1.31),0.,10)

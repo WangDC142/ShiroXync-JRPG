@@ -7,11 +7,11 @@
 [ext_resource type="ArrayMesh" path="res://world/mesh/fight_estuary/Pier_Skiff.res" id="5_m1wi0"]
 [ext_resource type="ArrayMesh" path="res://world/mesh/fight_estuary/Highlands.res" id="6_o5kbj"]
 
-[node name="FightEstuary" type="Node3D" unique_id=1987310251]
+[node name="FightEstuary" type="Node3D" unique_id=1392055713]
 
-[node name="Water" type="Node3D" parent="." unique_id=1256779056]
+[node name="Water" type="Node3D" parent="." unique_id=429639427]
 
-[node name="Water_Reach" type="MeshInstance3D" parent="Water" unique_id=149883688]
+[node name="Water_Reach" type="MeshInstance3D" parent="Water" unique_id=1196973904]
 layers = 2
 cast_shadow = 0
 mesh = ExtResource("1_sbxp3")
@@ -20,16 +20,16 @@ metadata/params = {
 "folder": "Water"
 }
 
-[node name="Quays" type="Node3D" parent="." unique_id=837526528]
+[node name="Quays" type="Node3D" parent="." unique_id=1226636131]
 
-[node name="Pier_Arena" type="MeshInstance3D" parent="Quays" unique_id=1011910935]
+[node name="Pier_Arena" type="MeshInstance3D" parent="Quays" unique_id=1488516797]
 mesh = ExtResource("2_p83ao")
 
-[node name="Moorings" type="MeshInstance3D" parent="Quays" unique_id=2145975667]
+[node name="Moorings" type="MeshInstance3D" parent="Quays" unique_id=1790829285]
 cast_shadow = 2
 mesh = ExtResource("3_mq3sr")
 
-[node name="Lake_Tender" type="MeshInstance3D" parent="Quays" unique_id=900777441]
+[node name="Lake_Tender" type="MeshInstance3D" parent="Quays" unique_id=2139043818]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, -1.093, -13.5)
 cast_shadow = 2
 mesh = ExtResource("4_tkfht")
@@ -39,7 +39,7 @@ metadata/params = {
 "folder": "Quays"
 }
 
-[node name="Pier_Skiff" type="MeshInstance3D" parent="Quays" unique_id=2065249823]
+[node name="Pier_Skiff" type="MeshInstance3D" parent="Quays" unique_id=25746946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, -1.07, -9.73)
 mesh = ExtResource("5_m1wi0")
 metadata/action = "boat"
@@ -47,8 +47,8 @@ metadata/params = {
 "folder": "Quays"
 }
 
-[node name="Horizon" type="Node3D" parent="." unique_id=752849815]
+[node name="Horizon" type="Node3D" parent="." unique_id=1180354426]
 
-[node name="Highlands" type="MeshInstance3D" parent="Horizon" unique_id=168124544]
+[node name="Highlands" type="MeshInstance3D" parent="Horizon" unique_id=1903534173]
 cast_shadow = 0
 mesh = ExtResource("6_o5kbj")

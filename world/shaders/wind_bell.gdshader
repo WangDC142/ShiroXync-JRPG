@@ -6,7 +6,10 @@ uniform float toll_age=40.;
 varying vec3 c;
 varying float bright;
 varying float far_side;
+#include "res://world/shaders/travel_projection.gdshaderinc"
 void vertex(){
+ travel_projection(PROJECTION_MATRIX,CAMERA_VISIBLE_LAYERS);
+
  float line=clamp(-VERTEX.y,.0,1.13);
  float wind=INSTANCE_CUSTOM.r;
  float course=INSTANCE_CUSTOM.g*4.;

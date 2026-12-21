@@ -22,3 +22,5 @@ shader_parameter/contact = null
 shader_parameter/warmth = null
 shader_parameter/dye = null
 shader_parameter/clip_front = false
+shader_parameter/leaf_angle = null
+shader_parameter/door_axis = null

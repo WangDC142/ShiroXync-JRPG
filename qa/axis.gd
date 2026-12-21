@@ -56,6 +56,7 @@ func go():
 		if gate.manual:
 			start=Vector2(gate.landing[0],gate.landing[1])
 		check(w.terrain.free_at(start,w.terrain.sample(start)),"open start "+id)
+		if dest in ["lake","chimes"]:w.zoom=.87
 		pose(start)
 		var ticks=0
 		while not w.transitioning and ticks<90:
@@ -81,6 +82,19 @@ func go():
 		if not check(current_scene!=null and current_scene.get_instance_id()!=previous,"scene reload "+id):break
 		w=current_scene;w.set_process(false);w.fade=.0;w.input_lock=.0
 		check(j.area==dest and j.last_zone==now and w.plan.key==dest,"arrival "+id)
+		if dest in ["lake","chimes"]:
+			check(not w.lake_wide and w.lake_blend==0. and is_equal_approx(w.zoom,.87),"normal arrival "+id)
+			if now in ["lake","chimes"]:
+				check(is_equal_approx(tan(deg_to_rad(w.cam.fov*.5)),tan(deg_to_rad(14.))*w.CAMERA_MAX),"fixed shadow coverage "+id)
+				check(is_equal_approx(w.camera_distance,31.36) and is_equal_approx(tan(deg_to_rad(w.cam.fov*.5))/w.weather.magnification,tan(deg_to_rad(14.))*.87),"same zoom "+id)
+			for i in 50:w._process(.066)
+			check(w.lake_blend==0.,"no automatic panorama "+id)
+			key(KEY_V)
+			for i in 16:w._process(.066)
+			check(w.lake_wide and w.lake_blend==1. and w.cam.position.distance_to(w.player.position)>70.,"manual panorama "+id)
+			key(KEY_V)
+			for i in 30:w._process(.066)
+			check(not w.lake_wide and w.lake_blend==0. and is_equal_approx(w.zoom,.87),"restore walk camera "+id)
 		if not gate.manual:
 			var back=w.plan.get("transits",{}).get(j.links[dest][now],{})
 			if id=="east":back={"axis":"W","landing":[-20.277,5.731],"face":2}

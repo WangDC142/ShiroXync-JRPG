@@ -4,7 +4,11 @@ global uniform float night_mix;
 global uniform int province;
 global uniform float trip_focus;
 varying float dist;
-void vertex(){dist=distance(CAMERA_POSITION_WORLD,MODEL_MATRIX[3].xyz);}
+#include "res://world/shaders/travel_projection.gdshaderinc"
+void vertex(){
+ travel_projection(PROJECTION_MATRIX,CAMERA_VISIBLE_LAYERS);
+ dist=distance(CAMERA_POSITION_WORLD,MODEL_MATRIX[3].xyz);
+}
 uniform sampler2D sheet: source_color,filter_nearest,repeat_disable;
 uniform vec4 frame=vec4(0.,0.,1.,1.);
 uniform float direction=1.;

@@ -12,7 +12,7 @@ const RED=Color("f29279")
 const BRASS=Color("9b8356")
 const SANS=["Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC","PingFang SC","SimHei"]
 const SERIF=["STZhongsong","SimSun","Songti SC","Noto Serif CJK SC","Microsoft YaHei"]
-const ORIGINS={"town":Vector2(-.55,.55),"passage":Vector2(.0,-4.2)}
+const ORIGINS={"town":Vector2(-6.65,.55),"passage":Vector2(.0,-4.2)}
 const DEST={"town":{"clock":Vector2(0,-31),"inn":Vector2(-13,-27),"quay":Vector2(49,24),"mill":Vector2(3,-27),"mart":Vector2(-37,40),"training":Vector2(-27,-43),"east":Vector2(-27,53)},"passage":{"falls":Vector2(0,-34),"arch":Vector2(-3,-34),"ford":Vector2(8,39),"west":Vector2(6,43),"bear":Vector2(12,40),"poet":Vector2(-7,32)}}
 const CHART=Rect2(64,132,1008,662.4)
 const HOUR=["关闭","柔和","标准","浓郁"]
@@ -83,9 +83,19 @@ func _draw():
 	if last_state!=app.state or last_selection!=app.selection:
 		selection_time=app.clock;last_state=app.state;last_selection=app.selection
 	match app.state:
+		"door":
+			if app.town.phase in ["opening","arrive"]:
+				if app.fade>0.:draw_rect(Rect2(0,0,1600,900),Color(0,0,0,app.fade))
+				return
+		"window":
+			_text("山脚驿道       ·       "+("B" if app.pad else "Esc")+"  回到课桌旁",800,848,22,PAPER,strong,1,5)
 		"walk":
+			if app.town and app.town.interior:
+				_room()
+				if app.notice_t>0.:_toast()
+				if app.fade>0.:draw_rect(Rect2(0,0,1600,900),Color(.025,.039,.052,app.fade))
+				return
 			if app.lake_blend>.19:
-				if app.lake_arrival>0.:_location()
 				if app.lake_hint>.0:_text("移动返回湖心岛     ·     T  切换昼夜",800,861,18,_op(PAPER,smoothstep(.0,.54,app.lake_hint)),font,1,4)
 				if app.fade>0.:draw_rect(Rect2(0,0,1600,900),Color(.025,.039,.047,app.fade))
 				return
@@ -97,7 +107,7 @@ func _draw():
 			if app.show_marker:_quest()
 		"talk":_dialogue()
 		"pause":_pause()
-		"settings":_settings()
+		"settings","audio":_settings()
 		"warp":_warp()
 		"map":
 			if app.desk.mode==2:app.desk.globe_leaf(self)
@@ -332,16 +342,29 @@ func _markers():
 		if app.near.get("id","")==item.id:continue
 		var world_p=item.p+Vector3.UP*(item.h+.42)
 		if app.cam.is_position_behind(world_p):continue
-		var p=app.cam.unproject_position(world_p)
+		var p=app.weather.screen_point(world_p)
 		if p.x<40 or p.x>1560 or p.y<37 or p.y>832 or radar_rect.grow(4).has_point(p):continue
 		p.y-=4.1*sin(app.clock*3.)
 		if goal:
 			_beacon(p,12.2,GOLD);_diamond(p.x,p.y+20.,2.63,GOLD)
 		else:_foe(p,11.2)
 
+func _room():
+	var house=app.town
+	_text("风铃渡",64,56,17,GOLD,strong,0,4)
+	_text(house.SITES[house.room_id][0],63,101,34,PAPER,title,0,4)
+	_rule(65,117,233,117,BRASS)
+	_text("银币  "+str(Journey.silver),1532,67,21,GOLD,strong,2,4)
+	if not house.current.is_empty():
+		var line=("A" if app.pad else "E")+"    "+house.current.title
+		var w=strong.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,21).x+57
+		_frame_hint(Rect2(800-w*.5,807,w,52),GOLD)
+		_text(line,800,840,21,PAPER,strong,1)
+	else:_text("▼   走到门口自动出屋",800,856,17,GOLD,font,1,4)
+
 func _prompt(item):
-	var p=app.cam.unproject_position(item.p+Vector3.UP*(item.h+.42))
-	var k=Dialog.label(item.id,item.kind)
+	var p=app.weather.screen_point(item.p+Vector3.UP*(item.h+.42))
+	var k=item.get("caption",Dialog.label(item.id,item.kind))
 	var name=Dialog.name_of(item.id)
 	if item.kind in ["npc","foe"]:k=name+"   ·   "+k
 	var color=RED if item.kind=="foe" else GOLD
@@ -480,29 +503,42 @@ func _pause():
 		var topic="旅途见闻" if Journey.NOTES.has(Journey.area) else "第三声钟"
 		_text(Journey.NAMES.get(Journey.waypoint,topic),1435,797,21,GOLD,strong,2,2)
 		_text(Journey.roadside() if Journey.waypoint!="" else Journey.quest_text(),1435,832,20,PAPER,font,2,2)
+func setting_row(i):
+	if app.state=="audio":return Rect2(74.,211.+i*90.,484.,72.)
+	return Rect2(74.,191.+i*73.,484.,64.)
+
 func _settings():
+	var audio=app.state=="audio"
 	_grad(Rect2(0,0,734,900),Color("051216bf"))
 	_frame(Rect2(44,64,544,772))
-	_text("设  置",316,145,36,PAPER,title,1)
+	_text("声音设置" if audio else "设  置",316,145,36,PAPER,title,1)
 	_drops(316,174,206,BRASS)
 	var idx=[0.,.64,1.,1.22].find(Journey.lens)
 	var mode=DisplayServer.window_get_mode()
-	var states=["关闭" if Journey.lite else "开启",HOUR[idx if idx>=0 else 2],"关闭" if Journey.quiet else "开启","全屏" if mode in [DisplayServer.WINDOW_MODE_FULLSCREEN,DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN] else "窗口","",str(Journey.ROADS.size())+" 个地区",""]
-	for i in app.OPTIONS.size():
-		var row=Rect2(74.,196.+i*68.,484.,60.)
-		_row(row,app.OPTIONS[i],i,22,states[i])
-		if i==4:
+	var options=app.AUDIO_OPTIONS if audio else app.OPTIONS
+	var states=["关闭" if Journey.lite else "开启",HOUR[idx if idx>=0 else 2],"进入","全屏" if mode in [DisplayServer.WINDOW_MODE_FULLSCREEN,DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN] else "窗口","",str(Journey.ROADS.size())+" 个地区",""]
+	if audio:states=["关闭" if Journey.quiet else "开启","","","",""]
+	for i in options.size():
+		var row=setting_row(i)
+		_row(row,options[i],i,22,states[i])
+		if app.is_slider(i):
 			var y=row.get_center().y
-			_text("‹",344,y+7,29,DIM if Journey.pitch_step==0 else GOLD,font,1)
-			_text("%.1f°" % app.walk_pitch(),430,y+7,22,PAPER,strong,1)
-			_text("›",516,y+7,29,DIM if Journey.pitch_step==20 else GOLD,font,1)
-			_rule(344,y+22,516,y+22,BRASS,1.5)
-			var x=344.+172.*Journey.pitch_step/20.
-			_rule(344,y+22,x,y+22,GOLD,2.)
-			_diamond(x,y+22,4.,GOLD)
-	_rule(86,686,546,686,BRASS)
-	var caption=["关闭实时倒影可减轻显卡负担。","调整镜头焦点前后的虚化程度。","控制旅行与战斗中的音乐和音效。","也可以按 F11 切换显示模式。","16° 至 %.1f°    ·    确认恢复默认俯角" % app.plan.camera[1],"可传送至所有地区，包括未到访的地点。","返回旅程菜单。"]
-	_text(caption[clampi(app.selection,0,6)],316,733,18,PALE,font,1)
+			var value=app.music.levels[i-1] if audio else Journey.pitch_step
+			var limit=20 if i==4 else 10
+			var label="%.1f°" % app.walk_pitch() if i==4 else "%d%%" % (value*10)
+			_text("‹",344,y+5,29,DIM if value==0 else GOLD,font,1)
+			_text(label,430,y+5,22,PAPER,strong,1)
+			_text("›",516,y+5,29,DIM if value==limit else GOLD,font,1)
+			_rule(344,y+18,516,y+18,BRASS,1.5)
+			var x=344.+172.*value/limit
+			if value>0:_rule(344,y+18,x,y+18,GOLD,2.)
+			_diamond(x,y+18,4.,GOLD)
+	_rule(86,720,546,720,BRASS)
+	var caption=["关闭实时倒影可减轻显卡负担。","调整镜头焦点前后的虚化程度。","分别调节音乐、音效和环境音。","也可以按 F11 切换显示模式。","12° 至 %.1f°    ·    确认恢复默认俯角" % app.plan.camera[1],"可传送至所有地区，包括未到访的地点。","返回旅程菜单。"]
+	if audio:
+		caption=["关闭总开关会保留各项音量。","探索和战斗配乐    ·    确认恢复 50%","脚步、木门、菜单和战斗    ·    确认恢复 70%","风声、水流等环境声    ·    确认恢复 70%","返回设置。"]
+		_text("总开关已关闭" if Journey.quiet else "探索与战斗共用音量设置",316,687,18,GOLD if Journey.quiet else DIM,font,1)
+	_text(caption[clampi(app.selection,0,caption.size()-1)],316,756,18,PALE,font,1)
 	_text("左右  调整     A  确认     B  返回" if app.pad else "← →  调整     E  确认     Esc  返回",316,790,17,GOLD,font,1)
 
 func _warp():
@@ -657,7 +693,7 @@ func _bag():
 	_text("精力充沛" if Journey.rested else "尚未休息",644,615,19,SEA if Journey.rested else DIM,font,2)
 	_text("休息后，下一场野外战斗同步值 +15。",267,657,18,DIM)
 	_rule(719,269,719,678,_op(BRASS,.62))
-	_text("旅途纪念",796,286,22,GOLD,strong)
+	_text("随身物品与纪念",796,286,22,GOLD,strong)
 	var i=0
 	var start=app.bag_page*8
 	var items=Journey.carried.keys()

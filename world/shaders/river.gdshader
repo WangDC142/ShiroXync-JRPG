@@ -12,7 +12,10 @@ uniform bool mirror_on=false;
 uniform int flow=0;
 varying vec3 wp;
 varying vec4 tint;
+#include "res://world/shaders/travel_projection.gdshaderinc"
 void vertex(){
+ travel_projection(PROJECTION_MATRIX,CAMERA_VISIBLE_LAYERS);
+
  wp=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
  tint=COLOR;
 }
@@ -128,6 +131,12 @@ void fragment(){
  if(province==6 || province==7)a_fog*=.62;
  vec3 water_haze=mix(vec3(.65,.76,.78),vec3(.13,.22,.29),night_mix);
  if (province==3) water_haze=mix(vec3(.568,.685,.699),vec3(.134,.217,.314),night_mix);
+ if(province==1){
+  // Fade distant channels into the same sky colour beyond the last reed banks.
+  float haze=smoothstep(24.,58.,distance(wp,CAMERA_POSITION_WORLD)-trip_focus);
+  water_haze=mix(water_haze,mix(vec3(.706,.788,.804),vec3(.098,.196,.278),night_mix),haze);
+  a_fog=mix(a_fog,1.,haze);
+ }
  c=mix(c,water_haze,a_fog);
  ALBEDO=c*environment_light;
 }

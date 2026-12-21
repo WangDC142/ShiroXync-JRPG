@@ -5,10 +5,10 @@ const MODEL="res://world/mesh/"
 const MAP="res://world/scenes/"
 const PAINT="res://world/shaders/paint.gdshader"
 const RIVER="res://world/shaders/river.gdshader"
-const TILES=["brocade","moonsilk","orchid","basket","heron","sackcloth","starlead","waveglaze","sheafwood","lacquer","wash","cedar","scaleice","granite","winlog","searoof","saltbrick","hull","thatch","barnwood","adobe","leafroof","silkwood","rootfire","woven","fanset","copper","powder","floe","rainset","bark","duff","straw","verdigris","ivory","rivets","setts","wall","slate","tile","oak","lime","moss","soil","schist"]
+const TILES=["tidetile","brocade","moonsilk","orchid","basket","heron","sackcloth","starlead","waveglaze","sheafwood","lacquer","wash","cedar","scaleice","granite","winlog","searoof","saltbrick","hull","thatch","barnwood","adobe","leafroof","silkwood","rootfire","woven","fanset","copper","powder","floe","rainset","bark","duff","straw","verdigris","ivory","rivets","setts","wall","slate","tile","oak","lime","moss","soil","schist"]
 const PLANTS=["snowfir","lichenfir","bentpine","rye","oats","reedbed","holly","rime","poppy","copse","canopy","wisteria","aroid","fiddle","heartvine","mushroom","pitcher","starlily","maple","fir","ginkgo","briar","crown","fern","daisy","lupine","ivy"]
-const DECOR=["lakedoor","lakewin","lakeflag","frostdoor","frostwin","frostflag","hatch","seawin","buoy","barndoor","farmwin","farmflag","budwin","rosette","leafflag","clockface","bronzebell","waterlily","portal","glass","sunrose","pressure","cog","leafdoor","porthole","lotus","sailflag","door","lancet","shutter","dial","rose","standard","tankard","sheaf","lamp"]
-const GLOWS={"lakedoor":.58,"lakewin":.81,"frostdoor":.45,"frostwin":1.03,"seawin":.82,"farmwin":.72,"budwin":.83,"rosette":.63,"lotus":1.05,"glass":.78,"sunrose":.94,"leafdoor":.65,"lancet":.89,"shutter":.82,"rose":.52,"lamp":1.04}
+const DECOR=["tideglass","tiderose","lakedoor","lakewin","lakeflag","frostdoor","frostwin","frostflag","hatch","seawin","buoy","barndoor","farmwin","farmflag","budwin","rosette","leafflag","clockface","bronzebell","waterlily","portal","glass","sunrose","pressure","cog","leafdoor","porthole","lotus","sailflag","door","lancet","shutter","dial","rose","standard","tankard","sheaf","lamp"]
+const GLOWS={"tideglass":.92,"tiderose":.79,"lakedoor":.58,"lakewin":.81,"frostdoor":.45,"frostwin":1.03,"seawin":.82,"farmwin":.72,"budwin":.83,"rosette":.63,"lotus":1.05,"glass":.78,"sunrose":.94,"leafdoor":.65,"lancet":.89,"shutter":.82,"rose":.52,"lamp":1.04}
 const ALT={
 	"cabinlight":["porthole",27,.51],"darkglass":["seawin",28,.5],
 	"lakepath":["fanset",1,.56],"pinepath":["soil",13,.54],"snowpath":["rainset",14,.47],"goldpath":["soil",15,.68],
@@ -63,7 +63,7 @@ func shader_for(key):
 			strength=0.
 			if key in ["rye","oats"]:kind=22
 			if key in ["mushroom","starlily"]:kind=23
-		elif key in DECOR:kind=6 if key in ["rose","glass","sunrose","lotus","rosette","waterlily"] else 5
+		elif key in DECOR:kind=6 if key in ["tiderose","rose","glass","sunrose","lotus","rosette","waterlily"] else 5
 		elif ALT.has(key):
 			var d=ALT[key];stem=d[0];kind=d[1];strength=d[2]
 		elif key not in TILES:

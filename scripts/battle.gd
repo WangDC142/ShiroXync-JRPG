@@ -17,7 +17,7 @@ var overlay=""
 var choice=0
 var menu=0
 var stage_id=0
-var sound_levels=[5,7]
+var sound_levels=[5,7,7]
 var speed=1
 var reduce_motion=false
 var still_idle=false
@@ -77,6 +77,7 @@ func _ready():
 		reduce_motion=settings.get_value("battle","reduced",false)
 		still_idle=settings.get_value("battle","still",false)
 		sound_levels=[clampi(int(settings.get_value("battle","music",5)),0,10),clampi(int(settings.get_value("battle","fx",7)),0,10)]
+		sound_levels.append(clampi(int(settings.get_value("battle","ambience",sound_levels[1])),0,10))
 		muted=settings.get_value("battle","muted",false)
 	add_child(stage)
 	add_child(sound)
@@ -142,6 +143,10 @@ func begin_match():
 	party_spec=roster.party()
 	if story_fight:
 		party_spec.kits+=Journey.herbs
+		if Journey.carried.has("温麦饼"):party_spec.kits+=1
+		for member in party_spec.team:
+			if Journey.carried.has("雁纹短剑"):member.pow+=2
+			if Journey.carried.has("秋苹果"):member.sync+=5
 		if Journey.rested:
 			for member in party_spec.team:
 				member.sync+=15
@@ -245,11 +250,12 @@ func save():
 	cfg.set_value("battle","still",still_idle)
 	cfg.set_value("battle","music",sound_levels[0])
 	cfg.set_value("battle","fx",sound_levels[1])
+	cfg.set_value("battle","ambience",sound_levels[2])
 	cfg.set_value("battle","muted",muted)
 	cfg.save("user://arena.cfg")
 
 func _apply_settings():
-	sound.set_levels(sound_levels[0]/10.0,sound_levels[1]/10.0)
+	sound.set_levels(sound_levels[0]/10.0,sound_levels[1]/10.0,sound_levels[2]/10.0)
 	stage.still_idle=still_idle
 	stage.move_amount=.12 if reduce_motion else 1.0
 	stage.haze=.08 if reduce_motion else .16
@@ -602,7 +608,7 @@ func push_overlay(name):
 	sound.play("confirm",.7)
 
 func pop_overlay():
-	if overlay=="settings":save()
+	if overlay in ["settings","audio"]:save()
 	if not popup_stack.is_empty():
 		var last=popup_stack.pop_back()
 		overlay=last[0]
@@ -616,7 +622,7 @@ func pop_overlay():
 
 func _change_choice(amount):
 	if overlay!="":
-		var limit={"pause":5,"settings":7,"guide":5,"log":maxi(1,battle_log().size()-8),"leave":2,"retry":2}[overlay]
+		var limit={"pause":5,"settings":6,"audio":5,"guide":5,"log":maxi(1,battle_log().size()-8),"leave":2,"retry":2}[overlay]
 		menu=posmod(menu+amount,limit)
 		sound.play("move")
 		return
@@ -638,8 +644,17 @@ func _menu_confirm():
 			else:_change_choice(1)
 		"log":pop_overlay()
 		"settings":
-			if menu==6:pop_overlay()
+			if menu==5:pop_overlay()
+			elif menu==0:push_overlay("audio")
 			else:_adjust(1)
+		"audio":
+			if menu==4:pop_overlay()
+			elif menu==0:_adjust(1)
+			else:
+				sound_levels[menu-1]=[5,7,7][menu-1]
+				_apply_settings()
+				save()
+				sound.play("move")
 		"leave","retry":
 			if menu==0:pop_overlay()
 			else:
@@ -647,13 +662,19 @@ func _menu_confirm():
 				else:_roster_or_return()
 
 func _adjust(d):
-	if menu in [0,1]:
-		sound_levels[menu]=clampi(sound_levels[menu]+d,0,10)
-		_apply_settings()
-	elif menu==2:speed=3-speed;sound.scene_rate(speed)
-	elif menu==3:reduce_motion=not reduce_motion;_apply_settings()
-	elif menu==4:_toggle_fullscreen()
-	elif menu==5:still_idle=not still_idle;_apply_settings()
+	if overlay=="audio":
+		if menu==0:
+			sound.mute()
+			muted=sound.silent
+		elif menu in [1,2,3]:
+			sound_levels[menu-1]=clampi(sound_levels[menu-1]+d,0,10)
+			_apply_settings()
+		else:return
+	elif menu==1:speed=3-speed;sound.scene_rate(speed)
+	elif menu==2:reduce_motion=not reduce_motion;_apply_settings()
+	elif menu==3:_toggle_fullscreen()
+	elif menu==4:still_idle=not still_idle;_apply_settings()
+	else:return
 	sound.play("move")
 	save()
 
@@ -693,7 +714,7 @@ func _speed():
 
 func _navigate(d,vert):
 	if overlay!="":
-		if overlay=="settings" and not vert:_adjust(d)
+		if overlay in ["settings","audio"] and not vert:_adjust(d)
 		else:_change_choice(d)
 	elif mode=="fight":
 		if not _can_order():return

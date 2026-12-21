@@ -11,7 +11,10 @@ uniform float bottom=-1.79;
 varying vec4 col;
 varying float alpha;
 varying float spin;
+#include "res://world/shaders/travel_projection.gdshaderinc"
 void vertex(){
+ travel_projection(PROJECTION_MATRIX,CAMERA_VISIBLE_LAYERS);
+
  vec4 k=INSTANCE_CUSTOM;
  float t=TIME*mix(.071,.139,k.b)+k.r;
  float f=fract(t);

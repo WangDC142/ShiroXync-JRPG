@@ -74,7 +74,7 @@ func build(id,style,title,h,dir=0,enemy=false):
 	ink=ShaderMaterial.new()
 	ink.shader=ACTOR
 	ink.set_shader_parameter("npc",.0 if avatar else 1.)
-	ink.set_shader_parameter("pixel_grid",59. if avatar else .0)
+	ink.set_shader_parameter("pixel_grid",.0)
 	figure.material_override=ink
 	figure.rotation.x=-.204
 	add_child(figure)
@@ -90,7 +90,7 @@ func build(id,style,title,h,dir=0,enemy=false):
 	shade.material_override.render_priority=-9
 	add_child(shade)
 	if avatar:
-		for i in 12:cloth[i]=load(BASE+"hero0_"+str(i)+".png")
+		cloth["luna"]=preload("res://world/actors/luna_idle_walk_4dir.png")
 	elif monster:
 		Beast.load_cels(cloth,species)
 		ordinary=cloth[species].get_height()
@@ -114,9 +114,16 @@ func _set_frame(step):
 	var rect=Rect2()
 	var size_y=stature
 	if avatar:
-		key=([0,4,4,8][face]+step)%12
-		tex=cloth[key]
-		size_y=stature*tex.get_height()/294.
+		# Face codes are front, left, right, back. The sheet swaps the last two.
+		var view=[0,1,3,2][face]
+		var row=view+1 if motion else 0
+		var col=step if motion else view
+		key=row*4+col
+		flip=false
+		tex=cloth["luna"]
+		rect=Rect2(col*212,row*320,212,320)
+		var dip=[2.,0.,4.,0.][step] if motion and face==2 else 0.
+		size_y=stature*320./307.*(1.-dip/306.)
 	elif monster:
 		key=Beast.patrol(species,idle_time,walk_time,motion,attentive,false)
 		tex=cloth[key]
@@ -144,19 +151,20 @@ func _set_frame(step):
 		ink.set_shader_parameter("profile",key==1 or key>=3)
 		ink.set_shader_parameter("pixel_span",rect.size*.5)
 		_shape.x*=1.68
+	if avatar:_shape.x=stature*212./307.
 	figure.mesh.size=_shape
 
-func pose(direction:Vector2,travel:float,dt:float):
+func pose(direction:Vector2,travel:float,dt:float,running:bool=false):
 	var moving=travel>.0001
 	if moving:
 		if absf(direction.x)>.68 and absf(direction.x)>=absf(direction.y)*.9:face=1 if direction.x<0 else 2
 		else:face=3 if direction.y<0 else 0
-		walk_time+=travel*2.18
+		walk_time+=dt*(9. if running else 6.) if avatar else travel*2.18
 	elif was_moving:walk_time=0.
 	was_moving=moving
 	motion=moving
 	idle_time+=dt
-	_set_frame(posmod(floori(walk_time),4) if moving else 0)
+	_set_frame(posmod(floori(walk_time+0.000001),4) if moving else 0)
 	lift=.0 if moving else .009*sin(idle_time*2.656)
 	_align()
 
@@ -195,5 +203,9 @@ func civil(dt:float,target:Vector3,chosen:bool,chatting=false):
 
 func _align():
 	var half=_shape.y*.5
+	if avatar:
+		# Align by the opaque foot line, including the rightward dip.
+		var sole=(317. if motion else 318.) if face==2 else 315.
+		half*=sole/160.-1.
 	figure.position=Vector3(0.,half*.979+lift-.01,-.202*half)
 	if monster and species in ["jelly","gargoyle"]:figure.position.y+=.061

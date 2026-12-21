@@ -67,6 +67,7 @@ def deck(g,key,nodes,width,plots):
     top=(a,height-.13,b)
     if sign in prev:
      start=prev[sign];last=start
+     g.info.setdefault('ropes',[]).append([float(start[0]),float(start[2]),float(a),float(b)])
      for k in range(1,6):
       f=k/5;end=tuple(mix(l,m,f) for l,m in zip(start,top))
       end=(end[0],end[1]-.19*sin(pi*f),end[2])
@@ -133,6 +134,34 @@ def island(g,name,x,z,a,b,h=0):
  rows=[[z+b*t,x-a*f,x+a*f] for t,f in [(-1,.54),(-.71,.9),(-.16,1.013),(.36,.98),(.74,.87),(1,.58)]]
  margin(g,name,rows,h)
 
+def outer_reeds(g,east):
+ """Staggered reed islands with open channels to both ferries."""
+ import random
+ r=random.Random(4105 if east else 4106)
+ for row in range(-79,46,9):
+  with g.group('Outer_Plumes',folder='Groves',double=True,noshadow=True):
+   for iz in range(10):
+    for ix in range(148):
+     x=-66+ix*.9+r.uniform(-.42,.42)
+     z=row+.9*iz+r.uniform(-.42,.42)
+     wave=1.65*sin(x*.33+z*.12)+1.21*cos(z*.48-x*.14)
+     if east:
+      if max(-z-21.8+wave,x-30.7-wave,-x-43+wave,z-23+wave)<0:continue
+      if z<-18 and abs(x-21.8-5.6*sin((-z-23)*.19)-.39*(-z-23))<6.8+.47*wave:continue
+      if x>25 and abs(z-2.85-2.9*sin((x-29)*.23))<3.45:continue
+      if ((x-21)/9.1)**2+((z+23)/4.4)**2<1:continue
+     else:
+      if max(-z-33+wave,abs(x)-44+wave,z-31+wave)<0:continue
+      # A tidal run behind the lookout turns back into the distant beds.
+      if z<-32 and abs(z+37.8+2.42*sin(.21*x)+.8*sin(.47*x))<1.82+.64*cos(.35*x):continue
+      if z>26 and abs(x+4.9-2.55*sin((z-21)*.31)+.24*(z-21))<3.95:continue
+     if abs(z-3.86)<2.7 and 29<(-x if east else x)<45:continue
+     mass=sin(.29*x+.21*z+sin(.39*z))+.71*cos(.49*z-.13*x)+.54*sin(.64*x-.32*z)
+     if mass<-.62 or abs(z+42+3.3*sin(.22*x))<1.55:continue
+     h=r.uniform(1.43,2.28)*(1+.12*mass)
+     color=r.choice(['f4e1b8','e7daac','fff0cd','d9dfb3'])
+     g.card('reedbed',x,W-.11,z,h*1.13,h,color,r.uniform(-.65,.65),.13,flip=r.random()<.5)
+
 def mosaic(g,walks,plots,birds,boats):
  """Soft channels in a broad reed belt break into smaller bars toward open water."""
  r=g.r;east=g.key=='estuary'
@@ -147,6 +176,11 @@ def mosaic(g,walks,plots,birds,boats):
   z,l,u=np.array(rows).T
   gap=np.minimum(gap,np.maximum.reduce([np.interp(zz,z,l)-xx,xx-np.interp(zz,z,u),z[0]-zz,zz-z[-1]]))
  for x,z,a,b in boats:gap=np.minimum(gap,(np.hypot((xx-x)/a,(zz-z)/b)-1)*2)
+ # West ferry turning basin and the southbound bend.
+ if not east:
+  bend=-4.9+2.55*np.sin((zz-21.)*.31)-.24*(zz-21.)
+  gap=np.minimum(gap,np.maximum(18.9-zz,abs(xx-bend)-3.42-.36*np.cos(zz*.93)))
+  gap=np.minimum(gap,np.hypot(xx+5.4,zz-21.6)-3.91)
  for x,z in birds:gap=np.minimum(gap,np.hypot(xx-x,zz-z)-1.31)
  shoals=[]
  for row in range(0,len(xx),8):
@@ -174,6 +208,7 @@ def mosaic(g,walks,plots,birds,boats):
     g.card('reedbed',x,W-.09,z,scale*.92,scale,color,r.uniform(-.73,.73),.11,flip=sin(.43*x+z*.21)<-.69)
     if r.random()<.34:g.card('reedbed',x+.12,W-.07,z+.11,scale*.88,scale*.92,color,1.34,.06)
     if r.random()<.027 and abs(x)<33 and abs(z)<21:shoals.append([x,z,scale])
+ outer_reeds(g,east)
  g.info['marsh']=shoals
  with g.group('White_Egrets',folder='Waterworks'):
   for x,z in birds:heron(g,x,z)
@@ -196,5 +231,6 @@ def approach(g,east):
  with g.group('Twin_Rails',folder='Quays',double=True):
   for t in [-1,1]:
    fence(g,a,z+t*1.77,b,z+t*1.77,0,.64,'rope',False)
+   g.info.setdefault('ropes',[]).append([a,z+t*1.77,b,z+t*1.77])
  gate(g,'fen' if east else 'estuary',x,0,z,'W' if east else 'E',3.39)
  return (s*36.35,z,7.25,1.88)

@@ -1,105 +1,115 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_AmberInn.res" id="1_5hhmy"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Orchard.res" id="2_v1kg8"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Bakery.res" id="3_gjjc3"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Books.res" id="4_lppug"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Harmonium.res" id="5_lfv54"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_BellTower.res" id="6_mu433"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Tower_BronzeBell.res" id="7_ql3t0"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Millhouse.res" id="8_fg542"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Gables.res" id="9_n2sp6"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Menders.res" id="10_uj0wm"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Waystation.res" id="11_1sm1a"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_00.res" id="12_wlb4p"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_01.res" id="13_td0rm"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_02.res" id="14_s85vu"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_03.res" id="15_xko8h"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_04.res" id="16_m067s"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_05.res" id="17_xu6jx"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_06.res" id="18_fgwfy"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_07.res" id="19_geuut"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_08.res" id="20_2ufeq"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_09.res" id="21_65h4i"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Mill_Axle.res" id="22_1lk0u"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Mill_Wheel.res" id="23_11x5w"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Mill_Flume.res" id="24_ky1mg"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Mill_Splash.res" id="25_rdx45"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bridges_MillArch.res" id="26_0vbtw"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bridges_Northwalk.res" id="27_v8k76"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Steps_Belltower.res" id="28_xmffv"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Steps_Orchard.res" id="29_1o582"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Steps_EastLane.res" id="30_qmlvd"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Steps_Boatmen.res" id="31_rci4k"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Terrace.res" id="32_k02fj"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Terrace_02.res" id="33_cpxgi"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Terrace_03.res" id="34_d05c6"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Terrace_04.res" id="35_cvknr"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Terrace_05.res" id="36_5i155"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Quay.res" id="37_2qd5o"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Quay_02.res" id="38_637ub"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Embankment.res" id="39_8jxp1"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Embankment_02.res" id="40_3i2wp"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Embankment_03.res" id="41_dputv"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Embankment_04.res" id="42_f3d2x"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Embankment_05.res" id="43_7kxbp"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Embankment_06.res" id="44_31yy6"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Water_Millrace.res" id="45_8oiwo"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Water_UpperWeir.res" id="46_xapdd"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Water_UpperWeirPool.res" id="47_jurlv"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Water_Harbour.res" id="48_a76ck"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Quays_Edges.res" id="49_yt5t6"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Pier_Landing.res" id="50_44kwv"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Pier_Skiff.res" id="51_2yl3n"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Pier_Supplies.res" id="52_a5mv1"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Pier_Skiff_02.res" id="53_ifabl"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Pier_Reedbanks.res" id="54_h1i0e"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Pier_SailingBanner.res" id="55_upyl1"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Market_Windfalls.res" id="56_3oi2a"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Market_Sundries.res" id="57_i2le7"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Market_Pears.res" id="58_j6lxx"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Market_Trim.res" id="59_737x0"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Market_Well.res" id="60_8xmmb"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Town_EastGate.res" id="61_k8ynb"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Treasures_millcache.res" id="62_6cssj"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Treasures_millcache_lid.res" id="63_f3nx6"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Treasures_quaycache.res" id="64_wucir"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Treasures_quaycache_lid.res" id="65_l758s"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Trees_Square.res" id="66_i20so"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Trees_Orchard.res" id="67_xmrjk"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Trees_EastBank.res" id="68_fng6t"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Trees_Churchyard.res" id="69_s7exo"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Trees_Shore.res" id="70_w80wb"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_QuayEnd.res" id="71_r4mau"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_QuayGrass.res" id="72_fny6v"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_CliffReturn.res" id="73_qkem5"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_CliffShadow.res" id="74_j0jv3"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_Orchard.res" id="75_wweul"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_WestRidge.res" id="76_qfvri"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_EastRidge.res" id="77_tx3jv"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_GateNorth.res" id="78_gt0vk"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_GateSouth.res" id="79_v0ph6"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Wayside_Orchard.res" id="80_m1o3w"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_Plaza.res" id="81_vqlbe"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_Chapel.res" id="82_30uyl"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_East.res" id="83_8oywj"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_Overlook.res" id="84_3fq62"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_Landing.res" id="85_oadt1"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_Lowland.res" id="86_7eh3a"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_OuterValley.res" id="87_dnppn"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_PilgrimRoad.res" id="88_1lkaw"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Verge_Square.res" id="89_e0utb"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Verge_Orchard.res" id="90_stj8t"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Verge_Road.res" id="91_kqwq6"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Verge_Ridge.res" id="92_dmh1g"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Trees_Skyline.res" id="93_wuugl"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Backdrop_West.res" id="94_llnyj"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Weir_Foothills.res" id="95_3urw1"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Groves_RidgeBeyond.res" id="96_rvn1l"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Backdrop_DistantRidge.res" id="97_quc34"]
-[ext_resource type="ArrayMesh" path="res://world/mesh/town/Thicket_Orchard.res" id="98_xdrek"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_AmberInn.res" id="1_1sm1a"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Orchard.res" id="2_wlb4p"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Bakery.res" id="3_td0rm"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Books.res" id="4_s85vu"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Harmonium.res" id="5_xko8h"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_BellTower.res" id="6_m067s"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Tower_BronzeBell.res" id="7_xu6jx"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Millhouse.res" id="8_fgwfy"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Gables.res" id="9_geuut"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Menders.res" id="10_2ufeq"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Waystation.res" id="11_65h4i"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_00.res" id="12_1lk0u"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_01.res" id="13_11x5w"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_02.res" id="14_ky1mg"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_03.res" id="15_rdx45"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_04.res" id="16_0vbtw"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_05.res" id="17_v8k76"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_06.res" id="18_xmffv"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_07.res" id="19_1o582"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_08.res" id="20_qmlvd"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_FarRoof_09.res" id="21_rci4k"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Houses_Watercourse.res" id="22_k02fj"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Mill_Axle.res" id="23_cpxgi"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Mill_Wheel.res" id="24_d05c6"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Mill_Flume.res" id="25_cvknr"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Mill_Splash.res" id="26_5i155"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bridges_MillArch.res" id="27_2qd5o"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bridges_Northwalk.res" id="28_637ub"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Steps_Belltower.res" id="29_8jxp1"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Steps_Orchard.res" id="30_3i2wp"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Steps_EastLane.res" id="31_dputv"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Steps_Boatmen.res" id="32_f3d2x"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Terrace.res" id="33_7kxbp"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Terrace_02.res" id="34_31yy6"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Terrace_03.res" id="35_8oiwo"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Terrace_04.res" id="36_xapdd"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Terrace_05.res" id="37_jurlv"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Quay.res" id="38_a76ck"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Quay_02.res" id="39_yt5t6"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Embankment.res" id="40_44kwv"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Embankment_02.res" id="41_2yl3n"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Embankment_03.res" id="42_a5mv1"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Embankment_04.res" id="43_ifabl"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Embankment_05.res" id="44_h1i0e"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_Embankment_06.res" id="45_upyl1"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_WestTerrace.res" id="46_3oi2a"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Walls_WestQuay.res" id="47_i2le7"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Water_Millrace.res" id="48_j6lxx"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Water_UpperWeir.res" id="49_737x0"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Water_UpperWeirPool.res" id="50_8xmmb"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Water_Harbour.res" id="51_k8ynb"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Quays_Edges.res" id="52_6cssj"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Pier_Landing.res" id="53_f3nx6"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Pier_Skiff.res" id="54_wucir"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Pier_Supplies.res" id="55_l758s"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Pier_Skiff_02.res" id="56_i20so"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Pier_Reedbanks.res" id="57_xmrjk"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Pier_SailingBanner.res" id="58_fng6t"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Market_Windfalls.res" id="59_s7exo"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Market_Sundries.res" id="60_w80wb"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Market_Pears.res" id="61_r4mau"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Market_Trim.res" id="62_fny6v"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Market_Well.res" id="63_qkem5"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Town_EastGate.res" id="64_j0jv3"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Treasures_millcache.res" id="65_wweul"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Treasures_millcache_lid.res" id="66_qfvri"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Treasures_quaycache.res" id="67_tx3jv"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Treasures_quaycache_lid.res" id="68_gt0vk"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Trees_Square.res" id="69_v0ph6"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Trees_Orchard.res" id="70_m1o3w"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Trees_EastBank.res" id="71_vqlbe"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Trees_Churchyard.res" id="72_30uyl"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Academy_Garden.res" id="73_8oywj"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Trees_Shore.res" id="74_3fq62"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_QuayEnd.res" id="75_oadt1"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_QuayGrass.res" id="76_7eh3a"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_CliffReturn.res" id="77_dnppn"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_CliffShadow.res" id="78_1lkaw"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_Orchard.res" id="79_e0utb"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_WestRidge.res" id="80_stj8t"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_EastRidge.res" id="81_kqwq6"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_GateNorth.res" id="82_dmh1g"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Bank_GateSouth.res" id="83_wuugl"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Wayside_Orchard.res" id="84_llnyj"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Academy_Woodland.res" id="85_3urw1"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Academy_Ridge.res" id="86_rvn1l"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Trees_Skyline.res" id="87_quc34"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Backdrop_West.res" id="88_xdrek"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Weir_Foothills.res" id="89_lptls"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Groves_RidgeBeyond.res" id="90_tmgia"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Backdrop_DistantRidge.res" id="91_sbcd1"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/West_Pine_Slope.res" id="92_8g0r2"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Thicket_Orchard.res" id="93_hj10w"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_SchoolCourt.res" id="94_k8trq"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_SchoolBank.res" id="95_5at0b"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_Plaza.res" id="96_tvygx"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_Chapel.res" id="97_sdthx"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_East.res" id="98_rssdt"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_Overlook.res" id="99_j0cp2"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_Landing.res" id="100_5k5qj"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_Lowland.res" id="101_q3jsc"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_OuterValley.res" id="102_b4dgo"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_PilgrimRoad.res" id="103_thesj"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Land_WestWood.res" id="104_ga3aq"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Verge_Square.res" id="105_op28p"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Verge_Orchard.res" id="106_esx22"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Verge_Road.res" id="107_i0faw"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/town/Verge_Ridge.res" id="108_65cio"]
 
-[node name="Town" type="Node3D" unique_id=850242662]
+[node name="Town" type="Node3D" unique_id=1467692705]
 metadata/architecture_style = {
 "builders": ["cottage", "tower", "wheel", "arch_bridge"],
 "family": "river_valley_timber",
@@ -114,126 +124,131 @@ metadata/architecture_style = {
 }
 metadata/architecture_family = "river_valley_timber"
 
-[node name="Houses" type="Node3D" parent="." unique_id=754255510]
+[node name="Houses" type="Node3D" parent="." unique_id=1999915657]
 
-[node name="Houses_AmberInn" type="MeshInstance3D" parent="Houses" unique_id=184621958]
+[node name="Houses_AmberInn" type="MeshInstance3D" parent="Houses" unique_id=1014684280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.02, 0.01, -2.477)
 cast_shadow = 2
-mesh = ExtResource("1_5hhmy")
+mesh = ExtResource("1_1sm1a")
 
-[node name="Houses_Orchard" type="MeshInstance3D" parent="Houses" unique_id=66945775]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.85, 0.013, -0.871)
+[node name="Houses_Orchard" type="MeshInstance3D" parent="Houses" unique_id=695892259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.85, 0.013, -0.415)
 cast_shadow = 2
-mesh = ExtResource("2_v1kg8")
+mesh = ExtResource("2_wlb4p")
 
-[node name="Houses_Bakery" type="MeshInstance3D" parent="Houses" unique_id=1912663218]
+[node name="Houses_Bakery" type="MeshInstance3D" parent="Houses" unique_id=1661989040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.327, 1.69, -11.148)
 cast_shadow = 2
-mesh = ExtResource("3_gjjc3")
+mesh = ExtResource("3_td0rm")
 
-[node name="Houses_Books" type="MeshInstance3D" parent="Houses" unique_id=516147320]
+[node name="Houses_Books" type="MeshInstance3D" parent="Houses" unique_id=1946846753]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.977, 1.69, -13.81)
 cast_shadow = 2
-mesh = ExtResource("4_lppug")
+mesh = ExtResource("4_s85vu")
 
-[node name="Houses_Harmonium" type="MeshInstance3D" parent="Houses" unique_id=2050170491]
+[node name="Houses_Harmonium" type="MeshInstance3D" parent="Houses" unique_id=1912019599]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.87, 1.69, -12.41)
 cast_shadow = 2
-mesh = ExtResource("5_lfv54")
+mesh = ExtResource("5_xko8h")
 
-[node name="Houses_BellTower" type="MeshInstance3D" parent="Houses" unique_id=900343327]
+[node name="Houses_BellTower" type="MeshInstance3D" parent="Houses" unique_id=5374873]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.71, 1.69, -11.52)
 cast_shadow = 2
-mesh = ExtResource("6_mu433")
+mesh = ExtResource("6_m067s")
 
-[node name="Tower_BronzeBell" type="MeshInstance3D" parent="Houses" unique_id=157860281]
+[node name="Tower_BronzeBell" type="MeshInstance3D" parent="Houses" unique_id=135900252]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.73622, 9.57, -10.91056)
-mesh = ExtResource("7_ql3t0")
+mesh = ExtResource("7_xu6jx")
 metadata/action = "towerbell"
 metadata/params = {
 "folder": "Houses"
 }
 
-[node name="Houses_Millhouse" type="MeshInstance3D" parent="Houses" unique_id=15361078]
+[node name="Houses_Millhouse" type="MeshInstance3D" parent="Houses" unique_id=1146342812]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.66, 0.01, -2.981)
 cast_shadow = 2
-mesh = ExtResource("8_fg542")
+mesh = ExtResource("8_fgwfy")
 
-[node name="Houses_Gables" type="MeshInstance3D" parent="Houses" unique_id=723505324]
+[node name="Houses_Gables" type="MeshInstance3D" parent="Houses" unique_id=181306242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, 1.69, -12.79)
 cast_shadow = 2
-mesh = ExtResource("9_n2sp6")
+mesh = ExtResource("9_geuut")
 
-[node name="Houses_Menders" type="MeshInstance3D" parent="Houses" unique_id=901365798]
+[node name="Houses_Menders" type="MeshInstance3D" parent="Houses" unique_id=1882891716]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.68, 1.69, -11.71)
 cast_shadow = 2
-mesh = ExtResource("10_uj0wm")
+mesh = ExtResource("10_2ufeq")
 
-[node name="Houses_Waystation" type="MeshInstance3D" parent="Houses" unique_id=696799874]
+[node name="Houses_Waystation" type="MeshInstance3D" parent="Houses" unique_id=855607493]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.77, 0.012, -1.138)
 cast_shadow = 2
-mesh = ExtResource("11_1sm1a")
+mesh = ExtResource("11_65h4i")
 
-[node name="Houses_FarRoof_00" type="MeshInstance3D" parent="Houses" unique_id=1212800533]
+[node name="Houses_FarRoof_00" type="MeshInstance3D" parent="Houses" unique_id=88936393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.48, 1.69, -10.86)
 cast_shadow = 2
-mesh = ExtResource("12_wlb4p")
+mesh = ExtResource("12_1lk0u")
 
-[node name="Houses_FarRoof_01" type="MeshInstance3D" parent="Houses" unique_id=597292884]
+[node name="Houses_FarRoof_01" type="MeshInstance3D" parent="Houses" unique_id=1035368285]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 3.18, -20)
 cast_shadow = 2
-mesh = ExtResource("13_td0rm")
+mesh = ExtResource("13_11x5w")
 
-[node name="Houses_FarRoof_02" type="MeshInstance3D" parent="Houses" unique_id=1017428598]
+[node name="Houses_FarRoof_02" type="MeshInstance3D" parent="Houses" unique_id=212553911]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.13, 3.08, -18.41)
 cast_shadow = 2
-mesh = ExtResource("14_s85vu")
+mesh = ExtResource("14_ky1mg")
 
-[node name="Houses_FarRoof_03" type="MeshInstance3D" parent="Houses" unique_id=1512509198]
+[node name="Houses_FarRoof_03" type="MeshInstance3D" parent="Houses" unique_id=1861711179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.46, -21.5)
 cast_shadow = 2
-mesh = ExtResource("15_xko8h")
+mesh = ExtResource("15_rdx45")
 
-[node name="Houses_FarRoof_04" type="MeshInstance3D" parent="Houses" unique_id=554234160]
+[node name="Houses_FarRoof_04" type="MeshInstance3D" parent="Houses" unique_id=1047551714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3, 3.01, -20)
 cast_shadow = 2
-mesh = ExtResource("16_m067s")
+mesh = ExtResource("16_0vbtw")
 
-[node name="Houses_FarRoof_05" type="MeshInstance3D" parent="Houses" unique_id=960434785]
+[node name="Houses_FarRoof_05" type="MeshInstance3D" parent="Houses" unique_id=254809108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.81, 3.41, -18)
 cast_shadow = 2
-mesh = ExtResource("17_xu6jx")
+mesh = ExtResource("17_v8k76")
 
-[node name="Houses_FarRoof_06" type="MeshInstance3D" parent="Houses" unique_id=1166307636]
+[node name="Houses_FarRoof_06" type="MeshInstance3D" parent="Houses" unique_id=1737388833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.4, 2.74, -14.5)
 cast_shadow = 2
-mesh = ExtResource("18_fgwfy")
+mesh = ExtResource("18_xmffv")
 
-[node name="Houses_FarRoof_07" type="MeshInstance3D" parent="Houses" unique_id=2022953141]
+[node name="Houses_FarRoof_07" type="MeshInstance3D" parent="Houses" unique_id=1511703985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.96, 1.7, -9.33)
 cast_shadow = 2
-mesh = ExtResource("19_geuut")
+mesh = ExtResource("19_1o582")
 
-[node name="Houses_FarRoof_08" type="MeshInstance3D" parent="Houses" unique_id=363927172]
+[node name="Houses_FarRoof_08" type="MeshInstance3D" parent="Houses" unique_id=1514851381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.6, 1.69, -4.58)
 cast_shadow = 2
-mesh = ExtResource("20_2ufeq")
+mesh = ExtResource("20_qmlvd")
 
-[node name="Houses_FarRoof_09" type="MeshInstance3D" parent="Houses" unique_id=2093539392]
+[node name="Houses_FarRoof_09" type="MeshInstance3D" parent="Houses" unique_id=1200813010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.25, 1.69, -12.04)
 cast_shadow = 2
-mesh = ExtResource("21_65h4i")
+mesh = ExtResource("21_rci4k")
 
-[node name="Waterworks" type="Node3D" parent="." unique_id=1474241644]
+[node name="Houses_Watercourse" type="MeshInstance3D" parent="Houses" unique_id=1238561344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.55, 0, -0.81)
+cast_shadow = 2
+mesh = ExtResource("22_k02fj")
 
-[node name="Mill_Axle" type="MeshInstance3D" parent="Waterworks" unique_id=1858439783]
+[node name="Waterworks" type="Node3D" parent="." unique_id=1436023423]
+
+[node name="Mill_Axle" type="MeshInstance3D" parent="Waterworks" unique_id=1508263586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.631, 0.455, -1.901)
-mesh = ExtResource("22_1lk0u")
+mesh = ExtResource("23_cpxgi")
 
-[node name="Mill_Wheel" type="MeshInstance3D" parent="Waterworks" unique_id=775021248]
+[node name="Mill_Wheel" type="MeshInstance3D" parent="Waterworks" unique_id=603674243]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.631, 0.455, -1.901)
 cast_shadow = 2
-mesh = ExtResource("23_11x5w")
+mesh = ExtResource("24_d05c6")
 metadata/action = "wheel"
 metadata/params = {
 "axis": [-0.32782, 0.0, 0.94474],
@@ -242,418 +257,461 @@ metadata/params = {
 "speed": -0.275
 }
 
-[node name="Mill_Flume" type="MeshInstance3D" parent="Waterworks" unique_id=1160062636]
+[node name="Mill_Flume" type="MeshInstance3D" parent="Waterworks" unique_id=884471608]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.3, -2.36)
-mesh = ExtResource("24_ky1mg")
+mesh = ExtResource("25_cvknr")
 
-[node name="Mill_Splash" type="MeshInstance3D" parent="Waterworks" unique_id=777380531]
+[node name="Mill_Splash" type="MeshInstance3D" parent="Waterworks" unique_id=779619411]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.18, 0, -4.04)
 layers = 2
 cast_shadow = 0
-mesh = ExtResource("25_rdx45")
+mesh = ExtResource("26_5i155")
 metadata/action = "cascade"
 metadata/params = {
 "folder": "Waterworks"
 }
 
-[node name="Bridges" type="Node3D" parent="." unique_id=2091587996]
+[node name="Bridges" type="Node3D" parent="." unique_id=300340081]
 
-[node name="Bridges_MillArch" type="MeshInstance3D" parent="Bridges" unique_id=1734061228]
+[node name="Bridges_MillArch" type="MeshInstance3D" parent="Bridges" unique_id=1978417985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.605, 0.003, 3.92)
 cast_shadow = 2
-mesh = ExtResource("26_0vbtw")
+mesh = ExtResource("27_2qd5o")
 
-[node name="Bridges_Northwalk" type="MeshInstance3D" parent="Bridges" unique_id=590808722]
+[node name="Bridges_Northwalk" type="MeshInstance3D" parent="Bridges" unique_id=1024640191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.605, 1.69, -8.1)
 cast_shadow = 2
-mesh = ExtResource("27_v8k76")
+mesh = ExtResource("28_637ub")
 
-[node name="Stairs" type="Node3D" parent="." unique_id=1379654695]
+[node name="Stairs" type="Node3D" parent="." unique_id=1480658726]
 
-[node name="Steps_Belltower" type="MeshInstance3D" parent="Stairs" unique_id=1131834812]
+[node name="Steps_Belltower" type="MeshInstance3D" parent="Stairs" unique_id=1658161637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.18, 0, 1.087)
-mesh = ExtResource("28_xmffv")
+mesh = ExtResource("29_8jxp1")
 
-[node name="Steps_Orchard" type="MeshInstance3D" parent="Stairs" unique_id=863820992]
+[node name="Steps_Orchard" type="MeshInstance3D" parent="Stairs" unique_id=67746065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.419, 0, 0.73)
-mesh = ExtResource("29_1o582")
+mesh = ExtResource("30_3i2wp")
 
-[node name="Steps_EastLane" type="MeshInstance3D" parent="Stairs" unique_id=447375412]
+[node name="Steps_EastLane" type="MeshInstance3D" parent="Stairs" unique_id=1561285878]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.12, 0, 0.871)
-mesh = ExtResource("30_qmlvd")
+mesh = ExtResource("31_dputv")
 
-[node name="Steps_Boatmen" type="MeshInstance3D" parent="Stairs" unique_id=1649147554]
+[node name="Steps_Boatmen" type="MeshInstance3D" parent="Stairs" unique_id=75638590]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.531, -0.99, 12.009)
-mesh = ExtResource("31_rci4k")
+mesh = ExtResource("32_f3d2x")
 
-[node name="Retaining" type="Node3D" parent="." unique_id=9801336]
+[node name="Retaining" type="Node3D" parent="." unique_id=2009178099]
 
-[node name="Walls_Terrace" type="MeshInstance3D" parent="Retaining" unique_id=1399427967]
+[node name="Walls_Terrace" type="MeshInstance3D" parent="Retaining" unique_id=477530049]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.99, 1.69, -3.52)
-mesh = ExtResource("32_k02fj")
+mesh = ExtResource("33_7kxbp")
 
-[node name="Walls_Terrace_02" type="MeshInstance3D" parent="Retaining" unique_id=1515512695]
+[node name="Walls_Terrace_02" type="MeshInstance3D" parent="Retaining" unique_id=1521393854]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.95, 1.69, -3.52)
-mesh = ExtResource("33_cpxgi")
+mesh = ExtResource("34_31yy6")
 
-[node name="Walls_Terrace_03" type="MeshInstance3D" parent="Retaining" unique_id=1660263147]
+[node name="Walls_Terrace_03" type="MeshInstance3D" parent="Retaining" unique_id=798444052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.001, 1.69, -3.52)
-mesh = ExtResource("34_d05c6")
+mesh = ExtResource("35_8oiwo")
 
-[node name="Walls_Terrace_04" type="MeshInstance3D" parent="Retaining" unique_id=597238564]
+[node name="Walls_Terrace_04" type="MeshInstance3D" parent="Retaining" unique_id=1448255800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.21, 1.69, -3.52)
-mesh = ExtResource("35_cvknr")
+mesh = ExtResource("36_xapdd")
 
-[node name="Walls_Terrace_05" type="MeshInstance3D" parent="Retaining" unique_id=217598258]
+[node name="Walls_Terrace_05" type="MeshInstance3D" parent="Retaining" unique_id=140912951]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.38, 1.69, -3.52)
-mesh = ExtResource("36_5i155")
+mesh = ExtResource("37_jurlv")
 
-[node name="Walls_Quay" type="MeshInstance3D" parent="Retaining" unique_id=491194394]
+[node name="Walls_Quay" type="MeshInstance3D" parent="Retaining" unique_id=77102685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.571, 0, 9.443)
-mesh = ExtResource("37_2qd5o")
+mesh = ExtResource("38_a76ck")
 
-[node name="Walls_Quay_02" type="MeshInstance3D" parent="Retaining" unique_id=143981977]
+[node name="Walls_Quay_02" type="MeshInstance3D" parent="Retaining" unique_id=2119420640]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.176, 0, 9.443)
-mesh = ExtResource("38_637ub")
+mesh = ExtResource("39_yt5t6")
 
-[node name="Walls_Embankment" type="MeshInstance3D" parent="Retaining" unique_id=1150220011]
+[node name="Walls_Embankment" type="MeshInstance3D" parent="Retaining" unique_id=1116885861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28, 1.69, -15.76)
-mesh = ExtResource("39_8jxp1")
+mesh = ExtResource("40_44kwv")
 
-[node name="Walls_Embankment_02" type="MeshInstance3D" parent="Retaining" unique_id=1032048039]
+[node name="Walls_Embankment_02" type="MeshInstance3D" parent="Retaining" unique_id=1065792690]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28, 0, 2.9575)
-mesh = ExtResource("40_3i2wp")
+mesh = ExtResource("41_2yl3n")
 
-[node name="Walls_Embankment_03" type="MeshInstance3D" parent="Retaining" unique_id=109281347]
+[node name="Walls_Embankment_03" type="MeshInstance3D" parent="Retaining" unique_id=602357260]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28, -0.99, 11.6675)
-mesh = ExtResource("41_dputv")
+mesh = ExtResource("42_a5mv1")
 
-[node name="Walls_Embankment_04" type="MeshInstance3D" parent="Retaining" unique_id=132715028]
+[node name="Walls_Embankment_04" type="MeshInstance3D" parent="Retaining" unique_id=1237706894]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.93, 1.69, -15.76)
-mesh = ExtResource("42_f3d2x")
+mesh = ExtResource("43_ifabl")
 
-[node name="Walls_Embankment_05" type="MeshInstance3D" parent="Retaining" unique_id=594921745]
+[node name="Walls_Embankment_05" type="MeshInstance3D" parent="Retaining" unique_id=704732075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.93, 0, 2.9575)
-mesh = ExtResource("43_7kxbp")
+mesh = ExtResource("44_h1i0e")
 
-[node name="Walls_Embankment_06" type="MeshInstance3D" parent="Retaining" unique_id=911605233]
+[node name="Walls_Embankment_06" type="MeshInstance3D" parent="Retaining" unique_id=732333491]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.93, 0, 20.7175)
-mesh = ExtResource("44_31yy6")
+mesh = ExtResource("45_upyl1")
 
-[node name="Water" type="Node3D" parent="." unique_id=158991915]
+[node name="Walls_WestTerrace" type="MeshInstance3D" parent="Retaining" unique_id=2122733660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.5, 1.69, -3.52)
+mesh = ExtResource("46_3oi2a")
 
-[node name="Water_Millrace" type="MeshInstance3D" parent="Water" unique_id=191979403]
+[node name="Walls_WestQuay" type="MeshInstance3D" parent="Retaining" unique_id=328018299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0, 9.443)
+mesh = ExtResource("47_i2le7")
+
+[node name="Water" type="Node3D" parent="." unique_id=44953223]
+
+[node name="Water_Millrace" type="MeshInstance3D" parent="Water" unique_id=1396370571]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.605, -1.79, 2)
 layers = 2
 cast_shadow = 0
-mesh = ExtResource("45_8oiwo")
+mesh = ExtResource("48_j6lxx")
 metadata/action = "water"
 metadata/params = {
 "folder": "Water"
 }
 
-[node name="Water_UpperWeir" type="MeshInstance3D" parent="Water" unique_id=640503552]
+[node name="Water_UpperWeir" type="MeshInstance3D" parent="Water" unique_id=760251898]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.335, -1.761, -21.59)
 layers = 2
 cast_shadow = 0
-mesh = ExtResource("46_xapdd")
+mesh = ExtResource("49_737x0")
 metadata/action = "cascade"
 metadata/params = {
 "folder": "Water"
 }
 
-[node name="Water_UpperWeirPool" type="MeshInstance3D" parent="Water" unique_id=1391800977]
+[node name="Water_UpperWeirPool" type="MeshInstance3D" parent="Water" unique_id=459036844]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.14, 0.7, -22)
 layers = 2
 cast_shadow = 0
-mesh = ExtResource("47_jurlv")
+mesh = ExtResource("50_8xmmb")
 metadata/action = "water"
 metadata/params = {
 "folder": "Water"
 }
 
-[node name="Water_Harbour" type="MeshInstance3D" parent="Water" unique_id=913731846]
+[node name="Water_Harbour" type="MeshInstance3D" parent="Water" unique_id=120742723]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.97, -1.798, 25.853)
 layers = 2
 cast_shadow = 0
-mesh = ExtResource("48_a76ck")
+mesh = ExtResource("51_k8ynb")
 metadata/action = "water"
 metadata/params = {
 "folder": "Water"
 }
 
-[node name="Quays" type="Node3D" parent="." unique_id=134691646]
+[node name="Quays" type="Node3D" parent="." unique_id=58783394]
 
-[node name="Quays_Edges" type="MeshInstance3D" parent="Quays" unique_id=649681071]
+[node name="Quays_Edges" type="MeshInstance3D" parent="Quays" unique_id=1200836127]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 3)
-mesh = ExtResource("49_yt5t6")
+mesh = ExtResource("52_6cssj")
 
-[node name="Pier_Landing" type="MeshInstance3D" parent="Quays" unique_id=1764546813]
+[node name="Pier_Landing" type="MeshInstance3D" parent="Quays" unique_id=193221581]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.415, -0.99, 13.371)
-mesh = ExtResource("50_44kwv")
+mesh = ExtResource("53_f3nx6")
 
-[node name="Pier_Skiff" type="MeshInstance3D" parent="Quays" unique_id=1326743440]
+[node name="Pier_Skiff" type="MeshInstance3D" parent="Quays" unique_id=934975776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, -1.745, 12.977)
-mesh = ExtResource("51_2yl3n")
+mesh = ExtResource("54_wucir")
 metadata/action = "boat"
 metadata/params = {
 "folder": "Quays"
 }
 
-[node name="Pier_Supplies" type="MeshInstance3D" parent="Quays" unique_id=285143622]
+[node name="Pier_Supplies" type="MeshInstance3D" parent="Quays" unique_id=1200821907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.99, 13)
-mesh = ExtResource("52_a5mv1")
+mesh = ExtResource("55_l758s")
 
-[node name="Pier_Skiff_02" type="MeshInstance3D" parent="Quays" unique_id=1015483464]
+[node name="Pier_Skiff_02" type="MeshInstance3D" parent="Quays" unique_id=142752223]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.254, -1.746, 16.324)
-mesh = ExtResource("53_ifabl")
+mesh = ExtResource("56_i20so")
 metadata/action = "boat"
 metadata/params = {
 "folder": "Quays"
 }
 
-[node name="Pier_Reedbanks" type="MeshInstance3D" parent="Quays" unique_id=829911326]
+[node name="Pier_Reedbanks" type="MeshInstance3D" parent="Quays" unique_id=562462441]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -1.68, 16)
 cast_shadow = 2
-mesh = ExtResource("54_h1i0e")
+mesh = ExtResource("57_xmrjk")
 
-[node name="Pier_SailingBanner" type="MeshInstance3D" parent="Quays" unique_id=1149903890]
-mesh = ExtResource("55_upyl1")
+[node name="Pier_SailingBanner" type="MeshInstance3D" parent="Quays" unique_id=1395933801]
+mesh = ExtResource("58_fng6t")
 
-[node name="Market" type="Node3D" parent="." unique_id=708485298]
+[node name="Market" type="Node3D" parent="." unique_id=907373473]
 
-[node name="Market_Windfalls" type="MeshInstance3D" parent="Market" unique_id=106075426]
+[node name="Market_Windfalls" type="MeshInstance3D" parent="Market" unique_id=933388849]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.416, 0, 1.376)
 cast_shadow = 2
-mesh = ExtResource("56_3oi2a")
+mesh = ExtResource("59_s7exo")
 
-[node name="Market_Sundries" type="MeshInstance3D" parent="Market" unique_id=1491620225]
+[node name="Market_Sundries" type="MeshInstance3D" parent="Market" unique_id=340500984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.243, 0.005, 1.23)
 cast_shadow = 2
-mesh = ExtResource("57_i2le7")
+mesh = ExtResource("60_w80wb")
 
-[node name="Market_Pears" type="MeshInstance3D" parent="Market" unique_id=1035420463]
+[node name="Market_Pears" type="MeshInstance3D" parent="Market" unique_id=1105936956]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.298, 1.69, -4.985)
 cast_shadow = 2
-mesh = ExtResource("58_j6lxx")
+mesh = ExtResource("61_r4mau")
 
-[node name="Market_Trim" type="MeshInstance3D" parent="Market" unique_id=1021234109]
+[node name="Market_Trim" type="MeshInstance3D" parent="Market" unique_id=1800744450]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2, -1)
 cast_shadow = 2
-mesh = ExtResource("59_737x0")
+mesh = ExtResource("62_fny6v")
 
-[node name="Market_Well" type="MeshInstance3D" parent="Market" unique_id=2013086634]
+[node name="Market_Well" type="MeshInstance3D" parent="Market" unique_id=1805783614]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.635, 0, 6.946)
-mesh = ExtResource("60_8xmmb")
+mesh = ExtResource("63_qkem5")
 
-[node name="Buildings" type="Node3D" parent="." unique_id=100807774]
+[node name="Buildings" type="Node3D" parent="." unique_id=1635094794]
 
-[node name="Town_EastGate" type="MeshInstance3D" parent="Buildings" unique_id=1699504402]
+[node name="Town_EastGate" type="MeshInstance3D" parent="Buildings" unique_id=578017186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.65, 0, 3.87)
-mesh = ExtResource("61_k8ynb")
+mesh = ExtResource("64_j0jv3")
 
-[node name="Treasures" type="Node3D" parent="." unique_id=1695439306]
+[node name="Treasures" type="Node3D" parent="." unique_id=1628401184]
 
-[node name="Treasures_millcache" type="MeshInstance3D" parent="Treasures" unique_id=334603006]
+[node name="Treasures_millcache" type="MeshInstance3D" parent="Treasures" unique_id=1774263253]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.637, 1.69, -9.061)
-mesh = ExtResource("62_6cssj")
+mesh = ExtResource("65_wweul")
 metadata/action = "chest"
 metadata/params = {
 "folder": "Treasures",
 "tag": "millcache"
 }
 
-[node name="Treasures_millcache_lid" type="MeshInstance3D" parent="Treasures" unique_id=557338227]
+[node name="Treasures_millcache_lid" type="MeshInstance3D" parent="Treasures" unique_id=1256778061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.68129, 2.238, -9.41927)
-mesh = ExtResource("63_f3nx6")
+mesh = ExtResource("66_qfvri")
 metadata/action = "lid"
 metadata/params = {
 "folder": "Treasures",
 "tag": "millcache"
 }
 
-[node name="Treasures_quaycache" type="MeshInstance3D" parent="Treasures" unique_id=861207349]
+[node name="Treasures_quaycache" type="MeshInstance3D" parent="Treasures" unique_id=1497869749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.91, -0.99, 10.314)
-mesh = ExtResource("64_wucir")
+mesh = ExtResource("67_tx3jv")
 metadata/action = "chest"
 metadata/params = {
 "folder": "Treasures",
 "tag": "quaycache"
 }
 
-[node name="Treasures_quaycache_lid" type="MeshInstance3D" parent="Treasures" unique_id=1409196291]
+[node name="Treasures_quaycache_lid" type="MeshInstance3D" parent="Treasures" unique_id=321633763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.85106, -0.442, 9.95784)
-mesh = ExtResource("65_l758s")
+mesh = ExtResource("68_gt0vk")
 metadata/action = "lid"
 metadata/params = {
 "folder": "Treasures",
 "tag": "quaycache"
 }
 
-[node name="Groves" type="Node3D" parent="." unique_id=2123422091]
+[node name="Groves" type="Node3D" parent="." unique_id=1213071573]
 
-[node name="Trees_Square" type="MeshInstance3D" parent="Groves" unique_id=402502288]
+[node name="Trees_Square" type="MeshInstance3D" parent="Groves" unique_id=656901040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.351, 0, -1.47)
 cast_shadow = 2
-mesh = ExtResource("66_i20so")
+mesh = ExtResource("69_v0ph6")
 
-[node name="Trees_Orchard" type="MeshInstance3D" parent="Groves" unique_id=910022648]
+[node name="Trees_Orchard" type="MeshInstance3D" parent="Groves" unique_id=1561633550]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.89, 0, 7.84)
 cast_shadow = 2
-mesh = ExtResource("67_xmrjk")
+mesh = ExtResource("70_m1o3w")
 
-[node name="Trees_EastBank" type="MeshInstance3D" parent="Groves" unique_id=1527253956]
+[node name="Trees_EastBank" type="MeshInstance3D" parent="Groves" unique_id=871803470]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.428, 0, 8.17)
 cast_shadow = 2
-mesh = ExtResource("68_fng6t")
+mesh = ExtResource("71_vqlbe")
 
-[node name="Trees_Churchyard" type="MeshInstance3D" parent="Groves" unique_id=1745486411]
+[node name="Trees_Churchyard" type="MeshInstance3D" parent="Groves" unique_id=362311570]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.69, -9)
 cast_shadow = 2
-mesh = ExtResource("69_s7exo")
+mesh = ExtResource("72_30uyl")
 
-[node name="Trees_Shore" type="MeshInstance3D" parent="Groves" unique_id=187222410]
+[node name="Academy_Garden" type="MeshInstance3D" parent="Groves" unique_id=1965702052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.55, 0, 4.6)
+cast_shadow = 2
+mesh = ExtResource("73_8oywj")
+
+[node name="Trees_Shore" type="MeshInstance3D" parent="Groves" unique_id=966235319]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.79, 13)
 cast_shadow = 2
-mesh = ExtResource("70_w80wb")
+mesh = ExtResource("74_3fq62")
 
-[node name="Bank_QuayEnd" type="MeshInstance3D" parent="Groves" unique_id=1383022928]
+[node name="Bank_QuayEnd" type="MeshInstance3D" parent="Groves" unique_id=1923516249]
 cast_shadow = 2
-mesh = ExtResource("71_r4mau")
+mesh = ExtResource("75_oadt1")
 
-[node name="Bank_QuayGrass" type="MeshInstance3D" parent="Groves" unique_id=1424941195]
+[node name="Bank_QuayGrass" type="MeshInstance3D" parent="Groves" unique_id=1353906633]
 cast_shadow = 2
-mesh = ExtResource("72_fny6v")
+mesh = ExtResource("76_7eh3a")
 
-[node name="Bank_CliffReturn" type="MeshInstance3D" parent="Groves" unique_id=643264857]
+[node name="Bank_CliffReturn" type="MeshInstance3D" parent="Groves" unique_id=2125558276]
 cast_shadow = 2
-mesh = ExtResource("73_qkem5")
+mesh = ExtResource("77_dnppn")
 
-[node name="Bank_CliffShadow" type="MeshInstance3D" parent="Groves" unique_id=705454639]
+[node name="Bank_CliffShadow" type="MeshInstance3D" parent="Groves" unique_id=522461398]
 cast_shadow = 2
-mesh = ExtResource("74_j0jv3")
+mesh = ExtResource("78_1lkaw")
 
-[node name="Bank_Orchard" type="MeshInstance3D" parent="Groves" unique_id=896855374]
+[node name="Bank_Orchard" type="MeshInstance3D" parent="Groves" unique_id=1413036299]
 cast_shadow = 2
-mesh = ExtResource("75_wweul")
+mesh = ExtResource("79_e0utb")
 
-[node name="Bank_WestRidge" type="MeshInstance3D" parent="Groves" unique_id=1248445648]
+[node name="Bank_WestRidge" type="MeshInstance3D" parent="Groves" unique_id=1548636093]
 cast_shadow = 2
-mesh = ExtResource("76_qfvri")
+mesh = ExtResource("80_stj8t")
 
-[node name="Bank_EastRidge" type="MeshInstance3D" parent="Groves" unique_id=1170287674]
+[node name="Bank_EastRidge" type="MeshInstance3D" parent="Groves" unique_id=1720729443]
 cast_shadow = 2
-mesh = ExtResource("77_tx3jv")
+mesh = ExtResource("81_kqwq6")
 
-[node name="Bank_GateNorth" type="MeshInstance3D" parent="Groves" unique_id=2093908987]
+[node name="Bank_GateNorth" type="MeshInstance3D" parent="Groves" unique_id=1196881338]
 cast_shadow = 2
-mesh = ExtResource("78_gt0vk")
+mesh = ExtResource("82_dmh1g")
 
-[node name="Bank_GateSouth" type="MeshInstance3D" parent="Groves" unique_id=866759918]
+[node name="Bank_GateSouth" type="MeshInstance3D" parent="Groves" unique_id=289715599]
 cast_shadow = 2
-mesh = ExtResource("79_v0ph6")
+mesh = ExtResource("83_wuugl")
 
-[node name="Wayside_Orchard" type="MeshInstance3D" parent="Groves" unique_id=2085550515]
+[node name="Wayside_Orchard" type="MeshInstance3D" parent="Groves" unique_id=1637215135]
 cast_shadow = 2
-mesh = ExtResource("80_m1o3w")
+mesh = ExtResource("84_llnyj")
 
-[node name="Terrain" type="Node3D" parent="." unique_id=1078801174]
+[node name="Academy_Woodland" type="MeshInstance3D" parent="Groves" unique_id=75041448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, -1, 15)
+cast_shadow = 2
+mesh = ExtResource("85_3urw1")
 
-[node name="Land_Plaza" type="MeshInstance3D" parent="Terrain" unique_id=791647869]
+[node name="Horizon" type="Node3D" parent="." unique_id=1179611375]
+
+[node name="Academy_Ridge" type="MeshInstance3D" parent="Horizon" unique_id=1400244128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 1, -9)
+cast_shadow = 2
+mesh = ExtResource("86_rvn1l")
+
+[node name="Trees_Skyline" type="MeshInstance3D" parent="Horizon" unique_id=1415922796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.69, -17)
+cast_shadow = 0
+mesh = ExtResource("87_quc34")
+
+[node name="Backdrop_West" type="MeshInstance3D" parent="Horizon" unique_id=1100762200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.4, -29)
+cast_shadow = 0
+mesh = ExtResource("88_xdrek")
+
+[node name="Weir_Foothills" type="MeshInstance3D" parent="Horizon" unique_id=1123304877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.61, 0.17, -21)
+cast_shadow = 2
+mesh = ExtResource("89_lptls")
+
+[node name="Groves_RidgeBeyond" type="MeshInstance3D" parent="Horizon" unique_id=317672291]
+cast_shadow = 0
+mesh = ExtResource("90_tmgia")
+
+[node name="Backdrop_DistantRidge" type="MeshInstance3D" parent="Horizon" unique_id=2021335262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -51)
+cast_shadow = 0
+mesh = ExtResource("91_sbcd1")
+
+[node name="West_Pine_Slope" type="MeshInstance3D" parent="Horizon" unique_id=2060725424]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51, 1, 4)
+cast_shadow = 2
+mesh = ExtResource("92_8g0r2")
+
+[node name="Thicket_Orchard" type="MeshInstance3D" parent="Horizon" unique_id=1616213145]
+cast_shadow = 2
+mesh = ExtResource("93_hj10w")
+
+[node name="Terrain" type="Node3D" parent="." unique_id=1483791285]
+
+[node name="Land_SchoolCourt" type="MeshInstance3D" parent="Terrain" unique_id=1588606078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 0, 2.95)
+cast_shadow = 0
+mesh = ExtResource("94_k8trq")
+
+[node name="Land_SchoolBank" type="MeshInstance3D" parent="Terrain" unique_id=1597666696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.5, 1.69, -12.76)
+cast_shadow = 0
+mesh = ExtResource("95_5at0b")
+
+[node name="Land_Plaza" type="MeshInstance3D" parent="Terrain" unique_id=2117588611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.86, 0, 2.95)
 cast_shadow = 0
-mesh = ExtResource("81_vqlbe")
+mesh = ExtResource("96_tvygx")
 
-[node name="Land_Chapel" type="MeshInstance3D" parent="Terrain" unique_id=1566626774]
+[node name="Land_Chapel" type="MeshInstance3D" parent="Terrain" unique_id=194099178]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.36, 1.69, -12.76)
 cast_shadow = 0
-mesh = ExtResource("82_30uyl")
+mesh = ExtResource("97_sdthx")
 
-[node name="Land_East" type="MeshInstance3D" parent="Terrain" unique_id=302228902]
+[node name="Land_East" type="MeshInstance3D" parent="Terrain" unique_id=259051804]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.965, 0, 3.95)
 cast_shadow = 0
-mesh = ExtResource("83_8oywj")
+mesh = ExtResource("98_rssdt")
 
-[node name="Land_Overlook" type="MeshInstance3D" parent="Terrain" unique_id=1039656607]
+[node name="Land_Overlook" type="MeshInstance3D" parent="Terrain" unique_id=2098562793]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.465, 1.69, -12.26)
 cast_shadow = 0
-mesh = ExtResource("84_3fq62")
+mesh = ExtResource("99_j0cp2")
 
-[node name="Land_Landing" type="MeshInstance3D" parent="Terrain" unique_id=1440571182]
+[node name="Land_Landing" type="MeshInstance3D" parent="Terrain" unique_id=2107258900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.86, -1.004, 11.69)
 cast_shadow = 0
-mesh = ExtResource("85_oadt1")
+mesh = ExtResource("100_5k5qj")
 
-[node name="Land_Lowland" type="MeshInstance3D" parent="Terrain" unique_id=1971377282]
+[node name="Land_Lowland" type="MeshInstance3D" parent="Terrain" unique_id=1651729833]
 cast_shadow = 0
-mesh = ExtResource("86_7eh3a")
+mesh = ExtResource("101_q3jsc")
 
-[node name="Land_OuterValley" type="MeshInstance3D" parent="Terrain" unique_id=1919327118]
+[node name="Land_OuterValley" type="MeshInstance3D" parent="Terrain" unique_id=518965817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -21.5)
 cast_shadow = 0
-mesh = ExtResource("87_dnppn")
+mesh = ExtResource("102_b4dgo")
 
-[node name="Land_PilgrimRoad" type="MeshInstance3D" parent="Terrain" unique_id=1037215586]
+[node name="Land_PilgrimRoad" type="MeshInstance3D" parent="Terrain" unique_id=9949098]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.5, 0, 3.95)
 cast_shadow = 0
-mesh = ExtResource("88_1lkaw")
+mesh = ExtResource("103_thesj")
 
-[node name="Understory" type="Node3D" parent="." unique_id=1763207363]
+[node name="Land_WestWood" type="MeshInstance3D" parent="Terrain" unique_id=1180381451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 0, 19.21)
+cast_shadow = 0
+mesh = ExtResource("104_ga3aq")
 
-[node name="Verge_Square" type="MeshInstance3D" parent="Understory" unique_id=865323699]
+[node name="Understory" type="Node3D" parent="." unique_id=1807501819]
+
+[node name="Verge_Square" type="MeshInstance3D" parent="Understory" unique_id=1658541865]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.755, 0, 3.0385)
 cast_shadow = 0
 visibility_range_end = 47.0
 visibility_range_end_margin = 2.0
-mesh = ExtResource("89_e0utb")
+mesh = ExtResource("105_op28p")
 
-[node name="Verge_Orchard" type="MeshInstance3D" parent="Understory" unique_id=901620211]
+[node name="Verge_Orchard" type="MeshInstance3D" parent="Understory" unique_id=753562922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.234, 1.69, -8.3285)
 cast_shadow = 0
 visibility_range_end = 47.0
 visibility_range_end_margin = 2.0
-mesh = ExtResource("90_stj8t")
+mesh = ExtResource("106_esx22")
 
-[node name="Verge_Road" type="MeshInstance3D" parent="Understory" unique_id=2106149144]
+[node name="Verge_Road" type="MeshInstance3D" parent="Understory" unique_id=651965261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.685, 0, 3.2375)
 cast_shadow = 0
 visibility_range_end = 47.0
 visibility_range_end_margin = 2.0
-mesh = ExtResource("91_kqwq6")
+mesh = ExtResource("107_i0faw")
 
-[node name="Verge_Ridge" type="MeshInstance3D" parent="Understory" unique_id=1420673604]
+[node name="Verge_Ridge" type="MeshInstance3D" parent="Understory" unique_id=272617765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.43, 1.69, -8.598)
 cast_shadow = 0
 visibility_range_end = 47.0
 visibility_range_end_margin = 2.0
-mesh = ExtResource("92_dmh1g")
-
-[node name="Horizon" type="Node3D" parent="." unique_id=970372388]
-
-[node name="Trees_Skyline" type="MeshInstance3D" parent="Horizon" unique_id=307617865]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.69, -17)
-cast_shadow = 0
-mesh = ExtResource("93_wuugl")
-
-[node name="Backdrop_West" type="MeshInstance3D" parent="Horizon" unique_id=1206030814]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 2.4, -29)
-cast_shadow = 0
-mesh = ExtResource("94_llnyj")
-
-[node name="Weir_Foothills" type="MeshInstance3D" parent="Horizon" unique_id=1353946705]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.61, 0.17, -21)
-cast_shadow = 2
-mesh = ExtResource("95_3urw1")
-
-[node name="Groves_RidgeBeyond" type="MeshInstance3D" parent="Horizon" unique_id=1453293496]
-cast_shadow = 0
-mesh = ExtResource("96_rvn1l")
-
-[node name="Backdrop_DistantRidge" type="MeshInstance3D" parent="Horizon" unique_id=608905930]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -51)
-cast_shadow = 0
-mesh = ExtResource("97_quc34")
-
-[node name="Thicket_Orchard" type="MeshInstance3D" parent="Horizon" unique_id=1901324405]
-cast_shadow = 2
-mesh = ExtResource("98_xdrek")
+mesh = ExtResource("108_65cio")

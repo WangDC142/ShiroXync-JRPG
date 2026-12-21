@@ -2,6 +2,7 @@ extends Node3D
 ## A new overworld independent of any previous exploration prototype.
 const Helm=preload("res://world/scripts/helmsman.gd")
 var pilot
+var town
 const Terrain=preload("res://world/scripts/footpaths.gd")
 const Lighting=preload("res://world/scripts/valley_light.gd")
 const Walker=preload("res://world/scripts/walker.gd")
@@ -9,7 +10,8 @@ const Dialog=preload("res://world/scripts/voices.gd")
 const Interface=preload("res://world/scripts/travel_ui.gd")
 const Music=preload("res://world/scripts/music.gd")
 const MENU=["继续旅行","区域地图","随身行囊","自由对战","设置","保存进度","重新启程","退出游戏"]
-const OPTIONS=["水面倒影","景深","声音","切换全屏","行走镜头俯角","快捷传送","返回"]
+const OPTIONS=["水面倒影","景深","声音设置","切换全屏","行走镜头俯角","快捷传送","返回"]
+const AUDIO_OPTIONS=["声音总开关","音乐音量","音效音量","环境音量","返回"]
 const CAMERA_MIN=.77
 const CAMERA_MAX=1.29
 var plan={}
@@ -37,6 +39,7 @@ var location_t=0.
 var tips=0.
 var choice_mode=false
 var zoom=1.
+var optical_zoom=1.
 var camera_distance=.0
 var photo_offset=Vector2.ZERO
 var photo_yaw=0.
@@ -47,7 +50,6 @@ var fullmap_from_menu=false
 var aim=Vector3.ZERO
 var look=Vector2.ZERO
 var velocity=Vector2.ZERO
-var walk_cycle=0.
 var pad=false
 var ready_to_walk=false
 var arena_wait=false
@@ -62,7 +64,6 @@ var pitch_drag=false
 var _views=[]
 var lake_wide=false
 var lake_blend=.0
-var lake_arrival=.0
 var lake_hint=.0
 var _change_pending=""
 var _walk_time=0.
@@ -103,12 +104,10 @@ func _ready():
 		add_child(adjacent)
 	cam=Camera3D.new()
 	cam.name="TravelCamera"
-	cam.fov=28.
+	cam.fov=rad_to_deg(2.*atan(tan(deg_to_rad(14.))*CAMERA_MAX))
 	cam.near=.105;cam.far=369. if Journey.area in ["lake","chimes"] else 129.
-	if Journey.area in ["lake","chimes"] and Journey.new_visit and not Journey.lake_seen and Journey.last_zone!="":
-		lake_arrival=2.15
-		lake_blend=1.
-		Journey.lake_seen=true
+	zoom=Journey.arrival_zoom
+	Journey.arrival_zoom=1.
 	cam.current=true
 	add_child(cam)
 	weather=Lighting.new()
@@ -120,7 +119,7 @@ func _ready():
 	for id in Journey.opened:weather.open_chest(id)
 	_populate()
 	player=Walker.new()
-	player.build("player","ritsu","律",1.755,Journey.facing)
+	player.build("player","luna","露娜",1.755,Journey.facing)
 	add_child(player)
 	if Journey.area=="port":pilot=Helm.new(self)
 	else:Journey.sailing=false
@@ -140,8 +139,14 @@ func _ready():
 	canvas.add_child(hud)
 	music=Music.new()
 	add_child(music)
-	music.mount(Journey.area,Journey.dusk,Journey.quiet)
+	music.mount(Journey.area,Journey.dusk,Journey.quiet,plan)
 	if Journey.area=="snow":music.vesper_strike.connect(_toll_cathedral)
+	if Journey.area=="town":
+		town=preload("res://world/scripts/town_life.gd").new()
+		add_child(town)
+		town.setup(self)
+		Journey.foot=terrain.closest_safe(Journey.foot)
+		player.position=terrain.location(Journey.foot)
 	near=_nearest()
 	tutorial=Journey.fresh
 	tips=9.3 if tutorial else .0
@@ -188,6 +193,7 @@ func _nearest():
 		if d>item.radius+(.105 if edged else .0):continue
 		var value=d+.26*y_diff
 		if item.id==who:value-=.455
+		if item.kind=="door" and d<.92:value-=.49
 		if item.kind=="quay":value-=.254
 		if item.kind=="npc":value-=.16
 		elif item.kind=="foe":value-=.42
@@ -209,6 +215,7 @@ func _show_text(title,text,opts=[],after=""):
 	page=0;letters=.0;selection=0;choice_mode=false;state="talk";input_lock=.09
 
 func speak(id):
+	if town and town.handle(id):return
 	if pilot and pilot.berths.has(id):pilot.use(id);return
 	if Journey.SPOILS.has(id):
 		if not Journey.opened.has(id):
@@ -257,6 +264,7 @@ func _end_talk():
 	Journey.save_now()
 
 func _action(op):
+	if town and town.payment(op):return
 	music.effect("open")
 	match op:
 		"accept":
@@ -335,6 +343,8 @@ func _switch_scene():
 	if _returning:return
 	_returning=true
 	var next=_change_pending
+	if next in ["route_lake","route_chimes","warp_lake","warp_chimes"]:
+		Journey.arrival_zoom=zoom
 	music.stop_all()
 	if str(next).begins_with("warp_"):
 		Journey.change_area(str(next).trim_prefix("warp_"),true)
@@ -376,10 +386,15 @@ func _notification(what):
 		Journey.save_now()
 
 func walk_pitch():
-	return lerpf(16.,float(plan.camera[1]),Journey.pitch_step/20.)
+	return lerpf(12.,float(plan.camera[1]),Journey.pitch_step/20.)
+
+const WALK_TARGET=Vector3(.489,1.116,-.741)
+
+func camera_axis(angle,yaw):
+	return Vector3(sin(yaw)*cos(angle),sin(angle),cos(yaw)*cos(angle))
 
 func _camera(dt,instant=false):
-	var distance:float=plan.camera[0]*zoom
+	var distance:float=plan.camera[0]
 	var angle=deg_to_rad(plan.camera[1]+photo_height if state in ["photo","ending"] else walk_pitch())
 	var yaw=deg_to_rad(plan.camera[2]+photo_yaw)
 	var destination=player.position
@@ -409,7 +424,7 @@ func _camera(dt,instant=false):
 		distance*=1.+.19*sin(PI*clampf(story_t/6.,0.,1.))
 	var wanted=Vector2(velocity.x*.124,velocity.y*.122) if state=="walk" else Vector2.ZERO
 	look=look.lerp(wanted,1.-exp(-dt*3.58))
-	destination+=Vector3(.489+look.x+photo_offset.x,1.116,-.741+look.y+photo_offset.y)+look_point
+	destination+=WALK_TARGET+Vector3(look.x+photo_offset.x,0.,look.y+photo_offset.y)+look_point
 	if instant:aim=destination
 	else:
 		aim.x=lerpf(aim.x,destination.x,1.-exp(-dt*9.6))
@@ -427,7 +442,10 @@ func _camera(dt,instant=false):
 		reach=lerpf(camera_distance,(121. if northern else 153.)*maxf(1.,1.74/ratio),panorama)
 		angle=lerpf(angle,deg_to_rad(20. if northern else 18.7),panorama)
 		yaw=lerpf(yaw,deg_to_rad(-4. if northern else -18.),panorama)
-	var dir=Vector3(sin(yaw)*cos(angle),sin(angle),cos(yaw)*cos(angle))
+	# Zoom the projection, keeping the eye, fog reference and shadow ranges fixed.
+	optical_zoom=zoom if instant else lerpf(optical_zoom,zoom,1.-exp(-dt*8.99))
+	weather.set_magnification(CAMERA_MAX/lerpf(optical_zoom,1.,panorama))
+	var dir=camera_axis(angle,yaw)
 	var ideal=target+dir*reach
 	cam.look_at_from_position(ideal,target,Vector3.UP)
 	if Journey.area in ["lake","chimes"]:
@@ -459,23 +477,25 @@ func move_actor(axis:Vector2,running:bool,dt:float):
 		pilot.step(axis,running,dt)
 		return
 	if axis.length_squared()>.01:
-		lake_wide=false;lake_arrival=.0
+		lake_wide=false
 	var speed=6.145 if running else 3.669
 	var d=axis
 	var move=Vector2(d.x,d.y*1.136).limit_length(1.)
 	velocity=velocity.move_toward(move*speed,(37.7 if d.length()>.05 else 46.)*dt)
 	var old=Journey.foot
-	var position2=terrain.walk(old,velocity*dt)
+	var straight=axis.length_squared()>.01 and (axis.x==0. or axis.y==0.)
+	var assist=straight and velocity.dot(axis)>0. and is_zero_approx(velocity.cross(axis))
+	var position2=terrain.walk(old,velocity*dt,assist)
 	Journey.foot=position2
 	var dis=position2.distance_to(old)
 	var foot=terrain.location(position2)
 	player.position=foot
-	player.pose(velocity.normalized(),dis,dt)
+	# Frames 1 and 3 are contacts. Match the audition cadence without changing world speed.
+	var phase_before=player.walk_time
+	player.pose(velocity.normalized(),dis,dt,running)
 	Journey.facing=player.face
-	walk_cycle+=dis
-	if walk_cycle>(.841 if running else .697):
-		walk_cycle=0.
-		music.step(terrain.last_kind,position2)
+	if dis>0. and floori((player.walk_time+1.000001)*.5)>floori((phase_before+1.000001)*.5):
+		music.step(terrain.last_kind,position2,running)
 	if dis>.001:
 		_save_delay=.0
 		_walk_time+=dt
@@ -503,17 +523,19 @@ func _process(delta):
 	clock+=dt
 	if Journey.area in ["lake","chimes"]:
 		lake_hint=maxf(.0,lake_hint-dt)
-		lake_arrival=maxf(.0,lake_arrival-dt)
 		if state!="walk":
-			lake_wide=false;lake_arrival=.0
-		var wide=lake_wide or lake_arrival>0.
+			lake_wide=false
 		var speed=1.24 if lake_wide else (1.68 if velocity.length()>.1 or state!="walk" else .62)
-		lake_blend=move_toward(lake_blend,1. if wide else 0.,dt*speed)
+		lake_blend=move_toward(lake_blend,1. if lake_wide else 0.,dt*speed)
 	if pilot:pilot.rock_at_berth()
 	if transitioning:
 		fade=minf(1.,fade+dt*3.396)
 		music.fade(1.-fade)
 		if fade>=.999:_switch_scene()
+		hud.queue_redraw()
+		return
+	if town and state=="door":
+		town.animate(dt)
 		hud.queue_redraw()
 		return
 	if fade>0.:fade=maxf(0.,fade-dt*2.14)
@@ -522,8 +544,15 @@ func _process(delta):
 	notice_t=maxf(.0,notice_t-dt)
 	tips=maxf(.0,tips-dt)
 	photo_instructions=maxf(.0,photo_instructions-dt)
-	if state not in ["pause","map","bag","settings","warp"]:Journey.seconds+=dt
+	if state not in ["pause","map","bag","settings","audio","warp"]:Journey.seconds+=dt
 	if state=="map" and desk.mode==2:desk.pan_keys(_keys(),dt)
+	if town:
+		if town.interior:
+			town.step(dt)
+			music.follow(dt,player.position)
+			hud.queue_redraw()
+			return
+		town.outside_step(dt)
 	if state=="walk":
 		var fast=Input.is_key_pressed(KEY_SHIFT) or Input.is_joy_button_pressed(0,JOY_BUTTON_X)
 		move_actor(_keys() if fade<.69 else Vector2.ZERO,fast,dt)
@@ -564,7 +593,23 @@ func toggle_fullscreen():
 	var full=DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN,DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if full else DisplayServer.WINDOW_MODE_FULLSCREEN)
 
+func is_slider(i):
+	return (state=="settings" and i==4) or (state=="audio" and i in [1,2,3])
+
 func adjust(option,signum=1):
+	if state=="audio":
+		if option==0:
+			Journey.quiet=not Journey.quiet
+			music.mute(Journey.quiet)
+			Journey.save_now()
+			music.effect("tick")
+		elif option in [1,2,3]:
+			var channel=option-1
+			music.set_level(channel,music.levels[channel]+signum)
+			music.save_levels()
+			if channel==1:music.effect("tick")
+		elif option==4:_back()
+		return
 	match option:
 		0:
 			Journey.lite=not Journey.lite
@@ -575,7 +620,7 @@ func adjust(option,signum=1):
 			Journey.lens=choices[posmod(idx+signum,choices.size())]
 			weather.focus_ratio=Journey.lens
 		2:
-			Journey.quiet=not Journey.quiet;music.mute(Journey.quiet)
+			state="audio";selection=1
 		3:toggle_fullscreen()
 		4:Journey.pitch_step=clampi(Journey.pitch_step+signum,0,20)
 		5:
@@ -604,6 +649,13 @@ func press_menu(i):
 		if i==Journey.ROADS.size():_back();return
 		if i>=0 and i<Journey.ROADS.size():_transition("warp_"+Journey.ROADS[i])
 		return
+	if state=="audio":
+		if is_slider(i):
+			music.set_level(i-1,music.DEFAULTS[i-1])
+			music.save_levels()
+			music.effect("tick")
+		else:adjust(i)
+		return
 	if state=="settings":
 		if i==4:
 			Journey.pitch_step=20
@@ -620,7 +672,11 @@ func press_menu(i):
 		0:_resume()
 		1:open_map(true)
 		2:state="bag";bag_page=0;bag_from_menu=true
-		3:_transition("practice")
+		3:
+			if town and town.interior:
+				_resume()
+				toast("请先回到街上再演练。")
+			else:_transition("practice")
 		4:state="settings";selection=0
 		5:
 			var ok=Journey.save_now()
@@ -658,6 +714,7 @@ func _back():
 			if bag_from_menu:state="pause";selection=2
 			else:_resume()
 		"warp":state="settings";selection=5
+		"audio":state="settings";selection=2
 		"settings":state="pause";selection=4
 		"photo":zoom=1.;_resume()
 		"ending":
@@ -668,6 +725,7 @@ func _step_menu(d):
 	if state=="talk" and choice_mode:count=dialogue.options.size()
 	elif state=="pause":count=MENU.size()
 	elif state=="settings":count=OPTIONS.size()
+	elif state=="audio":count=AUDIO_OPTIONS.size()
 	elif state=="warp":count=Journey.ROADS.size()+1
 	if count>0:
 		selection=posmod(selection+d,count)
@@ -690,16 +748,26 @@ func _snap_photo():
 	arena_wait=false
 	toast("已保存画面    ·    "+filename if code==OK else "保存画面失败",3.09)
 
+var drag_option=4
 func _slider_at(x):
-	Journey.pitch_step=clampi(roundi((x-344.)*20./172.),0,20)
+	var fraction=clampf((x-344.)/172.,0.,1.)
+	if drag_option==4:
+		Journey.pitch_step=roundi(fraction*20.)
+	else:
+		var value=roundi(fraction*10.)
+		if value!=music.levels[drag_option-1]:
+			music.set_level(drag_option-1,value)
+			if drag_option==2:music.effect("tick")
 
 func _input(event):
+	if state=="door":return
 	if not ready_to_walk or transitioning or _returning or not is_instance_valid(hud):return
 	var code=-1
 	if pitch_drag:
-		if state!="settings" or (event is InputEventMouseButton and not event.pressed and event.button_index==MOUSE_BUTTON_LEFT):
+		if not is_slider(drag_option) or (event is InputEventMouseButton and not event.pressed and event.button_index==MOUSE_BUTTON_LEFT):
 			pitch_drag=false
-			Journey.save_now()
+			if drag_option==4:Journey.save_now()
+			else:music.save_levels()
 		elif event is InputEventMouseMotion:
 			_slider_at(event.position.x)
 			return
@@ -714,7 +782,9 @@ func _input(event):
 			MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN:
 				var d=-1 if event.button_index==MOUSE_BUTTON_WHEEL_UP else 1
 				if state in ["walk","photo"]:zoom=clampf(zoom+d*.052,CAMERA_MIN,CAMERA_MAX)
-				elif state=="settings" and hud.hit(event.position)==4:adjust(4,-d)
+				elif is_slider(hud.hit(event.position)):
+					selection=hud.hit(event.position)
+					adjust(selection,-d)
 				elif state=="map":press_menu(11 if d>0 else 10)
 				elif state=="bag":press_menu(42 if d>0 else 41)
 				else:_step_menu(d)
@@ -722,38 +792,41 @@ func _input(event):
 			MOUSE_BUTTON_RIGHT:code=KEY_ESCAPE
 			MOUSE_BUTTON_LEFT:
 				var hit=hud.hit(event.position)
-				if state=="settings" and hit==4 and event.position.x>=310.:
-					selection=4
-					if event.position.y>=509.:
+				if is_slider(hit) and event.position.x>=310.:
+					selection=hit
+					if event.position.y>=hud.setting_row(hit).get_center().y+9.:
+						drag_option=hit
 						pitch_drag=true;_slider_at(event.position.x)
-					elif event.position.x<382.:adjust(4,-1)
-					elif event.position.x>478.:adjust(4,1)
-					else:press_menu(4)
+					elif event.position.x<382.:adjust(hit,-1)
+					elif event.position.x>478.:adjust(hit,1)
+					else:press_menu(hit)
 					return
 				if hit>=0:press_menu(hit);return
 				if state=="talk" and choice_mode:return
-				if state=="walk" and hud.radar_rect.has_point(event.position):open_map();return
-				if state in ["walk","talk","ending"]:code=KEY_E
+				if state=="walk" and not (town and town.interior) and hud.radar_rect.has_point(event.position):open_map();return
+				if state in ["walk","talk","ending","window"]:code=KEY_E
 				elif state in ["map","bag"]:code=KEY_ESCAPE
-	elif event is InputEventKey and event.pressed and (not event.echo or (state=="settings" and selection==4 and event.keycode in [KEY_LEFT,KEY_RIGHT,KEY_A,KEY_D])):
+	elif event is InputEventKey and event.pressed and (not event.echo or (is_slider(selection) and event.keycode in [KEY_LEFT,KEY_RIGHT,KEY_A,KEY_D])):
 		code=event.keycode
 		pad=false
 		if event.alt_pressed and event.keycode==KEY_ENTER:toggle_fullscreen();return
 	elif event is InputEventJoypadButton and event.pressed:
 		pad=true
 		code={JOY_BUTTON_A:KEY_E,JOY_BUTTON_B:KEY_ESCAPE,JOY_BUTTON_Y:KEY_T,JOY_BUTTON_START:KEY_ESCAPE,JOY_BUTTON_BACK:KEY_TAB,JOY_BUTTON_DPAD_UP:KEY_UP,JOY_BUTTON_DPAD_DOWN:KEY_DOWN,JOY_BUTTON_DPAD_LEFT:KEY_LEFT,JOY_BUTTON_DPAD_RIGHT:KEY_RIGHT,JOY_BUTTON_LEFT_SHOULDER:KEY_Q,JOY_BUTTON_RIGHT_SHOULDER:KEY_R}.get(event.button_index,-1)
-	if event is InputEventJoypadButton and event.button_index==JOY_BUTTON_RIGHT_STICK and Journey.area in ["lake","chimes"]:code=KEY_V
+	if event is InputEventJoypadButton and event.pressed and event.button_index==JOY_BUTTON_RIGHT_STICK and Journey.area in ["lake","chimes"]:code=KEY_V
 	if code<0:return
+	if state=="window" and code in [KEY_ESCAPE,KEY_E,KEY_ENTER,KEY_SPACE,KEY_X,KEY_Z]:
+		if input_lock<=0.:town.close_view()
+		return
 	if code==KEY_F11:toggle_fullscreen();return
 	if code==KEY_F10:_snap_photo();return
 	if Journey.area in ["lake","chimes"] and state=="walk":
 		if code==KEY_V:
-			lake_wide=not lake_wide and lake_arrival<=0.
-			lake_arrival=0.
+			lake_wide=not lake_wide
 			lake_hint=2.85 if lake_wide else 0.
 			return
-		if (lake_wide or lake_arrival>0.) and code in [KEY_ESCAPE,KEY_E,KEY_ENTER,KEY_SPACE,KEY_X]:
-			lake_wide=false;lake_arrival=.0
+		if lake_wide and code in [KEY_ESCAPE,KEY_E,KEY_ENTER,KEY_SPACE,KEY_X]:
+			lake_wide=false
 			if code!=KEY_E and code!=KEY_ENTER:return
 	if code in [KEY_ESCAPE,KEY_X,KEY_BACKSPACE]:
 		_back();return
@@ -762,12 +835,14 @@ func _input(event):
 	match state:
 		"walk":
 			if ok:
-				if not near.is_empty():speak(near.id)
+				if town and town.interior:town.use_in()
+				elif not near.is_empty():speak(near.id)
 				else:tips=3.08
 			elif code in [KEY_TAB,KEY_M]:open_map()
 			elif code==KEY_G:open_map(false,1)
 			elif code==KEY_I:state="bag";bag_page=0;bag_from_menu=false;velocity=Vector2.ZERO;music.effect("open")
 			elif code==KEY_T:toggle_time()
+			elif town and town.interior and code in [KEY_B,KEY_F2,KEY_F1,KEY_H]:toast("走到门口地毯的箭头处即可回到街上。")
 			elif code==KEY_B:_transition("practice")
 			elif code==KEY_F2:
 				state="photo";photo_instructions=5.8;photo_hidden=false;notice_t=0.;velocity=Vector2.ZERO
@@ -787,11 +862,11 @@ func _input(event):
 				music.effect("tick")
 			elif code in [KEY_DOWN,KEY_S]:_step_menu(1)
 			elif code in [KEY_UP,KEY_W]:_step_menu(-1)
-		"pause","settings":
+		"pause","settings","audio":
 			if ok:press_menu(selection)
 			elif code in [KEY_DOWN,KEY_S]:_step_menu(1)
 			elif code in [KEY_UP,KEY_W]:_step_menu(-1)
-			elif state=="settings" and selection<5 and code in [KEY_LEFT,KEY_A,KEY_RIGHT,KEY_D]:adjust(selection,1 if code in [KEY_RIGHT,KEY_D] else -1)
+			elif (is_slider(selection) or (state=="settings" and selection in [0,1,3]) or (state=="audio" and selection==0)) and code in [KEY_LEFT,KEY_A,KEY_RIGHT,KEY_D]:adjust(selection,1 if code in [KEY_RIGHT,KEY_D] else -1)
 		"map":
 			if desk.key(code,ok):return
 			if code in [KEY_TAB,KEY_M] or ok:_back()

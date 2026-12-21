@@ -82,6 +82,8 @@ var known={}
 var silver=32
 var herbs=0
 var rested=false
+var town_room=""
+var room_foot=Vector2.ZERO
 var lite=false
 var quiet=false
 var lens=1.0
@@ -91,7 +93,7 @@ var pending={}
 var notice=""
 var cutscene=false
 var new_visit=true
-var lake_seen=false
+var arrival_zoom=1.
 var seconds=0.
 var default_path="user://crossing.cfg"
 var no_disk=false
@@ -124,6 +126,9 @@ func read_save():
 	var zone=str(f.get_value("crossing","zone",TOWN))
 	if not surveys.has(zone):return
 	area=zone
+	town_room=str(f.get_value("crossing","room","")) if area=="town" else ""
+	var indoor=f.get_value("crossing","room_foot",Vector2.ZERO)
+	if indoor is Vector2 and indoor.is_finite():room_foot=indoor
 	sailing=area=="port" and bool(f.get_value("crossing","sailing",false))
 	heading=float(f.get_value("crossing","heading",0.))
 	last_pier=str(f.get_value("crossing","pier",""))
@@ -159,6 +164,8 @@ func save_now():
 	f.set_value("crossing","schema",1)
 	f.set_value("crossing","zone",area)
 	f.set_value("crossing","foot",foot)
+	f.set_value("crossing","room",town_room if area=="town" else "")
+	f.set_value("crossing","room_foot",room_foot)
 	f.set_value("crossing","fen_layout",2)
 	f.set_value("crossing","lake_layout",surveys.lake.get("layout_revision",1))
 	f.set_value("crossing","facing",facing)
@@ -195,6 +202,7 @@ func quest_text():
 func change_area(zone:String,quick=false):
 	if not surveys.has(zone):return false
 	last_zone=area
+	town_room=""
 	area=zone
 	sailing=false
 	heading=0.
@@ -259,6 +267,8 @@ func victory():
 		elif id=="lantern":
 			notice="河滩恢复了平静    ·    银币  +"+str(reward)
 		rested=false
+		carried.erase("温麦饼")
+		carried.erase("秋苹果")
 		save_now()
 
 func return_from_battle():
@@ -270,6 +280,8 @@ func return_from_battle():
 	get_tree().change_scene_to_file("res://voyage.tscn")
 
 func restart():
+	town_room=""
+	room_foot=Vector2.ZERO
 	area=TOWN
 	sailing=false;heading=0.;last_pier=""
 	discoveries.clear()
