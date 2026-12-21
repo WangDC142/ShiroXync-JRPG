@@ -15,10 +15,15 @@ Thumbs.db
 .idea/
 # Saves and recordings do not belong to the project
 winter.cfg
-districts.cfg
 proof_*.cfg
 *.avi
 *.rgb
 *.mp4
 *.pck
 *.zip
+
+# Generated during world rebuilds and local verification
+sources/forge/.cache/
+qa/results/
+*.exe
+*.writing

@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_mist/Land_Parade.res" id="1_llbtl"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_mist/Land_LongBank.res" id="2_6d87m"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_mist/Water_Shallows.res" id="3_osann"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_mist/Bank.res" id="4_m4yce"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_mist/Wings.res" id="5_46hpj"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_mist/FarBank.res" id="6_exj18"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_mist/Ferns.res" id="7_rgjir"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_mist/Ferns_02.res" id="8_infxh"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_mist/Ferns_03.res" id="9_qq673"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_mist/Pilgrim_Aqueduct.res" id="10_e3so0"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_mist/Ruins_Arch.res" id="11_el7hb"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_mist/Lantern_Hearth.res" id="12_kdlq3"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_mist/Lantern_Hearth_02.res" id="13_fdbxs"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_mist/Lantern_Hearth_03.res" id="14_ajpc1"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_mist/Bridges_Remote.res" id="15_tadi3"]
+
+[node name="FightMist" type="Node3D" unique_id=428811111]
+
+[node name="Terrain" type="Node3D" parent="." unique_id=103007199]
+
+[node name="Land_Parade" type="MeshInstance3D" parent="Terrain" unique_id=661889404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.335)
+cast_shadow = 0
+mesh = ExtResource("1_llbtl")
+
+[node name="Land_LongBank" type="MeshInstance3D" parent="Terrain" unique_id=371251554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, -26.209)
+cast_shadow = 0
+mesh = ExtResource("2_6d87m")
+
+[node name="Water" type="Node3D" parent="." unique_id=1105163709]
+
+[node name="Water_Shallows" type="MeshInstance3D" parent="Water" unique_id=621443918]
+layers = 2
+cast_shadow = 0
+mesh = ExtResource("3_osann")
+metadata/action = "water"
+metadata/params = {
+"folder": "Water"
+}
+
+[node name="Waterworks" type="Node3D" parent="." unique_id=1767727402]
+
+[node name="Bank" type="MeshInstance3D" parent="Waterworks" unique_id=944689901]
+cast_shadow = 2
+mesh = ExtResource("4_m4yce")
+
+[node name="Groves" type="Node3D" parent="." unique_id=1367976634]
+
+[node name="Wings" type="MeshInstance3D" parent="Groves" unique_id=1197244665]
+cast_shadow = 2
+mesh = ExtResource("5_46hpj")
+
+[node name="FarBank" type="MeshInstance3D" parent="Groves" unique_id=94703723]
+cast_shadow = 0
+mesh = ExtResource("6_exj18")
+
+[node name="Ferns" type="MeshInstance3D" parent="Groves" unique_id=1536360181]
+cast_shadow = 2
+mesh = ExtResource("7_rgjir")
+
+[node name="Ferns_02" type="MeshInstance3D" parent="Groves" unique_id=190814414]
+cast_shadow = 2
+mesh = ExtResource("8_infxh")
+
+[node name="Ferns_03" type="MeshInstance3D" parent="Groves" unique_id=972256277]
+cast_shadow = 2
+mesh = ExtResource("9_qq673")
+
+[node name="Ruins" type="Node3D" parent="." unique_id=1769324752]
+
+[node name="Pilgrim_Aqueduct" type="MeshInstance3D" parent="Ruins" unique_id=1122168433]
+cast_shadow = 2
+mesh = ExtResource("10_e3so0")
+
+[node name="Ruins_Arch" type="MeshInstance3D" parent="Ruins" unique_id=1159293935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.489, 0.391, -11.777)
+cast_shadow = 2
+mesh = ExtResource("11_el7hb")
+
+[node name="Roads" type="Node3D" parent="." unique_id=830018506]
+
+[node name="Lantern_Hearth" type="MeshInstance3D" parent="Roads" unique_id=648785577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.142, 0, -4.828)
+mesh = ExtResource("12_kdlq3")
+
+[node name="Lantern_Hearth_02" type="MeshInstance3D" parent="Roads" unique_id=143283728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.441, 0, -4.828)
+mesh = ExtResource("13_fdbxs")
+
+[node name="Lantern_Hearth_03" type="MeshInstance3D" parent="Roads" unique_id=1307056106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.68, 0, -4.828)
+mesh = ExtResource("14_ajpc1")
+
+[node name="Bridges" type="Node3D" parent="." unique_id=1158927047]
+
+[node name="Bridges_Remote" type="MeshInstance3D" parent="Bridges" unique_id=466821249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9375, 0.155, -7.436)
+cast_shadow = 2
+mesh = ExtResource("15_tadi3")

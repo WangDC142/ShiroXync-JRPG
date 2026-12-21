@@ -53,6 +53,14 @@ func dragon(which,speed):
 	prepare_dragon()
 	_play_scene(which,speed,.77)
 
+func thaw(which,speed):
+	if logic_only:return
+	var key="thaw_"+which.trim_prefix("bear_")
+	if not scene_clips.has(key):
+		var path="res://audio/"+key
+		scene_clips[key]=[load(path+".wav"),load(path+"_fast.wav")]
+	_play_scene(key,speed,.82)
+
 func ultimate(who,speed):
 	_play_scene(ARIAS[who],speed,[.78,.84,.81,.575][who])
 
@@ -153,15 +161,15 @@ func _ready():
 		scene_clips[key]=[load(path+".wav"),load(path+"_fast.wav")]
 	for key in LAUNCH.values()+["steel","shell","static","dust","toll"]:
 		if not fx.has("note_"+key):fx["note_"+key]=load("res://audio/note_"+key+".wav")
-	for key in ["move","confirm","cancel","boost","attack","hit","guard","break","shatter","strike0","strike1","swing0","swing1","cast","heal","burst","victory","defeat","foot0","foot1","find","chime","turn","rank","open"]:
+	for key in ["attack","boost","burst","cancel","confirm","defeat","guard","heal","hit","move","shatter","turn","victory"]:
 		fx[key]=load("res://audio/"+key+".wav")
 	for kind in CREATURE_GAIN:
 		var key="foe_"+kind
 		fx[key]=load("res://audio/"+key+".wav")
-	for key in ["base","battle","boss","night","rail","canal","well","supper","rain_city","wind_low","river_bank"]:
+	for key in ["battle","boss","river_bank"]:
 		var m=load("res://audio/"+key+".ogg")
 		m.loop=true
-		if key in ["rain_city","wind_low","river_bank"]:airs[key]=m
+		if key=="river_bank":airs[key]=m
 		else:tracks[key]=m
 func set_levels(bg,fx_level):
 	levels=[bg,fx_level]

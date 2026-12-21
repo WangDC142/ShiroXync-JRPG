@@ -1,4 +1,13 @@
-extends "res://scripts/field_ui.gd"
+extends "res://scripts/selection.gd"
+
+const HELP=[
+	["行动与选敌","先选指令，再选目标。左上从左往右依次行动，双箭头后是下回合预览。选中敌人后可查看下一招。","上下选招，左右换目标，R 或 L3 切换武器，不消耗行动。研习技用数字 7 快选。群体技和防御立即施放。"],
+	["弱点与破防","命中后揭开问号。武器与属性各削 1 盾，双弱点每击削 2 盾。原阵容重试时保留已探明的弱点。","破防后，敌人本回合和下回合无法行动，承伤变为 175%。下下回合护盾回满。"],
+	["增幅与防御","用 Q / E 分配最多 3 点 BP。每点让普攻多打一次，或让专技的伤害、治疗提高 50%。","本轮没有消耗 BP，下轮获得 1 点，最多储存 5 点。普攻回 4 SP。防御减伤 65%，回 12 SP，下轮优先。"],
+	["同步与爆发","出招、受击与破防都能积累同步。达到 100 点即可选择金色的爆发技，立即换装并施放绝技。","爆发后两次行动的输出与治疗提高 35%。急救包不受增幅影响。绘茉可用生命回路或爆发救起队员。"],
+	["进食与反扑","正在进食的巡游兽会汲取全队生命。一旦挨打，它就会改为对全队发动更猛烈的反扑。","趁它行动前击破护盾即可阻止反扑。来不及时，让律使用掩护阵列，或让濒危队员先防御。"]
+]
+
 
 func _draw():
 	_reset_spells()
@@ -8,8 +17,11 @@ func _draw():
 	time=app.global_time
 	buttons.clear()
 	if app.photo:
-		if app.mode=="field":_air(app.field)
-		else:_atmosphere()
+		if app.stage.quarry:_quarry_visuals(app.battle.units[4])
+		# The support drone is part of the loadout, including in clean F2
+		# pictures. Scale the same formation offset with the viewfinder.
+		if app.mode=="fight" and app.battle.units[3].hp>0 and app.battle.units[3].style==0:
+			call("_pilot")
 		if app.writing_photo:return
 		if app.photo_feedback_time>.01:
 			brush(Rect2(386.,778.,828.,54.),alpha(CARBON,.91),16.,3.)
@@ -17,44 +29,28 @@ func _draw():
 			center(app.photo_feedback,455.,813.,716.,19,RICE,strong)
 		elif app.photo_help>.01:
 			gradient(Rect2(0.,659.,1600.,241.),Color("0b101a00"),Color("040810df"))
-			var archive=app.mode=="archive"
-			if archive:
-				brush(Rect2(43.,49.,475.,56.),alpha(CARBON,.85),16.,4.)
-				glyph("focus",86.,81.,27.,GLACIER)
-				txt(app.collection_caption,116.,90.,24,RICE,371.,0,heavy)
 			var hints=[["WASD","平移"],["SPACE","定格"],["F10","保存"],["H","隐藏"],["F2","返回"]]
-			if archive:
-				hints.push_front(["R","姿势"])
-				if not app.left_tab or KINDS[app.choice]=="dragon":hints.push_front(["TAB","形态"])
-				hints.push_front(["Q E","切换"])
 			var width=174.
 			for j in hints.size():tab_key(hints[j][0],817.-width*hints.size()*.5+width*j,843.,hints[j][1])
 		return
 
-	if app.mode!="field":_atmosphere()
 	match app.mode:
-		"field":_exploration()
-		"title":_title()
-		"chapters":_chapters()
-		"dialogue":_dialogue()
-		"archive":_archive()
+		"select":_selection()
 		"result":
 			if app.overlay=="":_result()
-		"ending":_ending()
 		"fight":_fight()
 	if app.overlay!="":
 		buttons.clear()
 		_overlay()
 	if app.toast_time>0. and app.overlay=="":
 		var w=clampf(font.get_string_size(app.toast,HORIZONTAL_ALIGNMENT_LEFT,-1,19).x+81,245,1100)
-		var r=Rect2(800-w*.5,127,w,46)
+		var r=Rect2(800-w*.5,712. if app.mode=="select" else 127.,w,46)
 		brush(r,Color("0b101af6"),14.,3.)
 		ln(r.position.x+14.,r.end.y,r.position.x+86.,r.end.y-1.,ACC,3.4)
-		center(app.toast,r.position.x,157,w,19,RICE,strong)
+		center(app.toast,r.position.x,r.position.y+30.,w,19,RICE,strong)
 
 	if app.intro>0.:
 		box(0,0,1600,900,alpha(Color("020713"),minf(1.,app.intro*2.2)))
-
 
 
 # Battle overlays use the same selection mark, weight and colours as commands.
@@ -77,12 +73,11 @@ func _menu_row(x,y,w,title,icon,selected,index,op="menu"):
 func _overlay():
 	var kind=app.overlay
 	var idx=app.menu
-	var trail=app.trail_owner!=null
-	var confirm_dialog=kind in ["leave","retry","quit"]
+	var confirm_dialog=kind in ["leave","retry"]
 	var guide=kind=="guide"
 	var log_open=kind=="log"
-	var title={"settings":"战斗设置","guide":"战斗指南","log":"战斗记录","leave":"退出演练" if app.in_drill() else ("撤回营地" if trail else "返回标题"),"retry":"重新挑战","quit":"退出游戏","pause":"暂停"}[kind]
-	var icon={"settings":"settings","guide":"tip","log":"book","leave":"camp" if trail else "exit","retry":"replay","quit":"exit","pause":"pause"}[kind]
+	var title={"settings":"战斗设置","guide":"战斗指南","log":"战斗记录","leave":Journey.battle_exit() if app.story_fight else "重新选择","retry":"重新挑战","pause":"暂停"}[kind]
+	var icon={"settings":"settings","guide":"tip","log":"book","leave":"camp","retry":"replay","pause":"pause"}[kind]
 	var width=1328. if guide else (1084. if log_open else (895. if kind=="settings" or confirm_dialog else 742.))
 	var x=112.;var y=335. if confirm_dialog else (153. if kind!="pause" else 217.)
 	draw_rect(DUMMY_SIZE,Color("04091675") if guide or log_open or app.mode!="fight" else Color("04091633"))
@@ -104,9 +99,9 @@ func _overlay():
 	var vertical="D-PAD" if app.using_pad else "W  S"
 	match kind:
 		"pause":
-			var labels=["继续战斗","战斗指南","战斗设置","重新挑战","退出演练" if app.in_drill() else ("撤回营地" if trail else "返回标题")]
+			var labels=["继续战斗","战斗指南","战斗设置","重新挑战",Journey.battle_exit() if app.story_fight else "重新选择"]
 			for j in labels.size():
-				_menu_row(x+12.,302.+j*63.,320.,labels[j],["go","tip","settings","replay","camp" if trail else "exit"][j],j==idx,j)
+				_menu_row(x+12.,302.+j*63.,320.,labels[j],["go","tip","settings","replay","squad"][j],j==idx,j)
 			glyph("pin",x+15.,665.,21.,WATER)
 			txt(operation_place()+"  /  "+operation_title(),x+37.,672.,19.,MILK,478.,0,strong,true)
 			_legend(x,820.,enter,"确认");_legend(x+158.,820.,esc,"返回")
@@ -132,10 +127,14 @@ func _overlay():
 			_legend(x,820.,across,"调整");_legend(x+171.,820.,esc,"返回")
 		"guide":
 			var duel=app.mode=="fight" and app.battle.units[4].get("duel",false)
-			var pages=Story.HELP
+			var quarry=app.mode=="fight" and app.battle.units[4].get("quarry",false)
+			var pages=HELP
 			if duel:
 				pages=pages.duplicate()
 				pages[4]=["代码巨龙","每过一道刻度，巨龙就会换形并改变弱点。三种形态分别记录。换形不会解除破防。","看到雷阵或坠星，优先用多段弱点攻击破盾。来不及时，让律切到双刀页展开掩护阵列，或让目标防御。"]
+			if quarry:
+				pages=pages.duplicate()
+				pages[4]=["白熊与炉心","盯住肩部的侵蚀。用不同武器与属性探明弱点，连续命中就能破盾。结冰时，白熊会汲取货橇上的炉火。","重压落下前用多段攻击破盾。来不及就防御，或让律使用掩护阵列。核心外露后，集中攻击核心。"]
 			var topic=pages[idx]
 			var ids=["sword","guard","level","learn","mask"]
 			for j in 5:
@@ -167,7 +166,7 @@ func _overlay():
 					for j in 4:sprite("h"+str(j+4),Rect2(tx+7.+j*118.,527.,87.,95.))
 				4:
 					glyph("mask",tx+19.,ty-6.,27.,RUST)
-					txt("破盾可打断雷阵与坠星" if duel else "反扑前可用多段攻击破盾",tx+49.,ty,19.,BRASS,-1,0,strong,true)
+					txt("破盾可打断雷阵与坠星" if duel else ("破盾可打断汲取与重压" if quarry else "反扑前可用多段攻击破盾"),tx+49.,ty,19.,BRASS,-1,0,strong,true)
 			var next=clickable(Rect2(895.,666.,199.,54.),"confirm")
 			var ink=FROST if next else BRASS
 			txt("下一页" if idx<4 else "关闭",940.,702.,21.,ink,105.,0,strong,true)
@@ -191,7 +190,7 @@ func _overlay():
 				_legend(x,820.,vertical,"翻阅")
 			_legend(x+(167. if events.size()>9 else 0.),820.,esc,"返回")
 		_:
-			var prompts={"quit":"探索进度会自动保存。确定退出游戏吗？","leave":"回到对手列表，保留物资和探索进度。" if app.in_drill() else ("保留战前状态和物资，返回林道营地。" if trail else "将放弃本次战斗进度。"),"retry":"从第一回合重来，保留本场已探明的弱点。"}
+			var prompts={"leave":"暂时撤退并"+Journey.battle_exit()+"？" if app.story_fight else "结束本场战斗，回到阵容选择？","retry":"从第一回合重来，保留本场已探明的弱点。"}
 			txt(prompts[kind],x+6.,425.,23.,MILK,664.,0,strong,true)
 			for j in 2:_menu_row(x+16.+j*205.,517.,173.,"取消" if j==0 else "确认","back" if j==0 else "check",idx==j,j)
 			_legend(x,820.,across,"选择");_legend(x+166.,820.,enter,"确定")

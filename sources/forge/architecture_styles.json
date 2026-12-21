@@ -1,0 +1,217 @@
+{
+  "version": "1.0",
+  "purpose": "Each inhabited region owns a structural architectural dialect. Materials and normal maps are only one part of the dialect.",
+  "districts": {
+    "town": {
+      "name": "风铃渡",
+      "region": "镜湖乡",
+      "family": "river_valley_timber",
+      "mass": "白墙木梁的窄面山墙屋，沿河分层落地",
+      "roof": "红瓦双坡屋顶，木质山花和深檐",
+      "openings": "拱顶木窗、窄门、带花格的二层窗",
+      "foundation": "石砌河岸台基和连续入户台阶",
+      "signature": [
+        "Millhouse",
+        "MillArch",
+        "Embankment",
+        "Pier_Landing"
+      ],
+      "builders": [
+        "cottage",
+        "tower",
+        "wheel",
+        "arch_bridge"
+      ],
+      "materials": [
+        "wall",
+        "tile",
+        "oak",
+        "setts"
+      ]
+    },
+    "lake": {
+      "name": "镜湖乡",
+      "region": "镜湖乡",
+      "family": "lakeshore_pilework",
+      "mass": "湖心岛的白墙木廊屋与水磨，沿泉溪两岸分三级向湖面错落",
+      "roof": "低坡木瓦和船坞式长檐，局部设晒网挑棚",
+      "openings": "横向水面窗、可开启的木廊门、绳索与晾网节点",
+      "foundation": "枫顶石台、砌石拱桥与三座架在水上的木桩码头",
+      "signature": [
+        "Boatworks",
+        "Riverside",
+        "BellIsle",
+        "Pier_Fishing",
+        "Ropewalk",
+        "First_Autumn_Maple",
+        "TwinSpray",
+        "Packet_South",
+        "Four_Seasons_Rim"
+      ],
+      "builders": [
+        "lake_house",
+        "lake_loft",
+        "lake_belfry",
+        "wharf"
+      ],
+      "materials": [
+        "fanset",
+        "oak",
+        "wall",
+        "waveglaze"
+      ]
+    },
+    "snow": {
+      "name": "雪钟镇",
+      "region": "北境",
+      "family": "winter_masonry_industrial",
+      "mass": "蓝灰石砌的厚墙和窄体陡顶屋，顺坡叠层",
+      "roof": "高坡抗雪屋顶、冰檐和温室玻璃脊",
+      "openings": "深窗洞、暖炉湾、钟楼长窗和铜管穿墙口",
+      "foundation": "切雪台阶、冻土切水墙和炉管支座",
+      "signature": [
+        "Cathedral_Nave",
+        "The_Little_Sun",
+        "Steam_Glasshouse",
+        "Iron_ThermalMains",
+        "Cabin_Slope"
+      ],
+      "builders": [
+        "cottage_north",
+        "cathedral",
+        "furnace",
+        "winter_garden",
+        "clockworks"
+      ],
+      "materials": [
+        "granite",
+        "scaleice",
+        "powder",
+        "copper"
+      ]
+    },
+    "port": {
+      "name": "白帆港",
+      "region": "西海岸",
+      "family": "flooded_saltbrick_maritime",
+      "mass": "盐砖旧城与船坞舱体拼接，建筑上半部继续使用",
+      "roof": "平缓船坞屋顶、雨帆和弧形渡轮上层客舱",
+      "openings": "舷窗、百叶通风口、雨棚门和高位干燥阁窗",
+      "foundation": "高出水面 6.42 米的防洪台、屋顶街桥和应急栈桥",
+      "signature": [
+        "Warehouse_Drowned",
+        "Arcade_Above_Tide",
+        "Ferry_Roof_Inn",
+        "Bridges_Rooftop",
+        "Boat_Player"
+      ],
+      "builders": [
+        "waterhouse",
+        "harbormaster",
+        "lighthouse",
+        "steamer",
+        "davit"
+      ],
+      "materials": [
+        "saltbrick",
+        "searoof",
+        "hull",
+        "rainset",
+        "verdigris"
+      ]
+    },
+    "gold": {
+      "name": "金穗原",
+      "region": "永秋",
+      "family": "harvest_earth_mechanized",
+      "mass": "夯土圆屋、横向谷仓和开放式农车修造所",
+      "roof": "低坡谷仓顶、风车帽和高位输粮廊",
+      "openings": "宽卸粮口、圆窗、通风百叶和可见齿轮口",
+      "foundation": "干石田埂、架高粮塔和跨田机械基座",
+      "signature": [
+        "Hearth_Seeders",
+        "Barn_RedGranary",
+        "Granary_Hoist",
+        "Harvest_Elevator",
+        "Mill_Windhouse"
+      ],
+      "builders": [
+        "roundhut",
+        "barn",
+        "silo",
+        "windmill",
+        "grain_exchange",
+        "wheelwright"
+      ],
+      "materials": [
+        "adobe",
+        "barnwood",
+        "straw",
+        "sheafwood",
+        "fanset"
+      ]
+    },
+    "crown": {
+      "name": "翠冠森庭",
+      "region": "翠冠林",
+      "family": "living_canopy_organic",
+      "mass": "树冠平台、活枝挑梁和悬挂式小屋，建筑与巨树共同受力",
+      "roof": "叶片穹盖、花瓣罩顶和藤蔓张拉篷",
+      "openings": "树洞门、花瓣窗、透光种荚和无直角的枝缝",
+      "foundation": "根系托盘、藤桥和高差连续的树冠步道",
+      "signature": [
+        "Greatwood_Main",
+        "Pier_Market",
+        "Flower_Dew_Palace",
+        "Moon_Silver_Shuttle",
+        "Hanging_Hive"
+      ],
+      "builders": [
+        "titan",
+        "roundhouse",
+        "vine_span",
+        "gallery",
+        "veil",
+        "waterheart"
+      ],
+      "materials": [
+        "rootfire",
+        "leafroof",
+        "silkwood",
+        "orchid",
+        "brocade"
+      ]
+    },
+    "chimes": {
+      "name": "镜湖乡·北",
+      "region": "镜湖乡",
+      "family": "lakeshore_pilework",
+      "mass": "铸铃市、柳泉和八角五重木塔",
+      "roof": "朱红与湖青交错的起翘重檐",
+      "openings": "悬铃廊、八面风门与彩玻璃花窗",
+      "foundation": "湖心岩脊上的三层砌石花园",
+      "signature": [
+        "Thousand_Wind_Bells",
+        "Eight_Winds_Foundation",
+        "Starling_Wind_Rose",
+        "Petal_Eaves_05",
+        "Pitch_Rack",
+        "Tin_Caster",
+        "Willow_Spring"
+      ],
+      "builders": [
+        "lake_house",
+        "lake_loft",
+        "tower",
+        "workshops"
+      ],
+      "materials": [
+        "fanset",
+        "oak",
+        "wall",
+        "waveglaze"
+      ],
+      "parent": "lake"
+    }
+  }
+}

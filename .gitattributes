@@ -1,1 +1,9 @@
-tools/windows_template/windows_release_x86_64.exe filter=lfs diff=lfs merge=lfs -text
+* text=auto
+*.gd text eol=lf
+*.gdshader text eol=lf
+*.py text eol=lf
+*.res binary
+*.png binary
+*.ogg binary
+*.wav binary
+*.ttf binary

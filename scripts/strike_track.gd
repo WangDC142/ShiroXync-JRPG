@@ -13,6 +13,7 @@ static func build(e):
 	e.last_hit={}
 	e.break_time=-9.
 	e.strike_index=0
+	if e.has("bear_move"):return preload("res://scripts/white_bear.gd").timeline(e)
 	if e.has("dragon_move"):return preload("res://scripts/dragon.gd").timeline(e)
 	if e.actor<4:return preload("res://scripts/hero_motion.gd").build(e)
 	var kind=e.before[e.actor].kind

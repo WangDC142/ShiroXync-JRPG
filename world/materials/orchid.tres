@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/shaders/paint.gdshader" id="1_lp5qw"]
+[ext_resource type="Texture2D" path="res://world/materials/moss.png" id="2_a14u8"]
+[ext_resource type="Texture2D" path="res://world/materials/moss_n.png" id="3_haaxc"]
+[ext_resource type="Texture2D" path="res://world/materials/ripples.png" id="4_3u5ho"]
+[ext_resource type="Texture2D" path="res://world/materials/orchid.png" id="5_fh4pm"]
+[ext_resource type="Texture2D" path="res://world/materials/orchid_n.png" id="6_irem0"]
+
+[resource]
+resource_name = "orchid"
+render_priority = 0
+shader = ExtResource("1_lp5qw")
+shader_parameter/paint = ExtResource("5_fh4pm")
+shader_parameter/relief = ExtResource("6_irem0")
+shader_parameter/grass = ExtResource("2_a14u8")
+shader_parameter/grass_relief = ExtResource("3_haaxc")
+shader_parameter/noise_map = ExtResource("4_3u5ho")
+shader_parameter/family = 0
+shader_parameter/weight = 0.74
+shader_parameter/internal_light = 0.0
+shader_parameter/grain = 0.95
+shader_parameter/contact = null
+shader_parameter/warmth = null
+shader_parameter/dye = null
+shader_parameter/clip_front = true

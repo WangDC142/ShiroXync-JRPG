@@ -6,7 +6,7 @@ const POSES=["","_alt","_wind","_step","_stride","_hurt"]
 const TITLES=["待机","出招","蓄势","迈步","疾行","失衡"]
 const HEIGHTS={"vendor":257.,"jelly":152.,"spider":237.,"mantis":172.,"gargoyle":211.,"dragon":353.,"tortoise":183.,"wolf":175.,"bear":331.}
 const STRIDES={"wolf":.97,"bear":1.19,"tortoise":.83}
-const LOOPS=["wolf","bear","tortoise","jelly","gargoyle"]
+const LOOPS=["bear","jelly","gargoyle"]
 const FLOATERS=["jelly","gargoyle"]
 const SHORT_TRAVEL={"jelly":74.,"vendor":83.,"dragon":91.,"tortoise":62.,"spider":80.,"bear":100.,"wolf":100.,"mantis":85.,"gargoyle":100.}
 const LEAP={"wolf":67.,"mantis":30.,"gargoyle":43.,"tortoise":8.,"bear":16.,"spider":24.,"vendor":13.,"dragon":18.,"jelly":9.}
@@ -50,6 +50,7 @@ static func close_hit(e):
 	return original.mode=="direct" and original.kind not in ["jelly","vendor","spider"]
 
 static func strike(kind,e,home,dest,slow):
+	if e.has("bear_move"):return preload("res://scripts/white_bear.gd").attack(e,home,dest,slow)
 	if e.has("dragon_move"):return Wyrm.strike(e,home,dest,slow)
 	var beat=e.track[e.strike_index]
 	var t=e.time

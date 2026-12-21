@@ -102,26 +102,6 @@ const KEYS={
 	"急救包":[[0.,"h",0,0],[.077,"g",-5,0],[.181,"w",7,0],[.276,"a",34,8],[.411,"a",37,2]]
 }
 const REST=[3,0,4,3]
-const GALLERY=["h","w","a","r","g",0,1,2,3,4,5]
-const TITLES=[
-	["突进","上挑","举剑","抬盾","横刺","落剑"],
-	["低跑","平射","俯射","仰射","腾空","滑步"],
-	["扫杖","转杖","浮游","引星","咏唱","唤雷"],
-	["投针","接驳","举手","祈愿","展臂","触地"]]
-
-const WEAPON_TITLES={
-	"twin":["双刀 · 迎敌","双刀 · 疾走","双刀 · 挑斩","双刀 · 腾跃","双刀 · 交错","双刀 · 旋身"],
-	"heavy":["大剑 · 迎敌","大剑 · 蓄势","大剑 · 举剑","大剑 · 纵劈","大剑 · 横断","大剑 · 沉锋"],
-	"sidearm":["手枪 · 迎敌","手枪 · 突进","手枪 · 平射","手枪 · 仰射","手枪 · 俯射","手枪 · 滑步"],
-	"volley":["机枪 · 迎敌","机枪 · 奔跑","机枪 · 平射","机枪 · 后仰","机枪 · 蹲身","机枪 · 跃射"],
-	"staff":["法杖 · 迎敌","法杖 · 疾走","法杖 · 蓄势","法杖 · 突击","法杖 · 下敲","法杖 · 上挑"],
-	"dagger":["匕首 · 迎敌","匕首 · 疾走","匕首 · 突刺","匕首 · 跃起","匕首 · 回刃","匕首 · 落地"]}
-const COLLECTION=[["twin","heavy"],["sidearm","volley"],["staff"],["dagger"]]
-static func titles(actor):
-	var list=["待机","蓄势","出招","回身","防御"]+TITLES[actor]
-	for page in COLLECTION[actor]:list.append_array(WEAPON_TITLES[page])
-	return list
-
 static func build(e):
 	var spec=SCORE[e.name]
 	var impact=spec[0]

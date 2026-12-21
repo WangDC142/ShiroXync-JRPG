@@ -1,4 +1,4 @@
-extends "res://scripts/menus.gd"
+extends "res://scripts/battle_result.gd"
 ## Thin brass sights and ink-blue glass. One focus at a time. No portraits
 ## or command strip along the foot of the stage. All hit boxes are drawn
 ## off the same positions as their contents on the 1600 × 900 canvas.
@@ -25,11 +25,9 @@ var chosen_eased=-1
 var snap_at=0.
 
 func operation_title():
-	return app.field.encounter.title if app.field_battle else Story.TITLES[app.stage_id]
+	return app.match_title
 func operation_place():
-	if app.in_drill():return "战斗演练"
-	if app.trail_owner:return "雾松林道"
-	return app.field.Atlas.NAMES[app.field.book.d.area] if app.field_battle else Story.PLACES[app.stage_id]
+	return Journey.NAMES.get(Journey.area,"望雁古道") if app.story_fight else "自由对战"
 
 func _fade_strip(x,y,w,h,col,edge=.12):
 	var span=w*edge
@@ -98,13 +96,10 @@ func _draw_order(units,queue,round_no,next_queue):
 		if active:_pip(p+Vector2(.0,radius+4.),3.2,BRASS)
 		x+=62. if active else (42. if future else 48.)
 	var here="回合  %02d"%round_no
-	if app.in_drill():here+="    演练"
-	elif app.hard:here+="    高压"
-	elif app.field_battle and app.field.encounter.get("preempt",false) and round_no==1:here+="    先制"
 	txt(here,27.,108.,16,alpha(FROST,.91),263.,0,strong,true)
 
 func _party_card(u,current,can_select,chosen):
-	var x=1315.;var y=27.+u.id*57.
+	var x=1315.;var y=27.+app.battle.roster.find(u.id)*57.
 	var lit=current or chosen
 	var tint=BRASS if lit else (C[u.id] if u.hp>0 else RUST)
 	var alive=u.hp>0
@@ -166,7 +161,7 @@ func _enemy_label(u,marked,can_select,acting,third):
 	var pick=app.picking and marked
 	var can_read=not acting and (pick or (marked and app.selection().size()==1))
 	var p=Vector2(at.x,st.pts[i].y+26.).round()
-	if i==5 and third:p.x-=72.
+	if i==5 and third:p.x-=23.
 	if u.kind in ["jelly","gargoyle"]:p.y-=9.
 	if acting and app.ev.actor==i:return
 	if can_select:
@@ -381,7 +376,7 @@ func _target_readout(hero,move):
 			detail=(str(report.hits)+" 段   " if report.hits>1 else "")+str(report.total)+" 伤害"
 			if report.get("pending",false):detail="待探明  ·  至少 "+str(report.total)+" 伤害"
 			elif report.get("dual",false) and not who.broken:detail="双弱点  ·  "+str(report.total)+" 伤害"
-			if report.down:detail+="   击倒"
+			if report.down:detail+=("   解救" if who.get("quarry",false) else "   击倒")
 			elif report["break"]:detail+="   破防"
 			elif who.shield>report.shield:detail+="   盾 "+str(who.shield)+" → "+str(report.shield)
 	var x=CARD_X+CARD_W*.5
@@ -453,12 +448,15 @@ func _fight():
 	var actor=app.ev.actor if act else b.actor
 	var queue=app.ev.was_order if act else b.order
 	var rnd=app.ev.round if act else b.round_no
+	var quarry=view[4].get("quarry",false)
+	if quarry:call("_quarry_visuals",view[4])
 	if app.overlay!="":
 		# Suspend the battle labels while reading the pause pages. Only the
 		# actual frozen scene remains visible behind the menu.
 		return
 	if app.stage.cinema!="":
-		call("_dragon_cue",view[4])
+		if quarry:call("_quarry_cue",view[4])
+		else:call("_dragon_cue",view[4])
 		return
 	var selected=app.selection()
 	var can=app._can_order()
@@ -467,14 +465,16 @@ func _fight():
 	if not act:call("_beast_idle",view)
 	elif actor<4 and app.ev_time>=app.cut:call("_hero_action",app.ev)
 	if view[4].get("duel",false):call("_dragon_status",view[4],act,selected,valid)
+	if quarry:call("_quarry_status",view[4],act,selected,valid)
 	var vignette=act and app.ev.burst and app.ev_time>=app.cut
 	if not vignette:_draw_order(view,queue,rnd,app.ev.was_next if act else b.next_order)
 	for i in range(4,7):
-		if view[i].hp>0 and not view[i].get("duel",false):_enemy_label(view[i],i in selected,i in valid,act,view[6].hp>0)
-	for i in 4:
+		if view[i].hp>0 and not view[i].get("duel",false) and not view[i].get("quarry",false):_enemy_label(view[i],i in selected,i in valid,act,view[6].hp>0)
+	for i in b.roster:
 		_party_label(view[i],i in selected,i in valid)
 		if not vignette:_party_card(view[i],actor==i,i in valid,i in selected)
 	if not act and actor>=0 and actor<4 and not app.auto_play:_command_row(actor)
 	else:_action_ribbon(view,actor,app.ev)
 	_combat_controls()
 	if act:call("_effects",app.ev,app.progress)
+

@@ -1,39 +1,83 @@
-; 雪钟镇 · ShiroSync
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
 config_version=5
+
 [application]
-config/name="雪钟镇 · ShiroSync"
+
+config/name="风铃渡"
+config/description="西陆行记 · 从镜湖乡南岸出发，穿过永雾、风雪、雨港与树冠之城"
+config/version="1.4.0"
+run/main_scene="res://voyage.tscn"
 config/use_custom_user_dir=true
-config/custom_user_dir_name="ShiroSync/Rime64"
-config/description="霜痕 · 雪钟镇与雾松林道"
-config/version="6.4.0"
-run/main_scene="res://shirosync.tscn"
+config/custom_user_dir_name="ShiroSync/WindbellCrossing"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+run/max_fps=90
 config/icon="res://art/sigil.svg"
 
+[autoload]
+
+Journey="*res://world/scripts/journey.gd"
+
 [display]
+
 window/size/viewport_width=1600
 window/size/viewport_height=900
-window/size/window_width_override=1600
-window/size/window_height_override=900
-window/size/resizable=true
+window/size/window_width_override=1280
+window/size/window_height_override=720
 window/stretch/mode="canvas_items"
-window/dpi/allow_hidpi=true
-window/stretch/aspect="keep"
-window/vsync/vsync_mode=1
 
 [editor]
-; Avoid a Windows 4.7 first-import race while writing multiple font resources.
+
 import/use_multiple_threads=false
 
 [rendering]
+
+textures/canvas_textures/default_texture_filter=2
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-textures/default_filters/use_nearest_mipmap_filter=false
-textures/canvas_textures/default_texture_filter=2
-environment/defaults/default_clear_color=Color(0.025,0.04,0.12,1)
-anti_aliasing/quality/msaa_3d=0
-lights_and_shadows/directional_shadow/size=4096
-[gui]
-theme/default_font_multichannel_signed_distance_field=false
-[audio]
-driver/mix_rate=44100
+textures/default_filters/anisotropic_filtering_level=3
+anti_aliasing/quality/msaa_3d=1
+environment/defaults/default_clear_color=Color(0.126, 0.18, 0.25, 1)
+
+[shader_globals]
+
+province={
+"type": "int",
+"value": 0
+}
+trip_focus={
+"type": "float",
+"value": 26.0
+}
+vessel={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+
+
+night_mix={
+"type": "float",
+"value": 0.0
+}
+player_world={
+"type": "vec3",
+"value": Vector3(100, 0, 0)
+}
+cutaway={
+"type": "float",
+"value": 1.0
+}
+environment_light={
+"type": "float",
+"value": 1.0
+}
+surface_level={
+"type": "float",
+"value": -1.8
+}

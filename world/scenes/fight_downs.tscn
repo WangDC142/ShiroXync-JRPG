@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_downs/Land_Parade.res" id="1_i7se6"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_downs/Land_Far_Hill.res" id="2_c2nrt"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_downs/Grain_Far_Gold.res" id="3_npxqx"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_downs/Grain_Front_Crop.res" id="4_wjbmk"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_downs/Grain_Near_Barley.res" id="5_2mh2f"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_downs/Grain_Near_Barley_02.res" id="6_k5h5b"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_downs/ScrewPump_Headworks.res" id="7_rbc3m"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_downs/ScrewPump_Cloth.res" id="8_ifxdc"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_downs/Barn_Grange.res" id="9_ygq1f"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_downs/Windrow.res" id="10_mme63"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_downs/Wain.res" id="11_kaply"]
+
+[node name="FightDowns" type="Node3D" unique_id=96881667]
+
+[node name="Terrain" type="Node3D" parent="." unique_id=2141222324]
+
+[node name="Land_Parade" type="MeshInstance3D" parent="Terrain" unique_id=1057449619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.045)
+cast_shadow = 0
+mesh = ExtResource("1_i7se6")
+
+[node name="Land_Far_Hill" type="MeshInstance3D" parent="Terrain" unique_id=1788348263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, -38)
+cast_shadow = 0
+mesh = ExtResource("2_c2nrt")
+
+[node name="Fields" type="Node3D" parent="." unique_id=32018472]
+
+[node name="Grain_Far_Gold" type="MeshInstance3D" parent="Fields" unique_id=1096408276]
+cast_shadow = 0
+mesh = ExtResource("3_npxqx")
+
+[node name="Grain_Front_Crop" type="MeshInstance3D" parent="Fields" unique_id=107095567]
+cast_shadow = 0
+mesh = ExtResource("4_wjbmk")
+
+[node name="Grain_Near_Barley" type="MeshInstance3D" parent="Fields" unique_id=1222549043]
+cast_shadow = 0
+mesh = ExtResource("5_2mh2f")
+
+[node name="Grain_Near_Barley_02" type="MeshInstance3D" parent="Fields" unique_id=1598933027]
+cast_shadow = 0
+mesh = ExtResource("6_k5h5b")
+
+[node name="Windworks" type="Node3D" parent="." unique_id=452644135]
+
+[node name="ScrewPump_Headworks" type="MeshInstance3D" parent="Windworks" unique_id=1567763534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.407, -0.049, -12.716)
+cast_shadow = 2
+mesh = ExtResource("7_rbc3m")
+
+[node name="ScrewPump_Cloth" type="MeshInstance3D" parent="Windworks" unique_id=1908575582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.407, 6.135, -12.716)
+cast_shadow = 2
+mesh = ExtResource("8_ifxdc")
+metadata/action = "windshaft"
+metadata/params = {
+"double": true,
+"folder": "Windworks",
+"speed": 0.416
+}
+
+[node name="Homesteads" type="Node3D" parent="." unique_id=176870591]
+
+[node name="Barn_Grange" type="MeshInstance3D" parent="Homesteads" unique_id=49128356]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.847, -0.024, -15.812)
+cast_shadow = 2
+mesh = ExtResource("9_ygq1f")
+
+[node name="Groves" type="Node3D" parent="." unique_id=1255713571]
+
+[node name="Windrow" type="MeshInstance3D" parent="Groves" unique_id=461730324]
+cast_shadow = 0
+mesh = ExtResource("10_mme63")
+
+[node name="Implements" type="Node3D" parent="." unique_id=743712430]
+
+[node name="Wain" type="MeshInstance3D" parent="Implements" unique_id=1222353920]
+cast_shadow = 2
+mesh = ExtResource("11_kaply")

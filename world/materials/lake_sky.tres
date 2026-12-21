@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/shaders/lake_sky.gdshader" id="1_uokpl"]
+[ext_resource type="Texture2D" path="res://world/materials/lake_horizon.png" id="2_ow6pi"]
+
+[resource]
+resource_name = "lake_sky"
+render_priority = 0
+shader = ExtResource("1_uokpl")
+shader_parameter/distant = ExtResource("2_ow6pi")

@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/shaders/paint.gdshader" id="1_jjqa8"]
+[ext_resource type="Texture2D" path="res://world/materials/rainset.png" id="2_82a3m"]
+[ext_resource type="Texture2D" path="res://world/materials/rainset_n.png" id="3_8srev"]
+[ext_resource type="Texture2D" path="res://world/materials/ripples.png" id="4_8iokt"]
+
+[resource]
+resource_name = "seapath"
+render_priority = 0
+shader = ExtResource("1_jjqa8")
+shader_parameter/paint = ExtResource("2_82a3m")
+shader_parameter/relief = ExtResource("3_8srev")
+shader_parameter/grass = ExtResource("2_82a3m")
+shader_parameter/grass_relief = ExtResource("3_8srev")
+shader_parameter/noise_map = ExtResource("4_8iokt")
+shader_parameter/family = 16
+shader_parameter/weight = 0.58
+shader_parameter/internal_light = 0.0
+shader_parameter/grain = 0.95
+shader_parameter/contact = null
+shader_parameter/warmth = null
+shader_parameter/dye = null
+shader_parameter/clip_front = false

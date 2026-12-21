@@ -1,0 +1,84 @@
+{
+  "version": "1.0",
+  "districts": {
+    "town": {
+      "family": "river_valley_timber",
+      "signature_nodes": 4,
+      "builders": 4,
+      "materials_and_normals": 8,
+      "missing_signature": [],
+      "missing_builders": [],
+      "missing_materials": [],
+      "scene_root": true,
+      "ok": true
+    },
+    "lake": {
+      "family": "lakeshore_pilework",
+      "signature_nodes": 9,
+      "builders": 4,
+      "materials_and_normals": 8,
+      "missing_signature": [],
+      "missing_builders": [],
+      "missing_materials": [],
+      "scene_root": true,
+      "ok": true
+    },
+    "snow": {
+      "family": "winter_masonry_industrial",
+      "signature_nodes": 5,
+      "builders": 5,
+      "materials_and_normals": 8,
+      "missing_signature": [],
+      "missing_builders": [],
+      "missing_materials": [],
+      "scene_root": true,
+      "ok": true
+    },
+    "port": {
+      "family": "flooded_saltbrick_maritime",
+      "signature_nodes": 5,
+      "builders": 5,
+      "materials_and_normals": 10,
+      "missing_signature": [],
+      "missing_builders": [],
+      "missing_materials": [],
+      "scene_root": true,
+      "ok": true
+    },
+    "gold": {
+      "family": "harvest_earth_mechanized",
+      "signature_nodes": 5,
+      "builders": 6,
+      "materials_and_normals": 10,
+      "missing_signature": [],
+      "missing_builders": [],
+      "missing_materials": [],
+      "scene_root": true,
+      "ok": true
+    },
+    "crown": {
+      "family": "living_canopy_organic",
+      "signature_nodes": 5,
+      "builders": 6,
+      "materials_and_normals": 10,
+      "missing_signature": [],
+      "missing_builders": [],
+      "missing_materials": [],
+      "scene_root": true,
+      "ok": true
+    },
+    "chimes": {
+      "family": "lakeshore_pilework",
+      "signature_nodes": 7,
+      "builders": 4,
+      "materials_and_normals": 8,
+      "missing_signature": [],
+      "missing_builders": [],
+      "missing_materials": [],
+      "scene_root": true,
+      "ok": true
+    }
+  },
+  "ok": true,
+  "unique_structural_families": 6
+}

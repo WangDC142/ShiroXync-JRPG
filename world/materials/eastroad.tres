@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/shaders/paint.gdshader" id="1_vglvm"]
+[ext_resource type="Texture2D" path="res://world/materials/moss.png" id="2_ia23h"]
+[ext_resource type="Texture2D" path="res://world/materials/moss_n.png" id="3_p72ph"]
+[ext_resource type="Texture2D" path="res://world/materials/ripples.png" id="4_qk5th"]
+[ext_resource type="Texture2D" path="res://world/materials/soil.png" id="5_wawav"]
+[ext_resource type="Texture2D" path="res://world/materials/soil_n.png" id="6_eq102"]
+[ext_resource type="Texture2D" path="res://world/materials/setts.png" id="7_3b7nd"]
+[ext_resource type="Texture2D" path="res://world/materials/setts_n.png" id="8_iatbe"]
+
+[resource]
+resource_name = "eastroad"
+render_priority = 0
+shader = ExtResource("1_vglvm")
+shader_parameter/paint = ExtResource("7_3b7nd")
+shader_parameter/relief = ExtResource("8_iatbe")
+shader_parameter/grass = ExtResource("2_ia23h")
+shader_parameter/grass_relief = ExtResource("3_p72ph")
+shader_parameter/outbound = ExtResource("5_wawav")
+shader_parameter/outbound_n = ExtResource("6_eq102")
+shader_parameter/noise_map = ExtResource("4_qk5th")
+shader_parameter/family = 12
+shader_parameter/weight = 0.59
+shader_parameter/internal_light = 0.0
+shader_parameter/grain = 0.95
+shader_parameter/contact = null
+shader_parameter/warmth = null
+shader_parameter/dye = null
+shader_parameter/clip_front = false

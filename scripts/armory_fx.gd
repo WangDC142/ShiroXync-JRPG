@@ -18,11 +18,34 @@ func _reset_spells():
 	for i in used_flames:tongues[i].hide()
 	used_flames=0
 
+# The drone is the only member sprite drawn by the UI. Keep it sharp when
+# inspected without changing text, trails or the healing halo. Cache just
+# these six texture wrappers for the lifetime of the fight.
+var pilot_ink={}
+func _pilot_ink(source):
+	if not pilot_ink.has(source):
+		var pixel=CanvasTexture.new()
+		pixel.diffuse_texture=source
+		pixel.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+		pilot_ink[source]=pixel
+	return pilot_ink[source]
+
+func _pilot_bounds(pos,extent):
+	var to_screen=get_screen_transform()
+	var pixels=to_screen.get_scale()*extent
+	var half_pixels=(pixels*.5).round().max(Vector2.ONE)
+	var center_px=(to_screen*pos).round()
+	var back=to_screen.affine_inverse()
+	return Rect2(back*(center_px-half_pixels),back.basis_xform(half_pixels*2.))
+
 func _pilot(e={}):
 	var st=app.stage
 	var live=not e.is_empty()
 	var mind=st.at(3,.84)
-	var shift=Vector2(-72.,-19.) if live or mind.x<1200. else Vector2(68.,-21.)
+	# On the bottom step the overhead slot is occupied by the middle
+	# teammate's boots. Let the drone hover just outside Ema's right ear.
+	var rear=not live and st.lead in [0,1,2] and mind.x>=1200.
+	var shift=Vector2(-72.,-19.) if live or mind.x<1200. else Vector2(77.,12.) if rear else Vector2(68.,-21.)
 	var tick=st.clock
 	var n=2
 	var link=.0
@@ -46,14 +69,16 @@ func _pilot(e={}):
 	else:
 		n=2 if app.still_idle or app.reduce_motion or fposmod(tick,2.8)>.28 else 1
 	if not app.still_idle and not app.reduce_motion:shift.y+=snappedf(3.*sin(tick*3.1),1.)
-	var p=(mind+shift).round()
+	var lens=st.inspection_zoom if app.photo and not live else 1.
+	if app.photo and not live:shift.x=-72. if st.lead==3 else (77. if rear else 68.)
+	var p=(mind+shift*lens).round()
 	var tex=st.textures["medic_%02d"%n]
-	var scale=1.66 if not live else 1.9
-	var size=(tex.get_size()*scale).round()
-	var pos=(p-size*.5).round()
+	var scale=1.66*lens if not live else 1.9
+	var bounds=_pilot_bounds(p,tex.get_size()*scale)
+	var size=bounds.size
 	var col=JADEITE if n!=4 else IRIS
-	_glow(p,44.+link*25.,col,(.142+.229*link)*power)
-	draw_texture_rect(tex,Rect2(pos,size),false,Color.WHITE)
+	_glow(p,(44.+link*25.)*lens,col,(.142+.229*link)*power)
+	draw_texture_rect(_pilot_ink(tex),bounds,false,Color.WHITE)
 	if live and link>.01:
 		var mid=p+Vector2(-2.,size.y*.41)
 		_pulse_line(st.emitter(3),mid,link*1.42,JADEITE,.51*link)

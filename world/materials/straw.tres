@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/shaders/paint.gdshader" id="1_s5a82"]
+[ext_resource type="Texture2D" path="res://world/materials/moss.png" id="2_hk22d"]
+[ext_resource type="Texture2D" path="res://world/materials/moss_n.png" id="3_3ggbw"]
+[ext_resource type="Texture2D" path="res://world/materials/ripples.png" id="4_2g7f1"]
+[ext_resource type="Texture2D" path="res://world/materials/straw.png" id="5_bsojk"]
+[ext_resource type="Texture2D" path="res://world/materials/straw_n.png" id="6_f0b4b"]
+
+[resource]
+resource_name = "straw"
+render_priority = 0
+shader = ExtResource("1_s5a82")
+shader_parameter/paint = ExtResource("5_bsojk")
+shader_parameter/relief = ExtResource("6_f0b4b")
+shader_parameter/grass = ExtResource("2_hk22d")
+shader_parameter/grass_relief = ExtResource("3_3ggbw")
+shader_parameter/noise_map = ExtResource("4_2g7f1")
+shader_parameter/family = 0
+shader_parameter/weight = 0.74
+shader_parameter/internal_light = 0.0
+shader_parameter/grain = 0.95
+shader_parameter/contact = null
+shader_parameter/warmth = null
+shader_parameter/dye = null
+shader_parameter/clip_front = false

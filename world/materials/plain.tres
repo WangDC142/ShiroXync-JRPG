@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/shaders/paint.gdshader" id="1_155tg"]
+[ext_resource type="Texture2D" path="res://world/materials/moss.png" id="2_rqjlt"]
+[ext_resource type="Texture2D" path="res://world/materials/moss_n.png" id="3_kvid0"]
+[ext_resource type="Texture2D" path="res://world/materials/ripples.png" id="4_mw6lr"]
+[ext_resource type="Texture2D" path="res://world/materials/lime.png" id="5_pm1tr"]
+[ext_resource type="Texture2D" path="res://world/materials/lime_n.png" id="6_0in5f"]
+
+[resource]
+resource_name = "plain"
+render_priority = 0
+shader = ExtResource("1_155tg")
+shader_parameter/paint = ExtResource("5_pm1tr")
+shader_parameter/relief = ExtResource("6_0in5f")
+shader_parameter/grass = ExtResource("2_rqjlt")
+shader_parameter/grass_relief = ExtResource("3_kvid0")
+shader_parameter/noise_map = ExtResource("4_mw6lr")
+shader_parameter/family = 10
+shader_parameter/weight = 0.1
+shader_parameter/internal_light = 0.0
+shader_parameter/grain = 0.95
+shader_parameter/contact = null
+shader_parameter/warmth = null
+shader_parameter/dye = null
+shader_parameter/clip_front = true

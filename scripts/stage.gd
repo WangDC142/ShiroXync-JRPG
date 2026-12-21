@@ -1,11 +1,7 @@
 extends Node3D
-## A calibrated perspective camera projects each plate over a vertical set and a
-## wet horizontal platform. Feet, shadows, reflected quads and actors live in 3D.
 const Heroes=preload("res://scripts/hero_motion.gd")
-const SET_SHADER=preload("res://shaders/stage.gdshader")
 const FIG_SHADER=preload("res://shaders/figure.gdshader")
 const SHADOW_SHADER=preload("res://shaders/contact.gdshader")
-const REFLECT_SHADER=preload("res://shaders/reflection.gdshader")
 const S=.3420201433
 const C=.9396926208
 const CAM=Vector3(0,24*S,24*C)
@@ -13,30 +9,27 @@ const UP=Vector3(0,C,-S)
 const F=1800.0
 const DEFAULT_FOV=28.0724869
 const HERO_COLOR=[Color("79ceff"),Color("6cf0ef"),Color("c0a4ff"),Color("8de9b8")]
-const ARENAS=["station","ruins","abyss","base"]
 const Beasts=preload("res://scripts/beast_motion.gd")
 const HEIGHTS=Beasts.HEIGHTS
 
+const Bear=preload("res://scripts/white_bear.gd")
+const QuarrySet=preload("res://scripts/quarry_props.gd")
+var quarry=false
+var ice_set=null
+var bear_phase=1
 const Wyrm=preload("res://scripts/dragon_motion.gd")
 var duel=false
 var previous_form=1
 var dragon_form=1
 var cinema=""
 var cinema_time=.0
-var plate_name=""
 var wild_model=null
-var wild_lens=null
-var wild_material=null
-var wild_veil=[]
-var wild_streams=[]
-var wild_rotors=[]
-var wild_snow=null
-var snow_enabled=true
+var valley=null
+var valley_time=0.
+var snow_enabled=false
 var wild_depth=.839
 const SPOTS=[Vector2(1045,526),Vector2(1236,473),Vector2(1239,638),Vector2(1428,564),Vector2(319,565),Vector2(603,453),Vector2(657,657)]
-const HOME=[Vector2(920,712),Vector2(1097,748),Vector2(1245,680),Vector2(1380,745)]
 var cam:Camera3D
-var room:Array=[]
 var actors:Array=[]
 var poses:Array=[]
 var mats:Array=[]
@@ -56,9 +49,13 @@ var zoom=1.0
 var dark=1.0
 var blink=0.0
 # Points are the feet, in the same virtual plane the camera is calibrated to.
-const FRONT=Vector2(924,526)
+# Leave a full cursor's clearance beyond the widest ready pose. The
+# command column and its pointer targets keep their existing coordinates.
+const FRONT=Vector2(882,526)
 const REAR=[Vector2(1327,417),Vector2(1440,530),Vector2(1325,659)]
 const WAITING=[Vector2(1190,407),Vector2(1398,461),Vector2(1190,581),Vector2(1401,638)]
+var team=[0,1,2,3]
+var enemy_count=1
 var lead=-2
 var from_slots=[]
 var to_slots=[]
@@ -69,10 +66,6 @@ var formation_len=.30
 var inspecting=false
 var inspection_zoom=1.
 var inspection_pan=Vector2.ZERO
-# The archive runs the same shader, dimensions and motion as combat, with one
-# live card isolated. Its pose never touches the current combat snapshot.
-var archive_actor=-1
-var archive_pose=0
 
 func _arrange(who,dt,slow):
 	var next=who if who>=0 and who<4 else -1
@@ -82,13 +75,23 @@ func _arrange(who,dt,slow):
 		formation_time=0.
 		from_slots=slots.duplicate()
 		to_slots=[]
-		var rear=0
+		var rear=team.duplicate()
+		rear.erase(lead)
 		for j in 4:
-			if lead==-1:to_slots.append(WAITING[j])
-			elif j==lead:to_slots.append(FRONT)
-			else:
-				to_slots.append(REAR[rear])
-				rear+=1
+			var slot=Vector2(-800.,-800.)
+			if j in team:
+				var n=team.find(j)
+				if lead==-1:
+					match team.size():
+						1:slot=Vector2(1157,542)
+						2:slot=[Vector2(1157,461),Vector2(1322,603)][n]
+						3:slot=[Vector2(1186,426),Vector2(1382,523),Vector2(1176,628)][n]
+						_:slot=WAITING[j]
+				elif j==lead:slot=FRONT
+				elif rear.size()==1:slot=Vector2(1356,537)
+				elif rear.size()==2:slot=[Vector2(1347,448),Vector2(1380,614)][rear.find(j)]
+				else:slot=REAR[rear.find(j)]
+			to_slots.append(slot)
 		if initial:
 			slots=to_slots.duplicate()
 			from_slots=slots.duplicate()
@@ -132,18 +135,11 @@ func _ready():
 	cam.near=.1
 	cam.far=120
 	cam.current=true
-	var wall=QuadMesh.new()
-	wall.size=Vector2(72,36)
-	var floor_mesh=PlaneMesh.new()
-	floor_mesh.size=Vector2(72,36)
-	room=[_mesh(wall,SET_SHADER),_mesh(floor_mesh,SET_SHADER)]
-	room[1].material_override.set_shader_parameter("floor_layer",true)
 	for i in 7:
 		var body=_mesh(QuadMesh.new(),FIG_SHADER,3)
 		var shade=_mesh(PlaneMesh.new(),SHADOW_SHADER,1)
-		var mir=_mesh(PlaneMesh.new(),REFLECT_SHADER,0)
 		body.rotation.x=-deg_to_rad(20.0)
-		actors.append([body,shade,mir])
+		actors.append([body,shade])
 		poses.append("")
 		heights.append(120.0)
 		locs.append(Vector2.ZERO)
@@ -163,41 +159,60 @@ func _ready():
 		Beasts.load_cels(textures,key)
 
 	Wyrm.load_forms(textures)
-	set_room(-1)
 
-func set_room(index,variant=""):
-	var next_plate=ARENAS[index] if variant.is_empty() else variant
-	if area==index and next_plate==plate_name:return
-	plate_name=next_plate
+func preview():
+	# The selector and the battle share the same stage, shaders and textures.
+	# Returning to selection also clears cinematic residue and any KO poses.
+	quarry=false
+	duel=false
+	cinema=""
+	cinema_time=0.
+	if ice_set:ice_set.hide()
+	for pair in actors:
+		for node in pair:node.hide()
+	set_room(0)
+	cam.set_perspective(DEFAULT_FOV,.1,120.)
+	cam.position=CAM
+	blink=.0
+	dark=.82
+	update_wild()
+
+func set_room(index):
 	area=index
 	slots.clear()
 	lead=-2
-	for n in room:n.visible=variant!="snowtrail"
-	if wild_model:
-		wild_model.visible=variant=="snowtrail"
-		wild_snow.visible=variant=="snowtrail"
-	if variant=="snowtrail":
-		if not wild_model:prepare_wild()
-		zoom=1.;look=Vector2.ZERO;shake=.0;dark=1.
-		return
-	var tex=load("res://art/env/"+plate_name+".png")
-	var line={"yard":416.,"plant":443.,"canal":436.,"ice":425.}.get(plate_name,[434.,462.,420.,567.][index])
-	var seam=_ground(Vector2(800,line)).z
-	room[0].position=Vector3(0,17.995,seam)
-	room[1].position=Vector3(0,0,seam+17.985)
-	for n in room:
-		n.material_override.set_shader_parameter("area",index if variant.is_empty() else {"yard":4,"canal":3,"plant":6,"ice":7}.get(variant,index))
-		n.material_override.set_shader_parameter("plate",tex)
-	zoom=1.0
-	look=Vector2.ZERO
-	shake=0.0
-	dark=1.0
+	if not wild_model:prepare_wild()
+	zoom=1.;look=Vector2.ZERO;shake=.0;dark=1.
+
+# 6.4 mixes full-resolution standing drawings with 60-texel attack cels.
+# The padded variants share the standing scale, horizontal pivot and feet.
+const CORE={"twin_00":"heavy_00","twin_06":"heavy_06","sidearm_00":"volley_00","sidearm_06":"volley_06",
+	"staff_00":"h2","staff_06":"h6","dagger_00":"h3","dagger_06":"h7"}
+# Upper and lower left contours, the brim transition and the bottom of
+# the cheek, in source texels. All four profiles are above the moving arm.
+const PROFILE={
+	"heavy_00":Vector4(12,12,0,27),"heavy_06":Vector4(12,12,0,27),
+	"volley_00":Vector4(3,3,0,26),"volley_06":Vector4(3,3,0,26),
+	"h2":Vector4(12,54,94,127),"h6":Vector4(58,76,30,108),
+	"h3":Vector4(5,5,0,122),"h7":Vector4(5,5,0,114)}
+func hero_scale(code):
+	var base=CORE.get(code,code)
+	if base.length()==2 and base.begins_with("h"):return 1.
+	return textures[base].get_height()/60.
 
 func _pose(i,code):
 	if poses[i]==code:return
 	poses[i]=code
-	for j in [0,2]:
-		actors[i][j].material_override.set_shader_parameter("sprite_tex",textures[code])
+	var width_ratio=1.
+	if CORE.has(code):
+		var ref_tex=textures[CORE[code]]
+		var size=ref_tex.get_size()
+		width_ratio=size.x/textures[code].get_width()
+		var cut=PROFILE[CORE[code]]/Vector4(size.x,size.x,size.y,size.y)
+		actors[i][0].material_override.set_shader_parameter("pose_source",ref_tex)
+		actors[i][0].material_override.set_shader_parameter("portrait_bounds",cut)
+	actors[i][0].material_override.set_shader_parameter("core_fraction",width_ratio)
+	actors[i][0].material_override.set_shader_parameter("sprite_tex",textures[code])
 
 func height_at(i):
 	return heights[i]
@@ -213,38 +228,43 @@ const SOCKETS=[
 	[Vector2(.148,.829),Vector2(.103,.166),Vector2(.139,.377),Vector2(.10,.478),Vector2(.16,.512),Vector2(.288,.089)],
 	[Vector2(.08,.476),Vector2(.176,.57),Vector2(.296,.119),Vector2(.402,.653),Vector2(.052,.451),Vector2(.099,.885)]]
 const HANDS={
-	"twin":[Vector2(.052,.77),Vector2(.044,.31),Vector2(.055,.13),Vector2(.079,.11),Vector2(.049,.46),Vector2(.046,.59)],
-	"heavy":[Vector2(.038,.937),Vector2(.97,.26),Vector2(.949,.123),Vector2(.032,.937),Vector2(.026,.545),Vector2(.13,.941)],
-	"sidearm":[Vector2(.10,.71),Vector2(.061,.65),Vector2(.047,.448),Vector2(.064,.194),Vector2(.07,.71),Vector2(.08,.537)],
-	"volley":[Vector2(.067,.79),Vector2(.028,.561),Vector2(.042,.546),Vector2(.055,.15),Vector2(.04,.54),Vector2(.052,.746)],
-	"staff":[Vector2(.113,.381),Vector2(.864,.506),Vector2(.136,.133),Vector2(.09,.642),Vector2(.102,.823),Vector2(.107,.106)],
-	"dagger":[Vector2(.057,.809),Vector2(.929,.733),Vector2(.039,.574),Vector2(.095,.216),Vector2(.079,.863),Vector2(.122,.902)]}
+	"twin":[Vector2(.089,.207),Vector2(.044,.31),Vector2(.055,.13),Vector2(.079,.11),Vector2(.049,.46),Vector2(.046,.59)],
+	"heavy":[Vector2(.089,.937),Vector2(.97,.26),Vector2(.949,.123),Vector2(.032,.937),Vector2(.026,.545),Vector2(.13,.941)],
+	"sidearm":[Vector2(.082,.59),Vector2(.061,.65),Vector2(.047,.448),Vector2(.064,.194),Vector2(.07,.71),Vector2(.08,.537)],
+	"volley":[Vector2(.126,.795),Vector2(.028,.561),Vector2(.042,.546),Vector2(.055,.15),Vector2(.04,.54),Vector2(.052,.746)],
+	"staff":[Vector2(.167,.426),Vector2(.864,.506),Vector2(.136,.133),Vector2(.09,.642),Vector2(.102,.823),Vector2(.107,.106)],
+	"dagger":[Vector2(.073,.426),Vector2(.929,.733),Vector2(.039,.574),Vector2(.095,.216),Vector2(.079,.863),Vector2(.122,.902)]}
 func emitter(i):
 	var sprite=poses[i]
 	var tex=textures[sprite]
 	var q=Vector2(.12,.51)
-	if sprite.get_slice("_",0) in HANDS:q=HANDS[sprite.get_slice("_",0)][int(sprite.right(2))%6]
+	if sprite=="staff_06":q=Vector2(.152,.337)
+	elif sprite.get_slice("_",0) in HANDS:q=HANDS[sprite.get_slice("_",0)][int(sprite.right(2))%6]
 	elif sprite.begins_with("p"):q=SOCKETS[i][int(sprite.right(1))]
+	elif sprite.begins_with("h") and i==2:q=Vector2(.18,.22) if sprite=="h6" else Vector2(.12,.48)
+	elif sprite.begins_with("h") and i==3:q=Vector2(.223,.487)
 	elif sprite.begins_with("r"):q=Vector2(.097,.844)
 	elif sprite.begins_with("a") and i==2:q=Vector2(.098,.123)
 	elif sprite.begins_with("w"):q=Vector2(.892,.273)
 	return at(i)+(q-Vector2(.5,1.))*tex.get_size()*height_at(i)/tex.get_height()
 
 func anchor(i):
-	if area<0:return HOME[i]
+	if quarry and i==4:return Bear.HOME
 	if i<4 and slots.size()==4:return slots[i]
 	var p=SPOTS[i]
+	if area!=2:
+		if enemy_count==1 and i==4:return Vector2(422,560)
+		if enemy_count==2 and i in [4,5]:return [Vector2(293,491),Vector2(612,635)][i-4]
+		if enemy_count==3 and i>=4:return [Vector2(264,557),Vector2(543,393),Vector2(621,685)][i-4]
 	if area==1 and i==5:p.y+=9.
 	if area==2 and i==4:p=Wyrm.HOME if duel else Vector2(289,553)
 	if area==2 and i==5:p=Vector2(652,455)
-	if i==5 and plate_name=="canal":p.y=468.
 	return p
 
 func _place(i,p,h,tex,lit,accent,flash,opacity,ko,crack,cast,air):
 	var nodes=actors[i]
 	var body=nodes[0]
 	var shadow=nodes[1]
-	var refl=nodes[2]
 	if opacity<.005:
 		for n in nodes:n.visible=false
 		return
@@ -277,13 +297,6 @@ func _place(i,p,h,tex,lit,accent,flash,opacity,ko,crack,cast,air):
 	sm.set_shader_parameter("active",0. if inspecting else lit)
 	sm.set_shader_parameter("strength",opacity*(.68 if jump>10 else 1.0))
 	sm.set_shader_parameter("clock_s",clock*1.6+i*.1)
-	var reach=float_height*(1.36 if area!=2 else .98)
-	refl.position=pos+Vector3(0,.009,reach*.5)
-	refl.mesh.size=Vector2(width,reach)
-	refl.visible=not ko and plate_name!="snowtrail"
-	var rm=refl.material_override
-	rm.set_shader_parameter("opacity",opacity*(.46 if area<0 else .33))
-	rm.set_shader_parameter("clock_s",clock)
 	locs[i]=cam.unproject_position(pos+UP*(jump*px))
 	pts[i]=cam.unproject_position(pos)
 	heights[i]=(cam.unproject_position(pos)-cam.unproject_position(pos+UP*float_height)).length()
@@ -292,13 +305,27 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 	clock+=dt
 	shake=maxf(0.,shake-dt*4.0)
 	blink=maxf(0.,blink-4.1*dt)
-	var home=area<0
-	duel=focus=="fight" and units.size()>4 and units[4].get("duel",false) and archive_actor<0
+	duel=focus=="fight" and units.size()>4 and units[4].get("duel",false)
+	quarry=focus=="fight" and units.size()>4 and units[4].get("quarry",false)
+	var event=cinema if quarry else ""
 	var cue=cinema if duel else ""
 	var tc=cinema_time
 	var action=not ev.is_empty()
 	dragon_form=1
-	if duel or (archive_actor==4 and units[4].kind=="dragon"):
+	if quarry:
+		if not ice_set:
+			ice_set=QuarrySet.new()
+			add_child(ice_set)
+			ice_set.build(self)
+		ice_set.show()
+		bear_phase=units[4].phase
+		if action:bear_phase=ev.before[4].phase
+		elif event=="bear_grass":bear_phase=previous_form
+		elif event=="bear_ice" and tc<.62:bear_phase=1
+		elif event=="bear_core" and tc<.75:bear_phase=previous_form
+		ice_set.animate(clock,ev.before[4] if action else units[4],event,tc)
+	elif ice_set:ice_set.hide()
+	if duel:
 		dragon_form=units[4].phase
 		# An ally can cross a threshold mid-combo. Keep the same skin until
 		# the first bell blow in the transition, even during a shield break.
@@ -307,13 +334,10 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 	var gesture=Heroes.pose(ev) if action and ev.actor<4 else {}
 	var center=Vector2.ZERO
 	var zoom_to=1.0
-	var dim=1.0 if home else .99
-	if not home and focus=="fight":_arrange(who,dt,slow)
-	if focus=="dialogue":dim=.66
-	if focus in ["squad","archive"]:dim=.5
+	var dim=.99
+	if focus=="fight":_arrange(who,dt,slow)
 	if focus=="result":result_clock+=dt;dim=.83
 	else:result_clock=.0
-	if focus=="title":dim=.97
 	if action:
 		var punch=sin(clampf(progress,0.,1.)*PI)
 		var aim=anchor(ev.actor)
@@ -339,7 +363,13 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 			if not slow:center.x-=33.*shock
 		if ev.has("dragon_move"):
 			dim-=punch*(.28 if ev.dragon_move in ["midnight","thunder"] else .09)
-	if cue=="entry":
+	if event!="":
+		var emphasis=smoothstep(.0,.54,tc)*(1.-smoothstep(Bear.CUES[event]-.62,Bear.CUES[event],tc))
+		var close=.22 if event=="bear_grass" else (.18 if event=="bear_core" else .11)
+		dim-=(.13 if event in ["bear_grass","bear_free"] else .32)*emphasis
+		center=Vector2(-245.,36. if event=="bear_grass" else -23.)*emphasis
+		zoom_to+=close*emphasis
+	elif cue=="entry":
 		var emphasis=smoothstep(.35,2.36,tc)*(1.-smoothstep(3.57,4.45,tc))
 		dim=.48+.52*smoothstep(1.8,4.46,tc)
 		zoom_to=1.+.083*emphasis
@@ -352,18 +382,19 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 	zoom=lerpf(zoom,zoom_to,1.-exp(-dt*12.))
 	look=look.lerp(center,1.-exp(-dt*11.))
 	dark=lerpf(dark,dim,1.-exp(-dt*9.))
-	var drift=Vector2(3.2*sin(clock*.23),1.9*cos(clock*.41)) if home and not still_idle else Vector2.ZERO
 	if not action and absf(zoom-1.)<.0005:zoom=1.
 	if not action and look.length_squared()<.001:look=Vector2.ZERO
 	var jitter=Vector2(sin(clock*172.),cos(clock*195.))*shake*8.*move_amount
-	var delta_cam=(drift*move_amount+look*move_amount+jitter)/75.
+	var delta_cam=(look*move_amount+jitter)/75.
 	var lens=DEFAULT_FOV/(1.014+(zoom-1.)*move_amount)
-	if focus=="fight" and not inspecting and units.size()>=5:
+	if focus=="fight" and not inspecting and units.size()>=5 and event=="":
 		# Constrain the camera, never the individual sprites. At a strong break
 		# the near shoulder and a recoiling wing sit at different depths.
 		var leftmost=95. if duel else (47. if units[4].kind=="dragon" else 109.)
 		var friendly_turn=who>=0 and who<4
-		var rightmost=1502. if friendly_turn else 1487.
+		# Allow for the full width of the second rear member including a
+		# low staff, long hair or twin blades at peak impact zoom.
+		var rightmost=1526. if friendly_turn else 1496.
 		var left_plane=24./_depth(_ground(anchor(4)))
 		var right_plane=24./_depth(_ground(REAR[1] if friendly_turn else WAITING[3]))
 		var extent=((rightmost-800.)*left_plane+(800.-leftmost)*right_plane)/(left_plane+right_plane)
@@ -375,7 +406,7 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 		delta_cam.x=clampf(delta_cam.x,min_pan/75.,max_pan/75.)
 	if inspecting:
 		# Move the framing window on the original projection. Translating this
-		# camera in world space would push the nearest floor beyond the plate.
+		# camera in world space would push the nearest trees outside the frame.
 		cam.position=CAM
 		var scale=cam.near/F
 		cam.set_frustum(900.*scale/(1.014*inspection_zoom),inspection_pan*Vector2(1.,-1.)*scale,cam.near,cam.far)
@@ -383,26 +414,20 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 		cam.position=CAM+Vector3.RIGHT*delta_cam.x-UP*delta_cam.y
 		if cam.projection!=Camera3D.PROJECTION_PERSPECTIVE:cam.set_perspective(lens,cam.near,cam.far)
 		else:cam.fov=lens
-	if plate_name=="snowtrail":update_wild()
-	for n in room:
-		var mat=n.material_override
-		mat.set_shader_parameter("exposure",dark)
-		mat.set_shader_parameter("clock_s",clock)
-		mat.set_shader_parameter("pulse",blink*move_amount)
-		mat.set_shader_parameter("blur_strength",haze)
+	update_wild()
 	for i in 7:
-		if (archive_actor>=0 and i!=archive_actor) or (home and i>=4) or (not home and i>=units.size()):
+		if i>=units.size() or (i<4 and i not in team):
 			for ob in actors[i]:ob.visible=false
 			continue
 		var hero=i<4
-		var u={} if home else units[i]
-		var ally_burst=hero and not home and u.burst>0
+		var u=units[i]
+		var ally_burst=hero and u.burst>0
 		var air=0.
 		var flash=0.
 		var fade=1.
 		var cast=0.
-		var is_ko=not home and u.hp<=0
-		var br=not home and u.broken
+		var is_ko=u.hp<=0
+		var br=u.broken
 		var act=action and ev.actor==i
 		var turn=i==who and not action and focus=="fight" and not inspecting
 		var marked=i in targets and not action and focus=="fight"
@@ -411,22 +436,25 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 		if turn:accent=Color("96ded6") if hero else Color("e3a879")
 		if marked:accent=Color("fcdc8b") if not hero else Color("9df6c6")
 		var p=anchor(i)
-		var h=([149.,139.,148.,137.][i] if home else [141.,132.,146.,135.][i]) if hero else float(HEIGHTS[u.kind])
+		var h=[141.,132.,146.,135.][i] if hero else float(HEIGHTS[u.kind])
 		if duel and i==4:h=411.
 		if not hero and i==5 and area==2 and u.kind=="gargoyle":h=176.
 		if not hero and i>=5 and u.kind in ["wolf","tortoise","mantis"]:h*=.941
+		if not hero and enemy_count==3:
+			var shape_size=textures[u.kind].get_size()
+			h=minf(h,minf([246.,218.,193.][i-4],264.*shape_size.y/shape_size.x))
 		var ph=i*1.39+clock*(2.55 if hero else 2.14)
 		if not hero and u.kind in Beasts.FLOATERS:
 			air=(23. if u.kind=="jelly" else 7.)+(0. if still_idle else 6.0*sin(ph))
 			if not still_idle:p.x+=cos(ph*.61)*4.
 		elif not is_ko and not still_idle:
 			air=round(maxf(0.,sin(ph))*1.6)
-		if not home and hero and u.guard:air=0.
+		if hero and u.guard:air=0.
 		# The halo can pulse on the floor. Keep the actual idle artwork invariant.
-		if not home and hero and u.burst>0:cast=.2
+		if hero and u.burst>0:cast=.2
 		if not hero and u.enraged:accent=Color("ff725c");lit=.61
 		if br:lit=.29;accent=Color("eab083")
-		if not home and not hero and is_ko:fade=0.
+		if not hero and is_ko:fade=0.
 		if act:
 			if ev.burst or ev.before[i].burst>0:ally_burst=true
 			if hero:
@@ -451,37 +479,47 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 				if not hero and is_ko:fade=1.-smoothstep(.073,.392,age)
 		var sprite=""
 		if hero:
-			var idx=i+(4 if ally_burst else 0)
 			var stance="h"
 			if act:stance=gesture.stance
-			elif not home and (u.guard or (act and ev.element=="防御")):
+			elif (u.guard or (act and ev.element=="防御")):
 				stance="g"
-			if not home and action and flash>.13 and ev.actor>=4:
+			if action and flash>.13 and ev.actor>=4:
 				stance="g" if ally_burst or u.guard or units[0].cover else "d"
 			var sheet=ev.get("sheet","") if act else ""
-			if archive_actor==i:
-				var k=archive_pose-Heroes.GALLERY.size()
-				if k<0:stance=Heroes.GALLERY[archive_pose]
-				else:
-					sheet=Heroes.COLLECTION[i][floori(k/6.)]
-					stance=k%6
-			if stance is String and stance=="h" and not home and archive_actor<0 and not act and focus=="fight":
-				sheet=preload("res://scripts/arsenal.gd").CELLS[i][u.style]
+			if stance is String and stance=="h" and focus=="fight":
+				# A guard or item can pass through a neutral pose. Keep the
+				# selected weapon visible during that bridge and the return.
+				if sheet=="":sheet=preload("res://scripts/arsenal.gd").CELLS[i][u.style]
 				if sheet!="":stance=0
 			sprite=Heroes.pose_name(i,stance,ally_burst,sheet)
-			if stance is int:h*=textures[sprite].get_height()/60.
-			elif stance=="g":h*=.92
-			elif stance=="w":h*=[.88,.86,.92,.86,1.,.87,1.,.85][idx]
-			elif stance=="r":h*=[.86,.90,.91,.91,.93,.9,.94,.90][idx]
-			elif stance=="a":h*=[.94,.94,.99,.93,.94,.94,.98,.93][idx]
-			if is_ko:
-				sprite="d"+str(i+4)
-				h*=.77
+			if is_ko:sprite="d"+str(i+4)
+			h*=hero_scale(sprite)
 		else:
 			var kind=u.kind
 			sprite=kind
-			if archive_actor==i:
-				sprite=kind+Beasts.poses_for(kind)[archive_pose]
+			if event=="bear_enter" and i==4:
+				var step=smoothstep(.03,1.66,tc)
+				p+=Vector2(-390.,-128.)*(1.-step)*(.37 if slow else 1.)
+				h*=.83+.17*step
+				fade=smoothstep(.0,.54,tc)
+				air=.0
+				if tc<1.41:sprite="bear_walk"+str(posmod(floori(tc*10.2),6))
+				elif tc<1.66:sprite="bear_stride"
+				elif tc<1.91:sprite="bear_alt"
+				elif tc<2.78:sprite="bear_wind"
+				elif tc<3.09:sprite="bear_step"
+			elif event=="bear_free" and i==4:
+				air=.0;lit=.0;br=false
+				fade=1.-smoothstep(4.05,5.18,tc)
+				flash=.54*smoothstep(.5,.67,tc)*(1.-smoothstep(.67,.93,tc))
+				if tc<.68:sprite="bear_hurt" if u.broken else "bear_step"
+				elif tc<1.21:sprite="bear_stride"
+				elif tc<1.57:sprite="bear_step"
+				elif tc>=2.25:
+					var step=clampf((tc-2.25)/2.94,0.,1.)
+					p+=Vector2(-476.,-221.)*step
+					h*=1.-.58*step
+					sprite="bear_walk"+str(posmod(floori(step*23.),6))
 			elif cue=="entry" and i==4:
 				var landing=Wyrm.arrival(tc,slow)
 				sprite=landing[0];p+=landing[1];air=landing[2];fade=landing[3]
@@ -512,6 +550,9 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 					flash*=.51
 					p.x-=8.*(1.-smoothstep(.042,.213,since))*move_amount
 					if is_ko and duel:fade=1.
+				elif quarry and i==4:
+					if since<.19:sprite="bear_step"
+					flash*=.56
 				elif since<.162 or is_ko:sprite=kind+"_hurt"
 				elif since<.258:sprite=kind+"_step"
 			elif turn and not slow and not still_idle:
@@ -520,7 +561,7 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 				# A broken body stays down when hit instead of hopping up.
 				flash*=.47
 				if is_ko and duel:fade=1.
-			if archive_actor!=i and not br and not act and not is_ko and not still_idle and not slow and sprite==kind:
+			if not br and not act and not is_ko and not still_idle and not slow and sprite==kind:
 				if kind in Beasts.FLOATERS:
 					sprite=Beasts.patrol(kind,clock+i*.43,0.,false,false,false)
 				elif kind=="mantis" and fposmod(clock+i,5.7)>.0 and fposmod(clock+i,5.7)<.67:sprite=kind+"_step"
@@ -537,25 +578,21 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 			if kind in Beasts.FLOATERS and not br:air+=(initial_h-h)*.55
 			# Set the weight of the crushing paw onto the snow, not above it.
 			if act and kind=="bear" and sprite=="bear_alt":air=0.
-			if duel and i==4 and action and is_ko:fade=1.
+			if (duel or quarry) and i==4 and action and is_ko:fade=1.
 
 		if is_ko:air=0.
-		if archive_actor==i:
-			p.x=800.+p.x-anchor(i).x
-			p.y=450.+h*.5+(23. if u.kind=="jelly" else (7. if u.kind=="gargoyle" else 0.))
 		if focus=="result":
 			if hero:
-				var resting=[Vector2(912.,561.),Vector2(1082.,505.),Vector2(1230.,591.),Vector2(1388.,536.)][i]
+				var resting=Vector2(1163.+(team.find(i)-(team.size()-1)*.5)*158.,547.+(1. if team.find(i)%2==0 else -1.)*31.)
 				p=p.lerp(resting,smoothstep(.0,.41,result_clock) if not slow else 1.)
 				if not is_ko and not slow:air+=sin(PI*clampf((result_clock-.31-.082*i)/.35,.0,1.))*18.
 			else:fade=0.
-		if focus=="dialogue":fade=0.
-		if focus in ["archive","squad"]:fade=0.
 		_place(i,p,h,sprite,lit,accent,flash,fade,is_ko and hero,br,cast,air)
 		if act and hero:
 			for beat in ev.track:
 				if beat.sent and not beat.has("origin"):beat.origin=emitter(i)
 		if i==4:
+			actors[4][0].material_override.set_shader_parameter("turn_away",event=="bear_free" and tc>=2.25)
 			var mantle=0.
 			if cue=="shift":
 				mantle=smoothstep(.055,Wyrm.MOLT,tc)*(1.-smoothstep(Wyrm.MOLT,1.13,tc))
@@ -565,49 +602,22 @@ func frame(dt,units,who,targets,ev,progress,focus,slow=false):
 		if not hero and act:actors[i][0].material_override.render_priority=80
 
 func prepare_wild():
-	var path="res://sets/frost_ring.scn"
-	if ResourceLoader.exists(path) and "--live" not in OS.get_cmdline_user_args():wild_model=load(path).instantiate()
-	else:wild_model=preload("res://game/temple.gd").new().build(4)
+	# Stage projection and figure pivots stay in the user's authored 1600 x 900 coordinate system.
+	var key="arena"
+	if not Journey.pending.get("free",true) and Journey.area in ["fen","estuary","mist","col","levee","downs","root"]:
+		key="fight_"+Journey.area
+	var scene_path="res://world/scenes/"+key
+	wild_model=load(scene_path+".tscn").instantiate()
 	add_child(wild_model)
-	for prop in wild_model.get_children():
-		if prop.has_meta("wheel"):wild_rotors.append(prop)
-		if prop.has_meta("current"):wild_streams.append(prop.material_override)
-		if prop is MeshInstance3D:
-			var m=prop.material_override
-			if m and m.shader==preload("res://shader/veil.gdshader"):wild_veil.append(m)
-			elif m and m.shader==preload("res://shader/snowstone.gdshader"):wild_material=m
-	var glass=MeshInstance3D.new();glass.mesh=QuadMesh.new()
-	glass.mesh.size=Vector2(2.,2.);glass.extra_cull_margin=16384.
-	glass.ignore_occlusion_culling=true;glass.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	wild_lens=ShaderMaterial.new();wild_lens.shader=preload("res://shader/focus.gdshader")
-	wild_lens.render_priority=-126;glass.material_override=wild_lens
-	wild_model.add_child(glass)
-	glass.position=CAM* .854
-	var snow_layer=CanvasLayer.new();snow_layer.layer=0;add_child(snow_layer)
-	wild_snow=ColorRect.new()
-	wild_snow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	wild_snow.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	wild_snow.material=ShaderMaterial.new()
-	wild_snow.material.shader=preload("res://shader/weather.gdshader")
-	snow_layer.add_child(wild_snow)
+	var plan=JSON.parse_string(FileAccess.get_file_as_string(scene_path+".json"))
+	valley=preload("res://world/scripts/valley_light.gd").new()
+	add_child(valley)
+	valley.install(wild_model,cam,plan,Journey.dusk,true,Journey.lite)
+	valley.focus_ratio=Journey.lens
 	cam.make_current()
 
 func update_wild():
-	var focal_length=22.36
-	wild_material.set_shader_parameter("hero",Vector3(1.76,.61,1.32))
-	wild_material.set_shader_parameter("clock",clock)
-	wild_lens.set_shader_parameter("clock",clock)
-	wild_lens.set_shader_parameter("focal",focal_length)
-	wild_lens.set_shader_parameter("lens",wild_depth*.619)
-	wild_lens.set_shader_parameter("mount",Vector2(.5,.518))
-	wild_lens.set_shader_parameter("exposure",dark)
-	wild_lens.set_shader_parameter("impact",blink*move_amount)
-	for m in wild_veil:
-		m.set_shader_parameter("clock",clock)
-		m.set_shader_parameter("focal",focal_length)
-		m.set_shader_parameter("lens",wild_depth*.64)
-	for rotor in wild_rotors:rotor.rotation.z=-clock*.227
-	for m in wild_streams:m.set_shader_parameter("clock",clock)
-	wild_snow.material.set_shader_parameter("intensity",.582 if snow_enabled else .0)
-	wild_snow.material.set_shader_parameter("tick",clock)
-	wild_snow.material.set_shader_parameter("offset",Vector2(clock*.027,0.))
+	if not valley:return
+	var dt=clampf(clock-valley_time,.0,.1)
+	valley_time=clock
+	valley.step(dt,Vector3(.0,.0,.2),23.44,dark,blink*move_amount)

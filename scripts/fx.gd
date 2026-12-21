@@ -224,7 +224,7 @@ func _beast_idle(view):
 		match unit.kind:
 			"bear":
 				_mist_puff(_socket(i,.983,.211),fposmod(phase+.426,3.416)/1.17,65.,33.,Color("d7edf8"))
-				spot=_socket(i,.519,.301);tone=Color("8ae0df")
+				if not unit.get("quarry",false):spot=_socket(i,.519,.301);tone=Color("8ae0df")
 			"wolf":
 				_mist_puff(_socket(i,.971,.323),fposmod(phase+.248,2.951)/.921,51.,16.,Color("d6e9ff"))
 			"tortoise":
@@ -251,7 +251,7 @@ func _beast_idle(view):
 # Snow kicked up by the feet has a short ballistic arc. Use the same
 # impact marker that moves the hit point and calls the sound mixer.
 func _snow_spray(p,age,large=false,reverse=false):
-	if age<0. or age>.483 or app.reduce_motion or app.stage.plate_name!="snowtrail":return
+	if age<0. or age>.483 or app.reduce_motion:return
 	var t=age/.483
 	var fall=1.-smoothstep(.58,.994,t)
 	var n=21 if large else 10
@@ -316,8 +316,9 @@ func _effects(e,_progress):
 	if app.ev_time<app.cut:
 		_cut_in(actor,app.ev_time/app.cut)
 		return
-	if e.has("dragon_move"):
-		_dragon_attack(e)
+	if e.has("dragon_move") or e.has("bear_move"):
+		if e.has("bear_move"):call("_quarry_attack",e)
+		else:_dragon_attack(e)
 		for beat in e.track:
 			for impact in beat.hits:
 				var age=e.time-beat.at

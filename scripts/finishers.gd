@@ -60,7 +60,7 @@ func _plumes(p,age,ink,span,count,gravity=1.):
 		_facet(q,v,amp*(16.+i%4*9.),(3.+i%5)*amp,ink,FROST,amp*.89)
 
 func _barrier(st,now,intensity):
-	for id in 4:
+	for id in st.team:
 		var p=st.at(id,.49)
 		var k=clampf((now-.048*id)/.266,.0,1.)
 		var intensity0=k*intensity

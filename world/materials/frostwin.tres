@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/shaders/paint.gdshader" id="1_um4qf"]
+[ext_resource type="Texture2D" path="res://world/materials/moss.png" id="2_5bo8n"]
+[ext_resource type="Texture2D" path="res://world/materials/moss_n.png" id="3_qxe4n"]
+[ext_resource type="Texture2D" path="res://world/materials/ripples.png" id="4_2mr65"]
+[ext_resource type="Texture2D" path="res://world/materials/frostwin.png" id="5_bpng0"]
+[ext_resource type="Texture2D" path="res://world/materials/frostwin_n.png" id="6_qseyu"]
+
+[resource]
+resource_name = "frostwin"
+render_priority = 0
+shader = ExtResource("1_um4qf")
+shader_parameter/paint = ExtResource("5_bpng0")
+shader_parameter/relief = ExtResource("6_qseyu")
+shader_parameter/grass = ExtResource("2_5bo8n")
+shader_parameter/grass_relief = ExtResource("3_qxe4n")
+shader_parameter/noise_map = ExtResource("4_2mr65")
+shader_parameter/family = 5
+shader_parameter/weight = 0.74
+shader_parameter/internal_light = 1.03
+shader_parameter/grain = 0.95
+shader_parameter/contact = null
+shader_parameter/warmth = null
+shader_parameter/dye = null
+shader_parameter/clip_front = true

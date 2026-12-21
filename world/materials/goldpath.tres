@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/shaders/paint.gdshader" id="1_eoq51"]
+[ext_resource type="Texture2D" path="res://world/materials/straw.png" id="2_d0x2e"]
+[ext_resource type="Texture2D" path="res://world/materials/straw_n.png" id="3_76xhf"]
+[ext_resource type="Texture2D" path="res://world/materials/ripples.png" id="4_0uwwp"]
+[ext_resource type="Texture2D" path="res://world/materials/soil.png" id="5_ec773"]
+[ext_resource type="Texture2D" path="res://world/materials/soil_n.png" id="6_tu2yh"]
+
+[resource]
+resource_name = "goldpath"
+render_priority = 0
+shader = ExtResource("1_eoq51")
+shader_parameter/paint = ExtResource("5_ec773")
+shader_parameter/relief = ExtResource("6_tu2yh")
+shader_parameter/grass = ExtResource("2_d0x2e")
+shader_parameter/grass_relief = ExtResource("3_76xhf")
+shader_parameter/noise_map = ExtResource("4_0uwwp")
+shader_parameter/family = 15
+shader_parameter/weight = 0.68
+shader_parameter/internal_light = 0.0
+shader_parameter/grain = 0.95
+shader_parameter/contact = null
+shader_parameter/warmth = null
+shader_parameter/dye = null
+shader_parameter/clip_front = false

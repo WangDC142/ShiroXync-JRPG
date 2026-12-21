@@ -1,7 +1,6 @@
 extends Node2D
 ## All graphics use a common 1600 x 900 logical canvas.
 const Rules=preload("res://scripts/combat.gd")
-const Story=preload("res://scripts/story.gd")
 const WHITE=Color("f4f6f2")
 const PAPER=Color("ebf3f4")
 const CYAN=Color("75f2e4")
@@ -18,30 +17,27 @@ const E={"双刀":Color("9fedff"),"大剑":Color("ffcc83"),"手枪":Color("8bd9f
 	"法杖":Color("ebc789"),"匕首":Color("85e9c0"),"火焰":Color("ff9364"),"冰霜":Color("82e5ff"),
 	"闪电":Color("ffe379"),"神秘":Color("ceadff"),"未知":Color("aab7c3"),"斩击":Color("ffb989"),"脉冲":Color("75d8ff"),"星光":Color("c9a3ff"),"电弧":Color("ffe18b"),"治疗":Color("7cf1bb"),"防御":Color("9edaff"),"侵蚀":Color("ff9177"),"破防":Color("ffce70")}
 const KINDS=["vendor","jelly","spider","mantis","gargoyle","dragon","tortoise","wolf","bear"]
-const FACE=[Rect2(274,20,474,402),Rect2(274,12,464,395),Rect2(225,62,482,413),Rect2(278,20,476,406)]
 var app
 var font:Font
 var strong:Font
 var small:Font
 var display:Font
 var title_font:Font
-var portraits=[]
-var equipped
-var art={}
 var buttons:Array=[]
 var hover=""
 var time=0.0
-var specks=[]
-var glows=[]
 var gradtex={}
 var theme_col=CYAN
-var mark
 
 func _ready():
-	prepare_type(false)
-func prepare_type(winter):
+	prepare_type()
+func prepare_type():
 	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	var source=load("res://fonts/NotoSansSC.ttf")
+	var source=load("res://fonts/SnowDuel.ttf")
+	var chinese=SystemFont.new()
+	chinese.font_names=PackedStringArray(["Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC","PingFang SC","SimHei"])
+	source=source.duplicate()
+	source.fallbacks=[chinese]
 	var tag=TextServerManager.get_primary_interface().name_to_tag("wght")
 	heavy=FontVariation.new()
 	heavy.base_font=source
@@ -55,16 +51,6 @@ func prepare_type(winter):
 	small=load("res://fonts/Rajdhani-Bold.ttf")
 	display=load("res://fonts/Display.ttf")
 	title_font=load("res://fonts/DisplayBold.ttf")
-	mark=load("res://ui/mark.svg")
-	for i in 4:
-		portraits.append([load("res://art/dialogue/h%d_0.png"%i),load("res://art/dialogue/h%d_1.png"%i)])
-	if winter:return
-	equipped=load("res://art/overdrive.png")
-	for place in ["base","station","ruins","abyss"]:art[place]=load("res://art/env/"+place+".png")
-	var rng=RandomNumberGenerator.new()
-	rng.seed=7443
-	for i in 195:specks.append(Vector4(rng.randf_range(-130,1660),rng.randf_range(-70,940),rng.randf(),rng.randf()))
-	for i in 26:glows.append(Vector4(rng.randf_range(20,1600),rng.randf_range(50,810),rng.randf_range(1,3.1),rng.randf_range(0,TAU)))
 
 func item_at(p):
 	for j in range(buttons.size()-1,-1,-1):
@@ -213,26 +199,6 @@ func crop_tex(tex,dest,src,mod=Color.WHITE,sl=0.):
 	var uv=PackedVector2Array([a+Vector2(off,0),Vector2(b.x,a.y),b-Vector2(off,0),Vector2(a.x,b.y)])
 	draw_polygon(verts,PackedColorArray([mod,mod,mod,mod]),uv,tex)
 
-func avatar(i,r,burst=false,shade=Color.WHITE,tilt=0.):
-	var texture=portraits[i][0] if not burst else equipped
-	var coords=FACE[i]
-	var ratio=r.size.x/r.size.y
-	var cx=[506.,505.,462.,512.][i]
-	var cy=[230.,218.,282.,218.][i]
-	var w=490.
-	var h=w/ratio
-	if not burst:
-		if ratio<1.37:h=437.;w=h*ratio
-		elif ratio>1.88:w=562.;h=w/ratio
-		coords=Rect2(cx-w*.5,maxf(0.,cy-h*.49),w,h)
-	else:
-		var ir=texture.get_size().y/4.
-		cx=texture.get_size().x*[.542,.571,.518,.637][i]
-		cy=ir*(i+.485)
-		h=ir*.96
-		w=ratio*h
-		coords=Rect2(cx-w*.5,cy-h*.48,w,h)
-	crop_tex(texture,r,coords,shade,tilt)
 func sprite(key,r,mod=Color.WHITE):
 	var tex=app.stage.textures[key]
 	var raw=tex.get_size()
@@ -334,38 +300,6 @@ func symbol(which,p:Vector2,r:float,col):
 				for k in [.53,.85]:draw_arc(p,k*r,-.82,.82,10,col,1.9,true)
 		_:diamond(x,y,r*.73,col,false);diamond(x,y,r*.31,col)
 
-func _atmosphere():
-	if app.stage.plate_name=="snowtrail":return
-	var area=app.stage.area
-	if app.reduce_motion or app.mode in ["archive","chapters"]:return
-	if app.stage.plate_name in ["station","yard"]:
-		for i in 145:
-			var k=specks[i]
-			var y=fposmod(k.y+time*(345.+k.z*310.),950.)-25.
-			var x=fposmod(k.x-y*.067,1640.)-20.
-			var a=.13 if y<445 else .048
-			ln(x,y,x-1.3-k.w*1.55,y+11.+k.w*18.,alpha(Color("cef3ff"),a*k.z),.9)
-		for i in 22:
-			var g=specks[i]
-			var f=fposmod(time*(.5+g.z)+g.w*8.,1.)
-			var loc=Vector2(fposmod(g.x,1560.)+20,455.+g.w*303.)
-			draw_set_transform(loc,0,Vector2(1,.26))
-			draw_arc(Vector2.ZERO,4.+f*18.,0,TAU,21,alpha(Color("d2f7ff"),.24*(1.-f)),1.,true)
-			draw_set_transform(Vector2.ZERO,0,Vector2.ONE)
-	var col=[Color("b9eaff"),GOLD,Color("ebbbff"),Color("fff2bb")][area]
-	if app.stage.plate_name=="ice":col=Color("b4eaff")
-	if app.stage.plate_name=="plant":col=Color("ffa15c")
-	for i in (22 if area<0 else 39):
-		var a=specks[150+i]
-		var pos=Vector2(fposmod(a.x+sin(time*.64+i)*15.+time*a.z*4.,1620.),fposmod(a.y-time*(4.+a.w*10.)*(-3.7 if app.stage.plate_name=="ice" else 1.),780.))
-		var k=.3+.27*sin(time*1.42+i)
-		var r=1.+a.z*1.1
-		draw_circle(pos,r*2.3,alpha(col,k*.13))
-		draw_rect(Rect2(pos,Vector2(r,r)),alpha(col,k))
-
-
-# Night-line identity. 24-unit glyphs share a stroke grid even when they appear
-# in a small map marker, an action key, or an oversize station emblem.
 const ACC=Color("ef493b")
 const HOT=Color("ff7051")
 const BLACK=Color("100f16")
@@ -542,24 +476,6 @@ func tab_key(code,x,y,caption="",selected=false):
 	return w
 func dimension(text,font_used,size):
 	return font_used.get_string_size(str(text),0,-1,size).x
-func staff_print(hero,rect,colour=ACC,face=0):
-	# Registration marks are silhouettes made from the portrait's own alpha.
-	var tex=portraits[hero][face]
-	var dir=Vector2(10.,8.)
-	draw_texture_rect(tex,Rect2(rect.position+dir*1.81,rect.size),false,Color(.039,.044,.068,.67))
-	draw_texture_rect(tex,Rect2(rect.position+dir,rect.size),false,Color(colour.r*3.2,colour.g*1.46,colour.b,1.))
-	draw_texture_rect(tex,Rect2(rect.position-Vector2(5.,2.),rect.size),false,Color(1.627,1.636,1.723,.967))
-	draw_texture_rect(tex,rect,false,Color.WHITE)
-func portrait_orbit(pos,r,tint,seed_value=.0):
-	draw_arc(pos,r,.26+seed_value,4.35+seed_value,104,alpha(tint,.541),1.9,true)
-	draw_arc(pos,r+12.,3.57+seed_value,5.77+seed_value,76,alpha(tint,.62),1.3,true)
-	draw_arc(pos,r-13.,4.61+seed_value,5.917+seed_value,43,alpha(tint,.937),5.7,true)
-	for j in 64:
-		var v=Vector2.UP.rotated(TAU*j/64.+seed_value)
-		if v.x>.8:continue
-		var extent=16. if j%8==0 else (9. if j%2==0 else 4.)
-		draw_line(pos+v*(r+4.),pos+v*(r+4.+extent),alpha(tint,.662),1.873 if j%8==0 else 1.37,true)
-		if j%16==0:cutstar(pos+v*(r+34.),13.,tint)
 func action_pill(icon,x,y,w,title,on=true,sz=22):
 	if on:pick_stroke(x,y,w,48.,true)
 	glyph(icon,x+32.,y+25.,25.,RICE if on else CHALK,2.31)

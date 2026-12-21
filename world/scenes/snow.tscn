@@ -1,0 +1,510 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Steps_Apse.res" id="1_t0brc"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Steps_West.res" id="2_jnlva"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Steps_East.res" id="3_d61n3"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Bridges_Sleigh.res" id="4_ss1hx"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Bridges_Reliquary.res" id="5_wa4io"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Walls_Terrace.res" id="6_y6gl4"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Walls_Terrace_02.res" id="7_sgdtp"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Walls_Terrace_03.res" id="8_wt4bl"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Walls_Terrace_04.res" id="9_pbu80"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Walls_Terrace_05.res" id="10_ujwcx"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Walls_Cutwater.res" id="11_tykre"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Walls_Cutwater_02.res" id="12_v0j7x"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Walls_Cutwater_03.res" id="13_6621s"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Walls_Cutwater_04.res" id="14_nw4m4"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Frozen_Spires.res" id="15_jf8fy"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cathedral_Nave.res" id="16_tdr1k"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cathedral_Westwork.res" id="17_xbuqk"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Bell_Sunrise.res" id="18_li3r4"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cathedral_Westwork_02.res" id="19_3fmnr"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Bell_Evening.res" id="20_15k55"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/The_Little_Sun.res" id="21_upxss"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Foundry_SolarEscapement.res" id="22_oba3j"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Steam_Glasshouse.res" id="23_gbyvi"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Glasshouse_Heat_Exchange.res" id="24_ukraa"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Iron_ThermalMains.res" id="25_crios"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Guild_Roundhouse.res" id="26_xkebe"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Inn_HearthBay.res" id="27_ma1my"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Guild_Roundhouse_02.res" id="28_0hlfi"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cabin_Clockmakers3.res" id="29_ulsmf"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Guild_Roundhouse_03.res" id="30_3qrbh"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cabin_Clockmakers5.res" id="31_8rr38"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cabin_Clockmakers6.res" id="32_2n0kb"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cabin_Clockmakers7.res" id="33_dudsb"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cabin_Clockmakers8.res" id="34_0xr4h"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Guild_Roundhouse_04.res" id="35_g8koa"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cabin_Slope.res" id="36_rcok0"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cabin_Slope_02.res" id="37_jaqxn"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cabin_Slope_03.res" id="38_l43nw"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cabin_Slope_04.res" id="39_35dri"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cabin_Slope_05.res" id="40_450cx"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cabin_Slope_06.res" id="41_vr8wj"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cabin_Slope_07.res" id="42_5w26h"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cabin_Slope_08.res" id="43_q6lxj"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cabin_Slope_09.res" id="44_k0woo"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Cabin_Slope_10.res" id="45_3l7xb"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Land_Rime0True.res" id="46_l6a45"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Drifts.res" id="47_p66ca"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Land_Rime0False.res" id="48_bfbip"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Drifts_02.res" id="49_jpsj0"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Land_Rime1True.res" id="50_hgiha"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Drifts_03.res" id="51_20kg6"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Land_Rime1False.res" id="52_bbpvt"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Drifts_04.res" id="53_sl7gs"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Land_Basin.res" id="54_fsrj1"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Understory.res" id="55_sfdgv"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Understory_02.res" id="56_0o5yu"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Understory_03.res" id="57_rtibn"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Understory_04.res" id="58_5jjq3"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Stand_BellSpruce.res" id="59_vpwj7"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/NorthPastures.res" id="60_2mnm0"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/BelowTheFalls.res" id="61_uwsel"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/BelowTheFalls_02.res" id="62_vls76"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Escarpment.res" id="63_wds1c"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Flanks.res" id="64_b8hgc"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Flanks_02.res" id="65_agikc"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Scree.res" id="66_vg2fb"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Scree_02.res" id="67_a7gxl"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Scree_03.res" id="68_rrpyn"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Scree_04.res" id="69_4kylc"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Scree_05.res" id="70_rv8vp"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Scree_06.res" id="71_hq4gd"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Scree_07.res" id="72_dq0j0"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Scree_08.res" id="73_wdt8m"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Highlands.res" id="74_ad4gv"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Waymark_snow_to_mist.res" id="75_imlk5"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Treasures_snow_seed.res" id="76_fm5l7"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Treasures_snow_seed_lid.res" id="77_8apv8"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Treasures_snow_gear.res" id="78_xsn60"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/snow/Treasures_snow_gear_lid.res" id="79_les37"]
+
+[node name="Snow" type="Node3D" unique_id=294327119]
+metadata/architecture_style = {
+"builders": ["cottage_north", "cathedral", "furnace", "winter_garden", "clockworks"],
+"family": "winter_masonry_industrial",
+"foundation": "切雪台阶、冻土切水墙和炉管支座",
+"mass": "蓝灰石砌的厚墙和窄体陡顶屋，顺坡叠层",
+"materials": ["granite", "scaleice", "powder", "copper"],
+"name": "雪钟镇",
+"openings": "深窗洞、暖炉湾、钟楼长窗和铜管穿墙口",
+"region": "北境",
+"roof": "高坡抗雪屋顶、冰檐和温室玻璃脊",
+"signature": ["Cathedral_Nave", "The_Little_Sun", "Steam_Glasshouse", "Iron_ThermalMains", "Cabin_Slope"]
+}
+metadata/architecture_family = "winter_masonry_industrial"
+
+[node name="Stairs" type="Node3D" parent="." unique_id=260851042]
+
+[node name="Steps_Apse" type="MeshInstance3D" parent="Stairs" unique_id=1771264120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0, 1.414)
+mesh = ExtResource("1_t0brc")
+
+[node name="Steps_West" type="MeshInstance3D" parent="Stairs" unique_id=752589759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.966, 0, 1.414)
+mesh = ExtResource("2_jnlva")
+
+[node name="Steps_East" type="MeshInstance3D" parent="Stairs" unique_id=1815005569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.468, 0, 1.414)
+mesh = ExtResource("3_d61n3")
+
+[node name="Bridges" type="Node3D" parent="." unique_id=207449907]
+
+[node name="Bridges_Sleigh" type="MeshInstance3D" parent="Bridges" unique_id=1642426350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.85, 0, 6.613)
+cast_shadow = 2
+mesh = ExtResource("4_ss1hx")
+
+[node name="Bridges_Reliquary" type="MeshInstance3D" parent="Bridges" unique_id=1243764561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.85, 2.19, -8.131)
+cast_shadow = 2
+mesh = ExtResource("5_wa4io")
+
+[node name="Retaining" type="Node3D" parent="." unique_id=1368243880]
+
+[node name="Walls_Terrace" type="MeshInstance3D" parent="Retaining" unique_id=1069862073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.94875, 2.19, -4.012)
+mesh = ExtResource("6_y6gl4")
+
+[node name="Walls_Terrace_02" type="MeshInstance3D" parent="Retaining" unique_id=1422622296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.71225, 2.19, -4.012)
+mesh = ExtResource("7_sgdtp")
+
+[node name="Walls_Terrace_03" type="MeshInstance3D" parent="Retaining" unique_id=427985845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9565, 2.19, -4.012)
+mesh = ExtResource("8_wt4bl")
+
+[node name="Walls_Terrace_04" type="MeshInstance3D" parent="Retaining" unique_id=1931708113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.18325, 2.19, -4.012)
+mesh = ExtResource("9_pbu80")
+
+[node name="Walls_Terrace_05" type="MeshInstance3D" parent="Retaining" unique_id=1870743456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.75625, 2.19, -4.012)
+mesh = ExtResource("10_ujwcx")
+
+[node name="Walls_Cutwater" type="MeshInstance3D" parent="Retaining" unique_id=574130935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.39, 2.19, -17.0055)
+mesh = ExtResource("11_tykre")
+
+[node name="Walls_Cutwater_02" type="MeshInstance3D" parent="Retaining" unique_id=945740046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.39, 0, 14.9945)
+mesh = ExtResource("12_v0j7x")
+
+[node name="Walls_Cutwater_03" type="MeshInstance3D" parent="Retaining" unique_id=1176961018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.31, 2.19, -17.0055)
+mesh = ExtResource("13_6621s")
+
+[node name="Walls_Cutwater_04" type="MeshInstance3D" parent="Retaining" unique_id=76858153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.31, 0, 14.9945)
+mesh = ExtResource("14_nw4m4")
+
+[node name="Waterworks" type="Node3D" parent="." unique_id=606848632]
+
+[node name="Frozen_Spires" type="MeshInstance3D" parent="Waterworks" unique_id=818269947]
+cast_shadow = 2
+mesh = ExtResource("15_jf8fy")
+
+[node name="Minster" type="Node3D" parent="." unique_id=1909440747]
+
+[node name="Cathedral_Nave" type="MeshInstance3D" parent="Minster" unique_id=997943428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 2.19, -11.75)
+cast_shadow = 2
+mesh = ExtResource("16_tdr1k")
+
+[node name="Cathedral_Westwork" type="MeshInstance3D" parent="Minster" unique_id=104459561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.295, 2.19, -13.159)
+cast_shadow = 2
+mesh = ExtResource("17_xbuqk")
+
+[node name="Bell_Sunrise" type="MeshInstance3D" parent="Minster" unique_id=1526668155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.295, 12.778, -12.869)
+cast_shadow = 2
+mesh = ExtResource("18_li3r4")
+metadata/action = "bellswing"
+metadata/params = {
+"double": true,
+"folder": "Minster",
+"side": -1.0
+}
+
+[node name="Cathedral_Westwork_02" type="MeshInstance3D" parent="Minster" unique_id=2075140981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.595, 2.19, -13.159)
+cast_shadow = 2
+mesh = ExtResource("19_3fmnr")
+
+[node name="Bell_Evening" type="MeshInstance3D" parent="Minster" unique_id=1235960410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.595, 12.778, -12.869)
+cast_shadow = 2
+mesh = ExtResource("20_15k55")
+metadata/action = "bellswing"
+metadata/params = {
+"double": true,
+"folder": "Minster",
+"side": 1.0
+}
+
+[node name="Foundry" type="Node3D" parent="." unique_id=67512494]
+
+[node name="The_Little_Sun" type="MeshInstance3D" parent="Foundry" unique_id=1101311015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.337, 0, -0.44)
+cast_shadow = 2
+mesh = ExtResource("21_upxss")
+
+[node name="Foundry_SolarEscapement" type="MeshInstance3D" parent="Foundry" unique_id=3119232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.337, 2.678, 2.776)
+cast_shadow = 2
+mesh = ExtResource("22_oba3j")
+metadata/action = "wheel"
+metadata/params = {
+"double": true,
+"folder": "Foundry",
+"speed": 0.189
+}
+
+[node name="Steam_Glasshouse" type="MeshInstance3D" parent="Foundry" unique_id=1825824821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.9, 2.19, -16.15)
+cast_shadow = 2
+mesh = ExtResource("23_gbyvi")
+
+[node name="Glasshouse_Heat_Exchange" type="MeshInstance3D" parent="Foundry" unique_id=583765017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.9, 2.19, -16.15)
+cast_shadow = 2
+mesh = ExtResource("24_ukraa")
+
+[node name="Iron_ThermalMains" type="MeshInstance3D" parent="Foundry" unique_id=1533012106]
+mesh = ExtResource("25_crios")
+
+[node name="Houses" type="Node3D" parent="." unique_id=1315836159]
+
+[node name="Guild_Roundhouse" type="MeshInstance3D" parent="Houses" unique_id=1026767548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.646, 0, -0.017)
+cast_shadow = 2
+mesh = ExtResource("26_xkebe")
+
+[node name="Inn_HearthBay" type="MeshInstance3D" parent="Houses" unique_id=580394089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.425, 0, 0.081)
+cast_shadow = 2
+mesh = ExtResource("27_ma1my")
+
+[node name="Guild_Roundhouse_02" type="MeshInstance3D" parent="Houses" unique_id=641958063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.315, 0, -0.107)
+cast_shadow = 2
+mesh = ExtResource("28_0hlfi")
+
+[node name="Cabin_Clockmakers3" type="MeshInstance3D" parent="Houses" unique_id=1822877330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.13, 0, 0.012)
+cast_shadow = 2
+mesh = ExtResource("29_ulsmf")
+
+[node name="Guild_Roundhouse_03" type="MeshInstance3D" parent="Houses" unique_id=1704117130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.84, 2.19, -16.221)
+cast_shadow = 2
+mesh = ExtResource("30_3qrbh")
+
+[node name="Cabin_Clockmakers5" type="MeshInstance3D" parent="Houses" unique_id=983668569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.888, 2.19, -16.42)
+cast_shadow = 2
+mesh = ExtResource("31_8rr38")
+
+[node name="Cabin_Clockmakers6" type="MeshInstance3D" parent="Houses" unique_id=89747072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.07, 2.19, -13.846)
+cast_shadow = 2
+mesh = ExtResource("32_2n0kb")
+
+[node name="Cabin_Clockmakers7" type="MeshInstance3D" parent="Houses" unique_id=812536645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.937, 2.19, -15.151)
+cast_shadow = 2
+mesh = ExtResource("33_dudsb")
+
+[node name="Cabin_Clockmakers8" type="MeshInstance3D" parent="Houses" unique_id=1324105545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.85, 0, 17.391)
+cast_shadow = 2
+mesh = ExtResource("34_0xr4h")
+
+[node name="Guild_Roundhouse_04" type="MeshInstance3D" parent="Houses" unique_id=1821880748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.632, 0, 12.296)
+cast_shadow = 2
+mesh = ExtResource("35_g8koa")
+
+[node name="Cabin_Slope" type="MeshInstance3D" parent="Houses" unique_id=1055454981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.72, 3.66, -19.48)
+cast_shadow = 2
+mesh = ExtResource("36_rcok0")
+
+[node name="Cabin_Slope_02" type="MeshInstance3D" parent="Houses" unique_id=2005838257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.23, 3.66, -24.82)
+cast_shadow = 2
+mesh = ExtResource("37_jaqxn")
+
+[node name="Cabin_Slope_03" type="MeshInstance3D" parent="Houses" unique_id=1769096839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.71, 3.66, -24.49)
+cast_shadow = 2
+mesh = ExtResource("38_l43nw")
+
+[node name="Cabin_Slope_04" type="MeshInstance3D" parent="Houses" unique_id=1973105688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.661, 3.66, -26.07)
+cast_shadow = 2
+mesh = ExtResource("39_35dri")
+
+[node name="Cabin_Slope_05" type="MeshInstance3D" parent="Houses" unique_id=842414536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.96, 3.66, -24.667)
+cast_shadow = 2
+mesh = ExtResource("40_450cx")
+
+[node name="Cabin_Slope_06" type="MeshInstance3D" parent="Houses" unique_id=845393833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.56, 3.66, -23.75)
+cast_shadow = 2
+mesh = ExtResource("41_vr8wj")
+
+[node name="Cabin_Slope_07" type="MeshInstance3D" parent="Houses" unique_id=2115919043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.55, 3.66, -21.52)
+cast_shadow = 2
+mesh = ExtResource("42_5w26h")
+
+[node name="Cabin_Slope_08" type="MeshInstance3D" parent="Houses" unique_id=156428822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.92, 3.66, -9.111)
+cast_shadow = 2
+mesh = ExtResource("43_q6lxj")
+
+[node name="Cabin_Slope_09" type="MeshInstance3D" parent="Houses" unique_id=1007656702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.46, 0.24, 2.54)
+cast_shadow = 2
+mesh = ExtResource("44_k0woo")
+
+[node name="Cabin_Slope_10" type="MeshInstance3D" parent="Houses" unique_id=1306284938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.16, 0.24, -4.72)
+cast_shadow = 2
+mesh = ExtResource("45_3l7xb")
+
+[node name="Terrain" type="Node3D" parent="." unique_id=1795913390]
+
+[node name="Land_Rime0True" type="MeshInstance3D" parent="Terrain" unique_id=639260298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.695, 2.19, -17.506)
+cast_shadow = 0
+mesh = ExtResource("46_l6a45")
+
+[node name="Drifts" type="MeshInstance3D" parent="Terrain" unique_id=1528202946]
+cast_shadow = 2
+mesh = ExtResource("47_p66ca")
+
+[node name="Land_Rime0False" type="MeshInstance3D" parent="Terrain" unique_id=1572023539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.695, 0, 15.494)
+cast_shadow = 0
+mesh = ExtResource("48_bfbip")
+
+[node name="Drifts_02" type="MeshInstance3D" parent="Terrain" unique_id=1199309869]
+cast_shadow = 2
+mesh = ExtResource("49_jpsj0")
+
+[node name="Land_Rime1True" type="MeshInstance3D" parent="Terrain" unique_id=811371070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.845, 2.19, -17.506)
+cast_shadow = 0
+mesh = ExtResource("50_hgiha")
+
+[node name="Drifts_03" type="MeshInstance3D" parent="Terrain" unique_id=1995756028]
+cast_shadow = 2
+mesh = ExtResource("51_20kg6")
+
+[node name="Land_Rime1False" type="MeshInstance3D" parent="Terrain" unique_id=1113613317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.845, 0, 15.494)
+cast_shadow = 0
+mesh = ExtResource("52_bbpvt")
+
+[node name="Drifts_04" type="MeshInstance3D" parent="Terrain" unique_id=1834947419]
+cast_shadow = 2
+mesh = ExtResource("53_sl7gs")
+
+[node name="Land_Basin" type="MeshInstance3D" parent="Terrain" unique_id=360589228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.3, -20)
+cast_shadow = 0
+mesh = ExtResource("54_fsrj1")
+
+[node name="Groves" type="Node3D" parent="." unique_id=1588050559]
+
+[node name="Understory" type="MeshInstance3D" parent="Groves" unique_id=1660713588]
+cast_shadow = 2
+mesh = ExtResource("55_sfdgv")
+
+[node name="Understory_02" type="MeshInstance3D" parent="Groves" unique_id=162830461]
+cast_shadow = 2
+mesh = ExtResource("56_0o5yu")
+
+[node name="Understory_03" type="MeshInstance3D" parent="Groves" unique_id=1875141676]
+cast_shadow = 2
+mesh = ExtResource("57_rtibn")
+
+[node name="Understory_04" type="MeshInstance3D" parent="Groves" unique_id=1948515992]
+cast_shadow = 2
+mesh = ExtResource("58_5jjq3")
+
+[node name="Stand_BellSpruce" type="MeshInstance3D" parent="Groves" unique_id=871593854]
+cast_shadow = 2
+mesh = ExtResource("59_vpwj7")
+
+[node name="NorthPastures" type="MeshInstance3D" parent="Groves" unique_id=280868227]
+cast_shadow = 0
+mesh = ExtResource("60_2mnm0")
+
+[node name="BelowTheFalls" type="MeshInstance3D" parent="Groves" unique_id=1261622256]
+cast_shadow = 0
+mesh = ExtResource("61_uwsel")
+
+[node name="BelowTheFalls_02" type="MeshInstance3D" parent="Groves" unique_id=737058618]
+cast_shadow = 0
+mesh = ExtResource("62_vls76")
+
+[node name="Escarpment" type="MeshInstance3D" parent="Groves" unique_id=360682457]
+cast_shadow = 0
+mesh = ExtResource("63_wds1c")
+
+[node name="Flanks" type="MeshInstance3D" parent="Groves" unique_id=238746533]
+cast_shadow = 0
+mesh = ExtResource("64_b8hgc")
+
+[node name="Flanks_02" type="MeshInstance3D" parent="Groves" unique_id=1833580823]
+cast_shadow = 0
+mesh = ExtResource("65_agikc")
+
+[node name="Ravine" type="Node3D" parent="." unique_id=863632674]
+
+[node name="Scree" type="MeshInstance3D" parent="Ravine" unique_id=1478600855]
+cast_shadow = 2
+mesh = ExtResource("66_vg2fb")
+
+[node name="Scree_02" type="MeshInstance3D" parent="Ravine" unique_id=1459667214]
+cast_shadow = 2
+mesh = ExtResource("67_a7gxl")
+
+[node name="Scree_03" type="MeshInstance3D" parent="Ravine" unique_id=1808193534]
+cast_shadow = 2
+mesh = ExtResource("68_rrpyn")
+
+[node name="Scree_04" type="MeshInstance3D" parent="Ravine" unique_id=215897153]
+cast_shadow = 2
+mesh = ExtResource("69_4kylc")
+
+[node name="Scree_05" type="MeshInstance3D" parent="Ravine" unique_id=677278120]
+cast_shadow = 2
+mesh = ExtResource("70_rv8vp")
+
+[node name="Scree_06" type="MeshInstance3D" parent="Ravine" unique_id=667883140]
+cast_shadow = 2
+mesh = ExtResource("71_hq4gd")
+
+[node name="Scree_07" type="MeshInstance3D" parent="Ravine" unique_id=134717819]
+cast_shadow = 2
+mesh = ExtResource("72_dq0j0")
+
+[node name="Scree_08" type="MeshInstance3D" parent="Ravine" unique_id=583655199]
+cast_shadow = 2
+mesh = ExtResource("73_wdt8m")
+
+[node name="Horizon" type="Node3D" parent="." unique_id=548660159]
+
+[node name="Highlands" type="MeshInstance3D" parent="Horizon" unique_id=74218457]
+cast_shadow = 0
+mesh = ExtResource("74_ad4gv")
+
+[node name="Roads" type="Node3D" parent="." unique_id=720122672]
+
+[node name="Waymark_snow_to_mist" type="MeshInstance3D" parent="Roads" unique_id=2030038916]
+mesh = ExtResource("75_imlk5")
+
+[node name="Treasures" type="Node3D" parent="." unique_id=767455441]
+
+[node name="Treasures_snow_seed" type="MeshInstance3D" parent="Treasures" unique_id=1291593596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.034, 0, 17.406)
+mesh = ExtResource("76_fm5l7")
+metadata/action = "chest"
+metadata/params = {
+"folder": "Treasures",
+"tag": "snow_seed"
+}
+
+[node name="Treasures_snow_seed_lid" type="MeshInstance3D" parent="Treasures" unique_id=1692319041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.98005, 0.548, 17.04905)
+mesh = ExtResource("77_8apv8")
+metadata/action = "lid"
+metadata/params = {
+"folder": "Treasures",
+"tag": "snow_seed"
+}
+
+[node name="Treasures_snow_gear" type="MeshInstance3D" parent="Treasures" unique_id=1326335299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.332, 2.19, -7.577)
+mesh = ExtResource("78_xsn60")
+metadata/action = "chest"
+metadata/params = {
+"folder": "Treasures",
+"tag": "snow_gear"
+}
+
+[node name="Treasures_snow_gear_lid" type="MeshInstance3D" parent="Treasures" unique_id=348448637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.38595, 2.738, -7.93395)
+mesh = ExtResource("79_les37")
+metadata/action = "lid"
+metadata/params = {
+"folder": "Treasures",
+"tag": "snow_gear"
+}

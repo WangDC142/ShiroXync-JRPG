@@ -1,0 +1,819 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Steps_FlourMill.res" id="1_mhy7o"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Steps_Granary.res" id="2_6ukui"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Walls_Terrace.res" id="3_xnail"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Walls_Terrace_02.res" id="4_vfx7b"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Walls_Terrace_03.res" id="5_xvdyo"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Hearth_Seeders.res" id="6_kcrh4"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Oven_HarvestBread.res" id="7_xa6ir"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Hearth_Child.res" id="8_qis3h"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Barn_RedGranary.res" id="9_ftvw5"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Granary_Hoist.res" id="10_s7yjp"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Coopers_Wainwright.res" id="11_wk3ai"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Silo.res" id="12_yeuyp"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Harvest_Elevator.res" id="13_atx4g"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Elevator_Drive.res" id="14_4g15m"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Elevator_Drive_02.res" id="15_yv08v"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Elevator_Cup.res" id="16_g104e"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Elevator_Cup_02.res" id="17_bupme"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Elevator_Cup_03.res" id="18_qfkwx"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Elevator_Cup_04.res" id="19_2beai"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Elevator_Cup_05.res" id="20_3hj6u"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Elevator_Cup_06.res" id="21_dfy0i"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Elevator_Cup_07.res" id="22_q758v"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Elevator_Cup_08.res" id="23_ktmxq"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Silo_02.res" id="24_xrhic"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Hearth_Shepherd.res" id="25_vis60"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Barn_Pasture.res" id="26_0ojm7"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Barn_Pasture_02.res" id="27_i7obl"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Hearth_Shepherd_02.res" id="28_7s6aq"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Mill_Windhouse.res" id="29_v4e56"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Mill_Fans.res" id="30_ouvhq"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Mill_Windhouse_02.res" id="31_4sa20"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Mill_Fans_02.res" id="32_bw6j1"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Mill_Windhouse_03.res" id="33_rsxbw"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Mill_Fans_03.res" id="34_a1pd4"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Mill_Windhouse_04.res" id="35_u5ftn"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Mill_Fans_04.res" id="36_5qx6b"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Mill_Windhouse_05.res" id="37_45enm"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Mill_Fans_05.res" id="38_1dwhb"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Mill_Windhouse_06.res" id="39_d4i8l"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Mill_Fans_06.res" id="40_s6scn"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Mill_Windhouse_07.res" id="41_v2qyw"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Mill_Fans_07.res" id="42_yqpqx"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Auto_Harvester.res" id="43_a6jvi"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Grain_Fences.res" id="44_2v7cf"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Market_Harvest.res" id="45_hte07"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Market_Well.res" id="46_ervhj"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Trade_Stores.res" id="47_qm31j"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Stand_Orchard.res" id="48_ryhy8"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Understory.res" id="49_vljpw"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Understory_02.res" id="50_b4cqr"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/AshBelt.res" id="51_g46d3"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/AshBelt_02.res" id="52_v1f3f"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/AshBelt_03.res" id="53_wbu5p"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/AshBelt_04.res" id="54_oqx2d"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Hedgerow.res" id="55_bv031"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand.res" id="56_yvf5s"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_02.res" id="57_ogota"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_03.res" id="58_e1woc"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_04.res" id="59_igr23"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_05.res" id="60_7eg8c"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_06.res" id="61_8rwda"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_07.res" id="62_yeo5o"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_08.res" id="63_gp8vf"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_09.res" id="64_ontrr"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_10.res" id="65_2f8ip"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Hedgerow_02.res" id="66_o8gec"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_11.res" id="67_dcjer"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_12.res" id="68_bguyt"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_13.res" id="69_e7axl"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_14.res" id="70_nemxa"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_15.res" id="71_qxynq"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_16.res" id="72_nxd18"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_17.res" id="73_rmrf6"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_18.res" id="74_atcei"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_19.res" id="75_ko1xa"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_20.res" id="76_xha4o"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Gleaners_Stand_21.res" id="77_to17r"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/OuterWindbreak.res" id="78_1ah5t"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Harvest_Orchard.res" id="79_vj30t"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Escarpment.res" id="80_lregs"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Land_Lower.res" id="81_1kp6r"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Land_Upper.res" id="82_f6gin"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Land_LongFields.res" id="83_1e0do"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Land_NextStrip.res" id="84_cqgrl"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Land_NextStrip_02.res" id="85_xthqa"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Land_NextStrip_03.res" id="86_rrpkh"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Land_NextStrip_04.res" id="87_d1sdg"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Land_Barley_Deep.res" id="88_b547r"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Land_Basin.res" id="89_nwvo8"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Grain_Barley0.res" id="90_7mqwt"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Grain_Barley1.res" id="91_rswrd"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Grain_Barley2.res" id="92_0k3dy"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Grain_Barley3.res" id="93_iyqx2"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Grain_Barley4.res" id="94_4ava0"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Grain_Barley5.res" id="95_nujd7"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Grain_Barley6.res" id="96_sd2s6"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Grain_Barley7.res" id="97_m0srl"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Hedge_Boundary.res" id="98_0fn2c"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Hedge_Boundary_02.res" id="99_olvir"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Hedge_Boundary_03.res" id="100_bqhg2"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Hedge_Boundary_04.res" id="101_21tga"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Hedge_Boundary_05.res" id="102_h51hc"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Hedge_Boundary_06.res" id="103_fy2kl"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Grain_SkyWheat.res" id="104_ae7bx"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Grain_Foothill.res" id="105_fmfwp"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Grain_Foothill_02.res" id="106_xoplp"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Grain_LowField.res" id="107_up0lp"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Highlands.res" id="108_lesnl"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Waymark_gold_to_downs.res" id="109_i042t"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Treasures_gold_sack.res" id="110_4k4pd"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Treasures_gold_sack_lid.res" id="111_xydop"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Treasures_gold_sickle.res" id="112_1hwni"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/gold/Treasures_gold_sickle_lid.res" id="113_fralo"]
+
+[node name="Gold" type="Node3D" unique_id=1630073530]
+metadata/architecture_style = {
+"builders": ["roundhut", "barn", "silo", "windmill", "grain_exchange", "wheelwright"],
+"family": "harvest_earth_mechanized",
+"foundation": "干石田埂、架高粮塔和跨田机械基座",
+"mass": "夯土圆屋、横向谷仓和开放式农车修造所",
+"materials": ["adobe", "barnwood", "straw", "sheafwood", "fanset"],
+"name": "金穗原",
+"openings": "宽卸粮口、圆窗、通风百叶和可见齿轮口",
+"region": "永秋",
+"roof": "低坡谷仓顶、风车帽和高位输粮廊",
+"signature": ["Hearth_Seeders", "Barn_RedGranary", "Granary_Hoist", "Harvest_Elevator", "Mill_Windhouse"]
+}
+metadata/architecture_family = "harvest_earth_mechanized"
+
+[node name="Stairs" type="Node3D" parent="." unique_id=1289701813]
+
+[node name="Steps_FlourMill" type="MeshInstance3D" parent="Stairs" unique_id=1052326126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.27, 0, -0.336)
+mesh = ExtResource("1_mhy7o")
+
+[node name="Steps_Granary" type="MeshInstance3D" parent="Stairs" unique_id=1609913739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.49, 0, -0.611)
+mesh = ExtResource("2_6ukui")
+
+[node name="Retaining" type="Node3D" parent="." unique_id=1563695485]
+
+[node name="Walls_Terrace" type="MeshInstance3D" parent="Retaining" unique_id=1146370844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.45325, 1.76, -4.817)
+mesh = ExtResource("3_xnail")
+
+[node name="Walls_Terrace_02" type="MeshInstance3D" parent="Retaining" unique_id=218657885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.74, 1.76, -4.817)
+mesh = ExtResource("4_vfx7b")
+
+[node name="Walls_Terrace_03" type="MeshInstance3D" parent="Retaining" unique_id=863459238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.93325, 1.76, -4.817)
+mesh = ExtResource("5_xvdyo")
+
+[node name="Homesteads" type="Node3D" parent="." unique_id=396014302]
+
+[node name="Hearth_Seeders" type="MeshInstance3D" parent="Homesteads" unique_id=946233067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.79, 0, -1.49)
+cast_shadow = 2
+mesh = ExtResource("6_kcrh4")
+
+[node name="Oven_HarvestBread" type="MeshInstance3D" parent="Homesteads" unique_id=444085733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.69, 0, -1.573)
+cast_shadow = 2
+mesh = ExtResource("7_xa6ir")
+
+[node name="Hearth_Child" type="MeshInstance3D" parent="Homesteads" unique_id=454098119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.741, 0, -1.014)
+cast_shadow = 2
+mesh = ExtResource("8_qis3h")
+
+[node name="Barn_RedGranary" type="MeshInstance3D" parent="Homesteads" unique_id=2076911355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.897, 1.76, -16.264)
+cast_shadow = 2
+mesh = ExtResource("9_ftvw5")
+
+[node name="Granary_Hoist" type="MeshInstance3D" parent="Homesteads" unique_id=1596690980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.897, 1.76, -16.264)
+cast_shadow = 2
+mesh = ExtResource("10_s7yjp")
+
+[node name="Coopers_Wainwright" type="MeshInstance3D" parent="Homesteads" unique_id=2050106175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.37, 1.76, -16.83)
+cast_shadow = 2
+mesh = ExtResource("11_wk3ai")
+
+[node name="Silo" type="MeshInstance3D" parent="Homesteads" unique_id=1800983350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.474, 1.76, -15.397)
+cast_shadow = 2
+mesh = ExtResource("12_yeuyp")
+
+[node name="Harvest_Elevator" type="MeshInstance3D" parent="Homesteads" unique_id=1787708970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.353, 1.76, -17.376)
+cast_shadow = 2
+mesh = ExtResource("13_atx4g")
+
+[node name="Elevator_Drive" type="MeshInstance3D" parent="Homesteads" unique_id=1459205169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.353, 3.056, -16.097)
+cast_shadow = 2
+mesh = ExtResource("14_4g15m")
+metadata/action = "wheel"
+metadata/params = {
+"double": true,
+"folder": "Homesteads",
+"speed": -1.44
+}
+
+[node name="Elevator_Drive_02" type="MeshInstance3D" parent="Homesteads" unique_id=2079382166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.353, 7.025, -16.097)
+cast_shadow = 2
+mesh = ExtResource("15_yv08v")
+metadata/action = "wheel"
+metadata/params = {
+"double": true,
+"folder": "Homesteads",
+"speed": -1.44
+}
+
+[node name="Elevator_Cup" type="MeshInstance3D" parent="Homesteads" unique_id=1685574432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.922, 3.056, -17.376)
+cast_shadow = 2
+mesh = ExtResource("16_g104e")
+metadata/action = "grainbucket"
+metadata/params = {
+"anchor": [15.353, 1.76, -17.376],
+"double": true,
+"drive": 1.44,
+"folder": "Homesteads",
+"hi": 5.265,
+"initial": 0.0,
+"lo": 1.296,
+"phase": 0.0,
+"radius": 0.431
+}
+
+[node name="Elevator_Cup_02" type="MeshInstance3D" parent="Homesteads" unique_id=1232379612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.922, 4.38676, -17.376)
+cast_shadow = 2
+mesh = ExtResource("17_bupme")
+metadata/action = "grainbucket"
+metadata/params = {
+"anchor": [15.353, 1.76, -17.376],
+"double": true,
+"drive": 1.44,
+"folder": "Homesteads",
+"hi": 5.265,
+"initial": 0.0,
+"lo": 1.296,
+"phase": 0.125,
+"radius": 0.431
+}
+
+[node name="Elevator_Cup_03" type="MeshInstance3D" parent="Homesteads" unique_id=1723168987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.922, 5.71751, -17.376)
+cast_shadow = 2
+mesh = ExtResource("18_qfkwx")
+metadata/action = "grainbucket"
+metadata/params = {
+"anchor": [15.353, 1.76, -17.376],
+"double": true,
+"drive": 1.44,
+"folder": "Homesteads",
+"hi": 5.265,
+"initial": 0.0,
+"lo": 1.296,
+"phase": 0.25,
+"radius": 0.431
+}
+
+[node name="Elevator_Cup_04" type="MeshInstance3D" parent="Homesteads" unique_id=1490556602]
+transform = Transform3D(0.9985429, 0.053963773, 0, -0.053963773, 0.9985429, 0, 0, 0, 1, 14.92263, 7.04826, -17.376)
+cast_shadow = 2
+mesh = ExtResource("19_2beai")
+metadata/action = "grainbucket"
+metadata/params = {
+"anchor": [15.353, 1.76, -17.376],
+"double": true,
+"drive": 1.44,
+"folder": "Homesteads",
+"hi": 5.265,
+"initial": -0.05399,
+"lo": 1.296,
+"phase": 0.375,
+"radius": 0.431
+}
+
+[node name="Elevator_Cup_05" type="MeshInstance3D" parent="Homesteads" unique_id=1535561003]
+transform = Transform3D(-1, 2.5351817e-06, 0, -2.5351817e-06, -1, 0, 0, 0, 1, 15.784, 7.025, -17.376)
+cast_shadow = 2
+mesh = ExtResource("20_3hj6u")
+metadata/action = "grainbucket"
+metadata/params = {
+"anchor": [15.353, 1.76, -17.376],
+"double": true,
+"drive": 1.44,
+"folder": "Homesteads",
+"hi": 5.265,
+"initial": -3.14159,
+"lo": 1.296,
+"phase": 0.5,
+"radius": 0.431
+}
+
+[node name="Elevator_Cup_06" type="MeshInstance3D" parent="Homesteads" unique_id=1370934750]
+transform = Transform3D(-1, 2.5351817e-06, 0, -2.5351817e-06, -1, 0, 0, 0, 1, 15.784, 5.69424, -17.376)
+cast_shadow = 2
+mesh = ExtResource("21_dfy0i")
+metadata/action = "grainbucket"
+metadata/params = {
+"anchor": [15.353, 1.76, -17.376],
+"double": true,
+"drive": 1.44,
+"folder": "Homesteads",
+"hi": 5.265,
+"initial": -3.14159,
+"lo": 1.296,
+"phase": 0.625,
+"radius": 0.431
+}
+
+[node name="Elevator_Cup_07" type="MeshInstance3D" parent="Homesteads" unique_id=799004916]
+transform = Transform3D(-1, 2.5351817e-06, 0, -2.5351817e-06, -1, 0, 0, 0, 1, 15.784, 4.36349, -17.376)
+cast_shadow = 2
+mesh = ExtResource("22_q758v")
+metadata/action = "grainbucket"
+metadata/params = {
+"anchor": [15.353, 1.76, -17.376],
+"double": true,
+"drive": 1.44,
+"folder": "Homesteads",
+"hi": 5.265,
+"initial": -3.14159,
+"lo": 1.296,
+"phase": 0.75,
+"radius": 0.431
+}
+
+[node name="Elevator_Cup_08" type="MeshInstance3D" parent="Homesteads" unique_id=1504203918]
+transform = Transform3D(-0.998543, -0.05396113, 0, 0.05396113, -0.998543, 0, 0, 0, 1, 15.78337, 3.03274, -17.376)
+cast_shadow = 2
+mesh = ExtResource("23_ktmxq")
+metadata/action = "grainbucket"
+metadata/params = {
+"anchor": [15.353, 1.76, -17.376],
+"double": true,
+"drive": 1.44,
+"folder": "Homesteads",
+"hi": 5.265,
+"initial": -3.19558,
+"lo": 1.296,
+"phase": 0.875,
+"radius": 0.431
+}
+
+[node name="Silo_02" type="MeshInstance3D" parent="Homesteads" unique_id=1339506773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.497, 1.76, -15.291)
+cast_shadow = 2
+mesh = ExtResource("24_xrhic")
+
+[node name="Hearth_Shepherd" type="MeshInstance3D" parent="Homesteads" unique_id=2019340869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.436, 3.88726, -31.26)
+cast_shadow = 2
+mesh = ExtResource("25_vis60")
+
+[node name="Barn_Pasture" type="MeshInstance3D" parent="Homesteads" unique_id=1993067420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.103, 3.30411, -37.23)
+cast_shadow = 2
+mesh = ExtResource("26_0ojm7")
+
+[node name="Barn_Pasture_02" type="MeshInstance3D" parent="Homesteads" unique_id=291031420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.72, 3.40405, -31.72)
+cast_shadow = 2
+mesh = ExtResource("27_i7obl")
+
+[node name="Hearth_Shepherd_02" type="MeshInstance3D" parent="Homesteads" unique_id=1574392398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.75, 3.89326, -35.174)
+cast_shadow = 2
+mesh = ExtResource("28_7s6aq")
+
+[node name="Windmills" type="Node3D" parent="." unique_id=817384559]
+
+[node name="Mill_Windhouse" type="MeshInstance3D" parent="Windmills" unique_id=702259381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.336, 1.76, -16.376)
+cast_shadow = 2
+mesh = ExtResource("29_v4e56")
+
+[node name="Mill_Fans" type="MeshInstance3D" parent="Windmills" unique_id=406125161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.336, 8.261, -13.66)
+cast_shadow = 2
+mesh = ExtResource("30_ouvhq")
+metadata/action = "wheel"
+metadata/params = {
+"double": true,
+"folder": "Windmills",
+"speed": 0.399
+}
+
+[node name="Mill_Windhouse_02" type="MeshInstance3D" parent="Windmills" unique_id=1794649336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.89, 1.76, -16.333)
+cast_shadow = 2
+mesh = ExtResource("31_4sa20")
+
+[node name="Mill_Fans_02" type="MeshInstance3D" parent="Windmills" unique_id=1718556790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.89, 8.183, -13.617)
+cast_shadow = 2
+mesh = ExtResource("32_bw6j1")
+metadata/action = "wheel"
+metadata/params = {
+"double": true,
+"folder": "Windmills",
+"speed": -0.399
+}
+
+[node name="Mill_Windhouse_03" type="MeshInstance3D" parent="Windmills" unique_id=1115330346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.76, 2.78559, -32.93002)
+cast_shadow = 2
+mesh = ExtResource("33_rsxbw")
+
+[node name="Mill_Fans_03" type="MeshInstance3D" parent="Windmills" unique_id=1170966977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.76, 8.37159, -30.21402)
+cast_shadow = 2
+mesh = ExtResource("34_a1pd4")
+metadata/action = "wheel"
+metadata/params = {
+"double": true,
+"folder": "Windmills",
+"speed": -0.399
+}
+
+[node name="Mill_Windhouse_04" type="MeshInstance3D" parent="Windmills" unique_id=886117938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.67, 4.87274, -38.18937)
+cast_shadow = 2
+mesh = ExtResource("35_u5ftn")
+
+[node name="Mill_Fans_04" type="MeshInstance3D" parent="Windmills" unique_id=1955158909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.67, 10.79674, -35.47337)
+cast_shadow = 2
+mesh = ExtResource("36_5qx6b")
+metadata/action = "wheel"
+metadata/params = {
+"double": true,
+"folder": "Windmills",
+"speed": 0.399
+}
+
+[node name="Mill_Windhouse_05" type="MeshInstance3D" parent="Windmills" unique_id=1049615974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.17, 4.01814, -38.95126)
+cast_shadow = 2
+mesh = ExtResource("37_45enm")
+
+[node name="Mill_Fans_05" type="MeshInstance3D" parent="Windmills" unique_id=1009418843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.17, 10.28014, -36.23526)
+cast_shadow = 2
+mesh = ExtResource("38_1dwhb")
+metadata/action = "wheel"
+metadata/params = {
+"double": true,
+"folder": "Windmills",
+"speed": 0.399
+}
+
+[node name="Mill_Windhouse_06" type="MeshInstance3D" parent="Windmills" unique_id=1556132304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.75, 2.88428, -34.01386)
+cast_shadow = 2
+mesh = ExtResource("39_d4i8l")
+
+[node name="Mill_Fans_06" type="MeshInstance3D" parent="Windmills" unique_id=1471266787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.75, 8.47028, -31.29786)
+cast_shadow = 2
+mesh = ExtResource("40_s6scn")
+metadata/action = "wheel"
+metadata/params = {
+"double": true,
+"folder": "Windmills",
+"speed": -0.399
+}
+
+[node name="Mill_Windhouse_07" type="MeshInstance3D" parent="Windmills" unique_id=806777323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.3, 5.42919, -37.27306)
+cast_shadow = 2
+mesh = ExtResource("41_v2qyw")
+
+[node name="Mill_Fans_07" type="MeshInstance3D" parent="Windmills" unique_id=962756288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.3, 11.35319, -34.55706)
+cast_shadow = 2
+mesh = ExtResource("42_yqpqx")
+metadata/action = "wheel"
+metadata/params = {
+"double": true,
+"folder": "Windmills",
+"speed": 0.399
+}
+
+[node name="Implements" type="Node3D" parent="." unique_id=1947054149]
+
+[node name="Auto_Harvester" type="MeshInstance3D" parent="Implements" unique_id=1291400959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.116, 0, 3.283)
+cast_shadow = 2
+mesh = ExtResource("43_a6jvi")
+
+[node name="Grain_Fences" type="MeshInstance3D" parent="Implements" unique_id=1524866053]
+mesh = ExtResource("44_2v7cf")
+
+[node name="Market_Harvest" type="MeshInstance3D" parent="Implements" unique_id=1461983026]
+mesh = ExtResource("45_hte07")
+
+[node name="Market" type="Node3D" parent="." unique_id=1876122414]
+
+[node name="Market_Well" type="MeshInstance3D" parent="Market" unique_id=1522038057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.631, 0, 1.732)
+mesh = ExtResource("46_ervhj")
+
+[node name="Trade_Stores" type="MeshInstance3D" parent="Market" unique_id=1228075808]
+mesh = ExtResource("47_qm31j")
+
+[node name="Groves" type="Node3D" parent="." unique_id=485128704]
+
+[node name="Stand_Orchard" type="MeshInstance3D" parent="Groves" unique_id=297967930]
+cast_shadow = 2
+mesh = ExtResource("48_ryhy8")
+
+[node name="Understory" type="MeshInstance3D" parent="Groves" unique_id=273951582]
+cast_shadow = 2
+mesh = ExtResource("49_vljpw")
+
+[node name="Understory_02" type="MeshInstance3D" parent="Groves" unique_id=984366420]
+cast_shadow = 2
+mesh = ExtResource("50_b4cqr")
+
+[node name="AshBelt" type="MeshInstance3D" parent="Groves" unique_id=2092979246]
+cast_shadow = 0
+mesh = ExtResource("51_g46d3")
+
+[node name="AshBelt_02" type="MeshInstance3D" parent="Groves" unique_id=941583113]
+cast_shadow = 0
+mesh = ExtResource("52_v1f3f")
+
+[node name="AshBelt_03" type="MeshInstance3D" parent="Groves" unique_id=1567670179]
+cast_shadow = 0
+mesh = ExtResource("53_wbu5p")
+
+[node name="AshBelt_04" type="MeshInstance3D" parent="Groves" unique_id=1274655680]
+cast_shadow = 0
+mesh = ExtResource("54_oqx2d")
+
+[node name="Hedgerow" type="MeshInstance3D" parent="Groves" unique_id=1753315086]
+cast_shadow = 0
+mesh = ExtResource("55_bv031")
+
+[node name="Gleaners_Stand" type="MeshInstance3D" parent="Groves" unique_id=1609108970]
+cast_shadow = 2
+mesh = ExtResource("56_yvf5s")
+
+[node name="Gleaners_Stand_02" type="MeshInstance3D" parent="Groves" unique_id=598964413]
+cast_shadow = 2
+mesh = ExtResource("57_ogota")
+
+[node name="Gleaners_Stand_03" type="MeshInstance3D" parent="Groves" unique_id=659812904]
+cast_shadow = 2
+mesh = ExtResource("58_e1woc")
+
+[node name="Gleaners_Stand_04" type="MeshInstance3D" parent="Groves" unique_id=510825507]
+cast_shadow = 2
+mesh = ExtResource("59_igr23")
+
+[node name="Gleaners_Stand_05" type="MeshInstance3D" parent="Groves" unique_id=918310157]
+cast_shadow = 2
+mesh = ExtResource("60_7eg8c")
+
+[node name="Gleaners_Stand_06" type="MeshInstance3D" parent="Groves" unique_id=364873985]
+cast_shadow = 2
+mesh = ExtResource("61_8rwda")
+
+[node name="Gleaners_Stand_07" type="MeshInstance3D" parent="Groves" unique_id=1451599956]
+cast_shadow = 2
+mesh = ExtResource("62_yeo5o")
+
+[node name="Gleaners_Stand_08" type="MeshInstance3D" parent="Groves" unique_id=243808744]
+cast_shadow = 2
+mesh = ExtResource("63_gp8vf")
+
+[node name="Gleaners_Stand_09" type="MeshInstance3D" parent="Groves" unique_id=701048870]
+cast_shadow = 2
+mesh = ExtResource("64_ontrr")
+
+[node name="Gleaners_Stand_10" type="MeshInstance3D" parent="Groves" unique_id=1193742764]
+cast_shadow = 2
+mesh = ExtResource("65_2f8ip")
+
+[node name="Hedgerow_02" type="MeshInstance3D" parent="Groves" unique_id=974341879]
+cast_shadow = 0
+mesh = ExtResource("66_o8gec")
+
+[node name="Gleaners_Stand_11" type="MeshInstance3D" parent="Groves" unique_id=306012163]
+cast_shadow = 2
+mesh = ExtResource("67_dcjer")
+
+[node name="Gleaners_Stand_12" type="MeshInstance3D" parent="Groves" unique_id=1514243059]
+cast_shadow = 2
+mesh = ExtResource("68_bguyt")
+
+[node name="Gleaners_Stand_13" type="MeshInstance3D" parent="Groves" unique_id=1639635008]
+cast_shadow = 2
+mesh = ExtResource("69_e7axl")
+
+[node name="Gleaners_Stand_14" type="MeshInstance3D" parent="Groves" unique_id=1893379609]
+cast_shadow = 2
+mesh = ExtResource("70_nemxa")
+
+[node name="Gleaners_Stand_15" type="MeshInstance3D" parent="Groves" unique_id=254601543]
+cast_shadow = 2
+mesh = ExtResource("71_qxynq")
+
+[node name="Gleaners_Stand_16" type="MeshInstance3D" parent="Groves" unique_id=173876936]
+cast_shadow = 2
+mesh = ExtResource("72_nxd18")
+
+[node name="Gleaners_Stand_17" type="MeshInstance3D" parent="Groves" unique_id=530595785]
+cast_shadow = 2
+mesh = ExtResource("73_rmrf6")
+
+[node name="Gleaners_Stand_18" type="MeshInstance3D" parent="Groves" unique_id=1299391153]
+cast_shadow = 2
+mesh = ExtResource("74_atcei")
+
+[node name="Gleaners_Stand_19" type="MeshInstance3D" parent="Groves" unique_id=392022369]
+cast_shadow = 2
+mesh = ExtResource("75_ko1xa")
+
+[node name="Gleaners_Stand_20" type="MeshInstance3D" parent="Groves" unique_id=1917454880]
+cast_shadow = 2
+mesh = ExtResource("76_xha4o")
+
+[node name="Gleaners_Stand_21" type="MeshInstance3D" parent="Groves" unique_id=1815105245]
+cast_shadow = 2
+mesh = ExtResource("77_to17r")
+
+[node name="OuterWindbreak" type="MeshInstance3D" parent="Groves" unique_id=757678784]
+cast_shadow = 0
+mesh = ExtResource("78_1ah5t")
+
+[node name="Harvest_Orchard" type="MeshInstance3D" parent="Groves" unique_id=1930048657]
+cast_shadow = 2
+mesh = ExtResource("79_vj30t")
+
+[node name="Escarpment" type="MeshInstance3D" parent="Groves" unique_id=1321274251]
+cast_shadow = 0
+mesh = ExtResource("80_lregs")
+
+[node name="Terrain" type="Node3D" parent="." unique_id=1571458102]
+
+[node name="Land_Lower" type="MeshInstance3D" parent="Terrain" unique_id=671011497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.9465)
+cast_shadow = 0
+mesh = ExtResource("81_1kp6r")
+
+[node name="Land_Upper" type="MeshInstance3D" parent="Terrain" unique_id=119262812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.76, -14.414)
+cast_shadow = 0
+mesh = ExtResource("82_f6gin")
+
+[node name="Land_LongFields" type="MeshInstance3D" parent="Terrain" unique_id=1226291514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.26, -46.9)
+cast_shadow = 0
+mesh = ExtResource("83_1e0do")
+
+[node name="Land_NextStrip" type="MeshInstance3D" parent="Terrain" unique_id=1817938336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.8825, 0, -14.3625)
+cast_shadow = 0
+mesh = ExtResource("84_cqgrl")
+
+[node name="Land_NextStrip_02" type="MeshInstance3D" parent="Terrain" unique_id=970803702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.8825, 0, 18.957)
+cast_shadow = 0
+mesh = ExtResource("85_xthqa")
+
+[node name="Land_NextStrip_03" type="MeshInstance3D" parent="Terrain" unique_id=46751125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.8825, 0, -14.3625)
+cast_shadow = 0
+mesh = ExtResource("86_rrpkh")
+
+[node name="Land_NextStrip_04" type="MeshInstance3D" parent="Terrain" unique_id=426677481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.8825, 0, 18.957)
+cast_shadow = 0
+mesh = ExtResource("87_d1sdg")
+
+[node name="Land_Barley_Deep" type="MeshInstance3D" parent="Terrain" unique_id=1919523381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.103, 44.655)
+cast_shadow = 0
+mesh = ExtResource("88_b547r")
+
+[node name="Land_Basin" type="MeshInstance3D" parent="Terrain" unique_id=1585830805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.75, -20)
+cast_shadow = 0
+mesh = ExtResource("89_nwvo8")
+
+[node name="Fields" type="Node3D" parent="." unique_id=196653542]
+
+[node name="Grain_Barley0" type="MeshInstance3D" parent="Fields" unique_id=2036465157]
+cast_shadow = 2
+mesh = ExtResource("90_7mqwt")
+
+[node name="Grain_Barley1" type="MeshInstance3D" parent="Fields" unique_id=725120963]
+cast_shadow = 2
+mesh = ExtResource("91_rswrd")
+
+[node name="Grain_Barley2" type="MeshInstance3D" parent="Fields" unique_id=2019204780]
+cast_shadow = 2
+mesh = ExtResource("92_0k3dy")
+
+[node name="Grain_Barley3" type="MeshInstance3D" parent="Fields" unique_id=1504743800]
+cast_shadow = 2
+mesh = ExtResource("93_iyqx2")
+
+[node name="Grain_Barley4" type="MeshInstance3D" parent="Fields" unique_id=1888403474]
+cast_shadow = 2
+mesh = ExtResource("94_4ava0")
+
+[node name="Grain_Barley5" type="MeshInstance3D" parent="Fields" unique_id=973341827]
+cast_shadow = 2
+mesh = ExtResource("95_nujd7")
+
+[node name="Grain_Barley6" type="MeshInstance3D" parent="Fields" unique_id=19625020]
+cast_shadow = 2
+mesh = ExtResource("96_sd2s6")
+
+[node name="Grain_Barley7" type="MeshInstance3D" parent="Fields" unique_id=386190858]
+cast_shadow = 2
+mesh = ExtResource("97_m0srl")
+
+[node name="Hedge_Boundary" type="MeshInstance3D" parent="Fields" unique_id=397414448]
+cast_shadow = 2
+mesh = ExtResource("98_0fn2c")
+
+[node name="Hedge_Boundary_02" type="MeshInstance3D" parent="Fields" unique_id=1956560766]
+cast_shadow = 2
+mesh = ExtResource("99_olvir")
+
+[node name="Hedge_Boundary_03" type="MeshInstance3D" parent="Fields" unique_id=882931101]
+cast_shadow = 2
+mesh = ExtResource("100_bqhg2")
+
+[node name="Hedge_Boundary_04" type="MeshInstance3D" parent="Fields" unique_id=1392695158]
+cast_shadow = 2
+mesh = ExtResource("101_21tga")
+
+[node name="Hedge_Boundary_05" type="MeshInstance3D" parent="Fields" unique_id=456617357]
+cast_shadow = 2
+mesh = ExtResource("102_h51hc")
+
+[node name="Hedge_Boundary_06" type="MeshInstance3D" parent="Fields" unique_id=1691002638]
+cast_shadow = 2
+mesh = ExtResource("103_fy2kl")
+
+[node name="Grain_SkyWheat" type="MeshInstance3D" parent="Fields" unique_id=193617724]
+cast_shadow = 0
+mesh = ExtResource("104_ae7bx")
+
+[node name="Grain_Foothill" type="MeshInstance3D" parent="Fields" unique_id=1587707063]
+cast_shadow = 0
+mesh = ExtResource("105_fmfwp")
+
+[node name="Grain_Foothill_02" type="MeshInstance3D" parent="Fields" unique_id=587037226]
+cast_shadow = 0
+mesh = ExtResource("106_xoplp")
+
+[node name="Grain_LowField" type="MeshInstance3D" parent="Fields" unique_id=1958769308]
+cast_shadow = 0
+mesh = ExtResource("107_up0lp")
+
+[node name="Horizon" type="Node3D" parent="." unique_id=549277485]
+
+[node name="Highlands" type="MeshInstance3D" parent="Horizon" unique_id=438196904]
+cast_shadow = 0
+mesh = ExtResource("108_lesnl")
+
+[node name="Roads" type="Node3D" parent="." unique_id=90655776]
+
+[node name="Waymark_gold_to_downs" type="MeshInstance3D" parent="Roads" unique_id=277397517]
+mesh = ExtResource("109_i042t")
+
+[node name="Treasures" type="Node3D" parent="." unique_id=2003714390]
+
+[node name="Treasures_gold_sack" type="MeshInstance3D" parent="Treasures" unique_id=880233478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.83, 0, 17.683)
+mesh = ExtResource("110_4k4pd")
+metadata/action = "chest"
+metadata/params = {
+"folder": "Treasures",
+"tag": "gold_sack"
+}
+
+[node name="Treasures_gold_sack_lid" type="MeshInstance3D" parent="Treasures" unique_id=2039420223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.77605, 0.548, 17.32605)
+mesh = ExtResource("111_xydop")
+metadata/action = "lid"
+metadata/params = {
+"folder": "Treasures",
+"tag": "gold_sack"
+}
+
+[node name="Treasures_gold_sickle" type="MeshInstance3D" parent="Treasures" unique_id=2073210110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.69, 0, 15.399)
+mesh = ExtResource("112_1hwni")
+metadata/action = "chest"
+metadata/params = {
+"folder": "Treasures",
+"tag": "gold_sickle"
+}
+
+[node name="Treasures_gold_sickle_lid" type="MeshInstance3D" parent="Treasures" unique_id=268554650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.74395, 0.548, 15.04205)
+mesh = ExtResource("113_fralo")
+metadata/action = "lid"
+metadata/params = {
+"folder": "Treasures",
+"tag": "gold_sickle"
+}

@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/shaders/paint.gdshader" id="1_igfek"]
+[ext_resource type="Texture2D" path="res://world/materials/moss.png" id="2_s1dc7"]
+[ext_resource type="Texture2D" path="res://world/materials/moss_n.png" id="3_bil4o"]
+[ext_resource type="Texture2D" path="res://world/materials/ripples.png" id="4_3x8ih"]
+[ext_resource type="Texture2D" path="res://world/materials/farmwin.png" id="5_mrcj0"]
+[ext_resource type="Texture2D" path="res://world/materials/farmwin_n.png" id="6_35hrr"]
+
+[resource]
+resource_name = "farmwin"
+render_priority = 0
+shader = ExtResource("1_igfek")
+shader_parameter/paint = ExtResource("5_mrcj0")
+shader_parameter/relief = ExtResource("6_35hrr")
+shader_parameter/grass = ExtResource("2_s1dc7")
+shader_parameter/grass_relief = ExtResource("3_bil4o")
+shader_parameter/noise_map = ExtResource("4_3x8ih")
+shader_parameter/family = 5
+shader_parameter/weight = 0.74
+shader_parameter/internal_light = 0.72
+shader_parameter/grain = 0.95
+shader_parameter/contact = null
+shader_parameter/warmth = null
+shader_parameter/dye = null
+shader_parameter/clip_front = true

@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/shaders/paint.gdshader" id="1_tjrm8"]
+[ext_resource type="Texture2D" path="res://world/materials/moss.png" id="2_47ge5"]
+[ext_resource type="Texture2D" path="res://world/materials/moss_n.png" id="3_b0ywt"]
+[ext_resource type="Texture2D" path="res://world/materials/ripples.png" id="4_57gkk"]
+[ext_resource type="Texture2D" path="res://world/materials/waveglaze.png" id="5_8as05"]
+[ext_resource type="Texture2D" path="res://world/materials/waveglaze_n.png" id="6_ewtd1"]
+
+[resource]
+resource_name = "waveglaze"
+render_priority = 0
+shader = ExtResource("1_tjrm8")
+shader_parameter/paint = ExtResource("5_8as05")
+shader_parameter/relief = ExtResource("6_ewtd1")
+shader_parameter/grass = ExtResource("2_47ge5")
+shader_parameter/grass_relief = ExtResource("3_b0ywt")
+shader_parameter/noise_map = ExtResource("4_57gkk")
+shader_parameter/family = 0
+shader_parameter/weight = 0.74
+shader_parameter/internal_light = 0.0
+shader_parameter/grain = 0.95
+shader_parameter/contact = null
+shader_parameter/warmth = null
+shader_parameter/dye = null
+shader_parameter/clip_front = true

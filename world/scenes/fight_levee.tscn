@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_levee/Land_Parade.res" id="1_qrw62"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_levee/Water_Bar.res" id="2_0jkrb"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_levee/Quay_Apron.res" id="3_hwhpe"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_levee/Crane_Quay.res" id="4_h35gy"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_levee/Ship_Steamer.res" id="5_hrc0i"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_levee/Salvage_Pump.res" id="6_ipmyw"]
+[ext_resource type="ArrayMesh" path="res://world/mesh/fight_levee/Lake_Tender.res" id="7_5p7eg"]
+
+[node name="FightLevee" type="Node3D" unique_id=550441177]
+
+[node name="Terrain" type="Node3D" parent="." unique_id=1342598360]
+
+[node name="Land_Parade" type="MeshInstance3D" parent="Terrain" unique_id=1298505877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.0345)
+cast_shadow = 0
+mesh = ExtResource("1_qrw62")
+
+[node name="Water" type="Node3D" parent="." unique_id=1370063897]
+
+[node name="Water_Bar" type="MeshInstance3D" parent="Water" unique_id=2058152798]
+layers = 2
+cast_shadow = 0
+mesh = ExtResource("2_0jkrb")
+metadata/action = "water"
+metadata/params = {
+"folder": "Water"
+}
+
+[node name="Floodworks" type="Node3D" parent="." unique_id=877515721]
+
+[node name="Quay_Apron" type="MeshInstance3D" parent="Floodworks" unique_id=1017966571]
+cast_shadow = 2
+mesh = ExtResource("3_hwhpe")
+
+[node name="Shipping" type="Node3D" parent="." unique_id=1218160147]
+
+[node name="Crane_Quay" type="MeshInstance3D" parent="Shipping" unique_id=1018021695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.571, 0, -4.857)
+cast_shadow = 2
+mesh = ExtResource("4_h35gy")
+
+[node name="Ship_Steamer" type="MeshInstance3D" parent="Shipping" unique_id=677082477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.763, -1.774, -13.467)
+cast_shadow = 2
+mesh = ExtResource("5_hrc0i")
+metadata/action = "boat"
+metadata/params = {
+"double": true,
+"folder": "Shipping"
+}
+
+[node name="Quays" type="Node3D" parent="." unique_id=1514295297]
+
+[node name="Salvage_Pump" type="MeshInstance3D" parent="Quays" unique_id=205376477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.886, 0, -4.569)
+cast_shadow = 2
+mesh = ExtResource("6_ipmyw")
+
+[node name="Lake_Tender" type="MeshInstance3D" parent="Quays" unique_id=117228272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.569, -1.784, -17.13)
+cast_shadow = 2
+mesh = ExtResource("7_5p7eg")
+metadata/action = "boat"
+metadata/params = {
+"double": true,
+"folder": "Quays"
+}

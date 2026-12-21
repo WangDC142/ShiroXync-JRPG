@@ -1,6 +1,7 @@
 extends RefCounted
 ## Deterministic, presentation-independent turn resolver. IDs 0–3 are the squad.
 ## start() opens a fresh encounter. act() is the only mutator during play.
+const Bear=preload("res://scripts/white_bear.gd")
 const Dragon=preload("res://scripts/dragon.gd")
 const NAMES = ["律","悠","露娜","绘茉"]
 const EN = ["RITSU","HARUKA","ASTRA","EMA"]
@@ -9,7 +10,7 @@ const Gear=preload("res://scripts/arsenal.gd")
 const ELEMENTS=Gear.ELEMENTS
 const UT = ["苍蓝守界","霓虹乱流","月陨天幕","晨星复苏"]
 const BESTIARY = {
-	"vendor":["拟态售货机","B",2470,4,["双刀","法杖","闪电"],43,"一张撕开货架的嘴。它伏在站台灯下，等列车靠站时才挪动脚。"],
+	"vendor":["拟态售货机","B",2470,4,["双刀","法杖","闪电"],43,"一张撕开货架的嘴。它伏在路灯下，等积雪盖住脚印才挪动脚。"],
 	"jelly":["浮光水母","C",510,2,["手枪","火焰","神秘"],54,"伞盖上滚动着过期的广告。它吸附在滞留的信号上，靠电流浮起。"],
 	"spider":["窥镜蛛","A",3180,5,["机枪","匕首","闪电","神秘"],52,"废弃的镜头成了它的眼睛。脚下的光纤感受到震动，就会收紧。"],
 	"mantis":["电路螳螂","B",810,3,["双刀","手枪","冰霜"],67,"翅脉中通着微弱的电。两片前肢全亮时，下一击就要落下了。"],
@@ -24,7 +25,12 @@ const TEAM = [
 	[552,45,86,85], [422,51,79,65], [398,58,62,60], [450,62,58,70]
 ]
 const MOVES=Gear.PRIMARY
+# Slots stay keyed by hero ID so weapon, animation and target IDs always agree.
+# A reserve slot cannot act, receive an effect or be revived.
+var roster=[0,1,2,3]
 var notebook={}
+func plate_count(value):
+	return maxi(1,roundi(float(value)*[.42,.63,.82,1.][roster.size()-1]))
 var stage = 0
 var hard = false
 var units: Array = []
@@ -62,6 +68,9 @@ func retry_notes(pending={}):
 func start(which: int, advanced = false, party = {}, encounter = {}, observations = {}):
 	stage = clampi(which,0,2)
 	hard = advanced
+	roster=encounter.get("roster",[0,1,2,3]).duplicate()
+	if roster.is_empty():roster=[0,1,2,3]
+	roster.sort()
 	notebook=party.get("research",{}).duplicate(true)
 	notebook.merge(observations.duplicate(true),true)
 	units = []
@@ -91,6 +100,9 @@ func start(which: int, advanced = false, party = {}, encounter = {}, observation
 			u.custom=cfg.move.duplicate(true)
 			u.learned=cfg.get("learned",[]).duplicate()
 			kits=party.kits
+		if i not in roster:
+			u.hp=0
+			u.sync=0
 		units.append(u)
 	var line=encounter.get("wave",WAVES[stage])
 	var used={}
@@ -109,15 +121,16 @@ func start(which: int, advanced = false, party = {}, encounter = {}, observation
 		u.shield = a[3] + int(hard) + int(hard and j==0)
 		u.max_shield = u.shield
 		u.weak = a[4].duplicate()
+		if j==0 and key=="bear" and line.size()==1 and encounter.get("id","")==Bear.ID and not encounter.get("practice",false):
+			Bear.setup(u,self)
 		if stage==2 and key=="dragon" and line.size()==1:
 			Dragon.setup(u)
-			# A practice roster spans Lv.1 through postgame. Compensate only for
-			# part of the squad's permanent power; better equipment still pays off.
-			if not party.is_empty():
-				var power=.0 if encounter.get("practice",false) else -.92
-				for h in units:power+=h.get("factor",1.)-1.
-				u.max_hp=roundi(u.max_hp*(1.+clampf(power*.17,.0,.58)))
-				u.hp=u.max_hp
+		if j<line.size() and roster.size()<4:
+			u.shield=plate_count(u.shield)
+			u.max_shield=u.shield
+		if j<line.size() and stage!=2 and not u.get("quarry",false):
+			# Let the leading monster telegraph one attack before a full-team sweep.
+			if j==0 and line.size()<=2:u.speed+=42
 		_recall(u)
 		units.append(u)
 	for i in range(4,7):
@@ -170,7 +183,7 @@ func _advance():
 			elif u.broken and round_no>=u.recover_round:
 				u.broken=false
 				u.recover_round=0
-				if u.get("duel",false):u.max_shield=Dragon.PLATES[u.phase-1]+2*int(hard)
+				if u.get("duel",false):u.max_shield=plate_count(Dragon.PLATES[u.phase-1]+2*int(hard))
 				u.shield=u.max_shield
 				_plan(u)
 	actor = order[0]
@@ -218,7 +231,7 @@ func targets(index):
 	var m=skills()[index]
 	if m.scope=="self":return [actor]
 	if m.scope.begins_with("enem"):return living(false)
-	if m.revive:return [0,1,2,3]
+	if m.revive:return roster.duplicate()
 	return living(true)
 
 func _recall(u):
@@ -257,6 +270,9 @@ func _plan(f):
 	var count=f.age
 	var team=living(true)
 	if team.is_empty():return
+	if f.get("quarry",false):
+		Bear.plan(f,team,units)
+		return
 	if f.get("duel",false):
 		Dragon.plan(f,team,units)
 		return
@@ -302,6 +318,9 @@ func _plan(f):
 
 func intent_text(u):
 	if u.broken:return "破防  ·  第 %d 回合恢复"%u.recover_round
+	if u.get("quarry",false):
+		if u.mode=="draw":return "汲取炉火  ·  准备重击"
+		if u.mode=="resist":return "白熊正在抵抗"
 	if u.get("duel",false) and u.second>=0:return u.intent+"  ›  "+NAMES[u.mark]+"、"+NAMES[u.second]
 	if u.enraged:return "激怒  ·  将反扑全队"
 	if u.feeding:return "进食  ·  汲取生命"
@@ -386,6 +405,7 @@ func _resolve_ally(e,a,m,si,t,boost):
 					weakness=true
 					if u.shield==0:
 						if u.get("duel",false):Dragon.on_break(u,e)
+						if u.get("quarry",false):Bear.on_break(u,e)
 						u.broken=true
 						u.recover_round=round_no+2
 						u.enraged=false
@@ -419,11 +439,15 @@ func _resolve_ally(e,a,m,si,t,boost):
 	if units[4].get("duel",false):
 		Dragon.check_phase(units[4],e,living(true),units)
 		if e.has("phase_shift"):_recall(units[4])
+	if units[4].get("quarry",false):Bear.after_command(self,units[4],e)
 	stats.actions+=1
 
 func _resolve_enemy(e,f):
 	# Disabled units never become actors, even for an empty animation.
 	assert(not f.broken)
+	if f.get("quarry",false):
+		Bear.resolve(self,e,f)
+		return
 	if f.get("duel",false):
 		Dragon.resolve(self,e,f)
 		return
@@ -515,23 +539,24 @@ func recommend(change_page=false):
 	if actor<0 or actor>=4:return [0,-1,0]
 	var a=units[actor]
 	var choices=skills(0 if change_page and actor==3 else a.style)
-	var victim=0
+	var victim=roster[0]
 	var hurt=0
-	for j in 4:
+	for j in roster:
 		var u=units[j]
 		if float(u.hp)/u.max_hp<float(units[victim].hp)/units[victim].max_hp:victim=j
 		if u.hp<u.max_hp*0.57:hurt+=1
 	var v=units[victim]
 	if actor==3 and (change_page or a.style==0):
 		if change_page and (v.hp==0 or hurt>=2 or v.hp<v.max_hp*.46):stance(0)
-		if choices[4].enabled and (hurt>=1 or round_no>=3):return [4,victim,0]
+		if choices[4].enabled and (hurt>=1 or (round_no>=3 and roster.size()>1)):return [4,victim,0]
 		if (v.hp==0 or (choices[1].scope=="allies" and hurt>=2)) and choices[1].enabled:return [1,victim,mini(a.bp,1)]
 		if hurt>=2 and choices[2].enabled:return [2,actor,mini(a.bp,2)]
-		if v.hp<v.max_hp*0.46 and choices[1].enabled:return [1,victim,mini(a.bp,1)]
+		if v.hp<v.max_hp*0.46 and choices[1].enabled and (roster.size()>1 or round_no%2==0):return [1,victim,mini(a.bp,1)]
 	if (v.hp==0 or (v.hp<v.max_hp*0.22 and actor!=3)) and kits>0:return [5,victim,0]
 	var foes=living(false)
 	var boss=units[foes[0]]
-	if actor==0 and change_page and boss.get("duel",false) and Dragon.heavy(boss.mode) and not boss.broken:
+	var incoming=(boss.get("duel",false) and Dragon.heavy(boss.mode)) or (boss.get("quarry",false) and boss.mode=="crush")
+	if actor==0 and change_page and incoming and not boss.broken:
 		var ahead=boss.id in order
 		var first=order.find(boss.id)==1
 		var before_next=not ahead and next_order.find(boss.id)<next_order.find(0)
@@ -606,6 +631,7 @@ func forecast(index, target, amount, public_only=false):
 	if result!="" or actor<0 or actor>=4:return {}
 	if index not in command_indices():return {}
 	var copy=get_script().new()
+	copy.roster=roster.duplicate()
 	copy.units=units.duplicate(true)
 	copy.notebook=notebook.duplicate(true)
 	if public_only:

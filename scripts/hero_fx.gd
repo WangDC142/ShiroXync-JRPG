@@ -46,7 +46,7 @@ func _glow(p,r,hue,power,stretch=1.,beams=.0,sec=.0):
 	var st=app.stage
 	var dist=r+69.
 	var nearest=-1
-	for i in 4:
+	for i in st.team:
 		var d=st.at(i,.5).distance_to(p)
 		if d<dist:dist=d;nearest=i
 	var region=Vector4.ZERO
