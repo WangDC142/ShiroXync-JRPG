@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://特效/环境特效/paint.gdshader" id="1_br5sh"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/地表/moss.png" id="2_nko0f"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/地表/moss_n.png" id="3_yw5vf"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/水面与天空/ripples.png" id="4_p5ma2"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/木材/silkwood.png" id="5_4clgi"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/木材/silkwood_n.png" id="6_5g3gv"]
+
+[resource]
+resource_name = "silkwood"
+render_priority = 0
+shader = ExtResource("1_br5sh")
+shader_parameter/paint = ExtResource("5_4clgi")
+shader_parameter/relief = ExtResource("6_5g3gv")
+shader_parameter/grass = ExtResource("2_nko0f")
+shader_parameter/grass_relief = ExtResource("3_yw5vf")
+shader_parameter/noise_map = ExtResource("4_p5ma2")
+shader_parameter/family = 0
+shader_parameter/weight = 0.74
+shader_parameter/internal_light = 0.0
+shader_parameter/grain = 0.95
+shader_parameter/contact = null
+shader_parameter/warmth = null
+shader_parameter/dye = null
+shader_parameter/clip_front = true

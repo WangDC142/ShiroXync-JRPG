@@ -1,0 +1,774 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/房屋/07_魔法学舍/装配.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/书柜.glb" id="2"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/书桌.glb" id="3"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/长椅.glb" id="4"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/铃架.glb" id="5"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/花槽.glb" id="6"]
+[ext_resource type="Texture2D" path="res://地图/风铃渡/双溪镇/材质/商号.svg" id="7"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/房屋/01_运河窄宅/装配.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/客床.glb" id="9"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/房屋/02_双拱廊商住楼/装配.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/接待柜.glb" id="11"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/餐桌.glb" id="12"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/房屋/04_桥畔小宅/装配.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/行李箱.glb" id="14"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/房屋/05_沿街铺屋/装配.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/石窑.glb" id="16"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/面包案.glb" id="17"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/酒桶.glb" id="18"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/房屋/03_河湾转角宅/装配.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/铁砧.glb" id="20"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/房屋/08_双溪钟楼/装配.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/房屋/06_湖湾庭院宅/装配.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/药架.glb" id="23"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/调药台.glb" id="24"]
+
+[node name="Houses" type="Node3D"]
+
+
+[node name="P01" type="Node3D" parent="."]
+position = Vector3(28, 5.26, -29.8)
+metadata/title = "魔法学舍"
+
+[node name="House" parent="P01" instance=ExtResource("1")]
+
+
+[node name="Room0" type="Node3D" parent="P01"]
+
+
+[node name="书柜_4" parent="P01/Room0" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.72, 0, -3.97)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="书柜_5" parent="P01/Room0" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.69, 0, -3.97)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="书柜_6" parent="P01/Room0" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.43, 0, -3.97)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="书柜_7" parent="P01/Room0" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.43, 0, -3.97)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="书桌_8" parent="P01/Room0" instance=ExtResource("3")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -6.89, 0, 2.9)
+metadata/footprint = Vector2(0.8, 1.64)
+
+[node name="长椅_9" parent="P01/Room0" instance=ExtResource("4")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -2.42, 0, 2.64)
+metadata/footprint = Vector2(0.55, 2)
+
+[node name="长椅_10" parent="P01/Room0" instance=ExtResource("4")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 2.42, 0, 2.64)
+metadata/footprint = Vector2(0.55, 2)
+
+[node name="铃架_11" parent="P01/Room0" instance=ExtResource("5")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 7.58, 0, -2.8)
+metadata/footprint = Vector2(0.49, 1.89)
+
+[node name="Room1" type="Node3D" parent="P01"]
+
+
+[node name="Front" type="Node3D" parent="P01"]
+
+
+[node name="花槽_14" parent="P01/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, -6.87, 0.5, 4.95)
+
+[node name="花槽_15" parent="P01/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, -4.55, 0.5, 4.95)
+
+[node name="花槽_16" parent="P01/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, 4.55, 0.5, 4.95)
+
+[node name="花槽_17" parent="P01/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, 6.87, 0.5, 4.95)
+
+[node name="Emblem" type="Sprite3D" parent="P01/Front"]
+position = Vector3(2.45, 2.23, 4.86)
+texture = ExtResource("7")
+hframes = 16
+frame = 0
+pixel_size = 0.0102
+alpha_cut = 1
+shaded = true
+double_sided = true
+texture_filter = 2
+
+[node name="P02" type="Node3D" parent="."]
+position = Vector3(41.7, 5.26, -30)
+metadata/title = "观星师寓所"
+
+[node name="House" parent="P02" instance=ExtResource("8")]
+
+
+[node name="Room0" type="Node3D" parent="P02"]
+
+
+[node name="书桌_22" parent="P02/Room0" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.36, 0, -1.9)
+metadata/footprint = Vector2(1.64, 0.8)
+
+[node name="书柜_23" parent="P02/Room0" instance=ExtResource("2")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -1.99, 0, 0.19)
+metadata/footprint = Vector2(0.49, 1.89)
+
+[node name="铃架_24" parent="P02/Room0" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.46, 0, -2.48)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="Room1" type="Node3D" parent="P02"]
+
+
+[node name="客床_26" parent="P02/Room1" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.45, 3.74, 1.29)
+metadata/footprint = Vector2(1.3, 2.06)
+
+[node name="书桌_27" parent="P02/Room1" instance=ExtResource("3")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -1.56, 3.74, 0.92)
+metadata/footprint = Vector2(0.8, 1.64)
+
+[node name="Front" type="Node3D" parent="P02"]
+
+
+[node name="Emblem" type="Sprite3D" parent="P02/Front"]
+position = Vector3(2.206, 2.23, 3.39)
+texture = ExtResource("7")
+hframes = 16
+frame = 1
+pixel_size = 0.0102
+alpha_cut = 1
+shaded = true
+double_sided = true
+texture_filter = 2
+
+[node name="P03" type="Node3D" parent="."]
+position = Vector3(-35, 4.76, -25)
+metadata/title = "琥珀旅店"
+
+[node name="House" parent="P03" instance=ExtResource("10")]
+
+
+[node name="Room0" type="Node3D" parent="P03"]
+
+
+[node name="接待柜_33" parent="P03/Room0" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.05, 0, -1.48)
+metadata/footprint = Vector2(2.27, 0.83)
+
+[node name="铃架_34" parent="P03/Room0" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1, 0, -3.38)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="书柜_35" parent="P03/Room0" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.29, 0, -3.38)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="餐桌_36" parent="P03/Room0" instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.2, 0, -2.29)
+metadata/footprint = Vector2(1.45, 1.95)
+
+[node name="Room1" type="Node3D" parent="P03"]
+
+
+[node name="客床_38" parent="P03/Room1" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.13, 3.74, -2.16)
+metadata/footprint = Vector2(1.3, 2.06)
+
+[node name="客床_39" parent="P03/Room1" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.08, 3.74, -2.16)
+metadata/footprint = Vector2(1.3, 2.06)
+
+[node name="客床_40" parent="P03/Room1" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.02, 3.74, -2.16)
+metadata/footprint = Vector2(1.3, 2.06)
+
+[node name="书桌_41" parent="P03/Room1" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.56, 3.74, 2.55)
+metadata/footprint = Vector2(1.64, 0.8)
+
+[node name="书柜_42" parent="P03/Room1" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.13, 3.74, 3.39)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="Front" type="Node3D" parent="P03"]
+
+
+[node name="花槽_44" parent="P03/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, -3.78, 0.5, 1.72)
+
+[node name="Emblem" type="Sprite3D" parent="P03/Front"]
+position = Vector3(0.08, 2.32, 4.31)
+texture = ExtResource("7")
+hframes = 16
+frame = 2
+pixel_size = 0.0102
+alpha_cut = 1
+shaded = true
+double_sided = true
+texture_filter = 2
+
+[node name="P04" type="Node3D" parent="."]
+position = Vector3(-44.9, 4.76, -22)
+metadata/title = "林间小屋"
+
+[node name="House" parent="P04" instance=ExtResource("13")]
+
+
+[node name="Room0" type="Node3D" parent="P04"]
+
+
+[node name="客床_49" parent="P04/Room0" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.17, 0, -1.37)
+metadata/footprint = Vector2(1.3, 2.06)
+
+[node name="书桌_50" parent="P04/Room0" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.93, 0, -1.95)
+metadata/footprint = Vector2(1.64, 0.8)
+
+[node name="行李箱_51" parent="P04/Room0" instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.26, 0, 1.42)
+metadata/footprint = Vector2(1.46, 0.81)
+
+[node name="Room1" type="Node3D" parent="P04"]
+
+
+[node name="Front" type="Node3D" parent="P04"]
+
+
+[node name="花槽_54" parent="P04/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, -1.085, 0.5, 3.217)
+
+[node name="Emblem" type="Sprite3D" parent="P04/Front"]
+position = Vector3(2.03, 2.23, 3.127)
+texture = ExtResource("7")
+hframes = 16
+frame = 3
+pixel_size = 0.0102
+alpha_cut = 1
+shaded = true
+double_sided = true
+texture_filter = 2
+
+[node name="P05" type="Node3D" parent="."]
+position = Vector3(-40.7, 3.26, -4.5)
+metadata/title = "露娜家"
+
+[node name="House" parent="P05" instance=ExtResource("8")]
+
+
+[node name="Room0" type="Node3D" parent="P05"]
+
+
+[node name="书柜_59" parent="P05/Room0" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.32, 0, -2.46)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="餐桌_60" parent="P05/Room0" instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.98, 0, -0.48)
+metadata/footprint = Vector2(1.45, 1.95)
+
+[node name="花槽_61" parent="P05/Room0" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.15, 0, 2.27)
+metadata/footprint = Vector2(1.38, 0.38)
+
+[node name="Room1" type="Node3D" parent="P05"]
+
+
+[node name="客床_63" parent="P05/Room1" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.45, 3.74, 1.29)
+metadata/footprint = Vector2(1.3, 2.06)
+
+[node name="书桌_64" parent="P05/Room1" instance=ExtResource("3")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -1.56, 3.74, 0.92)
+metadata/footprint = Vector2(0.8, 1.64)
+
+[node name="Front" type="Node3D" parent="P05"]
+
+
+[node name="Emblem" type="Sprite3D" parent="P05/Front"]
+position = Vector3(2.206, 2.23, 3.39)
+texture = ExtResource("7")
+hframes = 16
+frame = 4
+pixel_size = 0.0102
+alpha_cut = 1
+shaded = true
+double_sided = true
+texture_filter = 2
+
+[node name="P06" type="Node3D" parent="."]
+position = Vector3(-25.7, 3.26, 4.4)
+metadata/title = "麦香面包房"
+
+[node name="House" parent="P06" instance=ExtResource("15")]
+
+
+[node name="Room0" type="Node3D" parent="P06"]
+
+
+[node name="石窑_70" parent="P06/Room0" instance=ExtResource("16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.69, 0, -1.5)
+metadata/footprint = Vector2(1.92, 1.32)
+
+[node name="面包案_71" parent="P06/Room0" instance=ExtResource("17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.32, 0, -1.37)
+metadata/footprint = Vector2(2.03, 0.8)
+
+[node name="面包案_72" parent="P06/Room0" instance=ExtResource("17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.01, 0, -0.29)
+metadata/footprint = Vector2(2.03, 0.8)
+
+[node name="酒桶_73" parent="P06/Room0" instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.93, 0, -1.48)
+metadata/footprint = Vector2(1.11, 1.09)
+
+[node name="行李箱_74" parent="P06/Room0" instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.73, 0, 1.15)
+metadata/footprint = Vector2(1.46, 0.81)
+
+[node name="书柜_75" parent="P06/Room0" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.88, 0, -1.91)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="Room1" type="Node3D" parent="P06"]
+
+
+[node name="Front" type="Node3D" parent="P06"]
+
+
+[node name="花槽_78" parent="P06/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, -4.006, 0.5, 2.89)
+
+[node name="花槽_79" parent="P06/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, -2.2, 0.5, 2.89)
+
+[node name="花槽_80" parent="P06/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, 2.214, 0.5, 2.89)
+
+[node name="花槽_81" parent="P06/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, 4.017, 0.5, 2.89)
+
+[node name="Emblem" type="Sprite3D" parent="P06/Front"]
+position = Vector3(-1.142, 2.23, 2.8)
+texture = ExtResource("7")
+hframes = 16
+frame = 5
+pixel_size = 0.0102
+alpha_cut = 1
+shaded = true
+double_sided = true
+texture_filter = 2
+
+[node name="P08" type="Node3D" parent="."]
+position = Vector3(-41, 3.26, 14.1)
+metadata/title = "船匠之家"
+
+[node name="House" parent="P08" instance=ExtResource("19")]
+
+
+[node name="Room0" type="Node3D" parent="P08"]
+
+
+[node name="铁砧_86" parent="P08/Room0" instance=ExtResource("20")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.71, 0, -1.18)
+metadata/footprint = Vector2(0.92, 0.81)
+
+[node name="书桌_87" parent="P08/Room0" instance=ExtResource("3")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 3.61, 0, -1.63)
+metadata/footprint = Vector2(0.8, 1.64)
+
+[node name="行李箱_88" parent="P08/Room0" instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.99, 0, 4.35)
+metadata/footprint = Vector2(1.46, 0.81)
+
+[node name="酒桶_89" parent="P08/Room0" instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.72, 0, 3.47)
+metadata/footprint = Vector2(1.11, 1.09)
+
+[node name="书柜_90" parent="P08/Room0" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.36, 0, -2.54)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="Room1" type="Node3D" parent="P08"]
+
+
+[node name="客床_92" parent="P08/Room1" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.96, 3.74, -1.45)
+metadata/footprint = Vector2(1.3, 2.06)
+
+[node name="书柜_93" parent="P08/Room1" instance=ExtResource("2")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 3.97, 3.74, -1.16)
+metadata/footprint = Vector2(0.49, 1.89)
+
+[node name="书桌_94" parent="P08/Room1" instance=ExtResource("3")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 4, 3.74, 2.55)
+metadata/footprint = Vector2(0.8, 1.64)
+
+[node name="Front" type="Node3D" parent="P08"]
+
+
+[node name="花槽_96" parent="P08/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, -3.229, 0.5, 2.23)
+
+[node name="花槽_97" parent="P08/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, 2.764, 0.5, 5.954)
+
+[node name="Emblem" type="Sprite3D" parent="P08/Front"]
+position = Vector3(0.174, 2.23, 2.14)
+texture = ExtResource("7")
+hframes = 16
+frame = 7
+pixel_size = 0.0102
+alpha_cut = 1
+shaded = true
+double_sided = true
+texture_filter = 2
+
+[node name="P09" type="Node3D" parent="."]
+position = Vector3(0, 3.26, -17.2)
+metadata/title = "双溪钟楼"
+
+[node name="House" parent="P09" instance=ExtResource("21")]
+scale = Vector3(1.22, 1.22, 1.22)
+
+[node name="Room0" type="Node3D" parent="P09"]
+
+
+[node name="铃架_102" parent="P09/Room0" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.71, 0, -2.47)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="书桌_103" parent="P09/Room0" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.79, 0, -2.06)
+metadata/footprint = Vector2(1.64, 0.8)
+
+[node name="长椅_104" parent="P09/Room0" instance=ExtResource("4")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -2.46, 0, 0.29)
+metadata/footprint = Vector2(0.55, 2)
+
+[node name="Room1" type="Node3D" parent="P09"]
+
+
+[node name="Front" type="Node3D" parent="P09"]
+
+
+[node name="P11" type="Node3D" parent="."]
+position = Vector3(35.7, 3.26, -3.38)
+metadata/title = "白芷药庭"
+
+[node name="House" parent="P11" instance=ExtResource("22")]
+
+
+[node name="Room0" type="Node3D" parent="P11"]
+
+
+[node name="药架_110" parent="P11/Room0" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.6, 0, -2.84)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="药架_111" parent="P11/Room0" instance=ExtResource("23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.52, 0, -2.84)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="调药台_112" parent="P11/Room0" instance=ExtResource("24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.12, 0, -1.79)
+metadata/footprint = Vector2(1.94, 0.83)
+
+[node name="花槽_113" parent="P11/Room0" instance=ExtResource("6")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 4.53, 0, -1.27)
+metadata/footprint = Vector2(0.38, 1.38)
+
+[node name="书桌_114" parent="P11/Room0" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.19, 0, 2.13)
+metadata/footprint = Vector2(1.64, 0.8)
+
+[node name="药架_115" parent="P11/Room0" instance=ExtResource("23")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 4.61, 0, 4.23)
+metadata/footprint = Vector2(0.49, 1.89)
+
+[node name="花槽_116" parent="P11/Room0" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.5, 0, 5.14)
+metadata/footprint = Vector2(1.38, 0.38)
+
+[node name="Room1" type="Node3D" parent="P11"]
+
+
+[node name="Front" type="Node3D" parent="P11"]
+
+
+[node name="花槽_119" parent="P11/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, -3.63, 0.5, 1.58)
+
+[node name="花槽_120" parent="P11/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, 3.18, 0.5, 6.206)
+
+[node name="Emblem" type="Sprite3D" parent="P11/Front"]
+position = Vector3(0.4, 2.23, 1.49)
+texture = ExtResource("7")
+hframes = 16
+frame = 10
+pixel_size = 0.0102
+alpha_cut = 1
+shaded = true
+double_sided = true
+texture_filter = 2
+
+[node name="P12" type="Node3D" parent="."]
+position = Vector3(29.5, 3.26, 9.23)
+metadata/title = "旧桥书局"
+
+[node name="House" parent="P12" instance=ExtResource("10")]
+
+
+[node name="Room0" type="Node3D" parent="P12"]
+
+
+[node name="书柜_125" parent="P12/Room0" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.98, 0, -3.38)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="书柜_126" parent="P12/Room0" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.08, 0, -3.38)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="书柜_127" parent="P12/Room0" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.14, 0, -3.38)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="接待柜_128" parent="P12/Room0" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.21, 0, -1.29)
+metadata/footprint = Vector2(2.27, 0.83)
+
+[node name="书桌_129" parent="P12/Room0" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.07, 0, -1.71)
+metadata/footprint = Vector2(1.64, 0.8)
+
+[node name="Room1" type="Node3D" parent="P12"]
+
+
+[node name="客床_131" parent="P12/Room1" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.13, 3.74, -2.16)
+metadata/footprint = Vector2(1.3, 2.06)
+
+[node name="客床_132" parent="P12/Room1" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.08, 3.74, -2.16)
+metadata/footprint = Vector2(1.3, 2.06)
+
+[node name="客床_133" parent="P12/Room1" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.02, 3.74, -2.16)
+metadata/footprint = Vector2(1.3, 2.06)
+
+[node name="书桌_134" parent="P12/Room1" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.56, 3.74, 2.55)
+metadata/footprint = Vector2(1.64, 0.8)
+
+[node name="书柜_135" parent="P12/Room1" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.13, 3.74, 3.39)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="Front" type="Node3D" parent="P12"]
+
+
+[node name="花槽_137" parent="P12/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, -3.78, 0.5, 1.72)
+
+[node name="Emblem" type="Sprite3D" parent="P12/Front"]
+position = Vector3(0.08, 2.32, 4.31)
+texture = ExtResource("7")
+hframes = 16
+frame = 11
+pixel_size = 0.0102
+alpha_cut = 1
+shaded = true
+double_sided = true
+texture_filter = 2
+
+[node name="P13" type="Node3D" parent="."]
+position = Vector3(45.3, 3.26, 9.4)
+metadata/title = "陶匠小屋"
+
+[node name="House" parent="P13" instance=ExtResource("13")]
+
+
+[node name="Room0" type="Node3D" parent="P13"]
+
+
+[node name="石窑_142" parent="P13/Room0" instance=ExtResource("16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1, 0, -1.44)
+metadata/footprint = Vector2(1.92, 1.32)
+
+[node name="调药台_143" parent="P13/Room0" instance=ExtResource("24")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 1.44, 0, -0.84)
+metadata/footprint = Vector2(0.83, 1.94)
+
+[node name="酒桶_144" parent="P13/Room0" instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.19, 0, 1.26)
+metadata/footprint = Vector2(1.11, 1.09)
+
+[node name="Room1" type="Node3D" parent="P13"]
+
+
+[node name="Front" type="Node3D" parent="P13"]
+
+
+[node name="花槽_147" parent="P13/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, -1.085, 0.5, 3.217)
+
+[node name="Emblem" type="Sprite3D" parent="P13/Front"]
+position = Vector3(2.03, 2.23, 3.127)
+texture = ExtResource("7")
+hframes = 16
+frame = 12
+pixel_size = 0.0102
+alpha_cut = 1
+shaded = true
+double_sided = true
+texture_filter = 2
+
+[node name="P14" type="Node3D" parent="."]
+position = Vector3(46.4, 3.26, -13.6)
+metadata/title = "守桥人家"
+
+[node name="House" parent="P14" instance=ExtResource("8")]
+
+
+[node name="Room0" type="Node3D" parent="P14"]
+
+
+[node name="书柜_152" parent="P14/Room0" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.39, 0, -2.48)
+metadata/footprint = Vector2(1.89, 0.49)
+
+[node name="书桌_153" parent="P14/Room0" instance=ExtResource("3")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -1.88, 0, -0.73)
+metadata/footprint = Vector2(0.8, 1.64)
+
+[node name="行李箱_154" parent="P14/Room0" instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.34, 0, 1.52)
+metadata/footprint = Vector2(1.46, 0.81)
+
+[node name="Room1" type="Node3D" parent="P14"]
+
+
+[node name="客床_156" parent="P14/Room1" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.45, 3.74, 1.29)
+metadata/footprint = Vector2(1.3, 2.06)
+
+[node name="书桌_157" parent="P14/Room1" instance=ExtResource("3")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -1.56, 3.74, 0.92)
+metadata/footprint = Vector2(0.8, 1.64)
+
+[node name="Front" type="Node3D" parent="P14"]
+
+
+[node name="Emblem" type="Sprite3D" parent="P14/Front"]
+position = Vector3(2.206, 2.23, 3.39)
+texture = ExtResource("7")
+hframes = 16
+frame = 13
+pixel_size = 0.0102
+alpha_cut = 1
+shaded = true
+double_sided = true
+texture_filter = 2
+
+[node name="P15" type="Node3D" parent="."]
+position = Vector3(36.6, 3.26, 19.55)
+metadata/title = "湖岸食堂"
+
+[node name="House" parent="P15" instance=ExtResource("15")]
+
+
+[node name="Room0" type="Node3D" parent="P15"]
+
+
+[node name="餐桌_163" parent="P15/Room0" instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.48, 0, -0.33)
+metadata/footprint = Vector2(1.45, 1.95)
+
+[node name="餐桌_164" parent="P15/Room0" instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.63, 0, -0.33)
+metadata/footprint = Vector2(1.45, 1.95)
+
+[node name="餐桌_165" parent="P15/Room0" instance=ExtResource("12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.47, 0, 0.08)
+metadata/footprint = Vector2(1.45, 1.95)
+
+[node name="接待柜_166" parent="P15/Room0" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.23, 0, -1.42)
+metadata/footprint = Vector2(2.27, 0.83)
+
+[node name="酒桶_167" parent="P15/Room0" instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.11, 0, -1.68)
+metadata/footprint = Vector2(1.11, 1.09)
+
+[node name="Room1" type="Node3D" parent="P15"]
+
+
+[node name="Front" type="Node3D" parent="P15"]
+
+
+[node name="花槽_170" parent="P15/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, -4.006, 0.5, 2.89)
+
+[node name="花槽_171" parent="P15/Front" instance=ExtResource("6")]
+transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, -0, 0, 0.94, -2.2, 0.5, 2.89)
+
+[node name="Emblem" type="Sprite3D" parent="P15/Front"]
+position = Vector3(-1.142, 2.23, 2.8)
+texture = ExtResource("7")
+hframes = 16
+frame = 14
+pixel_size = 0.0102
+alpha_cut = 1
+shaded = true
+double_sided = true
+texture_filter = 2
+
+[node name="P16" type="Node3D" parent="."]
+position = Vector3(-29.4, 3.26, 16)
+metadata/title = "渡口寄存处"
+
+[node name="House" parent="P16" instance=ExtResource("13")]
+
+
+[node name="Room0" type="Node3D" parent="P16"]
+
+
+[node name="行李箱_176" parent="P16/Room0" instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.13, 0, -1.58)
+metadata/footprint = Vector2(1.46, 0.81)
+
+[node name="酒桶_177" parent="P16/Room0" instance=ExtResource("18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.08, 0, -1.66)
+metadata/footprint = Vector2(1.11, 1.09)
+
+[node name="书桌_178" parent="P16/Room0" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.82, 0, 0.32)
+metadata/footprint = Vector2(1.64, 0.8)
+
+[node name="行李箱_179" parent="P16/Room0" instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.15, 0, 1.66)
+metadata/footprint = Vector2(1.46, 0.81)
+
+[node name="Room1" type="Node3D" parent="P16"]
+
+
+[node name="Front" type="Node3D" parent="P16"]
+
+
+[node name="Emblem" type="Sprite3D" parent="P16/Front"]
+position = Vector3(2.03, 2.23, 3.127)
+texture = ExtResource("7")
+hframes = 16
+frame = 15
+pixel_size = 0.0102
+alpha_cut = 1
+shaded = true
+double_sided = true
+texture_filter = 2

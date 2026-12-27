@@ -1,0 +1,603 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/地形/Water_Estuary.res" id="1_undrb"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Warehouse_HighBreakwater.res" id="2_pmnpn"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Warehouse_OldExchange.res" id="3_rrj87"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Warehouse_Pilots.res" id="4_2ictt"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Warehouse_Watch.res" id="5_2myrk"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Warehouse_Quartermaster.res" id="6_j7srd"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/FloodGauge.res" id="7_67g05"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Warehouse_Drowned0.res" id="8_no5fo"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chimneys_Above_Water.res" id="9_jtmtg"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Warehouse_Drowned1.res" id="10_tmy4u"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chimneys_Above_Water_02.res" id="11_7j5h7"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Warehouse_Drowned2.res" id="12_b3or8"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chimneys_Above_Water_03.res" id="13_fxibl"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Warehouse_Drowned3.res" id="14_b7l7y"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chimneys_Above_Water_04.res" id="15_ya675"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Warehouse_Drowned4.res" id="16_f78ja"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chimneys_Above_Water_05.res" id="17_aqtgh"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Warehouse_Drowned5.res" id="18_owr6y"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chimneys_Above_Water_06.res" id="19_n3dke"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide.res" id="20_w0gfh"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide_02.res" id="21_2tg8r"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide_03.res" id="22_7nvti"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide_04.res" id="23_22hq8"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide_05.res" id="24_kes70"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide_06.res" id="25_k6nl0"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide_07.res" id="26_fkmpg"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide_08.res" id="27_10iyc"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide_09.res" id="28_43cxt"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide_10.res" id="29_spevo"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide_11.res" id="30_52xgq"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide_12.res" id="31_pekbc"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide_13.res" id="32_8yn63"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide_14.res" id="33_dcyqp"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide_15.res" id="34_xtdd6"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide_16.res" id="35_madbl"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Arcade_Above_Tide_17.res" id="36_votc6"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/地形/Bridges_Rooftop.res" id="37_c4w27"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Net_Fenders.res" id="38_eicem"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/地形/Pier_port_west.res" id="39_gpqga"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Berth_Flags.res" id="40_4o6li"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Pier_port_sail.res" id="41_dpcli"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Berth_Flags_02.res" id="42_p6j47"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Pier_port_beacon.res" id="43_r1eqq"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Berth_Flags_03.res" id="44_jxvfn"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/地形/Pier_port_crane.res" id="45_x3sxr"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Berth_Flags_04.res" id="46_85ii6"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Boat_Player.res" id="47_mr0kt"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Oilcloth_Relief.res" id="48_prl1g"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Oilcloth_Relief_02.res" id="49_bo7qx"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Oilcloth_Relief_03.res" id="50_38leb"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Salvage_Pump.res" id="51_vku3f"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/地形/Levee_Guide.res" id="52_yyhjp"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Salvage_Pump_02.res" id="53_lfijf"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Hawsers_and_Scuppers.res" id="54_7os87"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Emergency_Quays.res" id="55_h5sel"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/地形/Lake_Tender.res" id="56_mccko"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/地形/Steps_Berth_port_west.res" id="57_novph"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/地形/Steps_Berth_port_sail.res" id="58_or7jr"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/地形/Steps_Berth_port_beacon.res" id="59_ngc4w"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/地形/Steps_Berth_port_crane.res" id="60_cw7gx"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Signal_Light.res" id="61_6rlkn"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Tide_Signal_Office.res" id="62_4yp77"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Pilots_InvertedCutter.res" id="63_25m55"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chandlery_DryLoft.res" id="64_00obh"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chandlery_Owner.res" id="65_03tgh"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Ferry_Roof_Inn.res" id="66_3wb3r"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chandlery_Submerged.res" id="67_cjry1"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chandlery_Submerged_02.res" id="68_sdru5"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chandlery_Submerged_03.res" id="69_4bax6"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chandlery_Submerged_04.res" id="70_qp0yj"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chandlery_Submerged_05.res" id="71_u1x53"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chandlery_Submerged_06.res" id="72_g7kmu"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chandlery_Submerged_07.res" id="73_f7p8c"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chandlery_Submerged_08.res" id="74_mkxlq"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chandlery_Submerged_09.res" id="75_te2g5"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chandlery_UpperMirrors.res" id="76_whwng"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Chandlery_TideRecord.res" id="77_3ynyo"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Crane_Quay.res" id="78_8kmc1"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Crane_Quay_02.res" id="79_k5kkf"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Crane_Quay_03.res" id="80_b27d0"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Ship_Steamer.res" id="81_qv28r"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Ship_Steamer_02.res" id="82_qnfsv"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/房屋/Ship_Steamer_03.res" id="83_hux03"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Crane_Quay_04.res" id="84_r1t5q"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/植被/Trade_Stores.res" id="85_c3hxx"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/TideLine.res" id="86_4lrt6"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Treasures_port_glass.res" id="87_glumj"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Treasures_port_glass_lid.res" id="88_nrng1"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Treasures_port_anchor.res" id="89_5xlx0"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Treasures_port_anchor_lid.res" id="90_q5fsa"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Treasures_port_coal.res" id="91_dmtjs"]
+[ext_resource type="ArrayMesh" path="res://地图/白帆港/探索场景/建模/装饰/Treasures_port_coal_lid.res" id="92_jdm6i"]
+
+[node name="Port" type="Node3D" unique_id=1247504829]
+metadata/architecture_style = {
+"builders": ["waterhouse", "harbormaster", "lighthouse", "steamer", "davit"],
+"family": "flooded_saltbrick_maritime",
+"foundation": "高出水面 6.42 米的防洪台、屋顶街桥和应急栈桥",
+"mass": "盐砖旧城与船坞舱体拼接，建筑上半部继续使用",
+"materials": ["saltbrick", "searoof", "hull", "rainset", "verdigris"],
+"name": "白帆港",
+"openings": "舷窗、百叶通风口、雨棚门和高位干燥阁窗",
+"region": "西海岸",
+"roof": "平缓船坞屋顶、雨帆和弧形渡轮上层客舱",
+"signature": ["Warehouse_Drowned", "Arcade_Above_Tide", "Ferry_Roof_Inn", "Bridges_Rooftop", "Boat_Player"]
+}
+metadata/architecture_family = "flooded_saltbrick_maritime"
+
+[node name="Water" type="Node3D" parent="." unique_id=2141652152]
+
+[node name="Water_Estuary" type="MeshInstance3D" parent="Water" unique_id=2067003953]
+layers = 2
+cast_shadow = 0
+mesh = ExtResource("1_undrb")
+metadata/action = "water"
+metadata/params = {
+"folder": "Water"
+}
+
+[node name="OldTown" type="Node3D" parent="." unique_id=1572989519]
+
+[node name="Warehouse_HighBreakwater" type="MeshInstance3D" parent="OldTown" unique_id=761299736]
+cast_shadow = 2
+mesh = ExtResource("2_pmnpn")
+
+[node name="Warehouse_OldExchange" type="MeshInstance3D" parent="OldTown" unique_id=2077738039]
+cast_shadow = 2
+mesh = ExtResource("3_rrj87")
+
+[node name="Warehouse_Pilots" type="MeshInstance3D" parent="OldTown" unique_id=328864893]
+cast_shadow = 2
+mesh = ExtResource("4_2ictt")
+
+[node name="Warehouse_Watch" type="MeshInstance3D" parent="OldTown" unique_id=1031518116]
+cast_shadow = 2
+mesh = ExtResource("5_2myrk")
+
+[node name="Warehouse_Quartermaster" type="MeshInstance3D" parent="OldTown" unique_id=1790908729]
+cast_shadow = 2
+mesh = ExtResource("6_j7srd")
+
+[node name="FloodGauge" type="MeshInstance3D" parent="OldTown" unique_id=1525131842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.61, 2.16, 12.21)
+mesh = ExtResource("7_67g05")
+
+[node name="Warehouse_Drowned0" type="MeshInstance3D" parent="OldTown" unique_id=1034624589]
+cast_shadow = 2
+mesh = ExtResource("8_no5fo")
+
+[node name="Chimneys_Above_Water" type="MeshInstance3D" parent="OldTown" unique_id=1511015441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6895, 0.566, -4.3675)
+cast_shadow = 2
+mesh = ExtResource("9_jtmtg")
+
+[node name="Warehouse_Drowned1" type="MeshInstance3D" parent="OldTown" unique_id=172643660]
+cast_shadow = 2
+mesh = ExtResource("10_tmy4u")
+
+[node name="Chimneys_Above_Water_02" type="MeshInstance3D" parent="OldTown" unique_id=1152303607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 0.426, -0.536)
+cast_shadow = 2
+mesh = ExtResource("11_7j5h7")
+
+[node name="Warehouse_Drowned2" type="MeshInstance3D" parent="OldTown" unique_id=1267934949]
+cast_shadow = 2
+mesh = ExtResource("12_b3or8")
+
+[node name="Chimneys_Above_Water_03" type="MeshInstance3D" parent="OldTown" unique_id=719924860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.2395, 0.927, -14.1895)
+cast_shadow = 2
+mesh = ExtResource("13_fxibl")
+
+[node name="Warehouse_Drowned3" type="MeshInstance3D" parent="OldTown" unique_id=348232234]
+cast_shadow = 2
+mesh = ExtResource("14_b7l7y")
+
+[node name="Chimneys_Above_Water_04" type="MeshInstance3D" parent="OldTown" unique_id=686043607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.236, 0.375, -2.558)
+cast_shadow = 2
+mesh = ExtResource("15_ya675")
+
+[node name="Warehouse_Drowned4" type="MeshInstance3D" parent="OldTown" unique_id=804748057]
+cast_shadow = 2
+mesh = ExtResource("16_f78ja")
+
+[node name="Chimneys_Above_Water_05" type="MeshInstance3D" parent="OldTown" unique_id=716008494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4565, 0.579, 12.413)
+cast_shadow = 2
+mesh = ExtResource("17_aqtgh")
+
+[node name="Warehouse_Drowned5" type="MeshInstance3D" parent="OldTown" unique_id=617108763]
+cast_shadow = 2
+mesh = ExtResource("18_owr6y")
+
+[node name="Chimneys_Above_Water_06" type="MeshInstance3D" parent="OldTown" unique_id=899573732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.4785, 0.458, 15.4925)
+cast_shadow = 2
+mesh = ExtResource("19_n3dke")
+
+[node name="Arcade_Above_Tide" type="MeshInstance3D" parent="OldTown" unique_id=2135939645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.89467, -4.62899, -31.54145)
+cast_shadow = 2
+mesh = ExtResource("20_w0gfh")
+
+[node name="Arcade_Above_Tide_02" type="MeshInstance3D" parent="OldTown" unique_id=925271906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.3885, -4.1543, -32.20131)
+cast_shadow = 2
+mesh = ExtResource("21_2tg8r")
+
+[node name="Arcade_Above_Tide_03" type="MeshInstance3D" parent="OldTown" unique_id=1462747610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.91187, -3.06569, -30.7509)
+cast_shadow = 2
+mesh = ExtResource("22_7nvti")
+
+[node name="Arcade_Above_Tide_04" type="MeshInstance3D" parent="OldTown" unique_id=19726490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33335, -4.22288, -32.81186)
+cast_shadow = 2
+mesh = ExtResource("23_22hq8")
+
+[node name="Arcade_Above_Tide_05" type="MeshInstance3D" parent="OldTown" unique_id=383602641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.68764, -3.92117, -32.782)
+cast_shadow = 2
+mesh = ExtResource("24_kes70")
+
+[node name="Arcade_Above_Tide_06" type="MeshInstance3D" parent="OldTown" unique_id=171559288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.09375, -3.57224, -31.242)
+cast_shadow = 2
+mesh = ExtResource("25_k6nl0")
+
+[node name="Arcade_Above_Tide_07" type="MeshInstance3D" parent="OldTown" unique_id=2124011237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.91757, -3.63064, -31.78504)
+cast_shadow = 2
+mesh = ExtResource("26_fkmpg")
+
+[node name="Arcade_Above_Tide_08" type="MeshInstance3D" parent="OldTown" unique_id=1506344261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.42156, -2.82889, -40.27904)
+cast_shadow = 2
+mesh = ExtResource("27_10iyc")
+
+[node name="Arcade_Above_Tide_09" type="MeshInstance3D" parent="OldTown" unique_id=634889876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.41521, -4.38085, -40.06538)
+cast_shadow = 2
+mesh = ExtResource("28_43cxt")
+
+[node name="Arcade_Above_Tide_10" type="MeshInstance3D" parent="OldTown" unique_id=42483597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.4566, -2.69165, -39.9223)
+cast_shadow = 2
+mesh = ExtResource("29_spevo")
+
+[node name="Arcade_Above_Tide_11" type="MeshInstance3D" parent="OldTown" unique_id=1235145111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.76849, -3.50309, -39.49586)
+cast_shadow = 2
+mesh = ExtResource("30_52xgq")
+
+[node name="Arcade_Above_Tide_12" type="MeshInstance3D" parent="OldTown" unique_id=440509353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.12853, -2.85891, -40.2585)
+cast_shadow = 2
+mesh = ExtResource("31_pekbc")
+
+[node name="Arcade_Above_Tide_13" type="MeshInstance3D" parent="OldTown" unique_id=25184622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.13427, -2.74936, -39.44991)
+cast_shadow = 2
+mesh = ExtResource("32_8yn63")
+
+[node name="Arcade_Above_Tide_14" type="MeshInstance3D" parent="OldTown" unique_id=802515013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.77016, -4.64654, -39.69845)
+cast_shadow = 2
+mesh = ExtResource("33_dcyqp")
+
+[node name="Arcade_Above_Tide_15" type="MeshInstance3D" parent="OldTown" unique_id=1055244985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.31, -3.675, 1.84)
+cast_shadow = 2
+mesh = ExtResource("34_xtdd6")
+
+[node name="Arcade_Above_Tide_16" type="MeshInstance3D" parent="OldTown" unique_id=603128708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.31, -3.675, 12.76)
+cast_shadow = 2
+mesh = ExtResource("35_madbl")
+
+[node name="Arcade_Above_Tide_17" type="MeshInstance3D" parent="OldTown" unique_id=566622163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.31, -3.675, -11.49)
+cast_shadow = 2
+mesh = ExtResource("36_votc6")
+
+[node name="Bridges" type="Node3D" parent="." unique_id=1778067811]
+
+[node name="Bridges_Rooftop" type="MeshInstance3D" parent="Bridges" unique_id=1843293430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.595, 2.16, 8.436)
+cast_shadow = 2
+mesh = ExtResource("37_c4w27")
+
+[node name="Quays" type="Node3D" parent="." unique_id=636530574]
+
+[node name="Net_Fenders" type="MeshInstance3D" parent="Quays" unique_id=1301641311]
+mesh = ExtResource("38_eicem")
+
+[node name="Pier_port_west" type="MeshInstance3D" parent="Quays" unique_id=370584853]
+mesh = ExtResource("39_gpqga")
+
+[node name="Berth_Flags" type="MeshInstance3D" parent="Quays" unique_id=13911467]
+mesh = ExtResource("40_4o6li")
+
+[node name="Pier_port_sail" type="MeshInstance3D" parent="Quays" unique_id=621935723]
+mesh = ExtResource("41_dpcli")
+
+[node name="Berth_Flags_02" type="MeshInstance3D" parent="Quays" unique_id=1058420080]
+mesh = ExtResource("42_p6j47")
+
+[node name="Pier_port_beacon" type="MeshInstance3D" parent="Quays" unique_id=290066337]
+mesh = ExtResource("43_r1eqq")
+
+[node name="Berth_Flags_03" type="MeshInstance3D" parent="Quays" unique_id=1918206882]
+mesh = ExtResource("44_jxvfn")
+
+[node name="Pier_port_crane" type="MeshInstance3D" parent="Quays" unique_id=1607910973]
+mesh = ExtResource("45_x3sxr")
+
+[node name="Berth_Flags_04" type="MeshInstance3D" parent="Quays" unique_id=107227247]
+mesh = ExtResource("46_85ii6")
+
+[node name="Boat_Player" type="MeshInstance3D" parent="Quays" unique_id=1345290673]
+cast_shadow = 2
+mesh = ExtResource("47_mr0kt")
+metadata/action = "pilot"
+metadata/params = {
+"double": true,
+"folder": "Quays"
+}
+
+[node name="Oilcloth_Relief" type="MeshInstance3D" parent="Quays" unique_id=1329022953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.83, 2.16, 4.294)
+cast_shadow = 2
+mesh = ExtResource("48_prl1g")
+
+[node name="Oilcloth_Relief_02" type="MeshInstance3D" parent="Quays" unique_id=2110249569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.688, 2.16, 4.987)
+cast_shadow = 2
+mesh = ExtResource("49_bo7qx")
+
+[node name="Oilcloth_Relief_03" type="MeshInstance3D" parent="Quays" unique_id=449061982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.244, 2.16, -2.027)
+cast_shadow = 2
+mesh = ExtResource("50_38leb")
+
+[node name="Salvage_Pump" type="MeshInstance3D" parent="Quays" unique_id=1902040199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.83, 2.16, 15.256)
+cast_shadow = 2
+mesh = ExtResource("51_vku3f")
+
+[node name="Levee_Guide" type="MeshInstance3D" parent="Quays" unique_id=1163255554]
+cast_shadow = 2
+mesh = ExtResource("52_yyhjp")
+
+[node name="Salvage_Pump_02" type="MeshInstance3D" parent="Quays" unique_id=441035429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.36, 2.16, -20.689)
+cast_shadow = 2
+mesh = ExtResource("53_lfijf")
+
+[node name="Hawsers_and_Scuppers" type="MeshInstance3D" parent="Quays" unique_id=218844668]
+cast_shadow = 2
+mesh = ExtResource("54_7os87")
+
+[node name="Emergency_Quays" type="MeshInstance3D" parent="Quays" unique_id=1696428323]
+cast_shadow = 2
+mesh = ExtResource("55_h5sel")
+
+[node name="Lake_Tender" type="MeshInstance3D" parent="Quays" unique_id=1229082864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.11, 0, 27)
+cast_shadow = 2
+mesh = ExtResource("56_mccko")
+metadata/action = "boat"
+metadata/params = {
+"double": true,
+"folder": "Quays"
+}
+
+[node name="Stairs" type="Node3D" parent="." unique_id=2006545038]
+
+[node name="Steps_Berth_port_west" type="MeshInstance3D" parent="Stairs" unique_id=1090578672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.238, 0.52, 15.84)
+mesh = ExtResource("57_novph")
+
+[node name="Steps_Berth_port_sail" type="MeshInstance3D" parent="Stairs" unique_id=488659931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.418, 0.52, 10.54)
+mesh = ExtResource("58_or7jr")
+
+[node name="Steps_Berth_port_beacon" type="MeshInstance3D" parent="Stairs" unique_id=1906753412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.469, 0.52, -7.22)
+mesh = ExtResource("59_ngc4w")
+
+[node name="Steps_Berth_port_crane" type="MeshInstance3D" parent="Stairs" unique_id=237725277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.203, 0.52, -6.67)
+mesh = ExtResource("60_cw7gx")
+
+[node name="Signal" type="Node3D" parent="." unique_id=1644377904]
+
+[node name="Signal_Light" type="MeshInstance3D" parent="Signal" unique_id=1079611977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.49, 2.16, -17.962)
+cast_shadow = 2
+mesh = ExtResource("61_6rlkn")
+
+[node name="Houses" type="Node3D" parent="." unique_id=1305377450]
+
+[node name="Tide_Signal_Office" type="MeshInstance3D" parent="Houses" unique_id=289693149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 2.16, 4.387)
+cast_shadow = 2
+mesh = ExtResource("62_4yp77")
+
+[node name="Pilots_InvertedCutter" type="MeshInstance3D" parent="Houses" unique_id=808799894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.603, 2.16, -1.946)
+cast_shadow = 2
+mesh = ExtResource("63_25m55")
+
+[node name="Chandlery_DryLoft" type="MeshInstance3D" parent="Houses" unique_id=1768019184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.119, 2.16, -17.86)
+cast_shadow = 2
+mesh = ExtResource("64_00obh")
+
+[node name="Chandlery_Owner" type="MeshInstance3D" parent="Houses" unique_id=1611825456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.739, 2.16, -17.88)
+cast_shadow = 2
+mesh = ExtResource("65_03tgh")
+
+[node name="Ferry_Roof_Inn" type="MeshInstance3D" parent="Houses" unique_id=699213634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.552, 2.16, 5.441)
+cast_shadow = 2
+mesh = ExtResource("66_3wb3r")
+
+[node name="Chandlery_Submerged" type="MeshInstance3D" parent="Houses" unique_id=1887509659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.56535, -3.63706, -31.48286)
+cast_shadow = 2
+mesh = ExtResource("67_cjry1")
+
+[node name="Chandlery_Submerged_02" type="MeshInstance3D" parent="Houses" unique_id=345397397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.88355, -3.44871, -30.72247)
+cast_shadow = 2
+mesh = ExtResource("68_sdru5")
+
+[node name="Chandlery_Submerged_03" type="MeshInstance3D" parent="Houses" unique_id=970832329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.47361, -2.89222, -31.88059)
+cast_shadow = 2
+mesh = ExtResource("69_4bax6")
+
+[node name="Chandlery_Submerged_04" type="MeshInstance3D" parent="Houses" unique_id=1562846312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.07507, -3.77725, -31.19751)
+cast_shadow = 2
+mesh = ExtResource("70_qp0yj")
+
+[node name="Chandlery_Submerged_05" type="MeshInstance3D" parent="Houses" unique_id=1723204881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.04236, -4.60935, -40.69224)
+cast_shadow = 2
+mesh = ExtResource("71_u1x53")
+
+[node name="Chandlery_Submerged_06" type="MeshInstance3D" parent="Houses" unique_id=1552180391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.07586, -2.68032, -40.71089)
+cast_shadow = 2
+mesh = ExtResource("72_g7kmu")
+
+[node name="Chandlery_Submerged_07" type="MeshInstance3D" parent="Houses" unique_id=419677503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.27019, -2.96257, -40.35194)
+cast_shadow = 2
+mesh = ExtResource("73_f7p8c")
+
+[node name="Chandlery_Submerged_08" type="MeshInstance3D" parent="Houses" unique_id=1788493661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.47798, -3.04777, -41.07121)
+cast_shadow = 2
+mesh = ExtResource("74_mkxlq")
+
+[node name="Chandlery_Submerged_09" type="MeshInstance3D" parent="Houses" unique_id=1675989208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.1153, -3.16462, -39.38404)
+cast_shadow = 2
+mesh = ExtResource("75_te2g5")
+
+[node name="Chandlery_UpperMirrors" type="MeshInstance3D" parent="Houses" unique_id=910597295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.32, 2.16, 4.036)
+cast_shadow = 2
+mesh = ExtResource("76_whwng")
+
+[node name="Chandlery_TideRecord" type="MeshInstance3D" parent="Houses" unique_id=1246955074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.45, 2.16, 3.971)
+cast_shadow = 2
+mesh = ExtResource("77_3ynyo")
+
+[node name="Shipping" type="Node3D" parent="." unique_id=213379231]
+
+[node name="Crane_Quay" type="MeshInstance3D" parent="Shipping" unique_id=971979653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.69, 2.16, 4.177)
+cast_shadow = 2
+mesh = ExtResource("78_8kmc1")
+
+[node name="Crane_Quay_02" type="MeshInstance3D" parent="Shipping" unique_id=425460903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.83, 2.16, -12.362)
+cast_shadow = 2
+mesh = ExtResource("79_k5kkf")
+
+[node name="Crane_Quay_03" type="MeshInstance3D" parent="Shipping" unique_id=1146095570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.08, 2.16, -11.864)
+cast_shadow = 2
+mesh = ExtResource("80_b27d0")
+
+[node name="Ship_Steamer" type="MeshInstance3D" parent="Shipping" unique_id=1392395860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.08, 0, -21.48)
+cast_shadow = 2
+mesh = ExtResource("81_qv28r")
+metadata/action = "boat"
+metadata/params = {
+"double": true,
+"folder": "Shipping"
+}
+
+[node name="Ship_Steamer_02" type="MeshInstance3D" parent="Shipping" unique_id=592193534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.78, 0, -12.68)
+cast_shadow = 2
+mesh = ExtResource("82_qnfsv")
+metadata/action = "boat"
+metadata/params = {
+"double": true,
+"folder": "Shipping"
+}
+
+[node name="Ship_Steamer_03" type="MeshInstance3D" parent="Shipping" unique_id=1851305774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.11, 0, 30.22)
+cast_shadow = 2
+mesh = ExtResource("83_hux03")
+metadata/action = "boat"
+metadata/params = {
+"double": true,
+"folder": "Shipping"
+}
+
+[node name="Crane_Quay_04" type="MeshInstance3D" parent="Shipping" unique_id=1439974780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.7, 2.16, 14.972)
+cast_shadow = 2
+mesh = ExtResource("84_r1t5q")
+
+[node name="Market" type="Node3D" parent="." unique_id=931103393]
+
+[node name="Trade_Stores" type="MeshInstance3D" parent="Market" unique_id=4691514]
+mesh = ExtResource("85_c3hxx")
+
+[node name="Waterworks" type="Node3D" parent="." unique_id=105906514]
+
+[node name="TideLine" type="MeshInstance3D" parent="Waterworks" unique_id=507788880]
+cast_shadow = 2
+mesh = ExtResource("86_4lrt6")
+
+[node name="Treasures" type="Node3D" parent="." unique_id=1209648260]
+
+[node name="Treasures_port_glass" type="MeshInstance3D" parent="Treasures" unique_id=1881003664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.61, 2.16, -13.583)
+mesh = ExtResource("87_glumj")
+metadata/action = "chest"
+metadata/params = {
+"folder": "Treasures",
+"tag": "port_glass"
+}
+
+[node name="Treasures_port_glass_lid" type="MeshInstance3D" parent="Treasures" unique_id=1961807879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.55605, 2.708, -13.93995)
+mesh = ExtResource("88_nrng1")
+metadata/action = "lid"
+metadata/params = {
+"folder": "Treasures",
+"tag": "port_glass"
+}
+
+[node name="Treasures_port_anchor" type="MeshInstance3D" parent="Treasures" unique_id=403164812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.387, 2.16, 3.16)
+mesh = ExtResource("89_5xlx0")
+metadata/action = "chest"
+metadata/params = {
+"folder": "Treasures",
+"tag": "port_anchor"
+}
+
+[node name="Treasures_port_anchor_lid" type="MeshInstance3D" parent="Treasures" unique_id=757762872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.33305, 2.708, 2.80305)
+mesh = ExtResource("90_q5fsa")
+metadata/action = "lid"
+metadata/params = {
+"folder": "Treasures",
+"tag": "port_anchor"
+}
+
+[node name="Treasures_port_coal" type="MeshInstance3D" parent="Treasures" unique_id=684806235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.912, 2.16, -12.953)
+mesh = ExtResource("91_dmtjs")
+metadata/action = "chest"
+metadata/params = {
+"folder": "Treasures",
+"tag": "port_coal"
+}
+
+[node name="Treasures_port_coal_lid" type="MeshInstance3D" parent="Treasures" unique_id=1852156987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.96595, 2.708, -13.30995)
+mesh = ExtResource("92_jdm6i")
+metadata/action = "lid"
+metadata/params = {
+"folder": "Treasures",
+"tag": "port_coal"
+}

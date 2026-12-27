@@ -1,0 +1,40 @@
+shader_type canvas_item;
+render_mode unshaded;
+uniform sampler2D field : hint_screen_texture, repeat_disable, filter_linear;
+uniform vec2 locus;
+uniform vec2 floor_pos;
+uniform float age;
+uniform float quake;
+uniform float motion;
+uniform float dim;
+float bell(float x){return exp(-x*x);}
+void fragment(){
+ vec2 px=UV*vec2(1600.,900.);
+ vec2 delta=px-locus;
+ float d=length(delta);
+ vec2 dir=delta/max(d,1.);
+ float phase=clamp((age-.14)/.97,0.,1.);
+ float squeeze=smoothstep(.16,.49,age)*(1.-smoothstep(.5,.97,age));
+ float front=45.+545.*phase*phase;
+ float wave=bell((d-front)/46.)*sin((d-front)/30.);
+ float fade=smoothstep(.15,.31,age)*(1.-smoothstep(.74,1.16,age));
+ float well=bell(d/278.)*squeeze;
+ vec2 warp=dir*(d*.52*well+61.*wave*fade)+vec2(-dir.y,dir.x)*well*d*.31;
+ vec2 g=(px-floor_pos)*vec2(1.,3.15);
+ float dist=length(g);
+ float q=clamp(quake/1.08,0.,1.);
+ float radius=70.+755.*(1.-(1.-q)*(1.-q));
+ float edge=(dist-radius)/46.;
+ float kick=smoothstep(-.02,.055,quake)*(1.-smoothstep(.45,1.07,quake));
+ float ripple=(bell(edge)*cos(edge*2.7)+.52*bell(edge+2.1)*sin(edge*3.3))*kick;
+ warp+=vec2(7.*sign(g.x),27.)*ripple;
+ vec2 uv=SCREEN_UV+warp*motion/vec2(1600.,900.);
+ float dispersion=(abs(wave)*fade+abs(ripple)+well)*motion;
+ vec2 split=dir*dispersion*vec2(.004,.007);
+ vec3 c=vec3(texture(field,uv+split).r,texture(field,uv).g,texture(field,uv-split).b);
+ c*=vec3(1.-.43*dim,1.-.53*dim,1.-.24*dim);
+ c*=1.-.65*well;
+ c+=vec3(.42,.2,.89)*(bell((d-front)/11.)*.65+bell((d-front)/51.)*.31)*fade;
+ c+=vec3(.42,.29,.83)*kick*(bell(edge)*.34+bell(edge*5.)*.88);
+ COLOR=vec4(c,1.);
+}

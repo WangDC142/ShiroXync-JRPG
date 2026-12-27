@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://地图/眠根幽谷/战斗场景/建模/地形/Land_Parade.res" id="1_c22vj"]
+[ext_resource type="ArrayMesh" path="res://地图/眠根幽谷/战斗场景/建模/植被/Wings.res" id="2_ek76k"]
+[ext_resource type="ArrayMesh" path="res://地图/眠根幽谷/战斗场景/建模/植被/FarBank.res" id="3_m5ia6"]
+[ext_resource type="ArrayMesh" path="res://地图/眠根幽谷/战斗场景/建模/植被/MoonFlowers.res" id="4_428iu"]
+[ext_resource type="ArrayMesh" path="res://地图/眠根幽谷/战斗场景/建模/植被/Greatwood_Overgrown0.res" id="5_0otvq"]
+[ext_resource type="ArrayMesh" path="res://地图/眠根幽谷/战斗场景/建模/植被/Greatwood_Overgrown1.res" id="6_kve1r"]
+[ext_resource type="ArrayMesh" path="res://地图/眠根幽谷/战斗场景/建模/植被/Greatwood_Overgrown2.res" id="7_8hp3x"]
+[ext_resource type="ArrayMesh" path="res://地图/眠根幽谷/战斗场景/建模/植被/Greatwood_Overgrown3.res" id="8_vu1nj"]
+[ext_resource type="ArrayMesh" path="res://地图/眠根幽谷/战斗场景/建模/植被/Thrashing_Fracture.res" id="9_d0k0d"]
+[ext_resource type="ArrayMesh" path="res://地图/眠根幽谷/战斗场景/建模/房屋/Flower_Abandoned.res" id="10_80tpc"]
+[ext_resource type="ArrayMesh" path="res://地图/眠根幽谷/战斗场景/建模/装饰/Dewlamp_Dew.res" id="11_unbdx"]
+[ext_resource type="ArrayMesh" path="res://地图/眠根幽谷/战斗场景/建模/装饰/Dewlamp_Dew_02.res" id="12_g2vf6"]
+[ext_resource type="ArrayMesh" path="res://地图/眠根幽谷/战斗场景/建模/装饰/Dewlamp_Dew_03.res" id="13_22ae5"]
+[ext_resource type="ArrayMesh" path="res://地图/眠根幽谷/战斗场景/建模/植被/Magnolia.res" id="14_035ec"]
+[ext_resource type="ArrayMesh" path="res://地图/眠根幽谷/战斗场景/建模/植被/Magnolia_02.res" id="15_soxai"]
+[ext_resource type="ArrayMesh" path="res://地图/眠根幽谷/战斗场景/建模/植被/Magnolia_03.res" id="16_ddoix"]
+
+[node name="FightRoot" type="Node3D" unique_id=1037455689]
+
+[node name="Terrain" type="Node3D" parent="." unique_id=586889827]
+
+[node name="Land_Parade" type="MeshInstance3D" parent="Terrain" unique_id=1793625891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.045)
+cast_shadow = 0
+mesh = ExtResource("1_c22vj")
+
+[node name="Groves" type="Node3D" parent="." unique_id=2060934895]
+
+[node name="Wings" type="MeshInstance3D" parent="Groves" unique_id=727782887]
+cast_shadow = 2
+mesh = ExtResource("2_ek76k")
+
+[node name="FarBank" type="MeshInstance3D" parent="Groves" unique_id=1771539532]
+cast_shadow = 0
+mesh = ExtResource("3_m5ia6")
+
+[node name="MoonFlowers" type="MeshInstance3D" parent="Groves" unique_id=749832010]
+cast_shadow = 2
+mesh = ExtResource("4_428iu")
+
+[node name="Forest" type="Node3D" parent="." unique_id=126392061]
+
+[node name="Greatwood_Overgrown0" type="MeshInstance3D" parent="Forest" unique_id=1933508873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.7, -0.246, -8.14)
+cast_shadow = 2
+mesh = ExtResource("5_0otvq")
+
+[node name="Greatwood_Overgrown1" type="MeshInstance3D" parent="Forest" unique_id=2068057163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.712, -0.246, -13.289)
+cast_shadow = 2
+mesh = ExtResource("6_kve1r")
+
+[node name="Greatwood_Overgrown2" type="MeshInstance3D" parent="Forest" unique_id=178370054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.042, -0.246, -10.87)
+cast_shadow = 2
+mesh = ExtResource("7_8hp3x")
+
+[node name="Greatwood_Overgrown3" type="MeshInstance3D" parent="Forest" unique_id=1668347655]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.321, -0.246, -16.547)
+cast_shadow = 2
+mesh = ExtResource("8_vu1nj")
+
+[node name="Ruins" type="Node3D" parent="." unique_id=439591455]
+
+[node name="Thrashing_Fracture" type="MeshInstance3D" parent="Ruins" unique_id=516249885]
+cast_shadow = 2
+mesh = ExtResource("9_d0k0d")
+
+[node name="Homes" type="Node3D" parent="." unique_id=1491241177]
+
+[node name="Flower_Abandoned" type="MeshInstance3D" parent="Homes" unique_id=1702226413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.736, -0.441, -10.683)
+cast_shadow = 2
+mesh = ExtResource("10_80tpc")
+
+[node name="Lanterns" type="Node3D" parent="." unique_id=803225323]
+
+[node name="Dewlamp_Dew" type="MeshInstance3D" parent="Lanterns" unique_id=1600141037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.627, 0, -4.928)
+cast_shadow = 2
+mesh = ExtResource("11_unbdx")
+
+[node name="Dewlamp_Dew_02" type="MeshInstance3D" parent="Lanterns" unique_id=1605783115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.074, 0, -4.928)
+cast_shadow = 2
+mesh = ExtResource("12_g2vf6")
+
+[node name="Dewlamp_Dew_03" type="MeshInstance3D" parent="Lanterns" unique_id=2024498661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.398, 0, -4.928)
+cast_shadow = 2
+mesh = ExtResource("13_22ae5")
+
+[node name="Flora" type="Node3D" parent="." unique_id=467211174]
+
+[node name="Magnolia" type="MeshInstance3D" parent="Flora" unique_id=586471715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.226, 0, -5.827)
+cast_shadow = 2
+mesh = ExtResource("14_035ec")
+
+[node name="Magnolia_02" type="MeshInstance3D" parent="Flora" unique_id=1311893193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.472, 0, -5.827)
+cast_shadow = 2
+mesh = ExtResource("15_soxai")
+
+[node name="Magnolia_03" type="MeshInstance3D" parent="Flora" unique_id=1696038896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.243, 0, -5.827)
+cast_shadow = 2
+mesh = ExtResource("16_ddoix")

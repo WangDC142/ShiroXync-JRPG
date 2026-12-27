@@ -23,7 +23,9 @@ proof_*.cfg
 *.zip
 
 # Generated during world rebuilds and local verification
-sources/forge/.cache/
-qa/results/
+制作源/forge/.cache/
+测试/results/
 *.exe
 *.writing
+qa/results/
+/test_westland.cfg

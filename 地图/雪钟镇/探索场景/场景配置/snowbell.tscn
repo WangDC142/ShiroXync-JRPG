@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://地图/雪钟镇/永冬山城/campaign.gd" id="s"]
+[ext_resource type="PackedScene" path="res://地图/雪钟镇/永冬山城/街区/街道.scn" id="a"]
+[ext_resource type="PackedScene" path="res://地图/雪钟镇/永冬山城/街区/街坊.tscn" id="b"]
+[ext_resource type="PackedScene" path="res://地图/雪钟镇/永冬山城/街区/林线.scn" id="c"]
+[ext_resource type="PackedScene" path="res://地图/雪钟镇/永冬山城/街区/街具.scn" id="d"]
+
+[sub_resource type="Terrain3DMaterial" id="Banks"]
+world_background = 0
+show_checkered = false
+show_grey = true
+
+[sub_resource type="Terrain3DAssets" id="Snow"]
+ 
+[node name="Snowbell" type="Node3D"]
+script = ExtResource("s")
+
+[node name="Terrain3D" type="Terrain3D" parent="."]
+material = SubResource("Banks")
+assets = SubResource("Snow")
+data_directory = "res://地图/雪钟镇/永冬山城/地形/区域"
+mesh_lods = 4
+mesh_size = 128
+vertex_spacing = 0.25
+free_editor_textures = false
+show_checkered = false
+show_grey = true
+top_level = true
+
+[node name="Land" parent="." instance=ExtResource("a")]
+
+[node name="Houses" parent="." instance=ExtResource("b")]
+
+[node name="Village" parent="." instance=ExtResource("d")]
+
+[node name="Trees" parent="." instance=ExtResource("c")]

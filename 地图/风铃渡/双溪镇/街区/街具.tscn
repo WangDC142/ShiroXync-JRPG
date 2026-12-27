@@ -1,0 +1,345 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/四铃泉.glb" id="1"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/泉池环石.glb" id="2"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/条篷果摊.glb" id="3"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/长椅.glb" id="4"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/行李箱.glb" id="5"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/酒桶.glb" id="6"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/渡船.glb" id="7"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/小品/河灯.glb" id="8"]
+
+[node name="Street" type="Node3D"]
+
+
+[node name="Furnishings" type="Node3D" parent="."]
+
+
+[node name="四铃泉_2" parent="Furnishings" instance=ExtResource("1")]
+transform = Transform3D(1.41, 0, 0, 0, 1.41, 0, -0, 0, 1.41, 0, 3.012, 3.2)
+metadata/footprint = Vector2(4.6107, 4.6107)
+metadata/landmark = true
+
+[node name="泉池环石_3" parent="Furnishings" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 3.012, 3.2)
+metadata/footprint = Vector2(0, 0)
+
+[node name="条篷果摊_4" parent="Furnishings" instance=ExtResource("3")]
+transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, -0, 0, 0.92, -38.1, 4.512, -16.97)
+metadata/footprint = Vector2(2.8244, 1.1776)
+
+[node name="条篷果摊_5" parent="Furnishings" instance=ExtResource("3")]
+transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, -0, 0, 0.92, -31.6, 4.512, -16.9)
+metadata/footprint = Vector2(2.8244, 1.1776)
+
+[node name="条篷果摊_6" parent="Furnishings" instance=ExtResource("3")]
+transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, -0, 0, 0.92, -37.95, 1.512, 27.51)
+metadata/footprint = Vector2(2.8244, 1.1776)
+
+[node name="条篷果摊_7" parent="Furnishings" instance=ExtResource("3")]
+transform = Transform3D(0.903097, 0, -0.175544, 0, 0.92, 0, 0.175544, 0, 0.903097, 38.26, 3.012, 13.49)
+metadata/footprint = Vector2(2.9972, 1.69489)
+
+[node name="条篷果摊_8" parent="Furnishings" instance=ExtResource("3")]
+transform = Transform3D(0.892672, 0, 0.222568, 0, 0.92, 0, -0.222568, 0, 0.892672, 24.03, 3.012, 24.55)
+metadata/footprint = Vector2(3.02539, 1.8259)
+
+[node name="长椅_9" parent="Furnishings" instance=ExtResource("4")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 3.86, 3.012, 7.54)
+metadata/footprint = Vector2(0.55, 2)
+
+[node name="长椅_10" parent="Furnishings" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.61, 3.012, 17.96)
+metadata/footprint = Vector2(2, 0.55)
+
+[node name="长椅_11" parent="Furnishings" instance=ExtResource("4")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -4.98, 3.012, -7.5)
+metadata/footprint = Vector2(0.55, 2)
+
+[node name="长椅_12" parent="Furnishings" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -28.46, 4.512, -11.48)
+metadata/footprint = Vector2(2, 0.55)
+
+[node name="长椅_13" parent="Furnishings" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -37.69, 4.512, -9.94)
+metadata/footprint = Vector2(2, 0.55)
+
+[node name="长椅_14" parent="Furnishings" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 23.02, 5.012, -20.27)
+metadata/footprint = Vector2(2, 0.55)
+
+[node name="长椅_15" parent="Furnishings" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 33.08, 5.012, -20.27)
+metadata/footprint = Vector2(2, 0.55)
+
+[node name="长椅_16" parent="Furnishings" instance=ExtResource("4")]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -34.4, 1.512, 31.35)
+metadata/footprint = Vector2(2, 0.55)
+
+[node name="长椅_17" parent="Furnishings" instance=ExtResource("4")]
+transform = Transform3D(0.173648, 0, 0.984808, 0, 1, 0, -0.984808, 0, 0.173648, -35.71, 3.012, 3.1)
+metadata/footprint = Vector2(0.888941, 2.06512)
+
+[node name="长椅_18" parent="Furnishings" instance=ExtResource("4")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 20.12, 3.012, 6)
+metadata/footprint = Vector2(0.55, 2)
+
+[node name="长椅_19" parent="Furnishings" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 24.16, 3.012, -5.51)
+metadata/footprint = Vector2(2, 0.55)
+
+[node name="长椅_20" parent="Furnishings" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 43.1, 3.012, 24.7)
+metadata/footprint = Vector2(2, 0.55)
+
+[node name="长椅_21" parent="Furnishings" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -45.86, 3.012, 22)
+metadata/footprint = Vector2(2, 0.55)
+
+[node name="行李箱_22" parent="Furnishings" instance=ExtResource("5")]
+transform = Transform3D(0.99863, 0, -0.052336, 0, 1, 0, 0.052336, 0, 0.99863, -35.72, 1.512, 39.1)
+metadata/footprint = Vector2(1.50039, 0.8853)
+
+[node name="行李箱_23" parent="Furnishings" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -29, 1.512, 38.5)
+metadata/footprint = Vector2(1.46, 0.81)
+
+[node name="行李箱_24" parent="Furnishings" instance=ExtResource("5")]
+transform = Transform3D(0.951057, 0, -0.309017, 0, 1, 0, 0.309017, 0, 0.951057, -39.96, 1.512, 29.51)
+metadata/footprint = Vector2(1.63885, 1.22152)
+
+[node name="行李箱_25" parent="Furnishings" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -30.38, 3.012, 12.13)
+metadata/footprint = Vector2(1.46, 0.81)
+
+[node name="行李箱_26" parent="Furnishings" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 21.02, 3.012, 14)
+metadata/footprint = Vector2(1.46, 0.81)
+
+[node name="行李箱_27" parent="Furnishings" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 32.4, 3.012, 24.89)
+metadata/footprint = Vector2(1.46, 0.81)
+
+[node name="行李箱_28" parent="Furnishings" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -44.7, 3.012, 8.21)
+metadata/footprint = Vector2(1.46, 0.81)
+
+[node name="行李箱_29" parent="Furnishings" instance=ExtResource("5")]
+transform = Transform3D(0.994522, 0, 0.104528, 0, 1, 0, -0.104528, 0, 0.994522, 5.55, 3.012, 12.8)
+metadata/footprint = Vector2(1.53667, 0.958174)
+
+[node name="酒桶_30" parent="Furnishings" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -27.64, 1.512, 39.51)
+metadata/footprint = Vector2(1.11, 1.09)
+
+[node name="酒桶_31" parent="Furnishings" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -28.75, 1.512, 31.52)
+metadata/footprint = Vector2(1.11, 1.09)
+
+[node name="酒桶_32" parent="Furnishings" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -37.62, 1.512, 29.31)
+metadata/footprint = Vector2(1.11, 1.09)
+
+[node name="酒桶_33" parent="Furnishings" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -28.8, 3.012, 11.97)
+metadata/footprint = Vector2(1.11, 1.09)
+
+[node name="酒桶_34" parent="Furnishings" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 22.41, 3.012, 13.91)
+metadata/footprint = Vector2(1.11, 1.09)
+
+[node name="酒桶_35" parent="Furnishings" instance=ExtResource("6")]
+transform = Transform3D(0.996195, 0, 0.0871557, 0, 1, 0, -0.0871557, 0, 0.996195, -39.58, 4.512, -17.01)
+metadata/footprint = Vector2(1.20078, 1.1826)
+
+[node name="酒桶_36" parent="Furnishings" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 40.39, 3.012, 14.11)
+metadata/footprint = Vector2(1.11, 1.09)
+
+[node name="酒桶_37" parent="Furnishings" instance=ExtResource("6")]
+transform = Transform3D(0.981627, 0, 0.190809, 0, 1, 0, -0.190809, 0, 0.981627, 5.36, 3.012, 14.09)
+metadata/footprint = Vector2(1.29759, 1.28177)
+
+[node name="酒桶_38" parent="Furnishings" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.45, 3.012, 11.8)
+metadata/footprint = Vector2(1.11, 1.09)
+
+[node name="渡船_39" parent="Furnishings" instance=ExtResource("7")]
+transform = Transform3D(0.992546, 0, 0.121869, 0, 1, 0, -0.121869, 0, 0.992546, -35.99, 0.012, 41.74)
+metadata/footprint = Vector2(0, 0)
+
+[node name="渡船_40" parent="Furnishings" instance=ExtResource("7")]
+transform = Transform3D(0.996195, 0, -0.0871557, 0, 1, 0, 0.0871557, 0, 0.996195, -28.45, 0.012, 41.87)
+metadata/footprint = Vector2(0, 0)
+
+[node name="渡船_41" parent="Furnishings" instance=ExtResource("7")]
+transform = Transform3D(0.139173, 0, 0.990268, 0, 1, 0, -0.990268, 0, 0.139173, -12.29, 0.012, 16.7)
+metadata/footprint = Vector2(0, 0)
+
+[node name="渡船_42" parent="Furnishings" instance=ExtResource("7")]
+transform = Transform3D(0.139173, 0, -0.990268, 0, 1, 0, 0.990268, 0, 0.139173, 9.69, 0.012, 4.81)
+metadata/footprint = Vector2(0, 0)
+
+[node name="渡船_43" parent="Furnishings" instance=ExtResource("7")]
+transform = Transform3D(0.97437, 0, 0.224951, 0, 1, 0, -0.224951, 0, 0.97437, 3.25, 0.012, 25.03)
+metadata/footprint = Vector2(0, 0)
+
+[node name="河灯_44" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.68, 3.012, -14.31)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_45" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.68, 3.012, -9.69)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_46" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.82, 3.012, -14.31)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_47" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.82, 3.012, -9.69)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_48" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.32, 3.012, -11.585)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_49" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.32, 3.012, -6.415)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_50" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 17.68, 3.012, -11.585)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_51" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 17.68, 3.012, -6.415)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_52" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.77, 3.012, 12.665)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_53" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.77, 3.012, 17.335)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_54" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 18.18, 3.012, 12.665)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_55" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 18.18, 3.012, 17.335)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_56" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.52, 3.012, 7.29)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_57" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.52, 3.012, 12.71)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_58" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -18.3, 3.012, 6.75)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_59" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -18.3, 3.012, 13.3)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_60" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -36.94, 3.012, -5.75)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_61" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -31.12, 3.012, -5.75)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_62" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 24, 5.012, -18.76)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_63" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 32, 5.012, -18.76)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_64" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 24.17, 3.012, -13.36)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_65" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 31.82, 3.012, -13.36)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_66" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -35.6, 3.012, 22.41)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_67" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -28.51, 3.012, 22.41)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_68" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -34.31, 1.512, 32.18)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_69" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -29.61, 1.512, 32.18)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_70" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -41.12, 3.012, 8.84)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_71" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -37.02, 3.012, 5.86)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_72" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -24.07, 3.012, 11.95)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_73" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -23.88, 3.012, -9.12)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_74" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -40.63, 4.512, -14.02)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_75" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -28.14, 4.512, -18.9)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_76" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 20.5, 3.012, -2.6)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_77" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 32.53, 3.012, 4.56)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_78" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 41.53, 3.012, 15.3)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_79" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 31.37, 3.012, 24.69)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_80" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 43.23, 3.012, 21.01)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_81" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.6, 3.012, 17.1)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_82" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.66, 3.012, 5.5)
+metadata/footprint = Vector2(0.35, 0.35)
+
+[node name="河灯_83" parent="Furnishings" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.07, 3.012, -10.8)
+metadata/footprint = Vector2(0.35, 0.35)

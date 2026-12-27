@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://地图/雪钟镇/永冬山城/房屋/01_松坡炉屋.scn" id="1"]
+[ext_resource type="PackedScene" path="res://地图/雪钟镇/永冬山城/房屋/02_双脊暖圃宅.scn" id="2"]
+[ext_resource type="PackedScene" path="res://地图/雪钟镇/永冬山城/房屋/03_湖街修表铺.scn" id="3"]
+[ext_resource type="PackedScene" path="res://地图/雪钟镇/永冬山城/房屋/04_雪松长廊旅舍.scn" id="4"]
+[ext_resource type="PackedScene" path="res://地图/雪钟镇/永冬山城/房屋/05_高脊钟匠楼.scn" id="5"]
+[ext_resource type="PackedScene" path="res://地图/雪钟镇/永冬山城/房屋/06_长夜大教堂.scn" id="6"]
+[ext_resource type="PackedScene" path="res://地图/雪钟镇/永冬山城/房屋/07_玻璃暖棚.scn" id="7"]
+
+[node name="Houses" type="Node3D"]
+
+[node name="P01" parent="." instance=ExtResource("6")]
+position = Vector3(6.00000, 8.40400, -30.10000)
+metadata/title = "长夜大教堂"
+metadata/kit = 6
+
+[node name="P02" parent="." instance=ExtResource("4")]
+position = Vector3(19.15000, 3.90400, -2.43000)
+metadata/title = "停摆的怀表"
+metadata/kit = 4
+
+[node name="P03" parent="." instance=ExtResource("3")]
+position = Vector3(-34.20000, 3.90400, 0.15000)
+metadata/title = "湖街修表铺"
+metadata/kit = 3
+
+[node name="P04" parent="." instance=ExtResource("7")]
+position = Vector3(-32.45000, 6.70400, -23.35000)
+metadata/title = "玻璃暖棚"
+metadata/kit = 7
+
+[node name="P05" parent="." instance=ExtResource("5")]
+position = Vector3(38.25000, 3.90400, -1.58000)
+metadata/title = "高脊钟匠楼"
+metadata/kit = 5
+
+[node name="P06" parent="." instance=ExtResource("2")]
+position = Vector3(-46.26000, 6.70400, -20.55000)
+metadata/title = "双脊暖圃宅"
+metadata/kit = 2
+
+[node name="P07" parent="." instance=ExtResource("1")]
+position = Vector3(-45.70000, 3.90400, -0.61000)
+metadata/title = "松坡炉屋"
+metadata/kit = 1
+
+[node name="P08" parent="." instance=ExtResource("1")]
+position = Vector3(-2.65000, 3.90400, -0.10000)
+metadata/title = "巡更小屋"
+metadata/kit = 1
+
+[node name="P09" parent="." instance=ExtResource("2")]
+position = Vector3(23.76000, 8.40400, -23.12000)
+metadata/title = "药草师的家"
+metadata/kit = 2
+
+[node name="P10" parent="." instance=ExtResource("1")]
+position = Vector3(36.27000, 8.40400, -21.01000)
+metadata/title = "守钟人小屋"
+metadata/kit = 1
+
+[node name="P11" parent="." instance=ExtResource("1")]
+position = Vector3(-3.92000, 3.90400, 47.10000)
+metadata/title = "林道驿站"
+metadata/kit = 1
+
+[node name="P12" parent="." instance=ExtResource("2")]
+position = Vector3(-40.20000, 3.90400, 14.76000)
+metadata/title = "配给所"
+metadata/kit = 2
+
+[node name="P13" parent="." instance=ExtResource("1")]
+position = Vector3(44.35000, 3.90400, 13.28000)
+metadata/title = "东堤仓房"
+metadata/kit = 1
+
+[node name="P14" parent="." instance=ExtResource("1")]
+position = Vector3(14.77000, 3.90400, 15.17000)
+metadata/title = "回信小屋"
+metadata/kit = 1

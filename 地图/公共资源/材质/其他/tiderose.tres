@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://特效/环境特效/paint.gdshader" id="1_xqajf"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/地表/moss.png" id="2_02lhh"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/地表/moss_n.png" id="3_k7vg3"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/水面与天空/ripples.png" id="4_dhuli"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/其他/tiderose.png" id="5_0pnsr"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/其他/tiderose_n.png" id="6_qkyxc"]
+
+[resource]
+resource_name = "tiderose"
+render_priority = 0
+shader = ExtResource("1_xqajf")
+shader_parameter/paint = ExtResource("5_0pnsr")
+shader_parameter/relief = ExtResource("6_qkyxc")
+shader_parameter/grass = ExtResource("2_02lhh")
+shader_parameter/grass_relief = ExtResource("3_k7vg3")
+shader_parameter/noise_map = ExtResource("4_dhuli")
+shader_parameter/family = 6
+shader_parameter/weight = 0.28
+shader_parameter/stained_glass = true
+shader_parameter/internal_light = 0.79
+shader_parameter/grain = 0.95
+shader_parameter/contact = null
+shader_parameter/warmth = null
+shader_parameter/dye = null
+shader_parameter/clip_front = true
+shader_parameter/leaf_angle = null
+shader_parameter/door_axis = null

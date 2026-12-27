@@ -1,0 +1,119 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://地图/望雁古道/探索场景/古道/terrain.tscn" id="1"]
+[ext_resource type="Script" path="res://地图/望雁古道/探索场景/古道/passage.gd" id="2"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/探索场景/建模/房屋/Ruins_Arch.res" id="29_7a52g"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/探索场景/建模/装饰/Pilgrim_BlueBraid.res" id="40_kve1q"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/探索场景/建模/装饰/Pilgrim_Handbell.res" id="41_t02ff"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/探索场景/建模/装饰/Treasures_reedcache.res" id="43_ley0n"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/探索场景/建模/装饰/Treasures_reedcache_lid.res" id="44_ulot6"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/探索场景/建模/装饰/Treasures_pilgrimcache.res" id="45_l77f3"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/探索场景/建模/装饰/Treasures_pilgrimcache_lid.res" id="46_8t4hh"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/探索场景/建模/装饰/Treasures_bearcache.res" id="47_oc4u3"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/探索场景/建模/装饰/Treasures_bearcache_lid.res" id="48_0x5pd"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/探索场景/建模/装饰/Treasures_ruincache.res" id="49_pd7cc"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/探索场景/建模/装饰/Treasures_ruincache_lid.res" id="50_25m0y"]
+[node name="Passage" type="Node3D"]
+script = ExtResource("2")
+[node name="Goosefall" parent="." instance=ExtResource("1")]
+
+[node name="Ruins" type="Node3D" parent="." unique_id=1088518062]
+
+[node name="Ruins_Arch" type="MeshInstance3D" parent="Ruins" unique_id=1910906073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.829, 4.605, -16.108)
+cast_shadow = 2
+mesh = ExtResource("29_7a52g")
+
+[node name="Pilgrim_BlueBraid" type="MeshInstance3D" parent="Ruins" unique_id=961208033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.829, 9.575, -15.995)
+cast_shadow = 2
+mesh = ExtResource("40_kve1q")
+metadata/action = "braid"
+metadata/params = {
+"double": true,
+"folder": "Ruins"
+}
+
+[node name="Pilgrim_Handbell" type="MeshInstance3D" parent="Ruins" unique_id=894187314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.829, 9.575, -15.995)
+cast_shadow = 2
+mesh = ExtResource("41_t02ff")
+metadata/action = "smallbell"
+metadata/params = {
+"double": true,
+"folder": "Ruins"
+}
+
+[node name="Treasures" type="Node3D" parent="." unique_id=1807154836]
+
+[node name="Treasures_reedcache" type="MeshInstance3D" parent="Treasures" unique_id=447375388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.242, 0.095, 8.663)
+mesh = ExtResource("43_ley0n")
+metadata/action = "chest"
+metadata/params = {
+"folder": "Treasures",
+"tag": "reedcache"
+}
+
+[node name="Treasures_reedcache_lid" type="MeshInstance3D" parent="Treasures" unique_id=1086226412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.18093, 0.643, 8.3072)
+mesh = ExtResource("44_ulot6")
+metadata/action = "lid"
+metadata/params = {
+"folder": "Treasures",
+"tag": "reedcache"
+}
+
+[node name="Treasures_pilgrimcache" type="MeshInstance3D" parent="Treasures" unique_id=2029828178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.115, 2.346, -7.443)
+mesh = ExtResource("45_l77f3")
+metadata/action = "chest"
+metadata/params = {
+"folder": "Treasures",
+"tag": "pilgrimcache"
+}
+
+[node name="Treasures_pilgrimcache_lid" type="MeshInstance3D" parent="Treasures" unique_id=1484907825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1668, 2.894, -7.80026)
+mesh = ExtResource("46_8t4hh")
+metadata/action = "lid"
+metadata/params = {
+"folder": "Treasures",
+"tag": "pilgrimcache"
+}
+
+[node name="Treasures_bearcache" type="MeshInstance3D" parent="Treasures" unique_id=450152117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.265, 2.346, 0.271)
+mesh = ExtResource("47_oc4u3")
+metadata/action = "chest"
+metadata/params = {
+"folder": "Treasures",
+"tag": "bearcache"
+}
+
+[node name="Treasures_bearcache_lid" type="MeshInstance3D" parent="Treasures" unique_id=1965107761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.33069, 2.894, -0.08397)
+mesh = ExtResource("48_0x5pd")
+metadata/action = "lid"
+metadata/params = {
+"folder": "Treasures",
+"tag": "bearcache"
+}
+
+[node name="Treasures_ruincache" type="MeshInstance3D" parent="Treasures" unique_id=1477604022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.791, 4.605, -14.81)
+mesh = ExtResource("49_pd7cc")
+metadata/action = "chest"
+metadata/params = {
+"folder": "Treasures",
+"tag": "ruincache"
+}
+
+[node name="Treasures_ruincache_lid" type="MeshInstance3D" parent="Treasures" unique_id=1113724519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.87576, 5.153, -15.16091)
+mesh = ExtResource("50_25m0y")
+metadata/action = "lid"
+metadata/params = {
+"folder": "Treasures",
+"tag": "ruincache"
+}
+

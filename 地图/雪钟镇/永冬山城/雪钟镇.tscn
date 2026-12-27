@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://地图/雪钟镇/永冬山城/snowbell.gd" id="s"]
+[ext_resource type="PackedScene" path="res://地图/雪钟镇/永冬山城/街区/街道.scn" id="a"]
+[ext_resource type="PackedScene" path="res://地图/雪钟镇/永冬山城/街区/街坊.tscn" id="b"]
+[ext_resource type="PackedScene" path="res://地图/雪钟镇/永冬山城/街区/林线.scn" id="c"]
+[ext_resource type="PackedScene" path="res://地图/雪钟镇/永冬山城/街区/街具.scn" id="d"]
+
+[sub_resource type="Environment" id="SkyEnv"]
+background_mode = 1
+background_color = Color(0.82,0.87,0.9,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.844,0.9,0.979,1)
+ambient_light_energy = 0.66
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.8,0.87,0.91,1)
+fog_light_energy = 1.0
+fog_density = 0.685
+fog_depth_begin = 59.7
+fog_depth_end = 115.0
+
+[sub_resource type="Terrain3DMaterial" id="Banks"]
+world_background = 0
+show_checkered = false
+show_grey = true
+
+[sub_resource type="Terrain3DAssets" id="Snow"]
+ 
+[node name="Snowbell" type="Node3D"]
+script = ExtResource("s")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-43,-36,0)
+light_color = Color(1,0.947,0.85,1)
+light_energy = 0.78
+shadow_enabled = true
+shadow_bias = 0.018
+shadow_normal_bias = 1.02
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 126.0
+
+[node name="Sky" type="WorldEnvironment" parent="."]
+environment = SubResource("SkyEnv")
+
+[node name="Lens" type="Camera3D" parent="."]
+position = Vector3(6,24,63)
+rotation_degrees = Vector3(-20,0,0)
+current = true
+fov = 19.6
+near = 0.12
+far = 440.0
+
+[node name="Terrain3D" type="Terrain3D" parent="."]
+material = SubResource("Banks")
+assets = SubResource("Snow")
+data_directory = "res://地图/雪钟镇/永冬山城/地形/区域"
+mesh_lods = 4
+mesh_size = 128
+vertex_spacing = 0.25
+free_editor_textures = false
+show_checkered = false
+show_grey = true
+top_level = true
+
+[node name="Land" parent="." instance=ExtResource("a")]
+
+[node name="Houses" parent="." instance=ExtResource("b")]
+
+[node name="Village" parent="." instance=ExtResource("d")]
+
+[node name="Trees" parent="." instance=ExtResource("c")]

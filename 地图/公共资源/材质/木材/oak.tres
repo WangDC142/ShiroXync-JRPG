@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://特效/环境特效/paint.gdshader" id="1_bufph"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/地表/moss.png" id="2_cbnjk"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/地表/moss_n.png" id="3_obg46"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/水面与天空/ripples.png" id="4_vh8i5"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/木材/oak.png" id="5_o85qj"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/木材/oak_n.png" id="6_p5u8l"]
+
+[resource]
+resource_name = "oak"
+render_priority = 0
+shader = ExtResource("1_bufph")
+shader_parameter/paint = ExtResource("5_o85qj")
+shader_parameter/relief = ExtResource("6_p5u8l")
+shader_parameter/grass = ExtResource("2_cbnjk")
+shader_parameter/grass_relief = ExtResource("3_obg46")
+shader_parameter/noise_map = ExtResource("4_vh8i5")
+shader_parameter/family = 0
+shader_parameter/weight = 0.74
+shader_parameter/internal_light = 0.0
+shader_parameter/grain = 0.95
+shader_parameter/contact = null
+shader_parameter/warmth = null
+shader_parameter/dye = null
+shader_parameter/clip_front = true
+shader_parameter/leaf_angle = null
+shader_parameter/door_axis = null

@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://特效/环境特效/paint.gdshader" id="1_qpby6"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/地表/moss.png" id="2_0rf7b"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/地表/moss_n.png" id="3_a50ah"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/水面与天空/ripples.png" id="4_5es6q"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/植被/starlily.png" id="5_gj8jx"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/墙面/lime_n.png" id="6_gemba"]
+
+[resource]
+resource_name = "starlily"
+render_priority = 0
+shader = ExtResource("1_qpby6")
+shader_parameter/paint = ExtResource("5_gj8jx")
+shader_parameter/relief = ExtResource("6_gemba")
+shader_parameter/grass = ExtResource("2_0rf7b")
+shader_parameter/grass_relief = ExtResource("3_a50ah")
+shader_parameter/noise_map = ExtResource("4_5es6q")
+shader_parameter/family = 23
+shader_parameter/weight = 0.0
+shader_parameter/internal_light = 0.0
+shader_parameter/grain = 0.84
+shader_parameter/contact = null
+shader_parameter/warmth = null
+shader_parameter/dye = null
+shader_parameter/clip_front = true

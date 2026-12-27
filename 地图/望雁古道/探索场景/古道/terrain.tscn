@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://地图/望雁古道/探索场景/古道/structures.glb" id="1_206su"]
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_0u6kl"]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null
+}
+world_background = 0
+show_checkered = false
+show_grey = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_avahw"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+metadata/terrain3d_generated_material = true
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_n7k1k"]
+generated_type = 1
+height_offset = 0.5
+density = 10.0
+material_override = SubResource("StandardMaterial3D_avahw")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_iqhxt"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_n7k1k")])
+
+[node name="Goosefall" type="Node3D" unique_id=872678399]
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=617081886]
+material = SubResource("Terrain3DMaterial_0u6kl")
+assets = SubResource("Terrain3DAssets_iqhxt")
+data_directory = "res://地图/望雁古道/探索场景/古道/data"
+mesh_lods = 4
+mesh_size = 64
+vertex_spacing = 0.25
+displacement_sharpness = 0.5
+free_editor_textures = false
+show_checkered = false
+show_grey = true
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="structures" type="Node3D" parent="." unique_id=325043665 instance=ExtResource("1_206su")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.4, 0, 38.4)
+
+

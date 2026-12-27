@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://特效/环境特效/paint.gdshader" id="1_lvblt"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/地表/moss.png" id="2_qe6jt"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/地表/moss_n.png" id="3_kkjc5"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/水面与天空/ripples.png" id="4_pqdkj"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/门窗/shutter.png" id="5_esh87"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/门窗/shutter_n.png" id="6_xhmyg"]
+
+[resource]
+resource_name = "shutter"
+render_priority = 0
+shader = ExtResource("1_lvblt")
+shader_parameter/paint = ExtResource("5_esh87")
+shader_parameter/relief = ExtResource("6_xhmyg")
+shader_parameter/grass = ExtResource("2_qe6jt")
+shader_parameter/grass_relief = ExtResource("3_kkjc5")
+shader_parameter/noise_map = ExtResource("4_pqdkj")
+shader_parameter/family = 5
+shader_parameter/weight = 0.74
+shader_parameter/internal_light = 0.82
+shader_parameter/grain = 0.95
+shader_parameter/contact = null
+shader_parameter/warmth = null
+shader_parameter/dye = null
+shader_parameter/clip_front = true
+shader_parameter/leaf_angle = null
+shader_parameter/door_axis = null

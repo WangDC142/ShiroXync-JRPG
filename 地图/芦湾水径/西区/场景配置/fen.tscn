@@ -1,0 +1,384 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Water_Delta.res" id="1_xd2x7"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Pier_Goose.res" id="2_pcd8s"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Pier_Western.res" id="3_8m226"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Pier_Southwind.res" id="4_nnbp4"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Pier_Bulrush.res" id="5_3ul4f"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Pier_Silk.res" id="6_p2m05"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Pier_Hollow.res" id="7_iqouf"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Pier_Bullfrog.res" id="8_haiad"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Pier_Landing0.res" id="9_qk7dn"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Trestle.res" id="10_qyw4r"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Pier_Landing1.res" id="11_gbilp"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Trestle_02.res" id="12_neukl"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Pier_Landing2.res" id="13_0ee4l"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Trestle_03.res" id="14_6dydl"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Pier_Landing3.res" id="15_0rorj"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Trestle_04.res" id="16_umfra"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Pier_TwinSpan.res" id="17_ghebs"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/装饰/Twin_Rails.res" id="18_hdwxx"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Pier_Watch.res" id="19_8l2fr"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/装饰/Watch_Seats.res" id="20_nqgft"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Lake_Tender.res" id="21_yghus"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/装饰/Waymark_fen_to_estuary.res" id="22_q6rqj"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/装饰/Lantern_First.res" id="23_qd0uw"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/装饰/Lantern_Second.res" id="24_aflt4"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/装饰/Lantern_Last.res" id="25_oj6wi"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Land_SedgeBank.res" id="26_qmk8a"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Marsh_Edge_SedgeBank.res" id="27_xow26"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Land_Whisper.res" id="28_bsa4i"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Marsh_Edge_Whisper.res" id="29_an55l"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Meadow_SedgeBank.res" id="30_dg351"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Stand_AutumnBank.res" id="31_08dq5"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Meadow_Whisper.res" id="32_f4ui4"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Rain_Willow.res" id="33_ooo5v"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Willow_Rest.res" id="34_fk01i"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Rain_Willow_02.res" id="35_w08h4"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Silver_Plumes.res" id="36_oidob"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Silver_Plumes_02.res" id="37_0m7ua"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Silver_Plumes_03.res" id="38_82v78"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Silver_Plumes_04.res" id="39_1q63o"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Silver_Plumes_05.res" id="40_8l265"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Silver_Plumes_06.res" id="41_ykl54"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Silver_Plumes_07.res" id="42_8rndq"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Silver_Plumes_08.res" id="43_7qgdi"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Silver_Plumes_09.res" id="44_56q12"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Silver_Plumes_10.res" id="45_myjjb"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Silver_Plumes_11.res" id="46_ve53t"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Silver_Plumes_12.res" id="47_15r7i"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Silver_Plumes_13.res" id="48_q723k"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Silver_Plumes_14.res" id="49_uyth5"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Outer_Plumes.res" id="50_4dp0d"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Outer_Plumes_02.res" id="51_pqf0g"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Outer_Plumes_03.res" id="52_ui0c0"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Outer_Plumes_04.res" id="53_lcd4j"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Outer_Plumes_05.res" id="54_3n8pl"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Outer_Plumes_06.res" id="55_urhcg"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Outer_Plumes_07.res" id="56_yeo57"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Outer_Plumes_08.res" id="57_u2g8i"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Outer_Plumes_09.res" id="58_lbyk4"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Outer_Plumes_10.res" id="59_tic8l"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Outer_Plumes_11.res" id="60_u6sqh"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Outer_Plumes_12.res" id="61_q1glh"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Outer_Plumes_13.res" id="62_6xoj8"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/植被/Outer_Plumes_14.res" id="63_6wba3"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/地形/Steps_Loft.res" id="64_qs3dh"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/装饰/White_Egrets.res" id="65_bdvhq"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/装饰/Treasures_fen_sedge.res" id="66_lkl5s"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/装饰/Treasures_fen_sedge_lid.res" id="67_ychbl"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/装饰/Treasures_fen_watch.res" id="68_5j726"]
+[ext_resource type="ArrayMesh" path="res://地图/芦湾水径/西区/建模/装饰/Treasures_fen_watch_lid.res" id="69_c1xg7"]
+
+[node name="Fen" type="Node3D" unique_id=658585888]
+
+[node name="Water" type="Node3D" parent="." unique_id=331742301]
+
+[node name="Water_Delta" type="MeshInstance3D" parent="Water" unique_id=52932007]
+layers = 2
+cast_shadow = 0
+mesh = ExtResource("1_xd2x7")
+metadata/action = "water"
+metadata/params = {
+"folder": "Water"
+}
+
+[node name="Quays" type="Node3D" parent="." unique_id=1664720444]
+
+[node name="Pier_Goose" type="MeshInstance3D" parent="Quays" unique_id=638743187]
+cast_shadow = 2
+mesh = ExtResource("2_pcd8s")
+
+[node name="Pier_Western" type="MeshInstance3D" parent="Quays" unique_id=668707152]
+cast_shadow = 2
+mesh = ExtResource("3_8m226")
+
+[node name="Pier_Southwind" type="MeshInstance3D" parent="Quays" unique_id=1517324652]
+cast_shadow = 2
+mesh = ExtResource("4_nnbp4")
+
+[node name="Pier_Bulrush" type="MeshInstance3D" parent="Quays" unique_id=939325378]
+cast_shadow = 2
+mesh = ExtResource("5_3ul4f")
+
+[node name="Pier_Silk" type="MeshInstance3D" parent="Quays" unique_id=1427633307]
+cast_shadow = 2
+mesh = ExtResource("6_p2m05")
+
+[node name="Pier_Hollow" type="MeshInstance3D" parent="Quays" unique_id=858783418]
+cast_shadow = 2
+mesh = ExtResource("7_iqouf")
+
+[node name="Pier_Bullfrog" type="MeshInstance3D" parent="Quays" unique_id=1023003732]
+cast_shadow = 2
+mesh = ExtResource("8_haiad")
+
+[node name="Pier_Landing0" type="MeshInstance3D" parent="Quays" unique_id=1074137938]
+mesh = ExtResource("9_qk7dn")
+
+[node name="Trestle" type="MeshInstance3D" parent="Quays" unique_id=695888592]
+mesh = ExtResource("10_qyw4r")
+
+[node name="Pier_Landing1" type="MeshInstance3D" parent="Quays" unique_id=1526455475]
+mesh = ExtResource("11_gbilp")
+
+[node name="Trestle_02" type="MeshInstance3D" parent="Quays" unique_id=731487471]
+mesh = ExtResource("12_neukl")
+
+[node name="Pier_Landing2" type="MeshInstance3D" parent="Quays" unique_id=1853701059]
+mesh = ExtResource("13_0ee4l")
+
+[node name="Trestle_03" type="MeshInstance3D" parent="Quays" unique_id=873089547]
+mesh = ExtResource("14_6dydl")
+
+[node name="Pier_Landing3" type="MeshInstance3D" parent="Quays" unique_id=1906906377]
+mesh = ExtResource("15_0rorj")
+
+[node name="Trestle_04" type="MeshInstance3D" parent="Quays" unique_id=849420155]
+mesh = ExtResource("16_umfra")
+
+[node name="Pier_TwinSpan" type="MeshInstance3D" parent="Quays" unique_id=943857791]
+mesh = ExtResource("17_ghebs")
+
+[node name="Twin_Rails" type="MeshInstance3D" parent="Quays" unique_id=1192460477]
+cast_shadow = 2
+mesh = ExtResource("18_hdwxx")
+
+[node name="Pier_Watch" type="MeshInstance3D" parent="Quays" unique_id=41513922]
+mesh = ExtResource("19_8l2fr")
+
+[node name="Watch_Seats" type="MeshInstance3D" parent="Quays" unique_id=517215224]
+cast_shadow = 2
+mesh = ExtResource("20_nqgft")
+
+[node name="Lake_Tender" type="MeshInstance3D" parent="Quays" unique_id=1667453547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.63, -0.48, 20.57)
+cast_shadow = 2
+mesh = ExtResource("21_yghus")
+metadata/action = "boat"
+metadata/params = {
+"double": true,
+"folder": "Quays"
+}
+
+[node name="Roads" type="Node3D" parent="." unique_id=123781820]
+
+[node name="Waymark_fen_to_estuary" type="MeshInstance3D" parent="Roads" unique_id=1906188207]
+mesh = ExtResource("22_q6rqj")
+
+[node name="Lantern_First" type="MeshInstance3D" parent="Roads" unique_id=1212900880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.55, 0, 14.36)
+mesh = ExtResource("23_qd0uw")
+
+[node name="Lantern_Second" type="MeshInstance3D" parent="Roads" unique_id=117247172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.18, 0, 3.92)
+mesh = ExtResource("24_aflt4")
+
+[node name="Lantern_Last" type="MeshInstance3D" parent="Roads" unique_id=1287644351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.67, 0, 3.01)
+mesh = ExtResource("25_oj6wi")
+
+[node name="Terrain" type="Node3D" parent="." unique_id=1569918530]
+
+[node name="Land_SedgeBank" type="MeshInstance3D" parent="Terrain" unique_id=365215279]
+cast_shadow = 0
+mesh = ExtResource("26_qmk8a")
+
+[node name="Marsh_Edge_SedgeBank" type="MeshInstance3D" parent="Terrain" unique_id=1032470617]
+cast_shadow = 2
+mesh = ExtResource("27_xow26")
+
+[node name="Land_Whisper" type="MeshInstance3D" parent="Terrain" unique_id=1957821959]
+cast_shadow = 0
+mesh = ExtResource("28_bsa4i")
+
+[node name="Marsh_Edge_Whisper" type="MeshInstance3D" parent="Terrain" unique_id=2127668075]
+cast_shadow = 2
+mesh = ExtResource("29_an55l")
+
+[node name="Groves" type="Node3D" parent="." unique_id=83358278]
+
+[node name="Meadow_SedgeBank" type="MeshInstance3D" parent="Groves" unique_id=2136211811]
+cast_shadow = 2
+mesh = ExtResource("30_dg351")
+
+[node name="Stand_AutumnBank" type="MeshInstance3D" parent="Groves" unique_id=1835359925]
+cast_shadow = 2
+mesh = ExtResource("31_08dq5")
+
+[node name="Meadow_Whisper" type="MeshInstance3D" parent="Groves" unique_id=552573498]
+cast_shadow = 2
+mesh = ExtResource("32_f4ui4")
+
+[node name="Rain_Willow" type="MeshInstance3D" parent="Groves" unique_id=403915722]
+cast_shadow = 2
+mesh = ExtResource("33_ooo5v")
+
+[node name="Willow_Rest" type="MeshInstance3D" parent="Groves" unique_id=1478138365]
+cast_shadow = 2
+mesh = ExtResource("34_fk01i")
+
+[node name="Rain_Willow_02" type="MeshInstance3D" parent="Groves" unique_id=1065224492]
+cast_shadow = 2
+mesh = ExtResource("35_w08h4")
+
+[node name="Silver_Plumes" type="MeshInstance3D" parent="Groves" unique_id=1254814660]
+cast_shadow = 2
+mesh = ExtResource("36_oidob")
+
+[node name="Silver_Plumes_02" type="MeshInstance3D" parent="Groves" unique_id=1357710752]
+cast_shadow = 2
+mesh = ExtResource("37_0m7ua")
+
+[node name="Silver_Plumes_03" type="MeshInstance3D" parent="Groves" unique_id=1777420316]
+cast_shadow = 2
+mesh = ExtResource("38_82v78")
+
+[node name="Silver_Plumes_04" type="MeshInstance3D" parent="Groves" unique_id=1790930389]
+cast_shadow = 2
+mesh = ExtResource("39_1q63o")
+
+[node name="Silver_Plumes_05" type="MeshInstance3D" parent="Groves" unique_id=2103812888]
+cast_shadow = 2
+mesh = ExtResource("40_8l265")
+
+[node name="Silver_Plumes_06" type="MeshInstance3D" parent="Groves" unique_id=341239009]
+cast_shadow = 2
+mesh = ExtResource("41_ykl54")
+
+[node name="Silver_Plumes_07" type="MeshInstance3D" parent="Groves" unique_id=1640728423]
+cast_shadow = 2
+mesh = ExtResource("42_8rndq")
+
+[node name="Silver_Plumes_08" type="MeshInstance3D" parent="Groves" unique_id=1705932361]
+cast_shadow = 2
+mesh = ExtResource("43_7qgdi")
+
+[node name="Silver_Plumes_09" type="MeshInstance3D" parent="Groves" unique_id=1698540099]
+cast_shadow = 2
+mesh = ExtResource("44_56q12")
+
+[node name="Silver_Plumes_10" type="MeshInstance3D" parent="Groves" unique_id=521398566]
+cast_shadow = 2
+mesh = ExtResource("45_myjjb")
+
+[node name="Silver_Plumes_11" type="MeshInstance3D" parent="Groves" unique_id=52160736]
+cast_shadow = 2
+mesh = ExtResource("46_ve53t")
+
+[node name="Silver_Plumes_12" type="MeshInstance3D" parent="Groves" unique_id=1373562843]
+cast_shadow = 2
+mesh = ExtResource("47_15r7i")
+
+[node name="Silver_Plumes_13" type="MeshInstance3D" parent="Groves" unique_id=329377823]
+cast_shadow = 2
+mesh = ExtResource("48_q723k")
+
+[node name="Silver_Plumes_14" type="MeshInstance3D" parent="Groves" unique_id=1747265952]
+cast_shadow = 2
+mesh = ExtResource("49_uyth5")
+
+[node name="Outer_Plumes" type="MeshInstance3D" parent="Groves" unique_id=1192102162]
+cast_shadow = 0
+mesh = ExtResource("50_4dp0d")
+
+[node name="Outer_Plumes_02" type="MeshInstance3D" parent="Groves" unique_id=1510024708]
+cast_shadow = 0
+mesh = ExtResource("51_pqf0g")
+
+[node name="Outer_Plumes_03" type="MeshInstance3D" parent="Groves" unique_id=605451063]
+cast_shadow = 0
+mesh = ExtResource("52_ui0c0")
+
+[node name="Outer_Plumes_04" type="MeshInstance3D" parent="Groves" unique_id=396943924]
+cast_shadow = 0
+mesh = ExtResource("53_lcd4j")
+
+[node name="Outer_Plumes_05" type="MeshInstance3D" parent="Groves" unique_id=1199035055]
+cast_shadow = 0
+mesh = ExtResource("54_3n8pl")
+
+[node name="Outer_Plumes_06" type="MeshInstance3D" parent="Groves" unique_id=88124510]
+cast_shadow = 0
+mesh = ExtResource("55_urhcg")
+
+[node name="Outer_Plumes_07" type="MeshInstance3D" parent="Groves" unique_id=441417994]
+cast_shadow = 0
+mesh = ExtResource("56_yeo57")
+
+[node name="Outer_Plumes_08" type="MeshInstance3D" parent="Groves" unique_id=41788020]
+cast_shadow = 0
+mesh = ExtResource("57_u2g8i")
+
+[node name="Outer_Plumes_09" type="MeshInstance3D" parent="Groves" unique_id=427553803]
+cast_shadow = 0
+mesh = ExtResource("58_lbyk4")
+
+[node name="Outer_Plumes_10" type="MeshInstance3D" parent="Groves" unique_id=1500833721]
+cast_shadow = 0
+mesh = ExtResource("59_tic8l")
+
+[node name="Outer_Plumes_11" type="MeshInstance3D" parent="Groves" unique_id=1033846630]
+cast_shadow = 0
+mesh = ExtResource("60_u6sqh")
+
+[node name="Outer_Plumes_12" type="MeshInstance3D" parent="Groves" unique_id=216307778]
+cast_shadow = 0
+mesh = ExtResource("61_q1glh")
+
+[node name="Outer_Plumes_13" type="MeshInstance3D" parent="Groves" unique_id=438812319]
+cast_shadow = 0
+mesh = ExtResource("62_6xoj8")
+
+[node name="Outer_Plumes_14" type="MeshInstance3D" parent="Groves" unique_id=67757175]
+cast_shadow = 0
+mesh = ExtResource("63_6wba3")
+
+[node name="Stairs" type="Node3D" parent="." unique_id=1128011342]
+
+[node name="Steps_Loft" type="MeshInstance3D" parent="Stairs" unique_id=23149499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.8, 0, -14.07)
+mesh = ExtResource("64_qs3dh")
+
+[node name="Waterworks" type="Node3D" parent="." unique_id=419807327]
+
+[node name="White_Egrets" type="MeshInstance3D" parent="Waterworks" unique_id=600798109]
+mesh = ExtResource("65_bdvhq")
+
+[node name="Treasures" type="Node3D" parent="." unique_id=1089645064]
+
+[node name="Treasures_fen_sedge" type="MeshInstance3D" parent="Treasures" unique_id=1963858946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.536, 0, 3.44)
+mesh = ExtResource("66_lkl5s")
+metadata/action = "chest"
+metadata/params = {
+"folder": "Treasures",
+"tag": "fen_sedge"
+}
+
+[node name="Treasures_fen_sedge_lid" type="MeshInstance3D" parent="Treasures" unique_id=1210528942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.48205, 0.548, 3.08305)
+mesh = ExtResource("67_ychbl")
+metadata/action = "lid"
+metadata/params = {
+"folder": "Treasures",
+"tag": "fen_sedge"
+}
+
+[node name="Treasures_fen_watch" type="MeshInstance3D" parent="Treasures" unique_id=363023117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.39, 1.24, -18.98)
+mesh = ExtResource("68_5j726")
+metadata/action = "chest"
+metadata/params = {
+"folder": "Treasures",
+"tag": "fen_watch"
+}
+
+[node name="Treasures_fen_watch_lid" type="MeshInstance3D" parent="Treasures" unique_id=940440310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.33605, 1.788, -19.33695)
+mesh = ExtResource("69_c1xg7")
+metadata/action = "lid"
+metadata/params = {
+"folder": "Treasures",
+"tag": "fen_watch"
+}

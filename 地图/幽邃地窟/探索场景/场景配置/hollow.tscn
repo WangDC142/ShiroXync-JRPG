@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://地图/幽邃地窟/探索场景/地形/limestone.tscn" id="1"]
+[ext_resource type="Script" path="res://地图/幽邃地窟/探索场景/地形/hollow.gd" id="2"]
+[ext_resource type="ArrayMesh" path="res://地图/幽邃地窟/探索场景/地形/formations.res" id="3"]
+[ext_resource type="Shader" path="res://地图/幽邃地窟/探索场景/地形/limestone.gdshader" id="4"]
+
+[ext_resource type="ArrayMesh" path="res://地图/幽邃地窟/探索场景/地形/spans.res" id="5"]
+
+[sub_resource type="ShaderMaterial" id="Clay"]
+shader = ExtResource("4")
+
+[node name="Hollow" type="Node3D"]
+script = ExtResource("2")
+
+[node name="Limestone" parent="." instance=ExtResource("1")]
+
+[node name="Formations" type="MeshInstance3D" parent="."]
+layers = 8
+mesh = ExtResource("3")
+material_override = SubResource("Clay")
+
+[node name="Vaults" type="MeshInstance3D" parent="."]
+mesh = ExtResource("5")
+material_override = SubResource("Clay")
+
+[node name="Center" type="Node3D" parent="."]
+position = Vector3(64, 0, 58)
+

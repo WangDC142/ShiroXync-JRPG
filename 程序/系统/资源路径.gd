@@ -1,0 +1,240 @@
+extends RefCounted
+## 目录以中文组织，存档、战斗和场景仍使用原有 ID。
+const SCENES = {
+	"town": "地图/风铃渡/风铃渡城镇",
+	"passage": "地图/望雁古道/探索场景",
+	"hollow": "地图/幽邃地窟/探索场景",
+	"fen": "地图/芦湾水径/西区",
+	"estuary": "地图/芦湾水径/东区",
+	"lake": "地图/镜湖乡/南区",
+	"chimes": "地图/镜湖乡/北区",
+	"col": "地图/北境山口/探索场景",
+	"mist": "地图/雾松林道/探索场景",
+	"snow": "地图/雪钟镇/探索场景",
+	"levee": "地图/潮痕海堤/探索场景",
+	"port": "地图/白帆港/探索场景",
+	"downs": "地图/风犁丘陵/探索场景",
+	"gold": "地图/金穗原/探索场景",
+	"root": "地图/眠根幽谷/探索场景",
+	"crown": "地图/翠冠森庭/探索场景",
+	"fight_col": "地图/北境山口/战斗场景",
+	"fight_downs": "地图/风犁丘陵/战斗场景",
+	"fight_estuary": "地图/芦湾水径/战斗场景东",
+	"fight_fen": "地图/芦湾水径/战斗场景西",
+	"fight_levee": "地图/潮痕海堤/战斗场景",
+	"fight_mist": "地图/雾松林道/战斗场景",
+	"fight_root": "地图/眠根幽谷/战斗场景",
+	"arena": "地图/望雁古道/战斗场景"
+}
+const HEROES = [
+	"律",
+	"悠",
+	"露娜",
+	"绘茉"
+]
+const WEAPONS = {
+	"twin": 0,
+	"heavy": 0,
+	"sidearm": 1,
+	"volley": 1,
+	"staff": 2,
+	"dagger": 3,
+	"medic": 3
+}
+const ENEMIES = {
+	"bear": "首领/极昼守库熊",
+	"dragon": "首领/代码巨龙",
+	"jelly": "普通敌人/浮光水母",
+	"mantis": "普通敌人/电路螳螂",
+	"wolf": "普通敌人/银鬃机械狼",
+	"vendor": "普通敌人/拟态售货机",
+	"tortoise": "普通敌人/散热盾龟",
+	"gargoyle": "普通敌人/逆光石像鬼",
+	"spider": "普通敌人/窥镜蛛"
+}
+const SURFACES = {
+	"adobe": "墙面",
+	"aether": "其他",
+	"aroid": "植被",
+	"bark": "植被",
+	"barndoor": "门窗",
+	"barnwood": "木材",
+	"basalt": "石材",
+	"basket": "其他",
+	"bentpine": "植被",
+	"briar": "植被",
+	"brocade": "其他",
+	"bronzebell": "其他",
+	"budwin": "门窗",
+	"buoy": "其他",
+	"cabinlight": "其他",
+	"canopy": "植被",
+	"canvas": "其他",
+	"cedar": "木材",
+	"clockface": "其他",
+	"cog": "其他",
+	"copper": "其他",
+	"copse": "植被",
+	"crown": "植被",
+	"daisy": "植被",
+	"darkglass": "门窗",
+	"dial": "其他",
+	"door": "门窗",
+	"duff": "地表",
+	"eastroad": "地表",
+	"ember": "其他",
+	"fall": "其他",
+	"fanset": "其他",
+	"farmflag": "其他",
+	"farmwin": "门窗",
+	"fern": "植被",
+	"fiddle": "植被",
+	"fir": "植被",
+	"floe": "水面与天空",
+	"fresnel": "其他",
+	"frostdoor": "门窗",
+	"frostflag": "其他",
+	"frostwin": "门窗",
+	"ginkgo": "植被",
+	"glass": "门窗",
+	"goldpath": "地表",
+	"granite": "石材",
+	"grovepath": "地表",
+	"hatch": "其他",
+	"heartvine": "植被",
+	"herbal_grain": "其他",
+	"herbal_rug": "其他",
+	"heron": "其他",
+	"holly": "植被",
+	"hull": "其他",
+	"ivory": "其他",
+	"ivy": "植被",
+	"lacquer": "其他",
+	"lake_horizon": "水面与天空",
+	"lake_sky": "水面与天空",
+	"lakedoor": "门窗",
+	"lakeflag": "其他",
+	"lakepath": "地表",
+	"lakewin": "门窗",
+	"lamp": "其他",
+	"lancet": "门窗",
+	"leafdoor": "门窗",
+	"leafflag": "其他",
+	"leafroof": "屋顶",
+	"lichenfir": "植被",
+	"lime": "墙面",
+	"lotus": "植被",
+	"lupine": "植被",
+	"maple": "植被",
+	"metal": "其他",
+	"moonsilk": "其他",
+	"moss": "地表",
+	"mushroom": "植被",
+	"oak": "木材",
+	"oats": "植被",
+	"orchid": "植被",
+	"path": "地表",
+	"paving": "地表",
+	"pinepath": "地表",
+	"pitcher": "植被",
+	"plain": "其他",
+	"pool": "水面与天空",
+	"poppy": "植被",
+	"portal": "门窗",
+	"porthole": "门窗",
+	"powder": "地表",
+	"pressure": "其他",
+	"rainset": "地表",
+	"reedbed": "植被",
+	"rime": "植被",
+	"ripples": "水面与天空",
+	"river": "水面与天空",
+	"rivets": "其他",
+	"rock": "石材",
+	"rootfire": "其他",
+	"rose": "其他",
+	"rosette": "其他",
+	"rye": "植被",
+	"sackcloth": "其他",
+	"sailflag": "其他",
+	"saltbrick": "石材",
+	"scaleice": "其他",
+	"schist": "石材",
+	"seafoam": "水面与天空",
+	"seapath": "地表",
+	"searoof": "屋顶",
+	"seawin": "门窗",
+	"setts": "地表",
+	"sheaf": "植被",
+	"sheafwood": "木材",
+	"shutter": "门窗",
+	"silkwood": "木材",
+	"slate": "屋顶",
+	"smith_floor_relief": "其他",
+	"smith_floor_stone": "其他",
+	"snowfir": "植被",
+	"snowpath": "地表",
+	"soil": "地表",
+	"standard": "其他",
+	"starlead": "其他",
+	"starlily": "植被",
+	"step": "地表",
+	"straw": "屋顶",
+	"sunrose": "植被",
+	"sunsail": "其他",
+	"tankard": "其他",
+	"thatch": "屋顶",
+	"tideglass": "其他",
+	"tiderose": "其他",
+	"tidetile": "屋顶",
+	"tile": "屋顶",
+	"tileice": "屋顶",
+	"trail": "地表",
+	"verdigris": "其他",
+	"wall": "墙面",
+	"wash": "其他",
+	"waterlily": "植被",
+	"waveglaze": "其他",
+	"wind_bell": "其他",
+	"winlog": "木材",
+	"wisteria": "植被",
+	"wood": "木材",
+	"woven": "木材"
+}
+
+static func scene(key: String) -> String:
+	if key=="snow":return "res://地图/雪钟镇/探索场景/场景配置/snowbell"
+	return "res://" + SCENES[key] + "/场景配置/" + key
+
+static func hero(index: int) -> String:
+	return "res://人物/主角/" + HEROES[index % 4] + "/"
+
+static func enemy(key: String) -> String:
+	for kind in ENEMIES:
+		if key.begins_with(kind):
+			return "res://人物/敌人/" + ENEMIES[kind] + "/" + key + ".png"
+	push_error("未知敌人 " + key)
+	return ""
+
+static func surface(file: String) -> String:
+	var group = "材质" if file.ends_with(".tres") else "贴图"
+	var key = file.get_basename().trim_suffix("_n")
+	return "res://地图/公共资源/" + group + "/" + SURFACES.get(key, "其他") + "/" + file
+
+static func sound(key: String) -> String:
+	if key in ["confirm", "cancel", "move", "turn", "ui_move", "ui_confirm", "ui_cancel", "ui_page"]:
+		return "res://声音/界面音效/" + key
+	if key in ["grass", "wood", "stone", "wet_step", "snow_step"]:
+		return "res://声音/脚步声/" + key
+	if key in [
+	"bell",
+	"loot",
+	"night",
+	"oar",
+	"quest",
+	"song",
+	"thousand_bells",
+	"vespers"
+]:
+		return "res://声音/交互音效/" + key
+	return "res://声音/战斗音效/" + key

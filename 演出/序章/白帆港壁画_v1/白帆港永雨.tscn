@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://演出/序章/白帆港壁画_v1/harbor.gd" id="1"]
+[node name="HarborFresco" type="Node2D"]
+script = ExtResource("1")
+[node name="Wall" type="Node2D" parent="."]
+[node name="Drizzle" type="Node2D" parent="."]
+[node name="Lantern" type="Node2D" parent="."]
+[node name="Merchant" type="Node2D" parent="."]
+[node name="Water" type="Node2D" parent="."]
+[node name="Ferry" type="Node2D" parent="."]
+[node name="Wake" type="Node2D" parent="."]
+[node name="Rain" type="Node2D" parent="."]

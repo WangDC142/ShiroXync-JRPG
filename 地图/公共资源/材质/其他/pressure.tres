@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://特效/环境特效/paint.gdshader" id="1_s3ax5"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/地表/moss.png" id="2_jb53s"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/地表/moss_n.png" id="3_wyyhy"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/水面与天空/ripples.png" id="4_eirjx"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/其他/pressure.png" id="5_myb7g"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/其他/pressure_n.png" id="6_56u8t"]
+
+[resource]
+resource_name = "pressure"
+render_priority = 0
+shader = ExtResource("1_s3ax5")
+shader_parameter/paint = ExtResource("5_myb7g")
+shader_parameter/relief = ExtResource("6_56u8t")
+shader_parameter/grass = ExtResource("2_jb53s")
+shader_parameter/grass_relief = ExtResource("3_wyyhy")
+shader_parameter/noise_map = ExtResource("4_eirjx")
+shader_parameter/family = 5
+shader_parameter/weight = 0.74
+shader_parameter/internal_light = 0.0
+shader_parameter/grain = 0.95
+shader_parameter/contact = null
+shader_parameter/warmth = null
+shader_parameter/dye = null
+shader_parameter/clip_front = true

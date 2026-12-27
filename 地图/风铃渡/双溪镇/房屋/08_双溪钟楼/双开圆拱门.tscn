@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/房屋/08_双溪钟楼/左扇.glb" id="1"]
+
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/房屋/08_双溪钟楼/右扇.glb" id="2"]
+
+[sub_resource type="Animation" id="Open"]
+resource_name = "Open"
+length = 0.68
+
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Left:rotation:y")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.17, 0.51, 0.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.2983, 1.2717, 1.57]
+}
+
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Right:rotation:y")
+tracks/1/interp = 2
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.17, 0.51, 0.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.2983, -1.2717, -1.57]
+}
+
+[sub_resource type="Animation" id="Close"]
+resource_name = "Close"
+length = 0.68
+
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Left:rotation:y")
+tracks/0/interp = 2
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.17, 0.51, 0.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.57, 1.2717, 0.2983, 0.0]
+}
+
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Right:rotation:y")
+tracks/1/interp = 2
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.17, 0.51, 0.68),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-1.57, -1.2717, -0.2983, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="Both"]
+_data = {&"Open": SubResource("Open"), &"Close": SubResource("Close")}
+
+[node name="RoundGate" type="Node3D"]
+
+[node name="Left" parent="." instance=ExtResource("1")]
+position = Vector3(-1.066, 0, -0.372)
+
+[node name="Right" parent="." instance=ExtResource("2")]
+position = Vector3(1.066, 0, -0.372)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("Both")}

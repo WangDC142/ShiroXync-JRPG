@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://地图/风铃渡/双溪镇/clock.gd" id="1"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/房屋/08_双溪钟楼/外壳.glb" id="2"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/房屋/08_双溪钟楼/内壳.glb" id="3"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/房屋/08_双溪钟楼/双开圆拱门.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/装饰/双扇窗.glb" id="5"]
+
+[node name="Belfry08" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Outer" parent="." instance=ExtResource("2")]
+
+
+[node name="Inner" parent="." instance=ExtResource("3")]
+
+
+[node name="Accessories" type="Node3D" parent="."]
+
+
+[node name="L0_Front_Door" parent="Accessories" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 2.64)
+metadata/kit = "Door"
+metadata/storey = 0
+
+[node name="L0_East_Window" parent="Accessories" instance=ExtResource("5")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 2.64, 0.865, 0)
+metadata/kit = "Window"
+metadata/storey = 0
+
+[node name="L0_Back_Window" parent="Accessories" instance=ExtResource("5")]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 0, 0.865, -2.64)
+metadata/kit = "Window"
+metadata/storey = 0
+
+[node name="L0_West_Window" parent="Accessories" instance=ExtResource("5")]
+transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, -2.64, 0.865, 0)
+metadata/kit = "Window"
+metadata/storey = 0

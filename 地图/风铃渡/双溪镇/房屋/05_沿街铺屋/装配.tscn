@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/房屋/05_沿街铺屋/外壳.glb" id="1"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/房屋/05_沿街铺屋/内壳.glb" id="2"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/装饰/双扇窗.glb" id="3"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/装饰/双扇百叶.glb" id="4"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/装饰/门.glb" id="5"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/装饰/沿街深檐柱廊.glb" id="6"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/装饰/商铺挑牌.glb" id="7"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/装饰/烟囱.glb" id="8"]
+
+[node name="House05" type="Node3D"]
+
+
+[node name="Outer" parent="." instance=ExtResource("1")]
+
+
+[node name="Inner" parent="." instance=ExtResource("2")]
+
+
+[node name="Accessories" type="Node3D" parent="."]
+
+
+[node name="L0_MainFront_Window1" parent="Accessories" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.006, 0.865, 2.62)
+metadata/kit = "Window"
+metadata/storey = 0
+
+[node name="L0_MainFront_Shutter1" parent="Accessories" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.006, 0.865, 2.62)
+metadata/kit = "Shutter"
+metadata/storey = 0
+
+[node name="L0_MainFront_Window2" parent="Accessories" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.2, 0.865, 2.62)
+metadata/kit = "Window"
+metadata/storey = 0
+
+[node name="L0_MainFront_Door3" parent="Accessories" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 2.62)
+metadata/kit = "Door"
+metadata/storey = 0
+
+[node name="L0_MainFront_Window4" parent="Accessories" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.214, 0.865, 2.62)
+metadata/kit = "Window"
+metadata/storey = 0
+
+[node name="L0_MainFront_Window5" parent="Accessories" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.017, 0.865, 2.62)
+metadata/kit = "Window"
+metadata/storey = 0
+
+[node name="L0_MainFront_Shutter5" parent="Accessories" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.017, 0.865, 2.62)
+metadata/kit = "Shutter"
+metadata/storey = 0
+
+[node name="L0_MainBack_Window1" parent="Accessories" instance=ExtResource("3")]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 3.524, 0.865, -2.62)
+metadata/kit = "Window"
+metadata/storey = 0
+
+[node name="L0_MainBack_Shutter1" parent="Accessories" instance=ExtResource("4")]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 3.524, 0.865, -2.62)
+metadata/kit = "Shutter"
+metadata/storey = 0
+
+[node name="L0_MainBack_Window2" parent="Accessories" instance=ExtResource("3")]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 0, 0.865, -2.62)
+metadata/kit = "Window"
+metadata/storey = 0
+
+[node name="L0_MainBack_Window3" parent="Accessories" instance=ExtResource("3")]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -3.534, 0.865, -2.62)
+metadata/kit = "Window"
+metadata/storey = 0
+
+[node name="L0_MainBack_Shutter3" parent="Accessories" instance=ExtResource("4")]
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, -3.534, 0.865, -2.62)
+metadata/kit = "Shutter"
+metadata/storey = 0
+
+[node name="L0_MainWest_Window1" parent="Accessories" instance=ExtResource("3")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, -5.3, 0.865, 0)
+metadata/kit = "Window"
+metadata/storey = 0
+
+[node name="L0_MainEast_Window1" parent="Accessories" instance=ExtResource("3")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 5.3, 0.865, 0)
+metadata/kit = "Window"
+metadata/storey = 0
+
+[node name="FrontPortico" parent="Accessories" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 2.62)
+metadata/kit = "StreetPorch"
+metadata/storey = 0
+
+[node name="MerchantSign" parent="Accessories" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.67, 2.475, 5.019)
+metadata/kit = "Sign"
+metadata/storey = 0
+
+[node name="ShopFlue" parent="Accessories" instance=ExtResource("8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.497, 3.927, -1.581)
+metadata/kit = "Chimney"
+metadata/storey = 0

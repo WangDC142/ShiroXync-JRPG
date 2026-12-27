@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://地图/风铃渡/双溪镇/town.gd" id="1"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/地形/桥阶与驳岸.glb" id="2"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/街区/街坊.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://地图/风铃渡/双溪镇/街区/街具.tscn" id="4"]
+[ext_resource type="Shader" path="res://地图/风铃渡/双溪镇/材质/河流.gdshader" id="5"]
+[ext_resource type="Texture2D" path="res://地图/风铃渡/双溪镇/地形/街道分布.res" id="6"]
+[ext_resource type="Texture2D" path="res://地图/公共资源/贴图/水面与天空/ripples.png" id="7"]
+
+[sub_resource type="Environment" id="E"]
+background_mode = 1
+background_color = Color(0.80392,0.85882,0.88235,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.868,0.911,1,1)
+ambient_light_energy = 0.54
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.7725,0.847,0.875,1)
+fog_light_energy = 1.0
+fog_density = 0.83
+fog_depth_begin = 54.0
+fog_depth_end = 110.0
+
+[sub_resource type="Terrain3DMaterial" id="Clay"]
+world_background = 0
+show_checkered = false
+show_grey = true
+
+[sub_resource type="Terrain3DAssets" id="Library"]
+
+[sub_resource type="ShaderMaterial" id="Brook"]
+shader = ExtResource("5")
+shader_parameter/streets = ExtResource("6")
+shader_parameter/wave = ExtResource("7")
+
+[sub_resource type="PlaneMesh" id="Lake"]
+size = Vector2(370,370)
+material = SubResource("Brook")
+
+[node name="TwinBrooks" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Sky" type="WorldEnvironment" parent="."]
+environment = SubResource("E")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48,-34,0)
+light_color = Color(1,0.961,0.883,1)
+light_energy = 0.63
+shadow_enabled = true
+shadow_bias = 0.021
+shadow_normal_bias = 0.95
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 119.0
+
+[node name="Lens" type="Camera3D" parent="."]
+position = Vector3(0,21.4,54.1)
+rotation_degrees = Vector3(-20,0,0)
+current = true
+fov = 19.6
+near = 0.15
+far = 380.0
+
+[node name="Terrain3D" type="Terrain3D" parent="."]
+material = SubResource("Clay")
+assets = SubResource("Library")
+data_directory = "res://地图/风铃渡/双溪镇/地形/区域"
+mesh_lods = 4
+mesh_size = 128
+vertex_spacing = 0.25
+free_editor_textures = false
+show_checkered = false
+show_grey = true
+top_level = true
+
+[node name="Brook" type="MeshInstance3D" parent="."]
+mesh = SubResource("Lake")
+cast_shadow = 0
+
+[node name="Crossings" parent="." instance=ExtResource("2")]
+
+[node name="Houses" parent="." instance=ExtResource("3")]
+
+[node name="Street" parent="." instance=ExtResource("4")]
+
+[node name="Foliage" type="Node3D" parent="."]

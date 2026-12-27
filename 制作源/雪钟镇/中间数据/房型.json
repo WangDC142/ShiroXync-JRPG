@@ -1,0 +1,6303 @@
+[
+ {
+  "name": "松坡炉屋",
+  "kind": 1,
+  "folder": "01_松坡炉屋",
+  "filename": "E:\\地图构建器\\雪钟镇\\房屋\\01_松坡炉屋\\完整装配.glb",
+  "floors": [
+   {
+    "w": 370,
+    "h": 412,
+    "x": -5,
+    "z": -5,
+    "cell": 0.025,
+    "file": "房型1_0.bin"
+   }
+  ],
+  "stair": {},
+  "parts": [
+   {
+    "id": "L0_Front_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -1.539,
+     0.865,
+     3.51
+    ],
+    "pivots": [
+     "L0_Front_Window1_LeftPivot",
+     "L0_Front_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_Front_Shutter1",
+    "asset": "菱纹双扇护窗",
+    "type": "Shutter",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -1.539,
+     0.865,
+     3.51
+    ],
+    "pivots": [
+     "L0_Front_Shutter1_LeftPivot",
+     "L0_Front_Shutter1_RightPivot"
+    ],
+    "angles": [
+     -2.9146998580502466,
+     2.9146998580502466
+    ]
+   },
+   {
+    "id": "L0_Front_Door2",
+    "asset": "雪花钉木门",
+    "type": "Door",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     1.047,
+     0.0,
+     3.51
+    ],
+    "pivots": [
+     "L0_Front_Door2_DoorPivot"
+    ],
+    "angles": [
+     1.5707963267948966
+    ]
+   },
+   {
+    "id": "L0_Rear_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -1.515,
+     1.228,
+     -3.51
+    ],
+    "pivots": [
+     "L0_Rear_Window1_LeftPivot",
+     "L0_Rear_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_Rear_Shutter1",
+    "asset": "菱纹双扇护窗",
+    "type": "Shutter",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -1.515,
+     1.228,
+     -3.51
+    ],
+    "pivots": [
+     "L0_Rear_Shutter1_LeftPivot",
+     "L0_Rear_Shutter1_RightPivot"
+    ],
+    "angles": [
+     -2.9146998580502466,
+     2.9146998580502466
+    ]
+   },
+   {
+    "id": "L0_West_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -3.24,
+     1.228,
+     -1.99
+    ],
+    "pivots": [
+     "L0_West_Window1_LeftPivot",
+     "L0_West_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_West_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -3.24,
+     0.865,
+     1.58
+    ],
+    "pivots": [
+     "L0_West_Window2_LeftPivot",
+     "L0_West_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_East_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     3.24,
+     0.865,
+     1.517
+    ],
+    "pivots": [
+     "L0_East_Window1_LeftPivot",
+     "L0_East_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_East_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     3.24,
+     0.865,
+     -1.849
+    ],
+    "pivots": [
+     "L0_East_Window2_LeftPivot",
+     "L0_East_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "F0_SnowGuard_10",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     -4.056,
+     3.3676500000000003,
+     -2.1902399999999997
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_11",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     -4.056,
+     3.3676500000000003,
+     2.1902399999999997
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_12",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     4.056,
+     3.3676500000000003,
+     -2.1902399999999997
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_13",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     4.056,
+     3.3676500000000003,
+     2.1902399999999997
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowSeal_14",
+    "asset": "六枝雪晶山花",
+    "type": "SnowSeal",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     0,
+     4.99,
+     3.686
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_HearthFlue_15",
+    "asset": "砌石双帽烟囱",
+    "type": "HearthFlue",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     2.056,
+     4.26,
+     -1.982
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowPorch_16",
+    "asset": "人字挡雪门廊",
+    "type": "SnowPorch",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     1.047,
+     0,
+     3.51
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WallLamp_17",
+    "asset": "六角檐灯",
+    "type": "WallLamp",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     2.587,
+     2.16,
+     3.546
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_IcePlanter_18",
+    "asset": "雪沿窗下花槽",
+    "type": "IcePlanter",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     -1.539,
+     0.312,
+     3.556
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_PineBench_19",
+    "asset": "檐下柴垛",
+    "type": "PineBench",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     -3.269,
+     -0.271,
+     0.121
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_HeatTap_20",
+    "asset": "供暖管与截流阀",
+    "type": "HeatTap",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     3.268,
+     0,
+     -1.81
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "SleepEntry",
+    "asset": "室内框板门",
+    "type": "InteriorDoor",
+    "floor": 0,
+    "category": "内门",
+    "position": [
+     0.646,
+     0.0,
+     -0.681
+    ],
+    "pivots": [
+     "SleepEntry_DoorPivot"
+    ],
+    "angles": [
+     1.5707963267948966
+    ]
+   },
+   {
+    "id": "F0_Bed_22",
+    "asset": "松木靠背床",
+    "type": "Bed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -1.925,
+     0,
+     -1.939
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Chest_23",
+    "asset": "旅行木箱",
+    "type": "Chest",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     1.805,
+     0,
+     -2.672
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Stove_24",
+    "asset": "环箍铸铁暖炉",
+    "type": "Stove",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -2.136,
+     0,
+     0.103
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Table_25",
+    "asset": "圆脚餐桌",
+    "type": "Table",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -0.774,
+     0,
+     1.429
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Stool_26",
+    "asset": "三脚圆凳",
+    "type": "Stool",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -1.956,
+     0,
+     1.704
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Stool_27",
+    "asset": "三脚圆凳",
+    "type": "Stool",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -0.546,
+     0,
+     0.305
+    ],
+    "pivots": [],
+    "angles": []
+   }
+  ],
+  "rooms": [
+   {
+    "name": "炉边起居间",
+    "floor": 0,
+    "bounds": [
+     -2.88,
+     -0.584,
+     2.88,
+     3.15
+    ],
+    "center": [
+     0.0,
+     1.283
+    ],
+    "purpose": "炉边起居间",
+    "entrances": [
+     "L0_Front_Door2"
+    ]
+   },
+   {
+    "name": "卧室",
+    "floor": 0,
+    "bounds": [
+     -2.88,
+     -3.15,
+     2.88,
+     -0.777
+    ],
+    "center": [
+     0.0,
+     -1.9635
+    ],
+    "purpose": "卧室",
+    "entrances": [
+     "SleepEntry"
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "name": "雪棚至卧室",
+    "floor": 0,
+    "points": [
+     [
+      1.047,
+      5.1
+     ],
+     [
+      1.047,
+      2.36
+     ],
+     [
+      0.646,
+      0.68
+     ],
+     [
+      0.646,
+      -1.93
+     ]
+    ],
+    "agentDiameter": 0.58
+   }
+  ],
+  "bounds": [
+   [
+    -4.1595,
+    -0.406,
+    -4.353
+   ],
+   [
+    4.1595,
+    6.7505,
+    5.377
+   ]
+  ]
+ },
+ {
+  "name": "双脊暖圃宅",
+  "kind": 2,
+  "folder": "02_双脊暖圃宅",
+  "filename": "E:\\地图构建器\\雪钟镇\\房屋\\02_双脊暖圃宅\\完整装配.glb",
+  "floors": [
+   {
+    "w": 480,
+    "h": 409,
+    "x": -6,
+    "z": -5,
+    "cell": 0.025,
+    "file": "房型2_0.bin"
+   }
+  ],
+  "stair": {},
+  "parts": [
+   {
+    "id": "L0_HomeFront_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -3.588,
+     0.865,
+     3.43
+    ],
+    "pivots": [
+     "L0_HomeFront_Window1_LeftPivot",
+     "L0_HomeFront_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_HomeFront_Door2",
+    "asset": "雪花钉木门",
+    "type": "Door",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -1.0199999999999998,
+     0,
+     3.43
+    ],
+    "pivots": [
+     "L0_HomeFront_Door2_DoorPivot"
+    ],
+    "angles": [
+     1.5707963267948966
+    ]
+   },
+   {
+    "id": "L0_HomeBack_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -2.8089999999999997,
+     1.208,
+     -3.43
+    ],
+    "pivots": [
+     "L0_HomeBack_Window1_LeftPivot",
+     "L0_HomeBack_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_HomeBack_Shutter1",
+    "asset": "菱纹双扇护窗",
+    "type": "Shutter",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -2.8089999999999997,
+     1.208,
+     -3.43
+    ],
+    "pivots": [
+     "L0_HomeBack_Shutter1_LeftPivot",
+     "L0_HomeBack_Shutter1_RightPivot"
+    ],
+    "angles": [
+     -2.9146998580502466,
+     2.9146998580502466
+    ]
+   },
+   {
+    "id": "L0_GlassFront_Window1",
+    "asset": "暖圃通高格窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     2.817,
+     0.621,
+     3.43
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_GlassBack_Window1",
+    "asset": "暖圃通高格窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     2.817,
+     0.621,
+     -3.43
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_West_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -5.0,
+     1.224,
+     -1.451
+    ],
+    "pivots": [
+     "L0_West_Window1_LeftPivot",
+     "L0_West_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_West_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -5.0,
+     0.865,
+     1.592
+    ],
+    "pivots": [
+     "L0_West_Window2_LeftPivot",
+     "L0_West_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_East_Window1",
+    "asset": "暖圃通高格窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     5.0,
+     0.621,
+     1.463
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_East_Window2",
+    "asset": "暖圃通高格窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     5.0,
+     0.621,
+     -1.463
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "PottingEntry",
+    "asset": "室内框板门",
+    "type": "InteriorDoor",
+    "floor": 0,
+    "category": "内门",
+    "position": [
+     0.634,
+     0.0,
+     0.401
+    ],
+    "pivots": [
+     "PottingEntry_DoorPivot"
+    ],
+    "angles": [
+     1.5707963267948966
+    ]
+   },
+   {
+    "id": "F0_SnowGuard_12",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     -5.634,
+     3.28595,
+     -2.14032
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_13",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     -5.634,
+     3.28595,
+     2.14032
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_RidgeVent_14",
+    "asset": "脊顶百叶风帽",
+    "type": "RidgeVent",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     -2.183,
+     5.957,
+     -1.17
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Cowl_15",
+    "asset": "风帽铁烟管",
+    "type": "Cowl",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     -4.13,
+     3.898,
+     1.094
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowSeal_16",
+    "asset": "六枝雪晶山花",
+    "type": "SnowSeal",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     -2.183,
+     4.697,
+     3.61
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_BellSign_17",
+    "asset": "铜铃挑架",
+    "type": "BellSign",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     -1.96,
+     2.49,
+     3.49
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WallLamp_18",
+    "asset": "六角檐灯",
+    "type": "WallLamp",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     -0.063,
+     2.159,
+     3.45
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_HeatTap_19",
+    "asset": "供暖管与截流阀",
+    "type": "HeatTap",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     2.812,
+     0,
+     3.506
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_IcePlanter_20",
+    "asset": "雪沿窗下花槽",
+    "type": "IcePlanter",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     -3.588,
+     0.307,
+     3.458
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SeedBed_21",
+    "asset": "育苗槽与陶盆",
+    "type": "SeedBed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     2.858,
+     0,
+     -2.316
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SeedBed_22",
+    "asset": "育苗槽与陶盆",
+    "type": "SeedBed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     3.983,
+     0,
+     -0.867
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SeedBed_23",
+    "asset": "育苗槽与陶盆",
+    "type": "SeedBed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     3.983,
+     0,
+     1.57
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SeedBed_24",
+    "asset": "育苗槽与陶盆",
+    "type": "SeedBed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     1.351,
+     0,
+     -1.558
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Stove_25",
+    "asset": "环箍铸铁暖炉",
+    "type": "Stove",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -3.909,
+     0,
+     -0.018
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Bed_26",
+    "asset": "松木靠背床",
+    "type": "Bed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -3.252,
+     0,
+     -2.232
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WallShelf_27",
+    "asset": "抽屉药格架",
+    "type": "WallShelf",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -0.756,
+     0,
+     -2.705
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Chest_28",
+    "asset": "旅行木箱",
+    "type": "Chest",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -3.518,
+     0,
+     2.563
+    ],
+    "pivots": [],
+    "angles": []
+   }
+  ],
+  "rooms": [
+   {
+    "name": "守苗人住处",
+    "floor": 0,
+    "bounds": [
+     -4.64,
+     -3.07,
+     0.538,
+     3.07
+    ],
+    "center": [
+     -2.0509999999999997,
+     0.0
+    ],
+    "purpose": "守苗人住处",
+    "entrances": [
+     "L0_HomeFront_Door2"
+    ]
+   },
+   {
+    "name": "暖水温室",
+    "floor": 0,
+    "bounds": [
+     0.73,
+     -3.07,
+     4.64,
+     3.07
+    ],
+    "center": [
+     2.6849999999999996,
+     0.0
+    ],
+    "purpose": "暖水温室",
+    "entrances": [
+     "PottingEntry"
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "name": "入户与移栽通道",
+    "floor": 0,
+    "points": [
+     [
+      -1.02,
+      4.59
+     ],
+     [
+      -1.02,
+      0.401
+     ],
+     [
+      2.64,
+      0.401
+     ],
+     [
+      2.64,
+      -1.3
+     ]
+    ],
+    "agentDiameter": 0.58
+   }
+  ],
+  "bounds": [
+   [
+    -5.7375,
+    -0.406,
+    -4.145
+   ],
+   [
+    5.543,
+    7.764,
+    4.651
+   ]
+  ]
+ },
+ {
+  "name": "湖街修表铺",
+  "kind": 3,
+  "folder": "03_湖街修表铺",
+  "filename": "E:\\地图构建器\\雪钟镇\\房屋\\03_湖街修表铺\\完整装配.glb",
+  "floors": [
+   {
+    "w": 476,
+    "h": 408,
+    "x": -6,
+    "z": -5,
+    "cell": 0.025,
+    "file": "房型3_0.bin"
+   }
+  ],
+  "stair": {},
+  "parts": [
+   {
+    "id": "L0_Front_Window1",
+    "asset": "切角陈列橱窗",
+    "type": "DisplayWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -2.927,
+     0.672,
+     3.41
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_Front_Door2",
+    "asset": "雪花钉木门",
+    "type": "Door",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     0.0,
+     0.0,
+     3.41
+    ],
+    "pivots": [
+     "L0_Front_Door2_DoorPivot"
+    ],
+    "angles": [
+     1.5707963267948966
+    ]
+   },
+   {
+    "id": "L0_Front_Window3",
+    "asset": "切角陈列橱窗",
+    "type": "DisplayWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     2.927,
+     0.672,
+     3.41
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_Rear_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     3.018,
+     0.865,
+     -3.4099999999999997
+    ],
+    "pivots": [
+     "L0_Rear_Window1_LeftPivot",
+     "L0_Rear_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_Rear_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -2.869,
+     0.865,
+     -3.4100000000000006
+    ],
+    "pivots": [
+     "L0_Rear_Window2_LeftPivot",
+     "L0_Rear_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_West_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -4.89,
+     0.865,
+     -1.8
+    ],
+    "pivots": [
+     "L0_West_Window1_LeftPivot",
+     "L0_West_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_West_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -4.89,
+     0.865,
+     1.636
+    ],
+    "pivots": [
+     "L0_West_Window2_LeftPivot",
+     "L0_West_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_West_Shutter2",
+    "asset": "菱纹双扇护窗",
+    "type": "Shutter",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -4.89,
+     0.865,
+     1.636
+    ],
+    "pivots": [
+     "L0_West_Shutter2_LeftPivot",
+     "L0_West_Shutter2_RightPivot"
+    ],
+    "angles": [
+     -2.9146998580502466,
+     2.9146998580502466
+    ]
+   },
+   {
+    "id": "L0_East_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     4.89,
+     0.865,
+     1.477
+    ],
+    "pivots": [
+     "L0_East_Window1_LeftPivot",
+     "L0_East_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_East_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     4.89,
+     0.865,
+     -1.816
+    ],
+    "pivots": [
+     "L0_East_Window2_LeftPivot",
+     "L0_East_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "F0_HangingClock_11",
+    "asset": "山墙小钟",
+    "type": "HangingClock",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     0,
+     4.864000000000001,
+     4.0169999999999995
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_12",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     -3.463,
+     4.049,
+     4.0089999999999995
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_13",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     3.463,
+     4.049,
+     4.0089999999999995
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_HearthFlue_14",
+    "asset": "砌石双帽烟囱",
+    "type": "HearthFlue",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     -2.358,
+     5.592,
+     -1.313
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_ShopAwning_15",
+    "asset": "折边遮雪长檐",
+    "type": "ShopAwning",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     0,
+     0,
+     3.411
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WatchSign_16",
+    "asset": "怀表铺挑牌",
+    "type": "WatchSign",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     4.591,
+     2.092,
+     3.478
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WallLamp_17",
+    "asset": "六角檐灯",
+    "type": "WallLamp",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     -1.083,
+     1.98,
+     3.467
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WallLamp_18",
+    "asset": "六角檐灯",
+    "type": "WallLamp",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     1.083,
+     1.98,
+     3.467
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_HeatTap_19",
+    "asset": "供暖管与截流阀",
+    "type": "HeatTap",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     -4.913,
+     0,
+     -0.706
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "AtelierEntry",
+    "asset": "室内框板门",
+    "type": "InteriorDoor",
+    "floor": 0,
+    "category": "内门",
+    "position": [
+     -2.489,
+     0.0,
+     -0.591
+    ],
+    "pivots": [
+     "AtelierEntry_DoorPivot"
+    ],
+    "angles": [
+     1.5707963267948966
+    ]
+   },
+   {
+    "id": "F0_WallShelf_21",
+    "asset": "抽屉药格架",
+    "type": "WallShelf",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     0,
+     0,
+     -2.707
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_ClockBench_22",
+    "asset": "修表工作台",
+    "type": "ClockBench",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     2.801,
+     0,
+     -1.849
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Stool_23",
+    "asset": "三脚圆凳",
+    "type": "Stool",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     2.853,
+     0,
+     -0.998
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Counter_24",
+    "asset": "分格接待柜",
+    "type": "Counter",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -0.114,
+     0,
+     0.518
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_ClockBench_25",
+    "asset": "修表工作台",
+    "type": "ClockBench",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     3.268,
+     0,
+     1.027
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Chest_26",
+    "asset": "旅行木箱",
+    "type": "Chest",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -3.877,
+     0,
+     1.031
+    ],
+    "pivots": [],
+    "angles": []
+   }
+  ],
+  "rooms": [
+   {
+    "name": "修表铺",
+    "floor": 0,
+    "bounds": [
+     -4.53,
+     -0.494,
+     4.53,
+     3.05
+    ],
+    "center": [
+     0.0,
+     1.278
+    ],
+    "purpose": "修表铺",
+    "entrances": [
+     "L0_Front_Door2"
+    ]
+   },
+   {
+    "name": "校表室",
+    "floor": 0,
+    "bounds": [
+     -4.53,
+     -3.05,
+     4.53,
+     -0.686
+    ],
+    "center": [
+     0.0,
+     -1.8679999999999999
+    ],
+    "purpose": "校表室",
+    "entrances": [
+     "AtelierEntry"
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "name": "橱窗与柜台",
+    "floor": 0,
+    "points": [
+     [
+      0,
+      4.67
+     ],
+     [
+      0,
+      1.562
+     ],
+     [
+      -2.489,
+      1.562
+     ],
+     [
+      -2.489,
+      -2.033
+     ],
+     [
+      0.469,
+      -1.574
+     ]
+    ],
+    "agentDiameter": 0.58
+   }
+  ],
+  "bounds": [
+   [
+    -5.562766,
+    -0.406,
+    -4.042
+   ],
+   [
+    5.562766,
+    7.607,
+    4.851
+   ]
+  ]
+ },
+ {
+  "name": "雪松长廊旅舍",
+  "kind": 4,
+  "folder": "04_雪松长廊旅舍",
+  "filename": "E:\\地图构建器\\雪钟镇\\房屋\\04_雪松长廊旅舍\\完整装配.glb",
+  "floors": [
+   {
+    "w": 547,
+    "h": 487,
+    "x": -7,
+    "z": -6,
+    "cell": 0.025,
+    "file": "房型4_0.bin"
+   },
+   {
+    "w": 547,
+    "h": 502,
+    "x": -7,
+    "z": -6,
+    "cell": 0.025,
+    "file": "房型4_1.bin"
+   }
+  ],
+  "stair": {
+   "style": "U",
+   "width": 0.88,
+   "riserCount": 18,
+   "clearLandingDepth": 1.05,
+   "rise": 0.20777777777777778,
+   "going": 0.23,
+   "flights": [
+    [
+     -3.88,
+     -0.51,
+     0,
+     -1,
+     9
+    ],
+    [
+     -2.88,
+     -2.35,
+     0,
+     1,
+     9
+    ]
+   ],
+   "landing": [
+    -4.32,
+    -3.23,
+    -2.44,
+    -2.35
+   ],
+   "landingHeight": 1.87,
+   "wellRects": [
+    [
+     -4.37,
+     -3.28,
+     -3.38,
+     -1.66
+    ],
+    [
+     -3.38,
+     -3.28,
+     -2.39,
+     -0.51
+    ]
+   ],
+   "treads": [
+    [
+     -3.88,
+     0.20777777777777778,
+     -0.625,
+     0,
+     -1
+    ],
+    [
+     -3.88,
+     0.41555555555555557,
+     -0.855,
+     0,
+     -1
+    ],
+    [
+     -3.88,
+     0.6233333333333333,
+     -1.085,
+     0,
+     -1
+    ],
+    [
+     -3.88,
+     0.8311111111111111,
+     -1.315,
+     0,
+     -1
+    ],
+    [
+     -3.88,
+     1.038888888888889,
+     -1.5450000000000002,
+     0,
+     -1
+    ],
+    [
+     -3.88,
+     1.2466666666666666,
+     -1.7750000000000001,
+     0,
+     -1
+    ],
+    [
+     -3.88,
+     1.4544444444444444,
+     -2.005,
+     0,
+     -1
+    ],
+    [
+     -3.88,
+     1.6622222222222223,
+     -2.2350000000000003,
+     0,
+     -1
+    ],
+    [
+     -2.88,
+     2.077777777777778,
+     -2.235,
+     0,
+     1
+    ],
+    [
+     -2.88,
+     2.285555555555556,
+     -2.005,
+     0,
+     1
+    ],
+    [
+     -2.88,
+     2.493333333333333,
+     -1.775,
+     0,
+     1
+    ],
+    [
+     -2.88,
+     2.701111111111111,
+     -1.545,
+     0,
+     1
+    ],
+    [
+     -2.88,
+     2.908888888888889,
+     -1.315,
+     0,
+     1
+    ],
+    [
+     -2.88,
+     3.1166666666666667,
+     -1.085,
+     0,
+     1
+    ],
+    [
+     -2.88,
+     3.3244444444444445,
+     -0.855,
+     0,
+     1
+    ],
+    [
+     -2.88,
+     3.5322222222222224,
+     -0.625,
+     0,
+     1
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "L0_Front_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -3.646,
+     0.865,
+     4.39
+    ],
+    "pivots": [
+     "L0_Front_Window1_LeftPivot",
+     "L0_Front_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_Front_Shutter1",
+    "asset": "菱纹双扇护窗",
+    "type": "Shutter",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -3.646,
+     0.865,
+     4.39
+    ],
+    "pivots": [
+     "L0_Front_Shutter1_LeftPivot",
+     "L0_Front_Shutter1_RightPivot"
+    ],
+    "angles": [
+     -2.9146998580502466,
+     2.9146998580502466
+    ]
+   },
+   {
+    "id": "L0_Front_Door2",
+    "asset": "雪花钉木门",
+    "type": "Door",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -1.159,
+     0.0,
+     4.39
+    ],
+    "pivots": [
+     "L0_Front_Door2_DoorPivot"
+    ],
+    "angles": [
+     1.5707963267948966
+    ]
+   },
+   {
+    "id": "L0_Front_Window3",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     1.285,
+     0.865,
+     4.39
+    ],
+    "pivots": [
+     "L0_Front_Window3_LeftPivot",
+     "L0_Front_Window3_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_Front_Window4",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     3.737,
+     0.865,
+     4.39
+    ],
+    "pivots": [
+     "L0_Front_Window4_LeftPivot",
+     "L0_Front_Window4_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_Front_Shutter4",
+    "asset": "菱纹双扇护窗",
+    "type": "Shutter",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     3.737,
+     0.865,
+     4.39
+    ],
+    "pivots": [
+     "L0_Front_Shutter4_LeftPivot",
+     "L0_Front_Shutter4_RightPivot"
+    ],
+    "angles": [
+     -2.9146998580502466,
+     2.9146998580502466
+    ]
+   },
+   {
+    "id": "L0_Rear_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     3.385,
+     1.232,
+     -4.39
+    ],
+    "pivots": [
+     "L0_Rear_Window1_LeftPivot",
+     "L0_Rear_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_Rear_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -1.18,
+     0.865,
+     -4.39
+    ],
+    "pivots": [
+     "L0_Rear_Window2_LeftPivot",
+     "L0_Rear_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_West_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -5.67,
+     0.865,
+     1.943
+    ],
+    "pivots": [
+     "L0_West_Window1_LeftPivot",
+     "L0_West_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_West_Shutter1",
+    "asset": "菱纹双扇护窗",
+    "type": "Shutter",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -5.67,
+     0.865,
+     1.943
+    ],
+    "pivots": [
+     "L0_West_Shutter1_LeftPivot",
+     "L0_West_Shutter1_RightPivot"
+    ],
+    "angles": [
+     -2.9146998580502466,
+     2.9146998580502466
+    ]
+   },
+   {
+    "id": "L0_East_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     5.67,
+     0.865,
+     1.977
+    ],
+    "pivots": [
+     "L0_East_Window1_LeftPivot",
+     "L0_East_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_East_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     5.67,
+     1.232,
+     -2.38
+    ],
+    "pivots": [
+     "L0_East_Window2_LeftPivot",
+     "L0_East_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_Front_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     -3.487,
+     4.605,
+     4.39
+    ],
+    "pivots": [
+     "L1_Front_Window1_LeftPivot",
+     "L1_Front_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_Front_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     -1.382,
+     4.605,
+     4.39
+    ],
+    "pivots": [
+     "L1_Front_Window2_LeftPivot",
+     "L1_Front_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_Front_Door3",
+    "asset": "雪花钉木门",
+    "type": "Door",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     1.147,
+     3.74,
+     4.39
+    ],
+    "pivots": [
+     "L1_Front_Door3_DoorPivot"
+    ],
+    "angles": [
+     1.5707963267948966
+    ]
+   },
+   {
+    "id": "L1_Front_Window4",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     3.507,
+     4.605,
+     4.39
+    ],
+    "pivots": [
+     "L1_Front_Window4_LeftPivot",
+     "L1_Front_Window4_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_Rear_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     3.385,
+     4.972,
+     -4.39
+    ],
+    "pivots": [
+     "L1_Rear_Window1_LeftPivot",
+     "L1_Rear_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_Rear_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     -1.18,
+     4.605,
+     -4.39
+    ],
+    "pivots": [
+     "L1_Rear_Window2_LeftPivot",
+     "L1_Rear_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_West_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     -5.67,
+     4.605,
+     1.943
+    ],
+    "pivots": [
+     "L1_West_Window1_LeftPivot",
+     "L1_West_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_West_Shutter1",
+    "asset": "菱纹双扇护窗",
+    "type": "Shutter",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     -5.67,
+     4.605,
+     1.943
+    ],
+    "pivots": [
+     "L1_West_Shutter1_LeftPivot",
+     "L1_West_Shutter1_RightPivot"
+    ],
+    "angles": [
+     -2.9146998580502466,
+     2.9146998580502466
+    ]
+   },
+   {
+    "id": "L1_East_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     5.67,
+     4.605,
+     1.977
+    ],
+    "pivots": [
+     "L1_East_Window1_LeftPivot",
+     "L1_East_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_East_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     5.67,
+     4.972,
+     -2.38
+    ],
+    "pivots": [
+     "L1_East_Window2_LeftPivot",
+     "L1_East_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "F1_InnGallery_23",
+    "asset": "雪松雕花长廊",
+    "type": "Balcony",
+    "floor": 1,
+    "category": "外饰",
+    "position": [
+     0,
+     3.74,
+     4.39
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_SnowGuard_24",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 1,
+    "category": "屋顶",
+    "position": [
+     -6.79,
+     6.706814462081129,
+     -2.73936
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_SnowGuard_25",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 1,
+    "category": "屋顶",
+    "position": [
+     -6.79,
+     6.706814462081129,
+     2.73936
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_SnowGuard_26",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 1,
+    "category": "屋顶",
+    "position": [
+     6.79,
+     6.706814462081129,
+     -2.73936
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_SnowGuard_27",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 1,
+    "category": "屋顶",
+    "position": [
+     6.79,
+     6.706814462081129,
+     2.73936
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_SnowSeal_28",
+    "asset": "六枝雪晶山花",
+    "type": "SnowSeal",
+    "floor": 1,
+    "category": "屋顶",
+    "position": [
+     0,
+     8.561,
+     4.56
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_HearthFlue_29",
+    "asset": "砌石双帽烟囱",
+    "type": "HearthFlue",
+    "floor": 1,
+    "category": "屋顶",
+    "position": [
+     -3.67,
+     7.823,
+     -1.761
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_HearthFlue_30",
+    "asset": "砌石双帽烟囱",
+    "type": "HearthFlue",
+    "floor": 1,
+    "category": "屋顶",
+    "position": [
+     3.67,
+     7.823,
+     -1.761
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WatchSign_31",
+    "asset": "怀表铺挑牌",
+    "type": "WatchSign",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     -5.186,
+     2.421,
+     4.477
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WallLamp_32",
+    "asset": "六角檐灯",
+    "type": "WallLamp",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     -2.085,
+     2.076,
+     4.455
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_HeatTap_33",
+    "asset": "供暖管与截流阀",
+    "type": "HeatTap",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     5.7,
+     0,
+     0.01
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_IcePlanter_34",
+    "asset": "雪沿窗下花槽",
+    "type": "IcePlanter",
+    "floor": 1,
+    "category": "外饰",
+    "position": [
+     -3.487,
+     4.1,
+     4.454
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_IcePlanter_35",
+    "asset": "雪沿窗下花槽",
+    "type": "IcePlanter",
+    "floor": 1,
+    "category": "外饰",
+    "position": [
+     3.507,
+     4.1,
+     4.454
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "WarmGuestEntry",
+    "asset": "室内框板门",
+    "type": "InteriorDoor",
+    "floor": 0,
+    "category": "内门",
+    "position": [
+     2.192,
+     0.0,
+     -0.688
+    ],
+    "pivots": [
+     "WarmGuestEntry_DoorPivot"
+    ],
+    "angles": [
+     1.5707963267948966
+    ]
+   },
+   {
+    "id": "NorthRoomEntry",
+    "asset": "室内框板门",
+    "type": "InteriorDoor",
+    "floor": 1,
+    "category": "内门",
+    "position": [
+     2.561,
+     3.74,
+     -0.338
+    ],
+    "pivots": [
+     "NorthRoomEntry_DoorPivot"
+    ],
+    "angles": [
+     1.5707963267948966
+    ]
+   },
+   {
+    "id": "WestRoomEntry",
+    "asset": "室内框板门",
+    "type": "InteriorDoor",
+    "floor": 1,
+    "category": "内门",
+    "position": [
+     0.455,
+     3.74,
+     -1.868
+    ],
+    "pivots": [
+     "WestRoomEntry_DoorPivot"
+    ],
+    "angles": [
+     1.5707963267948966
+    ]
+   },
+   {
+    "id": "F0_Counter_39",
+    "asset": "分格接待柜",
+    "type": "Counter",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -0.992,
+     0,
+     -0.997
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WallShelf_40",
+    "asset": "抽屉药格架",
+    "type": "WallShelf",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -4.924,
+     0,
+     -2.238
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Stove_41",
+    "asset": "环箍铸铁暖炉",
+    "type": "Stove",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     4.414,
+     0,
+     -1.413
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Bed_42",
+    "asset": "松木靠背床",
+    "type": "Bed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     3.1,
+     0,
+     -3.068
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Table_43",
+    "asset": "圆脚餐桌",
+    "type": "Table",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     3.353,
+     0,
+     1.766
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Stool_44",
+    "asset": "三脚圆凳",
+    "type": "Stool",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     2.317,
+     0,
+     2.271
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Stool_45",
+    "asset": "三脚圆凳",
+    "type": "Stool",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     4.372,
+     0,
+     2.302
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Stool_46",
+    "asset": "三脚圆凳",
+    "type": "Stool",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     3.403,
+     0,
+     0.61
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Chest_47",
+    "asset": "旅行木箱",
+    "type": "Chest",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -4.586,
+     0,
+     1.447
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_Bed_48",
+    "asset": "松木靠背床",
+    "type": "Bed",
+    "floor": 1,
+    "category": "陈设",
+    "position": [
+     4.149,
+     3.74,
+     -2.516
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_Bed_49",
+    "asset": "松木靠背床",
+    "type": "Bed",
+    "floor": 1,
+    "category": "陈设",
+    "position": [
+     1.769,
+     3.74,
+     -2.858
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_WallShelf_50",
+    "asset": "抽屉药格架",
+    "type": "WallShelf",
+    "floor": 1,
+    "category": "陈设",
+    "position": [
+     -4.924,
+     3.74,
+     -2.238
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_Chest_51",
+    "asset": "旅行木箱",
+    "type": "Chest",
+    "floor": 1,
+    "category": "陈设",
+    "position": [
+     -4.564,
+     3.74,
+     1.867
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_Table_52",
+    "asset": "圆脚餐桌",
+    "type": "Table",
+    "floor": 1,
+    "category": "陈设",
+    "position": [
+     -1.807,
+     3.74,
+     1.911
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_Stool_53",
+    "asset": "三脚圆凳",
+    "type": "Stool",
+    "floor": 1,
+    "category": "陈设",
+    "position": [
+     -2.962,
+     3.74,
+     1.921
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_Stool_54",
+    "asset": "三脚圆凳",
+    "type": "Stool",
+    "floor": 1,
+    "category": "陈设",
+    "position": [
+     -1.076,
+     3.74,
+     1.045
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "Stair04",
+    "asset": "楼梯",
+    "type": "Stair",
+    "floor": 0,
+    "category": "楼梯",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "StairRail04",
+    "asset": "楼梯护栏04",
+    "type": "StairRail",
+    "floor": 0,
+    "category": "楼梯",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "pivots": [],
+    "angles": []
+   }
+  ],
+  "rooms": [
+   {
+    "name": "旅舍前厅",
+    "floor": 0,
+    "bounds": [
+     -5.31,
+     -0.587,
+     5.31,
+     4.03
+    ],
+    "center": [
+     0.0,
+     1.7215000000000003
+    ],
+    "purpose": "旅舍前厅",
+    "entrances": [
+     "L0_Front_Door2"
+    ]
+   },
+   {
+    "name": "后厅与折返梯",
+    "floor": 0,
+    "bounds": [
+     -5.31,
+     -4.03,
+     0.608,
+     -0.587
+    ],
+    "center": [
+     -2.55,
+     -2.524
+    ],
+    "purpose": "后厅与折返梯",
+    "entrances": []
+   },
+   {
+    "name": "炉边客房",
+    "floor": 0,
+    "bounds": [
+     0.801,
+     -4.03,
+     5.31,
+     -0.784
+    ],
+    "center": [
+     3.0555,
+     -2.407
+    ],
+    "purpose": "炉边客房",
+    "entrances": [
+     "WarmGuestEntry",
+     "BackHallEntry"
+    ]
+   },
+   {
+    "name": "楼上茶座",
+    "floor": 1,
+    "bounds": [
+     -5.31,
+     -0.237,
+     5.31,
+     4.03
+    ],
+    "center": [
+     0.0,
+     1.8965
+    ],
+    "purpose": "楼上茶座",
+    "entrances": [
+     "L1_Front_Door3"
+    ]
+   },
+   {
+    "name": "双床客房",
+    "floor": 1,
+    "bounds": [
+     0.551,
+     -4.03,
+     5.31,
+     -0.437
+    ],
+    "center": [
+     2.9305,
+     -2.2335000000000003
+    ],
+    "purpose": "双床客房",
+    "entrances": [
+     "NorthRoomEntry",
+     "WestRoomEntry"
+    ]
+   },
+   {
+    "name": "楼梯厅",
+    "floor": 1,
+    "bounds": [
+     -5.31,
+     -4.03,
+     0.359,
+     -0.237
+    ],
+    "center": [
+     -2.4755,
+     -2.1335
+    ],
+    "purpose": "楼梯厅",
+    "entrances": []
+   }
+  ],
+  "passages": [
+   {
+    "name": "旅舍前门至折返梯",
+    "floor": 0,
+    "points": [
+     [
+      -1.159,
+      5.87
+     ],
+     [
+      -1.159,
+      1.266
+     ],
+     [
+      -3.88,
+      0.79
+     ],
+     [
+      -3.88,
+      -0.51
+     ]
+    ],
+    "agentDiameter": 0.58
+   },
+   {
+    "name": "炉边客房",
+    "floor": 0,
+    "points": [
+     [
+      -1.159,
+      1.266
+     ],
+     [
+      1.103,
+      0.657
+     ],
+     [
+      2.192,
+      0.215
+     ],
+     [
+      2.192,
+      -1.864
+     ]
+    ],
+    "agentDiameter": 0.58
+   },
+   {
+    "name": "二层平台至客房",
+    "floor": 1,
+    "points": [
+     [
+      -2.88,
+      -0.51
+     ],
+     [
+      -2.88,
+      0.127
+     ],
+     [
+      -0.341,
+      0.423
+     ],
+     [
+      2.561,
+      0.423
+     ],
+     [
+      2.561,
+      -0.765
+     ],
+     [
+      2.949,
+      -1.539
+     ],
+     [
+      2.949,
+      -2.32
+     ]
+    ],
+    "agentDiameter": 0.58
+   },
+   {
+    "name": "前廊门",
+    "floor": 1,
+    "points": [
+     [
+      -0.341,
+      0.423
+     ],
+     [
+      1.147,
+      1.195
+     ],
+     [
+      1.147,
+      5.091
+     ]
+    ],
+    "agentDiameter": 0.58
+   }
+  ],
+  "bounds": [
+   [
+    -6.8935,
+    -0.406,
+    -5.4
+   ],
+   [
+    6.8935,
+    10.4735,
+    6.513
+   ]
+  ]
+ },
+ {
+  "name": "高脊钟匠楼",
+  "kind": 5,
+  "folder": "05_高脊钟匠楼",
+  "filename": "E:\\地图构建器\\雪钟镇\\房屋\\05_高脊钟匠楼\\完整装配.glb",
+  "floors": [
+   {
+    "w": 536,
+    "h": 478,
+    "x": -5,
+    "z": -6,
+    "cell": 0.025,
+    "file": "房型5_0.bin"
+   },
+   {
+    "w": 377,
+    "h": 447,
+    "x": -5,
+    "z": -6,
+    "cell": 0.025,
+    "file": "房型5_1.bin"
+   }
+  ],
+  "stair": {
+   "style": "L",
+   "width": 0.88,
+   "riserCount": 18,
+   "clearLandingDepth": 1.05,
+   "rise": 0.20777777777777778,
+   "going": 0.23,
+   "flights": [
+    [
+     1.46,
+     0.63,
+     0,
+     -1,
+     10
+    ],
+    [
+     1.02,
+     -1.88,
+     -1,
+     0,
+     8
+    ]
+   ],
+   "landing": [
+    1.02,
+    -2.32,
+    1.9,
+    -1.44
+   ],
+   "landingHeight": 2.077777777777778,
+   "wellRects": [
+    [
+     0.97,
+     -2.37,
+     1.95,
+     -0.52
+    ],
+    [
+     -0.59,
+     -2.37,
+     0.97,
+     -1.39
+    ]
+   ],
+   "treads": [
+    [
+     1.46,
+     0.20777777777777778,
+     0.515,
+     0,
+     -1
+    ],
+    [
+     1.46,
+     0.41555555555555557,
+     0.285,
+     0,
+     -1
+    ],
+    [
+     1.46,
+     0.6233333333333333,
+     0.05499999999999994,
+     0,
+     -1
+    ],
+    [
+     1.46,
+     0.8311111111111111,
+     -0.17500000000000004,
+     0,
+     -1
+    ],
+    [
+     1.46,
+     1.038888888888889,
+     -0.40500000000000014,
+     0,
+     -1
+    ],
+    [
+     1.46,
+     1.2466666666666666,
+     -0.6350000000000001,
+     0,
+     -1
+    ],
+    [
+     1.46,
+     1.4544444444444444,
+     -0.8650000000000001,
+     0,
+     -1
+    ],
+    [
+     1.46,
+     1.6622222222222223,
+     -1.0950000000000002,
+     0,
+     -1
+    ],
+    [
+     1.46,
+     1.87,
+     -1.3250000000000002,
+     0,
+     -1
+    ],
+    [
+     0.905,
+     2.285555555555556,
+     -1.88,
+     -1,
+     0
+    ],
+    [
+     0.675,
+     2.493333333333333,
+     -1.88,
+     -1,
+     0
+    ],
+    [
+     0.44499999999999995,
+     2.701111111111111,
+     -1.88,
+     -1,
+     0
+    ],
+    [
+     0.21499999999999997,
+     2.908888888888889,
+     -1.88,
+     -1,
+     0
+    ],
+    [
+     -0.015000000000000124,
+     3.1166666666666667,
+     -1.88,
+     -1,
+     0
+    ],
+    [
+     -0.2450000000000001,
+     3.3244444444444445,
+     -1.88,
+     -1,
+     0
+    ],
+    [
+     -0.4750000000000001,
+     3.5322222222222224,
+     -1.88,
+     -1,
+     0
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "L0_Front_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -1.565,
+     0.865,
+     4.16
+    ],
+    "pivots": [
+     "L0_Front_Window1_LeftPivot",
+     "L0_Front_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_Front_Shutter1",
+    "asset": "菱纹双扇护窗",
+    "type": "Shutter",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -1.565,
+     0.865,
+     4.16
+    ],
+    "pivots": [
+     "L0_Front_Shutter1_LeftPivot",
+     "L0_Front_Shutter1_RightPivot"
+    ],
+    "angles": [
+     -2.9146998580502466,
+     2.9146998580502466
+    ]
+   },
+   {
+    "id": "L0_Front_Door2",
+    "asset": "雪花钉木门",
+    "type": "Door",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     1.269,
+     0.0,
+     4.16
+    ],
+    "pivots": [
+     "L0_Front_Door2_DoorPivot"
+    ],
+    "angles": [
+     1.5707963267948966
+    ]
+   },
+   {
+    "id": "L0_Rear_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     1.634,
+     0.865,
+     -4.16
+    ],
+    "pivots": [
+     "L0_Rear_Window1_LeftPivot",
+     "L0_Rear_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_Rear_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -1.316,
+     0.865,
+     -4.16
+    ],
+    "pivots": [
+     "L0_Rear_Window2_LeftPivot",
+     "L0_Rear_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_West_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -3.42,
+     0.865,
+     -2.58
+    ],
+    "pivots": [
+     "L0_West_Window1_LeftPivot",
+     "L0_West_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_West_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -3.42,
+     0.865,
+     2.786
+    ],
+    "pivots": [
+     "L0_West_Window2_LeftPivot",
+     "L0_West_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_Front_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     -1.563,
+     4.605,
+     4.16
+    ],
+    "pivots": [
+     "L1_Front_Window1_LeftPivot",
+     "L1_Front_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_Front_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     1.374,
+     4.605,
+     4.16
+    ],
+    "pivots": [
+     "L1_Front_Window2_LeftPivot",
+     "L1_Front_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_Front_Shutter2",
+    "asset": "菱纹双扇护窗",
+    "type": "Shutter",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     1.374,
+     4.605,
+     4.16
+    ],
+    "pivots": [
+     "L1_Front_Shutter2_LeftPivot",
+     "L1_Front_Shutter2_RightPivot"
+    ],
+    "angles": [
+     -2.9146998580502466,
+     2.9146998580502466
+    ]
+   },
+   {
+    "id": "L1_Rear_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     1.523,
+     4.605,
+     -4.16
+    ],
+    "pivots": [
+     "L1_Rear_Window1_LeftPivot",
+     "L1_Rear_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_Rear_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     -1.528,
+     4.964,
+     -4.16
+    ],
+    "pivots": [
+     "L1_Rear_Window2_LeftPivot",
+     "L1_Rear_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_West_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     -3.42,
+     4.964,
+     -2.567
+    ],
+    "pivots": [
+     "L1_West_Window1_LeftPivot",
+     "L1_West_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_West_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     -3.42,
+     4.605,
+     0.0
+    ],
+    "pivots": [
+     "L1_West_Window2_LeftPivot",
+     "L1_West_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_West_Window3",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     -3.42,
+     4.605,
+     2.57
+    ],
+    "pivots": [
+     "L1_West_Window3_LeftPivot",
+     "L1_West_Window3_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_East_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     3.42,
+     4.782,
+     2.563
+    ],
+    "pivots": [
+     "L1_East_Window1_LeftPivot",
+     "L1_East_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_East_Window2",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     3.42,
+     4.782,
+     0.0
+    ],
+    "pivots": [
+     "L1_East_Window2_LeftPivot",
+     "L1_East_Window2_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L1_East_Window3",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 1,
+    "category": "门窗",
+    "position": [
+     3.42,
+     4.782,
+     -2.56
+    ],
+    "pivots": [
+     "L1_East_Window3_LeftPivot",
+     "L1_East_Window3_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "StockEntry",
+    "asset": "室内框板门",
+    "type": "InteriorDoor",
+    "floor": 0,
+    "category": "内门",
+    "position": [
+     3.327,
+     0.0,
+     1.3900000000000001
+    ],
+    "pivots": [
+     "StockEntry_DoorPivot"
+    ],
+    "angles": [
+     1.5707963267948966
+    ]
+   },
+   {
+    "id": "L0_StockFront_Window1",
+    "asset": "切角陈列橱窗",
+    "type": "DisplayWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     5.407,
+     0.672,
+     2.988
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_StockRear_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     5.407,
+     0.865,
+     -2.416
+    ],
+    "pivots": [
+     "L0_StockRear_Window1_LeftPivot",
+     "L0_StockRear_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "L0_StockRear_Shutter1",
+    "asset": "菱纹双扇护窗",
+    "type": "Shutter",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     5.407,
+     0.865,
+     -2.416
+    ],
+    "pivots": [
+     "L0_StockRear_Shutter1_LeftPivot",
+     "L0_StockRear_Shutter1_RightPivot"
+    ],
+    "angles": [
+     -2.9146998580502466,
+     2.9146998580502466
+    ]
+   },
+   {
+    "id": "L0_StockEnd_Window1",
+    "asset": "深框双开格窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     7.396,
+     0.865,
+     0.286
+    ],
+    "pivots": [
+     "L0_StockEnd_Window1_LeftPivot",
+     "L0_StockEnd_Window1_RightPivot"
+    ],
+    "angles": [
+     1.483529888796316,
+     -1.483529888796316
+    ]
+   },
+   {
+    "id": "F1_SnowGuard_24",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 1,
+    "category": "屋顶",
+    "position": [
+     -4.155,
+     6.8423,
+     -2.59584
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_SnowGuard_25",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 1,
+    "category": "屋顶",
+    "position": [
+     -4.155,
+     6.8423,
+     2.59584
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_SnowGuard_26",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 1,
+    "category": "屋顶",
+    "position": [
+     4.155,
+     6.8423,
+     -2.59584
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_SnowGuard_27",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 1,
+    "category": "屋顶",
+    "position": [
+     4.155,
+     6.8423,
+     2.59584
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_28",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     7.956,
+     3.45,
+     0.275
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_HangingClock_29",
+    "asset": "山墙小钟",
+    "type": "HangingClock",
+    "floor": 1,
+    "category": "屋顶",
+    "position": [
+     0,
+     8.936,
+     4.353
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_Cowl_30",
+    "asset": "风帽铁烟管",
+    "type": "Cowl",
+    "floor": 1,
+    "category": "屋顶",
+    "position": [
+     -2.134,
+     8.133,
+     -2.453
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_HearthFlue_31",
+    "asset": "砌石双帽烟囱",
+    "type": "HearthFlue",
+    "floor": 1,
+    "category": "屋顶",
+    "position": [
+     -1.821,
+     8.357,
+     1.496
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowPorch_32",
+    "asset": "人字挡雪门廊",
+    "type": "SnowPorch",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     1.269,
+     0,
+     4.16
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_IcePlanter_33",
+    "asset": "雪沿窗下花槽",
+    "type": "IcePlanter",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     -1.565,
+     0.318,
+     4.194
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_BellSign_34",
+    "asset": "铜铃挑架",
+    "type": "BellSign",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     2.852,
+     2.366,
+     4.187
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WallLamp_35",
+    "asset": "六角檐灯",
+    "type": "WallLamp",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     0.135,
+     2.245,
+     4.221
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_HeatTap_36",
+    "asset": "供暖管与截流阀",
+    "type": "HeatTap",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     7.438,
+     0,
+     -1.104
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_ClockBench_37",
+    "asset": "修表工作台",
+    "type": "ClockBench",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -1.336,
+     0,
+     -1.96
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Stool_38",
+    "asset": "三脚圆凳",
+    "type": "Stool",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -1.557,
+     0,
+     -0.968
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WallShelf_39",
+    "asset": "抽屉药格架",
+    "type": "WallShelf",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -2.573,
+     0,
+     0.677
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Chest_40",
+    "asset": "旅行木箱",
+    "type": "Chest",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     5.631,
+     0,
+     -1.481
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Stove_41",
+    "asset": "环箍铸铁暖炉",
+    "type": "Stove",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     6.051,
+     0,
+     0.501
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WallShelf_42",
+    "asset": "抽屉药格架",
+    "type": "WallShelf",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     4.014,
+     0,
+     -0.563
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_Bed_43",
+    "asset": "松木靠背床",
+    "type": "Bed",
+    "floor": 1,
+    "category": "陈设",
+    "position": [
+     -1.864,
+     3.74,
+     -3.021
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_Table_44",
+    "asset": "圆脚餐桌",
+    "type": "Table",
+    "floor": 1,
+    "category": "陈设",
+    "position": [
+     -1.286,
+     3.74,
+     1.639
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_Stool_45",
+    "asset": "三脚圆凳",
+    "type": "Stool",
+    "floor": 1,
+    "category": "陈设",
+    "position": [
+     -2.281,
+     3.74,
+     1.153
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F1_Chest_46",
+    "asset": "旅行木箱",
+    "type": "Chest",
+    "floor": 1,
+    "category": "陈设",
+    "position": [
+     1.722,
+     3.74,
+     2.824
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "Stair05",
+    "asset": "楼梯",
+    "type": "Stair",
+    "floor": 0,
+    "category": "楼梯",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "StairRail05",
+    "asset": "楼梯护栏05",
+    "type": "StairRail",
+    "floor": 0,
+    "category": "楼梯",
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "pivots": [],
+    "angles": []
+   }
+  ],
+  "rooms": [
+   {
+    "name": "钟匠作坊",
+    "floor": 0,
+    "bounds": [
+     -3.06,
+     -3.8,
+     3.231,
+     3.8
+    ],
+    "center": [
+     -0.627,
+     0.563
+    ],
+    "purpose": "钟匠作坊",
+    "entrances": [
+     "L0_Front_Door2"
+    ]
+   },
+   {
+    "name": "配件库",
+    "floor": 0,
+    "bounds": [
+     3.423,
+     -2.056,
+     7.036,
+     2.628
+    ],
+    "center": [
+     5.2295,
+     0.28600000000000003
+    ],
+    "purpose": "配件库",
+    "entrances": [
+     "StockEntry"
+    ]
+   },
+   {
+    "name": "楼上起居室",
+    "floor": 1,
+    "bounds": [
+     -3.06,
+     -3.8,
+     3.06,
+     3.8
+    ],
+    "center": [
+     0.0,
+     0.0
+    ],
+    "purpose": "楼上起居室",
+    "entrances": []
+   }
+  ],
+  "passages": [
+   {
+    "name": "入口至转角梯",
+    "floor": 0,
+    "points": [
+     [
+      1.269,
+      5.854
+     ],
+     [
+      1.269,
+      2.012
+     ],
+     [
+      1.46,
+      0.63
+     ]
+    ],
+    "agentDiameter": 0.58
+   },
+   {
+    "name": "工坊至配件库",
+    "floor": 0,
+    "points": [
+     [
+      0.106,
+      1.39
+     ],
+     [
+      4.996,
+      1.39
+     ]
+    ],
+    "agentDiameter": 0.58
+   },
+   {
+    "name": "沿墙下梯口至起居区",
+    "floor": 1,
+    "points": [
+     [
+      -0.59,
+      -1.88
+     ],
+     [
+      -1.035,
+      -1.88
+     ],
+     [
+      -1.035,
+      0.133
+     ],
+     [
+      0.032,
+      0.133
+     ]
+    ],
+    "agentDiameter": 0.58
+   }
+  ],
+  "bounds": [
+   [
+    -4.2585,
+    -0.406,
+    -4.975
+   ],
+   [
+    8.021631,
+    11.2495,
+    6.037
+   ]
+  ]
+ },
+ {
+  "name": "长夜大教堂",
+  "kind": 6,
+  "folder": "06_长夜大教堂",
+  "filename": "E:\\地图构建器\\雪钟镇\\房屋\\06_长夜大教堂\\完整装配.glb",
+  "floors": [
+   {
+    "w": 803,
+    "h": 1144,
+    "x": -11,
+    "z": -16,
+    "cell": 0.025,
+    "file": "房型6_0.bin"
+   }
+  ],
+  "stair": {},
+  "parts": [
+   {
+    "id": "L0_Portal_Door1",
+    "asset": "长夜双扇尖拱门",
+    "type": "Door",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     0.0,
+     0,
+     10.8
+    ],
+    "pivots": [
+     "L0_Portal_Door1_WestDoorPivot",
+     "L0_Portal_Door1_EastDoorPivot"
+    ],
+    "angles": [
+     1.5707963267948966,
+     -1.5707963267948966
+    ]
+   },
+   {
+    "id": "F0_FrontPeak_02",
+    "asset": "尖券门廊华盖",
+    "type": "FrontPeak",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     0,
+     0,
+     10.8
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "GreatRose",
+    "asset": "十二瓣雪晶玫瑰窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     0,
+     7.916,
+     10.8
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WallLamp_04",
+    "asset": "六角檐灯",
+    "type": "WallLamp",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     -3.065,
+     2.694,
+     10.863000000000001
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WallLamp_05",
+    "asset": "六角檐灯",
+    "type": "WallLamp",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     3.065,
+     2.694,
+     10.863000000000001
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_WestClerestory_Window1",
+    "asset": "高侧双联窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -4.400000000000001,
+     7.489,
+     -8.64
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_WestClerestory_Window2",
+    "asset": "高侧双联窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -4.4,
+     7.489,
+     -4.32
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_WestClerestory_Window3",
+    "asset": "高侧双联窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -4.4,
+     7.489,
+     0.0
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_WestClerestory_Window4",
+    "asset": "高侧双联窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -4.4,
+     7.489,
+     4.32
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_WestAisle_Window1",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -8.07,
+     1.044,
+     -8.64
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_WestAisle_Window2",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -8.07,
+     1.044,
+     -4.32
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_WestAisle_Window3",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -8.07,
+     1.044,
+     0.0
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_WestAisle_Window4",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -8.07,
+     1.044,
+     4.32
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_WestEnd_Window1",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -6.235,
+     1.044,
+     -10.8
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_15",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     -8.659,
+     5.418,
+     -8.64
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_16",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     -8.659,
+     5.418,
+     -4.32
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_17",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     -8.659,
+     5.418,
+     0
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_18",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     -8.659,
+     5.418,
+     4.32
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_EastClerestory_Window1",
+    "asset": "高侧双联窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     4.3999999999999995,
+     7.489,
+     8.64
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_EastClerestory_Window2",
+    "asset": "高侧双联窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     4.4,
+     7.489,
+     4.32
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_EastClerestory_Window3",
+    "asset": "高侧双联窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     4.4,
+     7.489,
+     0.0
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_EastClerestory_Window4",
+    "asset": "高侧双联窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     4.4,
+     7.489,
+     -4.32
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_EastClerestory_Window5",
+    "asset": "高侧双联窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     4.400000000000001,
+     7.489,
+     -8.64
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_EastAisle_Window1",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     8.07,
+     1.044,
+     8.64
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_EastAisle_Window2",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     8.07,
+     1.044,
+     4.32
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_EastAisle_Window3",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     8.07,
+     1.044,
+     0.0
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_EastAisle_Window4",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     8.07,
+     1.044,
+     -4.32
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_EastAisle_Window5",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     8.07,
+     1.044,
+     -8.64
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_EastEnd_Window1",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     6.235,
+     1.044,
+     -10.8
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_SunAisle_Window1",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     6.235,
+     1.044,
+     10.8
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_31",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     8.659,
+     5.418,
+     -8.64
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_32",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     8.659,
+     5.418,
+     -4.32
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_33",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     8.659,
+     5.418,
+     0
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_34",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     8.659,
+     5.418,
+     4.32
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_35",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     8.659,
+     5.418,
+     8.64
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_Choir00_Window1",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     3.979837387624885,
+     2.434,
+     -12.093127555043441
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_Choir01_Window1",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     2.459674775249769,
+     2.434,
+     -14.185451890892779
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_Choir02_Window1",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     2.220446049250313e-16,
+     2.434,
+     -14.984648671698675
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_Choir03_Window1",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -2.4596747752497685,
+     2.434,
+     -14.18545189089278
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_Choir04_Window1",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -3.9798373876248845,
+     2.434,
+     -12.093127555043441
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Altar_41",
+    "asset": "雪晶祭台",
+    "type": "Altar",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     0,
+     0.222,
+     -10.819
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Organ_42",
+    "asset": "阶梯管风琴",
+    "type": "Organ",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     0,
+     0,
+     -13.409
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Votive_43",
+    "asset": "六枝祈祷烛台",
+    "type": "Votive",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -3.014,
+     0,
+     -8.954
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Votive_44",
+    "asset": "六枝祈祷烛台",
+    "type": "Votive",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -6.164,
+     0,
+     -7.917
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Votive_45",
+    "asset": "六枝祈祷烛台",
+    "type": "Votive",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     3.014,
+     0,
+     -8.954
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Votive_46",
+    "asset": "六枝祈祷烛台",
+    "type": "Votive",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     6.164,
+     0,
+     -7.917
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Lectern_47",
+    "asset": "经卷讲台",
+    "type": "Lectern",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     2.873,
+     0,
+     -6.866
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_TowerFace_Window1",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -6.96,
+     1.87,
+     11.6
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "L0_TowerFlank_Window1",
+    "asset": "尖拱花格长窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -9.52,
+     1.87,
+     9.04
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "BellArch0",
+    "asset": "钟室开敞拱框",
+    "type": "Louvre",
+    "floor": 0,
+    "category": "钟楼",
+    "position": [
+     -6.96,
+     14.329,
+     11.6
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "Dial0",
+    "asset": "报时钟盘",
+    "type": "ClockFace",
+    "floor": 0,
+    "category": "钟楼",
+    "position": [
+     -6.96,
+     11.856,
+     11.6
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "BellArch1",
+    "asset": "钟室开敞拱框",
+    "type": "Louvre",
+    "floor": 0,
+    "category": "钟楼",
+    "position": [
+     -4.4,
+     14.329,
+     9.04
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "BellArch2",
+    "asset": "钟室开敞拱框",
+    "type": "Louvre",
+    "floor": 0,
+    "category": "钟楼",
+    "position": [
+     -6.96,
+     14.329,
+     6.479999999999999
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "Dial2",
+    "asset": "报时钟盘",
+    "type": "ClockFace",
+    "floor": 0,
+    "category": "钟楼",
+    "position": [
+     -6.96,
+     11.856,
+     6.479999999999999
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "BellArch3",
+    "asset": "钟室开敞拱框",
+    "type": "Louvre",
+    "floor": 0,
+    "category": "钟楼",
+    "position": [
+     -9.52,
+     14.329,
+     9.04
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "Dial3",
+    "asset": "报时钟盘",
+    "type": "ClockFace",
+    "floor": 0,
+    "category": "钟楼",
+    "position": [
+     -9.52,
+     11.856,
+     9.04
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "NightBell",
+    "asset": "长夜报时钟",
+    "type": "SnowBell",
+    "floor": 0,
+    "category": "钟楼",
+    "position": [
+     -6.96,
+     17.034,
+     9.649999999999999
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "RingersCord",
+    "asset": "报时牵绳",
+    "type": "BellCord",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -7.95,
+     0,
+     9.649999999999999
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Pew_59",
+    "asset": "刻花礼拜长椅",
+    "type": "Pew",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -2.271,
+     0,
+     -4.814
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Pew_60",
+    "asset": "刻花礼拜长椅",
+    "type": "Pew",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     2.271,
+     0,
+     -4.814
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Pew_61",
+    "asset": "刻花礼拜长椅",
+    "type": "Pew",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -2.271,
+     0,
+     -2.489
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Pew_62",
+    "asset": "刻花礼拜长椅",
+    "type": "Pew",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     2.271,
+     0,
+     -2.489
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Pew_63",
+    "asset": "刻花礼拜长椅",
+    "type": "Pew",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -2.271,
+     0,
+     -0.164
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Pew_64",
+    "asset": "刻花礼拜长椅",
+    "type": "Pew",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     2.271,
+     0,
+     -0.164
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Pew_65",
+    "asset": "刻花礼拜长椅",
+    "type": "Pew",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -2.271,
+     0,
+     2.161
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Pew_66",
+    "asset": "刻花礼拜长椅",
+    "type": "Pew",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     2.271,
+     0,
+     2.161
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Pew_67",
+    "asset": "刻花礼拜长椅",
+    "type": "Pew",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -2.271,
+     0,
+     4.486
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Pew_68",
+    "asset": "刻花礼拜长椅",
+    "type": "Pew",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     2.271,
+     0,
+     4.486
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Pew_69",
+    "asset": "刻花礼拜长椅",
+    "type": "Pew",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -2.271,
+     0,
+     6.811
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Pew_70",
+    "asset": "刻花礼拜长椅",
+    "type": "Pew",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     2.271,
+     0,
+     6.811
+    ],
+    "pivots": [],
+    "angles": []
+   }
+  ],
+  "rooms": [
+   {
+    "name": "门厅",
+    "floor": 0,
+    "bounds": [
+     -4.02,
+     7.608,
+     4.02,
+     10.434
+    ],
+    "center": [
+     0.0,
+     9.020999999999999
+    ],
+    "purpose": "门厅",
+    "entrances": [
+     "L0_Portal_Door1"
+    ]
+   },
+   {
+    "name": "中殿",
+    "floor": 0,
+    "bounds": [
+     -3.804,
+     -6.48,
+     3.804,
+     7.608
+    ],
+    "center": [
+     0,
+     0.25
+    ],
+    "purpose": "中殿",
+    "entrances": []
+   },
+   {
+    "name": "西侧廊",
+    "floor": 0,
+    "bounds": [
+     -7.71,
+     -10.439,
+     -4.647,
+     6.48
+    ],
+    "center": [
+     -6.1785,
+     -1.9794999999999998
+    ],
+    "purpose": "西侧廊",
+    "entrances": []
+   },
+   {
+    "name": "东侧廊",
+    "floor": 0,
+    "bounds": [
+     4.647,
+     -10.439,
+     7.71,
+     10.438
+    ],
+    "center": [
+     6.1785,
+     -0.0004999999999997229
+    ],
+    "purpose": "东侧廊",
+    "entrances": []
+   },
+   {
+    "name": "报时钟室",
+    "floor": 0,
+    "bounds": [
+     -9.16,
+     6.48,
+     -4.647,
+     11.24
+    ],
+    "center": [
+     -6.787,
+     8.911
+    ],
+    "purpose": "报时钟室",
+    "entrances": []
+   },
+   {
+    "name": "祭坛与琴席",
+    "floor": 0,
+    "bounds": [
+     -4.02,
+     -14.49,
+     4.02,
+     -6.48
+    ],
+    "center": [
+     0,
+     -10.471
+    ],
+    "purpose": "祭坛与琴席",
+    "entrances": []
+   }
+  ],
+  "passages": [
+   {
+    "name": "门廊至祭坛",
+    "floor": 0,
+    "points": [
+     [
+      0,
+      13.65
+     ],
+     [
+      0,
+      8.864
+     ],
+     [
+      0,
+      -9.342
+     ]
+    ],
+    "agentDiameter": 0.58
+   },
+   {
+    "name": "钟绳与西侧廊",
+    "floor": 0,
+    "points": [
+     [
+      0,
+      8.736
+     ],
+     [
+      -6.282,
+      8.736
+     ],
+     [
+      -6.282,
+      -6.404
+     ]
+    ],
+    "agentDiameter": 0.58
+   },
+   {
+    "name": "东廊至讲台",
+    "floor": 0,
+    "points": [
+     [
+      0,
+      8.736
+     ],
+     [
+      6.151,
+      8.736
+     ],
+     [
+      6.151,
+      -5.563
+     ],
+     [
+      2.139,
+      -5.563
+     ]
+    ],
+    "agentDiameter": 0.58
+   },
+   {
+    "name": "琴席侧通道",
+    "floor": 0,
+    "points": [
+     [
+      0,
+      -8.422
+     ],
+     [
+      -1.932,
+      -8.422
+     ],
+     [
+      -2.091,
+      -9.164
+     ],
+     [
+      -2.667,
+      -9.917
+     ],
+     [
+      -2.715,
+      -12.097
+     ],
+     [
+      0,
+      -12.097
+     ]
+    ],
+    "agentDiameter": 0.58
+   }
+  ],
+  "bounds": [
+   [
+    -10.39904,
+    -0.406,
+    -15.967757
+   ],
+   [
+    8.94904,
+    27.946,
+    13.423
+   ]
+  ]
+ },
+ {
+  "name": "玻璃暖棚",
+  "kind": 7,
+  "folder": "07_玻璃暖棚",
+  "filename": "E:\\地图构建器\\雪钟镇\\房屋\\07_玻璃暖棚\\完整装配.glb",
+  "floors": [
+   {
+    "w": 530,
+    "h": 644,
+    "x": -7,
+    "z": -8,
+    "cell": 0.025,
+    "file": "房型7_0.bin"
+   }
+  ],
+  "stair": {},
+  "parts": [
+   {
+    "id": "Vent_South_1",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -4.2,
+     1.164,
+     6.3
+    ],
+    "pivots": [
+     "Vent_South_1_LeftPivot",
+     "Vent_South_1_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_South_2",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -2.1000000000000005,
+     1.164,
+     6.3
+    ],
+    "pivots": [
+     "Vent_South_2_LeftPivot",
+     "Vent_South_2_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "GardenEntry",
+    "asset": "雪芽双扇玻璃门",
+    "type": "Door",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     0.0,
+     0,
+     6.3
+    ],
+    "pivots": [
+     "GardenEntry_LeftPivot",
+     "GardenEntry_RightPivot"
+    ],
+    "angles": [
+     1.5707963267948966,
+     -1.5707963267948966
+    ]
+   },
+   {
+    "id": "Vent_South_4",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     2.1,
+     1.164,
+     6.3
+    ],
+    "pivots": [
+     "Vent_South_4_LeftPivot",
+     "Vent_South_4_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_South_5",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     4.2,
+     1.164,
+     6.3
+    ],
+    "pivots": [
+     "Vent_South_5_LeftPivot",
+     "Vent_South_5_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_North_1",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     4.2,
+     1.164,
+     -6.299999999999999
+    ],
+    "pivots": [
+     "Vent_North_1_LeftPivot",
+     "Vent_North_1_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_North_2",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     2.1000000000000005,
+     1.164,
+     -6.3
+    ],
+    "pivots": [
+     "Vent_North_2_LeftPivot",
+     "Vent_North_2_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_North_3",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     0.0,
+     1.164,
+     -6.3
+    ],
+    "pivots": [
+     "Vent_North_3_LeftPivot",
+     "Vent_North_3_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_North_4",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -2.1,
+     1.164,
+     -6.3
+    ],
+    "pivots": [
+     "Vent_North_4_LeftPivot",
+     "Vent_North_4_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_North_5",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -4.2,
+     1.164,
+     -6.300000000000001
+    ],
+    "pivots": [
+     "Vent_North_5_LeftPivot",
+     "Vent_North_5_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_East_1",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     5.25,
+     1.164,
+     5.250000000000001
+    ],
+    "pivots": [
+     "Vent_East_1_LeftPivot",
+     "Vent_East_1_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_East_2",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     5.25,
+     1.164,
+     3.1500000000000004
+    ],
+    "pivots": [
+     "Vent_East_2_LeftPivot",
+     "Vent_East_2_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_East_3",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     5.25,
+     1.164,
+     1.05
+    ],
+    "pivots": [
+     "Vent_East_3_LeftPivot",
+     "Vent_East_3_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_East_4",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     5.25,
+     1.164,
+     -1.05
+    ],
+    "pivots": [
+     "Vent_East_4_LeftPivot",
+     "Vent_East_4_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_East_5",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     5.25,
+     1.164,
+     -3.1500000000000004
+    ],
+    "pivots": [
+     "Vent_East_5_LeftPivot",
+     "Vent_East_5_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_East_6",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     5.25,
+     1.164,
+     -5.25
+    ],
+    "pivots": [
+     "Vent_East_6_LeftPivot",
+     "Vent_East_6_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_West_1",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -5.25,
+     1.164,
+     -5.250000000000001
+    ],
+    "pivots": [
+     "Vent_West_1_LeftPivot",
+     "Vent_West_1_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_West_2",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -5.25,
+     1.164,
+     -3.1500000000000004
+    ],
+    "pivots": [
+     "Vent_West_2_LeftPivot",
+     "Vent_West_2_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_West_3",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -5.25,
+     1.164,
+     -1.05
+    ],
+    "pivots": [
+     "Vent_West_3_LeftPivot",
+     "Vent_West_3_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_West_4",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -5.25,
+     1.164,
+     1.05
+    ],
+    "pivots": [
+     "Vent_West_4_LeftPivot",
+     "Vent_West_4_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_West_5",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -5.25,
+     1.164,
+     3.1500000000000004
+    ],
+    "pivots": [
+     "Vent_West_5_LeftPivot",
+     "Vent_West_5_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "Vent_West_6",
+    "asset": "暖棚双开气窗",
+    "type": "Window",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     -5.25,
+     1.164,
+     5.25
+    ],
+    "pivots": [
+     "Vent_West_6_LeftPivot",
+     "Vent_West_6_RightPivot"
+    ],
+    "angles": [
+     -1.18682390724119,
+     1.18682390724119
+    ]
+   },
+   {
+    "id": "F0_CanopyGlass_23",
+    "asset": "弧形雪檐门罩",
+    "type": "CanopyGlass",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     0,
+     0,
+     6.367
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WallLamp_24",
+    "asset": "六角檐灯",
+    "type": "WallLamp",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     -3.15,
+     2.313,
+     6.373
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WallLamp_25",
+    "asset": "六角檐灯",
+    "type": "WallLamp",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     3.15,
+     2.313,
+     6.373
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_HeatTap_26",
+    "asset": "供暖管与截流阀",
+    "type": "HeatTap",
+    "floor": 0,
+    "category": "外饰",
+    "position": [
+     5.318,
+     0,
+     -4.173
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_27",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     -5.478,
+     3.15,
+     -4.2
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_28",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     -5.478,
+     3.15,
+     0.0
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_29",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     -5.478,
+     3.15,
+     4.2
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "FanRear",
+    "asset": "日芒扇形玻璃窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     0,
+     3.2,
+     -6.3
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_31",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     5.478,
+     3.15,
+     -4.2
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_32",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     5.478,
+     3.15,
+     0.0
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SnowGuard_33",
+    "asset": "防雪杆与垂冰",
+    "type": "SnowGuard",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     5.478,
+     3.15,
+     4.2
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "FanFront",
+    "asset": "日芒扇形玻璃窗",
+    "type": "FixedWindow",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     0,
+     3.2,
+     6.3
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_GardenLantern_35",
+    "asset": "暖棚脊顶通风窗",
+    "type": "GardenLantern",
+    "floor": 0,
+    "category": "屋顶",
+    "position": [
+     0,
+     6.541,
+     0
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "PottingDoors",
+    "asset": "雪芽双扇玻璃门",
+    "type": "Door",
+    "floor": 0,
+    "category": "门窗",
+    "position": [
+     0,
+     0,
+     -3.0
+    ],
+    "pivots": [
+     "PottingDoors_LeftPivot",
+     "PottingDoors_RightPivot"
+    ],
+    "angles": [
+     1.5707963267948966,
+     -1.5707963267948966
+    ]
+   },
+   {
+    "id": "ManifoldEntry",
+    "asset": "室内框板门",
+    "type": "InteriorDoor",
+    "floor": 0,
+    "category": "内门",
+    "position": [
+     2.1,
+     0.0,
+     -4.5569999999999995
+    ],
+    "pivots": [
+     "ManifoldEntry_DoorPivot"
+    ],
+    "angles": [
+     1.5707963267948966
+    ]
+   },
+   {
+    "id": "F0_WinterBed_38",
+    "asset": "暖水香草栽培床",
+    "type": "WinterBed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -1.933,
+     0,
+     -1.1
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SeedBed_39",
+    "asset": "育苗槽与陶盆",
+    "type": "SeedBed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -4.224,
+     0,
+     -1.1
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WinterBed_40",
+    "asset": "暖水香草栽培床",
+    "type": "WinterBed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -1.933,
+     0,
+     1.19
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SeedBed_41",
+    "asset": "育苗槽与陶盆",
+    "type": "SeedBed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -4.224,
+     0,
+     1.19
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WinterBed_42",
+    "asset": "暖水香草栽培床",
+    "type": "WinterBed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -1.933,
+     0,
+     3.48
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SeedBed_43",
+    "asset": "育苗槽与陶盆",
+    "type": "SeedBed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -4.224,
+     0,
+     3.48
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WinterBed_44",
+    "asset": "暖水香草栽培床",
+    "type": "WinterBed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     1.933,
+     0,
+     -1.1
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SeedBed_45",
+    "asset": "育苗槽与陶盆",
+    "type": "SeedBed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     4.224,
+     0,
+     -1.1
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WinterBed_46",
+    "asset": "暖水香草栽培床",
+    "type": "WinterBed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     1.933,
+     0,
+     1.19
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SeedBed_47",
+    "asset": "育苗槽与陶盆",
+    "type": "SeedBed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     4.224,
+     0,
+     1.19
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WinterBed_48",
+    "asset": "暖水香草栽培床",
+    "type": "WinterBed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     1.933,
+     0,
+     3.48
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_SeedBed_49",
+    "asset": "育苗槽与陶盆",
+    "type": "SeedBed",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     4.224,
+     0,
+     3.48
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_HeatStation_50",
+    "asset": "暖水罐与分流阀",
+    "type": "HeatStation",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     4.166,
+     0,
+     -5.338
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_TransplantBench_51",
+    "asset": "移栽台与浇壶",
+    "type": "TransplantBench",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -1.141,
+     0,
+     -5.543
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_WallShelf_52",
+    "asset": "抽屉药格架",
+    "type": "WallShelf",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -4.698,
+     0,
+     -4.641
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Stool_53",
+    "asset": "三脚圆凳",
+    "type": "Stool",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -2.323,
+     0,
+     -4.437
+    ],
+    "pivots": [],
+    "angles": []
+   },
+   {
+    "id": "F0_Chest_54",
+    "asset": "旅行木箱",
+    "type": "Chest",
+    "floor": 0,
+    "category": "陈设",
+    "position": [
+     -3.316,
+     0,
+     -5.591
+    ],
+    "pivots": [],
+    "angles": []
+   }
+  ],
+  "rooms": [
+   {
+    "name": "玻璃栽培厅",
+    "floor": 0,
+    "bounds": [
+     -5.032,
+     -2.892,
+     5.032,
+     6.072
+    ],
+    "center": [
+     0,
+     1.65
+    ],
+    "purpose": "玻璃栽培厅",
+    "entrances": [
+     "GardenEntry",
+     "PottingDoors"
+    ]
+   },
+   {
+    "name": "移栽间",
+    "floor": 0,
+    "bounds": [
+     -5.032,
+     -6.071,
+     1.997,
+     -3.092
+    ],
+    "center": [
+     -1.496,
+     -4.19
+    ],
+    "purpose": "移栽间",
+    "entrances": [
+     "PottingDoors",
+     "ManifoldEntry"
+    ]
+   },
+   {
+    "name": "水暖间",
+    "floor": 0,
+    "bounds": [
+     2.198,
+     -6.071,
+     5.032,
+     -3.092
+    ],
+    "center": [
+     3.602,
+     -4.009
+    ],
+    "purpose": "水暖间",
+    "entrances": [
+     "ManifoldEntry"
+    ]
+   }
+  ],
+  "passages": [
+   {
+    "name": "正门至移栽台",
+    "floor": 0,
+    "points": [
+     [
+      0,
+      8.579
+     ],
+     [
+      0,
+      5.89
+     ],
+     [
+      0,
+      -3.09
+     ],
+     [
+      0,
+      -4.392
+     ],
+     [
+      -1.14,
+      -4.514
+     ]
+    ],
+    "agentDiameter": 0.58
+   },
+   {
+    "name": "西侧育苗走道",
+    "floor": 0,
+    "points": [
+     [
+      0,
+      4.945
+     ],
+     [
+      -3.155,
+      4.945
+     ],
+     [
+      -3.155,
+      -2.55
+     ],
+     [
+      0,
+      -2.55
+     ]
+    ],
+    "agentDiameter": 0.58
+   },
+   {
+    "name": "东侧育苗走道",
+    "floor": 0,
+    "points": [
+     [
+      0,
+      4.945
+     ],
+     [
+      3.155,
+      4.945
+     ],
+     [
+      3.155,
+      -2.55
+     ],
+     [
+      0,
+      -2.55
+     ]
+    ],
+    "agentDiameter": 0.58
+   },
+   {
+    "name": "移栽间至水暖罐",
+    "floor": 0,
+    "points": [
+     [
+      0,
+      -4.409
+     ],
+     [
+      2.089,
+      -4.557
+     ],
+     [
+      3.201,
+      -4.512
+     ],
+     [
+      4.14,
+      -4.28
+     ]
+    ],
+    "agentDiameter": 0.58
+   }
+  ],
+  "bounds": [
+   [
+    -5.543631,
+    -0.406,
+    -6.4985
+   ],
+   [
+    5.8225,
+    8.4875,
+    8.461
+   ]
+  ]
+ }
+]

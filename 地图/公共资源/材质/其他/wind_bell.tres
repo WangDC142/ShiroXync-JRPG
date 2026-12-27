@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://特效/交互特效/wind_bell.gdshader" id="1_3gjfq"]
+
+[resource]
+resource_name = "wind_bell"
+render_priority = 0
+shader = ExtResource("1_3gjfq")
+shader_parameter/toll_age = null

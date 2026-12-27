@@ -1,0 +1,532 @@
+{
+  "version": 1,
+  "id": "House05",
+  "units": "m",
+  "up": "+Y",
+  "front": "+Z",
+  "origin": "Ground floor finished surface",
+  "floorCount": 1,
+  "floorHeight": 3.74,
+  "doorHeight": 2.3,
+  "files": {
+    "内壳": {
+      "bounds": [
+        [
+          -5.4635,
+          -0.37,
+          -2.6955
+        ],
+        [
+          5.4635,
+          3.74,
+          5.4565
+        ]
+      ],
+      "triangles": 1064,
+      "nodes": 8
+    },
+    "外壳": {
+      "bounds": [
+        [
+          -5.9595,
+          0.0,
+          -3.195
+        ],
+        [
+          5.9595,
+          5.754,
+          3.195
+        ]
+      ],
+      "triangles": 1776,
+      "nodes": 9
+    },
+    "完整装配": {
+      "bounds": [
+        [
+          -5.9595,
+          -0.37,
+          -3.195
+        ],
+        [
+          5.9595,
+          6.111,
+          6.617
+        ]
+      ],
+      "triangles": 12676,
+      "nodes": 76
+    }
+  },
+  "parts": [
+    {
+      "id": "L0_MainFront_Window1",
+      "type": "Window",
+      "file": "../../装饰/双扇窗.glb",
+      "position": [
+        -4.006,
+        0.865,
+        2.62
+      ],
+      "rotationY": 0,
+      "floor": 0,
+      "pivots": [
+        "L0_MainFront_Window1_LeftPivot",
+        "L0_MainFront_Window1_RightPivot"
+      ],
+      "animations": [
+        "Open",
+        "Close"
+      ]
+    },
+    {
+      "id": "L0_MainFront_Shutter1",
+      "type": "Shutter",
+      "file": "../../装饰/双扇百叶.glb",
+      "position": [
+        -4.006,
+        0.865,
+        2.62
+      ],
+      "rotationY": 0,
+      "floor": 0,
+      "pivots": [
+        "L0_MainFront_Shutter1_LeftPivot",
+        "L0_MainFront_Shutter1_RightPivot"
+      ],
+      "animations": [
+        "Open",
+        "Close"
+      ]
+    },
+    {
+      "id": "L0_MainFront_Window2",
+      "type": "Window",
+      "file": "../../装饰/双扇窗.glb",
+      "position": [
+        -2.2,
+        0.865,
+        2.62
+      ],
+      "rotationY": 0,
+      "floor": 0,
+      "pivots": [
+        "L0_MainFront_Window2_LeftPivot",
+        "L0_MainFront_Window2_RightPivot"
+      ],
+      "animations": [
+        "Open",
+        "Close"
+      ]
+    },
+    {
+      "id": "L0_MainFront_Door3",
+      "type": "Door",
+      "file": "../../装饰/门.glb",
+      "position": [
+        0.0,
+        0,
+        2.62
+      ],
+      "rotationY": 0,
+      "floor": 0,
+      "pivots": [
+        "L0_MainFront_Door3_DoorPivot"
+      ],
+      "animations": [
+        "Open",
+        "Close"
+      ]
+    },
+    {
+      "id": "L0_MainFront_Window4",
+      "type": "Window",
+      "file": "../../装饰/双扇窗.glb",
+      "position": [
+        2.214,
+        0.865,
+        2.62
+      ],
+      "rotationY": 0,
+      "floor": 0,
+      "pivots": [
+        "L0_MainFront_Window4_LeftPivot",
+        "L0_MainFront_Window4_RightPivot"
+      ],
+      "animations": [
+        "Open",
+        "Close"
+      ]
+    },
+    {
+      "id": "L0_MainFront_Window5",
+      "type": "Window",
+      "file": "../../装饰/双扇窗.glb",
+      "position": [
+        4.017,
+        0.865,
+        2.62
+      ],
+      "rotationY": 0,
+      "floor": 0,
+      "pivots": [
+        "L0_MainFront_Window5_LeftPivot",
+        "L0_MainFront_Window5_RightPivot"
+      ],
+      "animations": [
+        "Open",
+        "Close"
+      ]
+    },
+    {
+      "id": "L0_MainFront_Shutter5",
+      "type": "Shutter",
+      "file": "../../装饰/双扇百叶.glb",
+      "position": [
+        4.017,
+        0.865,
+        2.62
+      ],
+      "rotationY": 0,
+      "floor": 0,
+      "pivots": [
+        "L0_MainFront_Shutter5_LeftPivot",
+        "L0_MainFront_Shutter5_RightPivot"
+      ],
+      "animations": [
+        "Open",
+        "Close"
+      ]
+    },
+    {
+      "id": "L0_MainBack_Window1",
+      "type": "Window",
+      "file": "../../装饰/双扇窗.glb",
+      "position": [
+        3.524,
+        0.865,
+        -2.6199999999999997
+      ],
+      "rotationY": 3.141592653589793,
+      "floor": 0,
+      "pivots": [
+        "L0_MainBack_Window1_LeftPivot",
+        "L0_MainBack_Window1_RightPivot"
+      ],
+      "animations": [
+        "Open",
+        "Close"
+      ]
+    },
+    {
+      "id": "L0_MainBack_Shutter1",
+      "type": "Shutter",
+      "file": "../../装饰/双扇百叶.glb",
+      "position": [
+        3.524,
+        0.865,
+        -2.6199999999999997
+      ],
+      "rotationY": 3.141592653589793,
+      "floor": 0,
+      "pivots": [
+        "L0_MainBack_Shutter1_LeftPivot",
+        "L0_MainBack_Shutter1_RightPivot"
+      ],
+      "animations": [
+        "Open",
+        "Close"
+      ]
+    },
+    {
+      "id": "L0_MainBack_Window2",
+      "type": "Window",
+      "file": "../../装饰/双扇窗.glb",
+      "position": [
+        0.0,
+        0.865,
+        -2.62
+      ],
+      "rotationY": 3.141592653589793,
+      "floor": 0,
+      "pivots": [
+        "L0_MainBack_Window2_LeftPivot",
+        "L0_MainBack_Window2_RightPivot"
+      ],
+      "animations": [
+        "Open",
+        "Close"
+      ]
+    },
+    {
+      "id": "L0_MainBack_Window3",
+      "type": "Window",
+      "file": "../../装饰/双扇窗.glb",
+      "position": [
+        -3.534,
+        0.865,
+        -2.6200000000000006
+      ],
+      "rotationY": 3.141592653589793,
+      "floor": 0,
+      "pivots": [
+        "L0_MainBack_Window3_LeftPivot",
+        "L0_MainBack_Window3_RightPivot"
+      ],
+      "animations": [
+        "Open",
+        "Close"
+      ]
+    },
+    {
+      "id": "L0_MainBack_Shutter3",
+      "type": "Shutter",
+      "file": "../../装饰/双扇百叶.glb",
+      "position": [
+        -3.534,
+        0.865,
+        -2.6200000000000006
+      ],
+      "rotationY": 3.141592653589793,
+      "floor": 0,
+      "pivots": [
+        "L0_MainBack_Shutter3_LeftPivot",
+        "L0_MainBack_Shutter3_RightPivot"
+      ],
+      "animations": [
+        "Open",
+        "Close"
+      ]
+    },
+    {
+      "id": "L0_MainWest_Window1",
+      "type": "Window",
+      "file": "../../装饰/双扇窗.glb",
+      "position": [
+        -5.3,
+        0.865,
+        0.0
+      ],
+      "rotationY": -1.5707963267948966,
+      "floor": 0,
+      "pivots": [
+        "L0_MainWest_Window1_LeftPivot",
+        "L0_MainWest_Window1_RightPivot"
+      ],
+      "animations": [
+        "Open",
+        "Close"
+      ]
+    },
+    {
+      "id": "L0_MainEast_Window1",
+      "type": "Window",
+      "file": "../../装饰/双扇窗.glb",
+      "position": [
+        5.3,
+        0.865,
+        0.0
+      ],
+      "rotationY": 1.5707963267948966,
+      "floor": 0,
+      "pivots": [
+        "L0_MainEast_Window1_LeftPivot",
+        "L0_MainEast_Window1_RightPivot"
+      ],
+      "animations": [
+        "Open",
+        "Close"
+      ]
+    },
+    {
+      "id": "FrontPortico",
+      "type": "StreetPorch",
+      "file": "../../装饰/沿街深檐柱廊.glb",
+      "position": [
+        0,
+        0,
+        2.62
+      ],
+      "rotationY": 0,
+      "floor": 0,
+      "pivots": [],
+      "animations": []
+    },
+    {
+      "id": "MerchantSign",
+      "type": "Sign",
+      "file": "../../装饰/商铺挑牌.glb",
+      "position": [
+        1.67,
+        2.475,
+        5.019
+      ],
+      "rotationY": 0,
+      "floor": 0,
+      "pivots": [],
+      "animations": []
+    },
+    {
+      "id": "ShopFlue",
+      "type": "Chimney",
+      "file": "../../装饰/烟囱.glb",
+      "position": [
+        3.497,
+        3.927,
+        -1.581
+      ],
+      "rotationY": 0,
+      "floor": 0,
+      "pivots": [],
+      "animations": []
+    }
+  ],
+  "openings": [
+    {
+      "id": "L0_MainFront_Window1",
+      "centerBottom": [
+        -4.006,
+        0.865,
+        2.62
+      ],
+      "rotationY": 0,
+      "width": 1.12,
+      "height": 1.55,
+      "floor": 0
+    },
+    {
+      "id": "L0_MainFront_Window2",
+      "centerBottom": [
+        -2.2,
+        0.865,
+        2.62
+      ],
+      "rotationY": 0,
+      "width": 1.12,
+      "height": 1.55,
+      "floor": 0
+    },
+    {
+      "id": "L0_MainFront_Door3",
+      "centerBottom": [
+        0.0,
+        0,
+        2.62
+      ],
+      "rotationY": 0,
+      "width": 1.2,
+      "height": 2.3,
+      "floor": 0
+    },
+    {
+      "id": "L0_MainFront_Window4",
+      "centerBottom": [
+        2.214,
+        0.865,
+        2.62
+      ],
+      "rotationY": 0,
+      "width": 1.12,
+      "height": 1.55,
+      "floor": 0
+    },
+    {
+      "id": "L0_MainFront_Window5",
+      "centerBottom": [
+        4.017,
+        0.865,
+        2.62
+      ],
+      "rotationY": 0,
+      "width": 1.12,
+      "height": 1.55,
+      "floor": 0
+    },
+    {
+      "id": "L0_MainBack_Window1",
+      "centerBottom": [
+        3.524,
+        0.865,
+        -2.6199999999999997
+      ],
+      "rotationY": 3.141592653589793,
+      "width": 1.12,
+      "height": 1.55,
+      "floor": 0
+    },
+    {
+      "id": "L0_MainBack_Window2",
+      "centerBottom": [
+        0.0,
+        0.865,
+        -2.62
+      ],
+      "rotationY": 3.141592653589793,
+      "width": 1.12,
+      "height": 1.55,
+      "floor": 0
+    },
+    {
+      "id": "L0_MainBack_Window3",
+      "centerBottom": [
+        -3.534,
+        0.865,
+        -2.6200000000000006
+      ],
+      "rotationY": 3.141592653589793,
+      "width": 1.12,
+      "height": 1.55,
+      "floor": 0
+    },
+    {
+      "id": "L0_MainWest_Window1",
+      "centerBottom": [
+        -5.3,
+        0.865,
+        0.0
+      ],
+      "rotationY": -1.5707963267948966,
+      "width": 1.12,
+      "height": 1.55,
+      "floor": 0
+    },
+    {
+      "id": "L0_MainEast_Window1",
+      "centerBottom": [
+        5.3,
+        0.865,
+        0.0
+      ],
+      "rotationY": 1.5707963267948966,
+      "width": 1.12,
+      "height": 1.55,
+      "floor": 0
+    }
+  ],
+  "passages": [
+    {
+      "id": "CrossPortico",
+      "start": [
+        -5.35,
+        3.97
+      ],
+      "end": [
+        5.35,
+        3.97
+      ],
+      "width": 1.12
+    },
+    {
+      "id": "ShopEntry",
+      "start": [
+        0.06,
+        5.34
+      ],
+      "end": [
+        0.06,
+        0.65
+      ],
+      "width": 0.9
+    }
+  ]
+}

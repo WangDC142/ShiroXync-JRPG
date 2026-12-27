@@ -12,17 +12,19 @@ config_version=5
 
 config/name="风铃渡"
 config/description="西陆行记 · 从风铃渡出发，探索望雁古道、芦湾水径与西陆各地"
-config/version="1.5.0"
+config/version="1.6.0"
 run/main_scene="res://voyage.tscn"
+run/main_scene.twinstreams="res://地图/风铃渡/双溪镇/双溪镇.tscn"
+run/main_scene.snowbell="res://地图/雪钟镇/永冬山城/雪钟镇.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="ShiroSync/WindbellCrossing"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=90
-config/icon="res://art/sigil.svg"
+config/icon="res://界面/图标/sigil.svg"
 
 [autoload]
 
-Journey="*res://world/scripts/journey.gd"
+Journey="*res://程序/世界/journey.gd"
 
 [display]
 
@@ -51,7 +53,6 @@ travel_magnification={
 "type": "float",
 "value": 1.0
 }
-
 province={
 "type": "int",
 "value": 0
@@ -64,8 +65,6 @@ vessel={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
 }
-
-
 night_mix={
 "type": "float",
 "value": 0.0

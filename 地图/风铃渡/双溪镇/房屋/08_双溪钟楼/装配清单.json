@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "id": "Belfry08",
+  "units": "m",
+  "up": "+Y",
+  "front": "+Z",
+  "floorCount": 1,
+  "floorHeight": 3.74,
+  "doorHeight": 3.115,
+  "parts": [
+    {
+      "id": "L0_Front_Door",
+      "type": "Door",
+      "file": "双开圆拱门.tscn",
+      "position": [
+        0.0,
+        0.0,
+        2.64
+      ],
+      "rotationY": 0.0,
+      "floor": 0
+    },
+    {
+      "id": "L0_East_Window",
+      "type": "Window",
+      "file": "../../装饰/双扇窗.glb",
+      "position": [
+        2.64,
+        0.865,
+        0.0
+      ],
+      "rotationY": 1.5707963267948966,
+      "floor": 0
+    },
+    {
+      "id": "L0_Back_Window",
+      "type": "Window",
+      "file": "../../装饰/双扇窗.glb",
+      "position": [
+        0.0,
+        0.865,
+        -2.64
+      ],
+      "rotationY": 3.141592653589793,
+      "floor": 0
+    },
+    {
+      "id": "L0_West_Window",
+      "type": "Window",
+      "file": "../../装饰/双扇窗.glb",
+      "position": [
+        -2.64,
+        0.865,
+        0.0
+      ],
+      "rotationY": 4.71238898038469,
+      "floor": 0
+    }
+  ],
+  "openings": [
+    {
+      "id": "L0_Front_Door",
+      "centerBottom": [
+        0.0,
+        0.0,
+        2.64
+      ],
+      "rotationY": 0.0,
+      "width": 2.16,
+      "height": 3.115,
+      "floor": 0
+    },
+    {
+      "id": "L0_East_Window",
+      "centerBottom": [
+        2.64,
+        0.865,
+        0.0
+      ],
+      "rotationY": 1.5707963267948966,
+      "width": 1.12,
+      "height": 1.55,
+      "floor": 0
+    },
+    {
+      "id": "L0_Back_Window",
+      "centerBottom": [
+        0.0,
+        0.865,
+        -2.64
+      ],
+      "rotationY": 3.141592653589793,
+      "width": 1.12,
+      "height": 1.55,
+      "floor": 0
+    },
+    {
+      "id": "L0_West_Window",
+      "centerBottom": [
+        -2.64,
+        0.865,
+        0.0
+      ],
+      "rotationY": 4.71238898038469,
+      "width": 1.12,
+      "height": 1.55,
+      "floor": 0
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/地形/Land_Circle.res" id="1_wqnl1"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/地形/Land_Headland.res" id="2_wcivs"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/地形/Land_RockSteps.res" id="3_fg2ty"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/地形/Water_Reach.res" id="4_auncg"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/地形/Water_CedarFall.res" id="5_pq0vv"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/地形/Walls_FarShore.res" id="6_lqp8m"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/地形/Walls_NearShore.res" id="7_at0pj"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/地形/Bridges_FallenWalk.res" id="8_bjbks"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/植被/Rocks_Piers.res" id="9_2tklw"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/植被/Cliffs_Overlook.res" id="10_j7l80"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/房屋/Ruins_Arch.res" id="11_vopkr"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/房屋/Ruins_Arch_02.res" id="12_h2tw7"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/房屋/Shrines_Marker.res" id="13_n1wrk"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/房屋/Shrines_Marker_02.res" id="14_mpi36"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/植被/Trees_Wings.res" id="15_4esic"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/地形/Verge_Meadow.res" id="16_f7wlc"]
+[ext_resource type="ArrayMesh" path="res://地图/望雁古道/战斗场景/建模/地形/Backdrop_DistantPines.res" id="17_6vq2t"]
+
+[node name="Arena" type="Node3D" unique_id=1377840665]
+
+[node name="Terrain" type="Node3D" parent="." unique_id=1099227436]
+
+[node name="Land_Circle" type="MeshInstance3D" parent="Terrain" unique_id=1251597462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0, 5.622)
+cast_shadow = 0
+mesh = ExtResource("1_wqnl1")
+
+[node name="Land_Headland" type="MeshInstance3D" parent="Terrain" unique_id=453765808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.945, 0.37, -18.655)
+cast_shadow = 0
+mesh = ExtResource("2_wcivs")
+
+[node name="Land_RockSteps" type="MeshInstance3D" parent="Terrain" unique_id=503281270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0.03, -15)
+mesh = ExtResource("3_fg2ty")
+
+[node name="Water" type="Node3D" parent="." unique_id=1040480374]
+
+[node name="Water_Reach" type="MeshInstance3D" parent="Water" unique_id=1803906440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.18, -7.67)
+layers = 2
+cast_shadow = 0
+mesh = ExtResource("4_auncg")
+metadata/action = "water"
+metadata/params = {
+"folder": "Water"
+}
+
+[node name="Water_CedarFall" type="MeshInstance3D" parent="Water" unique_id=1118077599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.736, 0.413, -14.959)
+layers = 2
+cast_shadow = 0
+mesh = ExtResource("5_pq0vv")
+metadata/action = "cascade"
+metadata/params = {
+"folder": "Water"
+}
+
+[node name="Retaining" type="Node3D" parent="." unique_id=967739250]
+
+[node name="Walls_FarShore" type="MeshInstance3D" parent="Retaining" unique_id=1028892014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.386, -10.617)
+mesh = ExtResource("6_lqp8m")
+
+[node name="Walls_NearShore" type="MeshInstance3D" parent="Retaining" unique_id=1813147153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.017, -5.341)
+mesh = ExtResource("7_at0pj")
+
+[node name="Bridges" type="Node3D" parent="." unique_id=1000136382]
+
+[node name="Bridges_FallenWalk" type="MeshInstance3D" parent="Bridges" unique_id=422661574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.881, 0.363, -7.794)
+cast_shadow = 2
+mesh = ExtResource("8_bjbks")
+
+[node name="Ravine" type="Node3D" parent="." unique_id=1168532386]
+
+[node name="Rocks_Piers" type="MeshInstance3D" parent="Ravine" unique_id=1801364970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.35, -7.81)
+mesh = ExtResource("9_2tklw")
+
+[node name="Cliffs_Overlook" type="MeshInstance3D" parent="Ravine" unique_id=181821319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, -14)
+mesh = ExtResource("10_j7l80")
+
+[node name="Ruins" type="Node3D" parent="." unique_id=1712711055]
+
+[node name="Ruins_Arch" type="MeshInstance3D" parent="Ruins" unique_id=1731610838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.517, 0.371, -12.246)
+cast_shadow = 2
+mesh = ExtResource("11_vopkr")
+
+[node name="Ruins_Arch_02" type="MeshInstance3D" parent="Ruins" unique_id=1111386824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.353, 0.371, -13.827)
+cast_shadow = 2
+mesh = ExtResource("12_h2tw7")
+
+[node name="Shrines_Marker" type="MeshInstance3D" parent="Ruins" unique_id=1543420823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.61, 0, -4.19)
+mesh = ExtResource("13_n1wrk")
+
+[node name="Shrines_Marker_02" type="MeshInstance3D" parent="Ruins" unique_id=25941084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.74, 0, -4.382)
+mesh = ExtResource("14_mpi36")
+
+[node name="Groves" type="Node3D" parent="." unique_id=77977537]
+
+[node name="Trees_Wings" type="MeshInstance3D" parent="Groves" unique_id=685242255]
+cast_shadow = 2
+mesh = ExtResource("15_4esic")
+
+[node name="Understory" type="Node3D" parent="." unique_id=1242272455]
+
+[node name="Verge_Meadow" type="MeshInstance3D" parent="Understory" unique_id=1638517022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 1.5)
+cast_shadow = 0
+visibility_range_end = 47.0
+visibility_range_end_margin = 2.0
+mesh = ExtResource("16_f7wlc")
+
+[node name="Horizon" type="Node3D" parent="." unique_id=1811253984]
+
+[node name="Backdrop_DistantPines" type="MeshInstance3D" parent="Horizon" unique_id=464555557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.39, 1.63, -23.49)
+cast_shadow = 0
+mesh = ExtResource("17_6vq2t")

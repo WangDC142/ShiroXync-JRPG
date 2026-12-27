@@ -1,0 +1,414 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Water_Sound.res" id="1_3cs6u"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Steps_NorthBank.res" id="2_k4q0k"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Steps_SeaWall.res" id="3_k53cy"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Bridges_LastSpillway.res" id="4_8c7ds"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Bridges_Hoist.res" id="5_wjwbm"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Land_Embankment.res" id="6_v0qcd"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Shelf_Embankment.res" id="7_xuf2o"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Land_Bypass.res" id="8_e42ik"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Shelf_Bypass.res" id="9_khs4r"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Land_CraneYard.res" id="10_n82ri"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Shelf_CraneYard.res" id="11_vf1gu"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Land_Lockhouse.res" id="12_as1e5"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/房屋/Shelf_Lockhouse.res" id="13_ln5p3"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Land_Flume.res" id="14_7dr5f"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/装饰/Shelf_Flume.res" id="15_2ys46"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Land_Reach.res" id="16_qpdgc"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Shelf_Reach.res" id="17_w3ag0"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Land_Haul.res" id="18_p6ltp"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Shelf_Haul.res" id="19_10yh5"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Land_HighShelf.res" id="20_yukpn"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Shelf_HighShelf.res" id="21_p8ts6"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Land_Basin.res" id="22_gxl8c"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/植被/Understory.res" id="23_pt7tc"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/植被/Understory_02.res" id="24_t5wrb"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/植被/Understory_03.res" id="25_bhmc0"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/植被/Stand_SaltWind.res" id="26_m3vhl"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/植被/Stand_SaltWind_02.res" id="27_fogs3"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/植被/Stand_SaltWind_03.res" id="28_jxl3f"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/植被/Stand_SaltWind_04.res" id="29_47nq1"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/植被/Stand_HighMarsh.res" id="30_go7h3"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/植被/Stand_LowMarsh.res" id="31_5770m"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Escarpment.res" id="32_hcu0x"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/植被/Storm_Twisted.res" id="33_qr14l"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/植被/Windfall.res" id="34_5ngkm"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/植被/South_Thorns.res" id="35_eqbne"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/StormGate_Piers.res" id="36_puvjj"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/房屋/Breakwater_Valve.res" id="37_tf8d7"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/房屋/Abandoned_Seawall.res" id="38_jv7u4"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/房屋/Abandoned_Seawall_02.res" id="39_r63aw"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/房屋/Western_Floodline.res" id="40_ynyn6"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Breakwater_Scree.res" id="41_aca6g"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/装饰/Crane_Quay.res" id="42_wl0c2"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/房屋/Ship_Steamer.res" id="43_iymjk"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/装饰/FloodGauge.res" id="44_mp6eh"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Shoreline.res" id="45_28weg"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Shoreline_02.res" id="46_hurkf"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Shoreline_03.res" id="47_nfd0h"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Shoreline_04.res" id="48_njexh"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/植被/WaterMeadows.res" id="49_pwii7"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Scree.res" id="50_jvku8"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Scree_02.res" id="51_qygdx"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Scree_03.res" id="52_0vo4y"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Scree_04.res" id="53_1dwsd"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/装饰/Maritime_Stack.res" id="54_ulims"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/装饰/Maritime_Stack_02.res" id="55_o03lh"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Highlands.res" id="56_amfac"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/地形/Lake_Tender.res" id="57_vpooe"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/装饰/Salvage_Pump.res" id="58_st523"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/装饰/Oilcloth_Relief.res" id="59_2mymh"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/房屋/Chandlery_LockOffice.res" id="60_duywb"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/房屋/Chandlery_WatchPort.res" id="61_togfm"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/装饰/Waymark_levee_to_port.res" id="62_1ovr0"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/装饰/Waymark_levee_to_col.res" id="63_1shj5"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/装饰/Waymark_levee_to_lake.res" id="64_y2rcq"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/装饰/Treasures_levee_key.res" id="65_ixya8"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/装饰/Treasures_levee_key_lid.res" id="66_wg5oo"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/装饰/Treasures_levee_tin.res" id="67_ajy6v"]
+[ext_resource type="ArrayMesh" path="res://地图/潮痕海堤/探索场景/建模/装饰/Treasures_levee_tin_lid.res" id="68_n300f"]
+
+[node name="Levee" type="Node3D" unique_id=313184239]
+
+[node name="Water" type="Node3D" parent="." unique_id=1030000387]
+
+[node name="Water_Sound" type="MeshInstance3D" parent="Water" unique_id=1815174803]
+layers = 2
+cast_shadow = 0
+mesh = ExtResource("1_3cs6u")
+metadata/action = "water"
+metadata/params = {
+"folder": "Water"
+}
+
+[node name="Stairs" type="Node3D" parent="." unique_id=2124718890]
+
+[node name="Steps_NorthBank" type="MeshInstance3D" parent="Stairs" unique_id=2019372971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.539, 1.84, -1.17)
+mesh = ExtResource("2_k4q0k")
+
+[node name="Steps_SeaWall" type="MeshInstance3D" parent="Stairs" unique_id=722727790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.395, 1.84, -2.46)
+mesh = ExtResource("3_k53cy")
+
+[node name="Bridges" type="Node3D" parent="." unique_id=130289824]
+
+[node name="Bridges_LastSpillway" type="MeshInstance3D" parent="Bridges" unique_id=390398848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.96, 1.84, 8.03)
+cast_shadow = 2
+mesh = ExtResource("4_8c7ds")
+
+[node name="Bridges_Hoist" type="MeshInstance3D" parent="Bridges" unique_id=1614631836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.71, 3.89, -10.19)
+cast_shadow = 2
+mesh = ExtResource("5_wjwbm")
+
+[node name="Terrain" type="Node3D" parent="." unique_id=748469666]
+
+[node name="Land_Embankment" type="MeshInstance3D" parent="Terrain" unique_id=217110780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.04, 1.84, 7.845)
+cast_shadow = 0
+mesh = ExtResource("6_v0qcd")
+
+[node name="Shelf_Embankment" type="MeshInstance3D" parent="Terrain" unique_id=11890500]
+mesh = ExtResource("7_xuf2o")
+
+[node name="Land_Bypass" type="MeshInstance3D" parent="Terrain" unique_id=2038286480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.3155, 1.84, -0.06)
+cast_shadow = 0
+mesh = ExtResource("8_e42ik")
+
+[node name="Shelf_Bypass" type="MeshInstance3D" parent="Terrain" unique_id=2097826400]
+mesh = ExtResource("9_khs4r")
+
+[node name="Land_CraneYard" type="MeshInstance3D" parent="Terrain" unique_id=701334402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.275, 3.89, -10.841)
+cast_shadow = 0
+mesh = ExtResource("10_n82ri")
+
+[node name="Shelf_CraneYard" type="MeshInstance3D" parent="Terrain" unique_id=1059508215]
+mesh = ExtResource("11_vf1gu")
+
+[node name="Land_Lockhouse" type="MeshInstance3D" parent="Terrain" unique_id=1475608690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.87, 1.84, 7.5665)
+cast_shadow = 0
+mesh = ExtResource("12_as1e5")
+
+[node name="Shelf_Lockhouse" type="MeshInstance3D" parent="Terrain" unique_id=1369078815]
+mesh = ExtResource("13_ln5p3")
+
+[node name="Land_Flume" type="MeshInstance3D" parent="Terrain" unique_id=126714107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.985, 1.84, -0.025)
+cast_shadow = 0
+mesh = ExtResource("14_7dr5f")
+
+[node name="Shelf_Flume" type="MeshInstance3D" parent="Terrain" unique_id=625475192]
+mesh = ExtResource("15_2ys46")
+
+[node name="Land_Reach" type="MeshInstance3D" parent="Terrain" unique_id=632535197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.99, 1.84, 12.9015)
+cast_shadow = 0
+mesh = ExtResource("16_qpdgc")
+
+[node name="Shelf_Reach" type="MeshInstance3D" parent="Terrain" unique_id=65856589]
+mesh = ExtResource("17_w3ag0")
+
+[node name="Land_Haul" type="MeshInstance3D" parent="Terrain" unique_id=167797610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.81, 3.89, -11.785)
+cast_shadow = 0
+mesh = ExtResource("18_p6ltp")
+
+[node name="Shelf_Haul" type="MeshInstance3D" parent="Terrain" unique_id=1528695663]
+mesh = ExtResource("19_10yh5")
+
+[node name="Land_HighShelf" type="MeshInstance3D" parent="Terrain" unique_id=1088269765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.8755, 3.89, -17.58)
+cast_shadow = 0
+mesh = ExtResource("20_yukpn")
+
+[node name="Shelf_HighShelf" type="MeshInstance3D" parent="Terrain" unique_id=651748856]
+mesh = ExtResource("21_p8ts6")
+
+[node name="Land_Basin" type="MeshInstance3D" parent="Terrain" unique_id=732403572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.122, -20)
+cast_shadow = 0
+mesh = ExtResource("22_gxl8c")
+
+[node name="Groves" type="Node3D" parent="." unique_id=618917781]
+
+[node name="Understory" type="MeshInstance3D" parent="Groves" unique_id=1084466367]
+cast_shadow = 2
+mesh = ExtResource("23_pt7tc")
+
+[node name="Understory_02" type="MeshInstance3D" parent="Groves" unique_id=776820835]
+cast_shadow = 2
+mesh = ExtResource("24_t5wrb")
+
+[node name="Understory_03" type="MeshInstance3D" parent="Groves" unique_id=348575590]
+cast_shadow = 2
+mesh = ExtResource("25_bhmc0")
+
+[node name="Stand_SaltWind" type="MeshInstance3D" parent="Groves" unique_id=233345866]
+cast_shadow = 2
+mesh = ExtResource("26_m3vhl")
+
+[node name="Stand_SaltWind_02" type="MeshInstance3D" parent="Groves" unique_id=1381338227]
+cast_shadow = 2
+mesh = ExtResource("27_fogs3")
+
+[node name="Stand_SaltWind_03" type="MeshInstance3D" parent="Groves" unique_id=1656133763]
+cast_shadow = 2
+mesh = ExtResource("28_jxl3f")
+
+[node name="Stand_SaltWind_04" type="MeshInstance3D" parent="Groves" unique_id=1366339509]
+cast_shadow = 2
+mesh = ExtResource("29_47nq1")
+
+[node name="Stand_HighMarsh" type="MeshInstance3D" parent="Groves" unique_id=1733814900]
+cast_shadow = 2
+mesh = ExtResource("30_go7h3")
+
+[node name="Stand_LowMarsh" type="MeshInstance3D" parent="Groves" unique_id=1121910938]
+cast_shadow = 2
+mesh = ExtResource("31_5770m")
+
+[node name="Escarpment" type="MeshInstance3D" parent="Groves" unique_id=1790728658]
+cast_shadow = 0
+mesh = ExtResource("32_hcu0x")
+
+[node name="Storm_Twisted" type="MeshInstance3D" parent="Groves" unique_id=1206266190]
+cast_shadow = 0
+mesh = ExtResource("33_qr14l")
+
+[node name="Windfall" type="MeshInstance3D" parent="Groves" unique_id=806039995]
+cast_shadow = 0
+mesh = ExtResource("34_5ngkm")
+
+[node name="South_Thorns" type="MeshInstance3D" parent="Groves" unique_id=716795298]
+cast_shadow = 0
+mesh = ExtResource("35_eqbne")
+
+[node name="Floodworks" type="Node3D" parent="." unique_id=1430631500]
+
+[node name="StormGate_Piers" type="MeshInstance3D" parent="Floodworks" unique_id=1784664604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.151, 1.84, 7.634)
+cast_shadow = 2
+mesh = ExtResource("36_puvjj")
+
+[node name="Breakwater_Valve" type="MeshInstance3D" parent="Floodworks" unique_id=1754518211]
+mesh = ExtResource("37_tf8d7")
+
+[node name="Abandoned_Seawall" type="MeshInstance3D" parent="Floodworks" unique_id=2122389890]
+mesh = ExtResource("38_jv7u4")
+
+[node name="Abandoned_Seawall_02" type="MeshInstance3D" parent="Floodworks" unique_id=416935377]
+mesh = ExtResource("39_r63aw")
+
+[node name="Western_Floodline" type="MeshInstance3D" parent="Floodworks" unique_id=1817175652]
+cast_shadow = 2
+mesh = ExtResource("40_ynyn6")
+
+[node name="Breakwater_Scree" type="MeshInstance3D" parent="Floodworks" unique_id=1298336485]
+cast_shadow = 2
+mesh = ExtResource("41_aca6g")
+
+[node name="Shipping" type="Node3D" parent="." unique_id=1244145911]
+
+[node name="Crane_Quay" type="MeshInstance3D" parent="Shipping" unique_id=567047607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.132, 3.89, -8.457)
+cast_shadow = 2
+mesh = ExtResource("42_wl0c2")
+
+[node name="Ship_Steamer" type="MeshInstance3D" parent="Shipping" unique_id=1805018444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.8, 0, -6.86)
+cast_shadow = 2
+mesh = ExtResource("43_iymjk")
+metadata/action = "boat"
+metadata/params = {
+"double": true,
+"folder": "Shipping"
+}
+
+[node name="OldTown" type="Node3D" parent="." unique_id=1825414830]
+
+[node name="FloodGauge" type="MeshInstance3D" parent="OldTown" unique_id=1316703264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.465, 1.84, 11.572)
+mesh = ExtResource("44_mp6eh")
+
+[node name="Waterworks" type="Node3D" parent="." unique_id=546983863]
+
+[node name="Shoreline" type="MeshInstance3D" parent="Waterworks" unique_id=1409978041]
+cast_shadow = 2
+mesh = ExtResource("45_28weg")
+
+[node name="Shoreline_02" type="MeshInstance3D" parent="Waterworks" unique_id=2044742090]
+cast_shadow = 2
+mesh = ExtResource("46_hurkf")
+
+[node name="Shoreline_03" type="MeshInstance3D" parent="Waterworks" unique_id=953475506]
+cast_shadow = 2
+mesh = ExtResource("47_nfd0h")
+
+[node name="Shoreline_04" type="MeshInstance3D" parent="Waterworks" unique_id=881891364]
+cast_shadow = 2
+mesh = ExtResource("48_njexh")
+
+[node name="WaterMeadows" type="MeshInstance3D" parent="Waterworks" unique_id=128851145]
+cast_shadow = 2
+mesh = ExtResource("49_pwii7")
+
+[node name="Ravine" type="Node3D" parent="." unique_id=443091601]
+
+[node name="Scree" type="MeshInstance3D" parent="Ravine" unique_id=2018524738]
+cast_shadow = 2
+mesh = ExtResource("50_jvku8")
+
+[node name="Scree_02" type="MeshInstance3D" parent="Ravine" unique_id=1277233447]
+cast_shadow = 2
+mesh = ExtResource("51_qygdx")
+
+[node name="Scree_03" type="MeshInstance3D" parent="Ravine" unique_id=757164948]
+cast_shadow = 2
+mesh = ExtResource("52_0vo4y")
+
+[node name="Scree_04" type="MeshInstance3D" parent="Ravine" unique_id=434140066]
+cast_shadow = 2
+mesh = ExtResource("53_1dwsd")
+
+[node name="Maritime_Stack" type="MeshInstance3D" parent="Ravine" unique_id=1144946292]
+cast_shadow = 2
+mesh = ExtResource("54_ulims")
+
+[node name="Maritime_Stack_02" type="MeshInstance3D" parent="Ravine" unique_id=1037427017]
+cast_shadow = 2
+mesh = ExtResource("55_o03lh")
+
+[node name="Horizon" type="Node3D" parent="." unique_id=1042528281]
+
+[node name="Highlands" type="MeshInstance3D" parent="Horizon" unique_id=230214595]
+cast_shadow = 0
+mesh = ExtResource("56_amfac")
+
+[node name="Quays" type="Node3D" parent="." unique_id=605783353]
+
+[node name="Lake_Tender" type="MeshInstance3D" parent="Quays" unique_id=690857270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.47, 0.014, 16.35)
+cast_shadow = 2
+mesh = ExtResource("57_vpooe")
+metadata/action = "boat"
+metadata/params = {
+"double": true,
+"folder": "Quays"
+}
+
+[node name="Salvage_Pump" type="MeshInstance3D" parent="Quays" unique_id=1348042196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.971, 1.84, 12.738)
+cast_shadow = 2
+mesh = ExtResource("58_st523")
+
+[node name="Oilcloth_Relief" type="MeshInstance3D" parent="Quays" unique_id=1135943644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.04, 1.84, 4.122)
+cast_shadow = 2
+mesh = ExtResource("59_2mymh")
+
+[node name="Houses" type="Node3D" parent="." unique_id=1599741582]
+
+[node name="Chandlery_LockOffice" type="MeshInstance3D" parent="Houses" unique_id=1999025035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.61, 1.84, 4.22)
+cast_shadow = 2
+mesh = ExtResource("60_duywb")
+
+[node name="Chandlery_WatchPort" type="MeshInstance3D" parent="Houses" unique_id=1090961507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.1, 1.84, 4.28)
+cast_shadow = 2
+mesh = ExtResource("61_togfm")
+
+[node name="Roads" type="Node3D" parent="." unique_id=1288101632]
+
+[node name="Waymark_levee_to_port" type="MeshInstance3D" parent="Roads" unique_id=1444279800]
+mesh = ExtResource("62_1ovr0")
+
+[node name="Waymark_levee_to_col" type="MeshInstance3D" parent="Roads" unique_id=1243240043]
+mesh = ExtResource("63_1shj5")
+
+[node name="Waymark_levee_to_lake" type="MeshInstance3D" parent="Roads" unique_id=195874815]
+mesh = ExtResource("64_y2rcq")
+
+[node name="Treasures" type="Node3D" parent="." unique_id=126983442]
+
+[node name="Treasures_levee_key" type="MeshInstance3D" parent="Treasures" unique_id=1995853610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.46, 3.89, -12.457)
+mesh = ExtResource("65_ixya8")
+metadata/action = "chest"
+metadata/params = {
+"folder": "Treasures",
+"tag": "levee_key"
+}
+
+[node name="Treasures_levee_key_lid" type="MeshInstance3D" parent="Treasures" unique_id=1750665907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.40605, 4.438, -12.81395)
+mesh = ExtResource("66_wg5oo")
+metadata/action = "lid"
+metadata/params = {
+"folder": "Treasures",
+"tag": "levee_key"
+}
+
+[node name="Treasures_levee_tin" type="MeshInstance3D" parent="Treasures" unique_id=1475469736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.631, 1.84, 16.738)
+mesh = ExtResource("67_ajy6v")
+metadata/action = "chest"
+metadata/params = {
+"folder": "Treasures",
+"tag": "levee_tin"
+}
+
+[node name="Treasures_levee_tin_lid" type="MeshInstance3D" parent="Treasures" unique_id=2115645318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.68495, 2.388, 16.38105)
+mesh = ExtResource("68_n300f")
+metadata/action = "lid"
+metadata/params = {
+"folder": "Treasures",
+"tag": "levee_tin"
+}
